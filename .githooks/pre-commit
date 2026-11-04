@@ -1,0 +1,15 @@
+#!/usr/bin/bash
+set -euo pipefail
+python3 -m unittest discover -s tests
+ruff check lab.py tests
+python3 - <<'PY'
+import subprocess
+import re
+from pathlib import PurePosixPath
+paths=subprocess.check_output(['git','diff','--cached','--name-only','--diff-filter=ACM','-z']).decode().split('\0')
+for name in filter(None,paths):
+    path=PurePosixPath(name)
+    assert not set(path.parts) & {'.state','.private','backups'}, 'Private data cannot be staged'
+    text=subprocess.check_output(['git','show',':'+name]).decode()
+    assert not re.search(r'(?m)^-----BEGIN [A-Z ]*PRIVATE KEY-----$', text), 'Private key marker refused'
+PY

@@ -1,0 +1,5 @@
+.state/
+.private/
+backups/
+__pycache__/
+.ruff_cache/
