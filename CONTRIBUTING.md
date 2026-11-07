@@ -57,6 +57,10 @@ aplicado é idempotente. Alterações de portas, redes, perfil ou recursos são
 recusadas e exigem revisão separada. Atualizações da imagem podem migrar a base
 de dados, pelo que um rollback usa sempre o backup compatível com a imagem antiga.
 O journal privado .state/deployment.json conserva a salvaguarda e o estado.
+Se uma imagem nova falhar depois de tocar nos dados, a cópia desse estado fica
+marcada como evidência não restaurável, associada à imagem tentada. O rollback
+restaura apenas a salvaguarda original compatível; nunca classifica dados de
+uma migração falhada como backup válido da imagem anterior.
 
 Esta primeira versão não instala um poller nem permite ao GitHub iniciar ligações
 à casa. O último passo é local, explícito e transacional; a publicação da release
