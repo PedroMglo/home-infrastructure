@@ -217,3 +217,17 @@ class LabTests(unittest.TestCase):
             result = lab.start(lab.spec())
         runtime.assert_not_called()
         self.assertFalse(result['changed'])
+
+    def test_failed_upgrade_evidence_is_not_mislabelled_as_a_restorable_old_backup(self):
+        folder = self.data()
+        candidate = 'ghcr.io/home-assistant/home-assistant@sha256:' + 'a' * 64
+        with patch.object(lab, 'stopped'):
+            original = lab.snapshot()
+            (folder / 'configuration.yaml').write_text('failed candidate state\n')
+            result = lab.restore(Path(original['path']), failed_image=candidate)
+        self.assertEqual((folder / 'configuration.yaml').read_text(), 'frontend: {}\n')
+        sidecar = json.loads(Path(result['safeguard'] + '.json').read_text())
+        self.assertEqual(sidecar['image'], candidate)
+        self.assertFalse(sidecar['restorable'])
+        with self.assertRaises(ValueError):
+            lab.validate_archive(Path(result['safeguard']))
