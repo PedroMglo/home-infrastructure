@@ -135,7 +135,7 @@ def apply(plan):
             native_check(plan['image'])
         except BaseException:
             git('switch', '--detach', plan['previous'])
-            home.restore(Path(safeguard['path']))
+            home.restore(Path(safeguard['path']), **({'failed_image': plan['image']} if changed_image else {}))
             journal['state'] = 'rolled-back-before-start'
             path.write_text(json.dumps(journal, indent=2))
             raise
@@ -151,7 +151,7 @@ def apply(plan):
             if changed_image and value:
                 home.podman('rm', home.NAME)
             git('switch', '--detach', plan['previous'])
-            home.restore(Path(safeguard['path']))
+            home.restore(Path(safeguard['path']), **({'failed_image': plan['image']} if changed_image else {}))
         unit('start')
         wait_http()
         journal['state'] = 'rolled-back-after-start'

@@ -215,8 +215,11 @@ def stopped():
         raise ValueError('Parar explicitamente o laboratório antes de backup/restauro')
 
 
-def snapshot():
+def snapshot(*, image=None, restorable=True):
     stopped()
+    image = image or spec()['image']
+    if not re.fullmatch(r'ghcr.io/home-assistant/home-assistant@sha256:[0-9a-f]{64}', image) or not isinstance(restorable, bool):
+        raise ValueError('Proveniência do backup inválida')
     folder = private_dir(ROOT / 'backups')
     stamp = dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
     archive = folder / (stamp + '.tar.gz')
@@ -230,7 +233,7 @@ def snapshot():
     with os.fdopen(fd, 'wb') as f, tarfile.open(fileobj=f, mode='w:gz') as tar:
         tar.add(config, arcname='config', recursive=True)
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
-    metadata = dict(schema=1, sha256=digest, image=spec()['image'], archive=archive.name)
+    metadata = dict(schema=1, sha256=digest, image=image, restorable=restorable, archive=archive.name)
     fd = os.open(str(archive) + '.json', os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     with os.fdopen(fd, 'w') as f:
         json.dump(metadata, f, indent=2)
@@ -245,6 +248,8 @@ def validate_archive(archive):
     if sidecar.is_symlink() or sidecar.stat().st_size > 65536:
         raise ValueError('Metadados de backup redirecionados ou excessivos')
     meta = json.loads(sidecar.read_text())
+    if meta.get('restorable', True) is not True:
+        raise ValueError('Estado de upgrade falhado é apenas diagnóstico, não um backup restaurável')
     if meta['sha256'] != hashlib.sha256(archive.read_bytes()).hexdigest() or meta['image'] != spec()['image']:
         raise ValueError('Checksum ou imagem do backup não coincide')
     with tarfile.open(archive) as tar:
@@ -258,12 +263,14 @@ def validate_archive(archive):
     return members
 
 
-def restore(archive):
+def restore(archive, *, failed_image=None):
     stopped()
     if archive is None:
         raise ValueError('Selecionar --backup exato')
     members = validate_archive(archive)
-    safeguard = snapshot()
+    # A failed newer image may have migrated data: preserve evidence but never
+    # mislabel it as an automatically restorable backup of the previous image.
+    safeguard = snapshot(image=failed_image, restorable=failed_image is None)
     state = private_dir(ROOT / '.state')
     with tempfile.TemporaryDirectory(dir=state) as temp:
         staging = Path(temp)
