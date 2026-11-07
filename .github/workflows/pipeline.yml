@@ -98,6 +98,9 @@ jobs:
           if not re.fullmatch(r'\d+\.\d+\.\d+', version):
               raise SystemExit('Invalid version')
           source = Path.cwd()
+          current = json.loads(subprocess.check_output(['git', 'show', 'origin/main:release.json'], text=True))
+          if tuple(map(int, version.split('.'))) <= tuple(map(int, current['version'].split('.'))):
+              raise SystemExit('Promotion version must be newer than main')
           if not (source / f'releases/{version}.md').is_file():
               raise SystemExit('Add reviewed release notes on dev first')
           branch = 'promote/v' + version
