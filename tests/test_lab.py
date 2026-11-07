@@ -1,5 +1,6 @@
 """Lab lifecycle safety; all tests use temporary data and mocked Podman."""
 import io
+import os
 import hashlib
 import json
 from pathlib import Path
@@ -9,8 +10,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import lab
+sys.path.insert(0, os.environ.get('HOME_SOURCE', str(Path(__file__).resolve().parents[1])))
+import home as lab
 
 
 class LabTests(unittest.TestCase):
@@ -18,8 +19,8 @@ class LabTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
-        source = json.loads((lab.ROOT / 'lab.json').read_text())
-        (self.root / 'lab.json').write_text(json.dumps(source))
+        source = json.loads((lab.ROOT / 'home.json').read_text())
+        (self.root / 'home.json').write_text(json.dumps(source))
         self.patch = patch.object(lab, 'ROOT', self.root)
         self.patch.start()
         self.addCleanup(self.patch.stop)
@@ -83,7 +84,7 @@ class LabTests(unittest.TestCase):
     def test_image_must_be_pinned(self):
         data = lab.spec()
         data['image'] = 'ghcr.io/home-assistant/home-assistant:stable'
-        (self.root / 'lab.json').write_text(json.dumps(data))
+        (self.root / 'home.json').write_text(json.dumps(data))
         with self.assertRaises(ValueError):
             lab.spec()
 
@@ -103,7 +104,7 @@ class LabTests(unittest.TestCase):
     def seed_sources(self):
         folder = self.root / 'seeds'
         folder.mkdir()
-        for name in ('configuration.yaml', 'home-profile.yaml', 'home-dashboard.yaml', 'home-profile-automation.yaml'):
+        for name in lab.SEEDS:
             (folder / name).write_text('public seed\n')
 
     def test_initialize_preserves_private_configuration_and_seeds_missing_files(self):
@@ -128,7 +129,7 @@ class LabTests(unittest.TestCase):
     def test_unreviewed_network_profile_is_refused(self):
         data = lab.spec()
         data['network_profile'] = 'host'
-        (self.root / 'lab.json').write_text(json.dumps(data))
+        (self.root / 'home.json').write_text(json.dumps(data))
         with self.assertRaises(ValueError):
             lab.spec()
 
@@ -157,3 +158,62 @@ class LabTests(unittest.TestCase):
                      SimpleNamespace(returncode=2, stdout='', stderr='Network is unreachable')]
         with patch.object(lab, 'run', side_effect=responses):
             lab.check_vpn_routes()
+
+    def migration_sources(self):
+        self.seed_sources()
+        (self.root / 'seeds/configuration.yaml').write_text('frontend: {}\nautomation: !include automations.yaml\n')
+        (self.root / 'migrations').mkdir()
+        (self.root / 'migrations/ui-editors-v1.yaml').write_text('frontend: {}\n')
+
+    def test_configure_preserves_user_automations_and_creates_recovery_archive(self):
+        folder = self.data()
+        self.migration_sources()
+        (folder / 'automations.yaml').write_text('private-user-automations\n')
+        with patch.object(lab, 'stopped'):
+            result = lab.configure()
+        self.assertTrue(Path(result['safeguard']).is_file())
+        self.assertEqual((folder / 'automations.yaml').read_text(), 'private-user-automations\n')
+        self.assertEqual((folder / 'configuration.yaml').stat().st_mode & 0o777, 0o600)
+        self.assertEqual((folder / 'configuration.yaml').read_bytes(), (self.root / 'seeds/configuration.yaml').read_bytes())
+        with patch.object(lab, 'stopped'):
+            self.assertFalse(lab.configure()['changed'])
+
+    def test_configure_refuses_custom_configuration_without_creating_backup(self):
+        folder = self.data()
+        self.migration_sources()
+        (folder / 'configuration.yaml').write_text('private-custom-config\n')
+        with patch.object(lab, 'stopped'), patch.object(lab, 'snapshot') as backup:
+            with self.assertRaises(ValueError):
+                lab.configure()
+        backup.assert_not_called()
+        self.assertEqual((folder / 'configuration.yaml').read_text(), 'private-custom-config\n')
+
+    def test_migration_requires_stopped_container(self):
+        with patch.object(lab, 'inspect', return_value={'State': {'Running': True}}), \
+                patch.object(lab, 'configuration_plan') as plan:
+            with self.assertRaises(ValueError):
+                lab.configure()
+        plan.assert_not_called()
+
+    def test_development_cannot_use_production_port_or_network(self):
+        data = lab.spec() | dict(deployment='development', port=18123, subnet='10.203.0.0/24')
+        (self.root / 'home.json').write_text(json.dumps(data))
+        with self.assertRaises(ValueError):
+            lab.spec()
+        data.update(port=18124, subnet='10.204.0.0/24')
+        (self.root / 'home.json').write_text(json.dumps(data))
+        self.assertEqual(lab.spec()['port'], 18124)
+
+    def test_development_cannot_use_production_supervisor(self):
+        with patch.object(lab, 'start') as start:
+            with self.assertRaises(ValueError):
+                lab.supervise(dict(deployment='development'))
+        start.assert_not_called()
+
+    def test_start_of_existing_instance_never_spawns_test_container(self):
+        with patch.object(lab, 'check_vpn_routes'), \
+                patch.object(lab, 'inspect', return_value={'State': {'Running': True}}), \
+                patch.object(lab, 'podman') as runtime:
+            result = lab.start(lab.spec())
+        runtime.assert_not_called()
+        self.assertFalse(result['changed'])

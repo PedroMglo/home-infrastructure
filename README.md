@@ -1,114 +1,150 @@
-# Home Assistant isolated laboratory
+# Casa inteligente — Home Assistant no Fedora
 
-Workload repository for the sysworkspace domestic infrastructure module.
-Use `sysworkspace home lab plan|start|status|stop|backup|restore`; mutations require
-`--execute`. `restore` also requires the exact `--backup` archive. Direct interface:
-`python3 lab.py ACTION`. No automatic startup or systemd unit.
-
-By default the pinned official 2026.10.4 image runs rootless, on an internal network, with
-127.0.0.1:18123 as its only published endpoint; 2 CPUs, 2 GiB and no USB devices,
-host sockets, host networking or privileged mode. Port conflicts fail rather than
-selecting an unexpected endpoint. Startup is gated by a disposable probe that
-checks localhost forwarding and denied IPv4 LAN/Internet and IPv6 Internet egress.
-This is a UI/configuration lab; Matter, Thread, Zigbee and LAN discovery are not
-represented as working here. Minimal YAML intentionally omits default_config and
-automatic discovery/cloud integrations. Home name, coordinates and regional settings are managed privately in the UI;
-the seed does not override them.
-
-Image updates require an explicit lab.json review and new digest. The command
-never follows a mutable stable tag. The seed is only copied when no runtime YAML
-exists; later YAML edits are private project data and are not silently replaced.
-The lab stays stopped after delivery. `status` is an explicit runtime query.
-
-Private state lives in .state/config (including possible future auth/database
-files). Inventory schema 1 lives in .private/devices.json. Backups are local 0600
-archives plus checksum/image metadata in backups/. They contain sensitive data;
-keep them private, use encryption for any off-machine copy, and never commit them.
-Backup/restore require a stopped container. Restore validates paths, types,
-checksums and image, stages extraction, and creates an automatic pre-restore backup.
-A backup from a different image is refused rather than silently migrating data.
-
-To remove the lab: stop it, identify its exact labelled container/network using
-lab.py constants, retain/export private backups, then remove only those resources
-and this project as an explicit cleanup. Never use system prune. Other Podman and
-Docker workloads are outside this repository's scope.
-
-Official reference: https://www.home-assistant.io/installation/linux/
-
-HTTP settings are managed by Home Assistant under Settings > System > Network.
-After migration, remove the obsolete `http:` YAML block from existing runtime
-configuration and restart the lab. The seed omits it. Container port 8123 is
-published only on host localhost:18123 by lab.py, independently of these UI settings.
-Reference: https://www.home-assistant.io/integrations/http/#migrating-from-yaml
-
-## Set your home location
-
-Open http://127.0.0.1:18123 and go to Settings > System > Home information
-(called General in some versions). Fill in the home name, location and regional
-settings there. Use the home/zone editor to position the house marker and radius.
-The native Map dashboard is available at http://127.0.0.1:18123/map.
-Do not edit zone.home through the generic entity settings panel or add a fake
-unique_id: it is a special built-in zone. Private .storage settings are preserved
-and never committed. In this Home Assistant version map tiles are fetched by the server. The isolated
-profile blocks those requests, so a circle without streets is expected until
-Internet access is explicitly enabled. The earlier browser-only explanation was
-incorrect.
+[![CI](https://img.shields.io/badge/CI-GitHub_Actions-blue)](https://github.com/PedroMglo/home-infrastructure/actions/workflows/pipeline.yml)
+[![Release](https://img.shields.io/badge/releases-GitHub-blue)](https://github.com/PedroMglo/home-infrastructure/releases)
 
 
-## Private postal address
+Este repositório gere a aplicação e a configuração inicial da casa. A instalação
+atual usa Home Assistant Container rootless, imagem oficial fixada por digest,
+2 CPUs e 2 GiB. O Fedora é o primeiro anfitrião de produção escolhido pelo
+utilizador. As automações só funcionam enquanto estiver ligado e acordado.
 
-Open http://127.0.0.1:18123/casa-lab/casa (Casa in the sidebar). Fill in street,
-number, floor, postal code, locality, municipality and country. Values are private
-Home Assistant input_text state, not YAML seed values or Git content. The seed
-initialization copies only missing declared files and preserves existing data.
-The postal address does not automatically move zone.home. Use the GPS editor to
-set the marker; postal-to-GPS geocoding would require an explicitly approved
-external service. No full address is sent to a geocoder by this configuration.
+## Produção e desenvolvimento
 
-## Explicit network profiles
+| | Produção | Desenvolvimento |
+|---|---|---|
+| Branch | `main` | `dev` |
+| Checkout nesta estação | `~/home-infrastructure` | `~/home-infrastructure-dev` |
+| Porta web (só localhost) | `18123` | `18124` |
+| Prefixo virtual | `10.203.0.0/24` | `10.204.0.0/24` |
+| Rede | saída Internet e LAN pelo routing existente | isolada por omissão |
+| Estado privado | `.state/`, `.private/`, `backups/` deste checkout | diretórios próprios, inicialmente vazios |
+| Testes e ferramentas experimentais | fora da árvore publicada | `tests/` e `tools/` |
 
-The default is `network_profile: isolated` (also when omitted from lab.json).
-`connected` is prepared as an opt-in alternative: rootless bridge with outbound
-Internet **and LAN** access, while the web interface remains bound only to
-127.0.0.1:18123. It does not change host routes, VPNs, firewall or autostart.
-Internet requests follow the host's existing routing/VPN policy. This is not an
-Internet-only firewall and it is not a guarantee of reachability or leak testing.
+Não trocar a branch do checkout de produção para testar. Não copiar dados,
+credenciais, coordenadas ou backups para dev. A mesma implementação de `home.py`
+é validada pela suite de dev antes de publicar main; a ausência de testes na
+árvore main não dispensa essa validação. Os nomes Podman históricos `sw-home-lab-*`
+e o endereço do painel `casa-lab/casa` são mantidos para preservar a instalação.
+Não representam um segundo serviço. `lab.py` é só a compatibilidade com a CLI antiga.
 
-Switching profiles is an explicit operation, not automatic reconciliation:
-stop the exact labelled lab, create a private backup, remove only its stopped
-container and its now-unused labelled network, change lab.json, and start the lab.
-The new profile is checked before activation; on failure stop/remove only the new
-lab resources, restore the previous lab.json and recreate the previous profile.
-Never replace the network while attached workloads exist or use prune. Do not
-activate connected mode without the user's approval of the outbound access.
+## Uso diário
 
-Met.no, Radio Browser and Google Translate TTS need Internet access. They may be
-added by onboarding even though the YAML seed omits automatic cloud integrations.
-A service/entity count is not itself an error. Backup and Shopping list can remain
-local. In the isolated profile, keep cloud entries disabled through the native UI
-if retries are unwanted; do not delete private config-entry storage manually.
+Abrir **http://127.0.0.1:18123**. Administração pela CLI existente:
 
-Connected startup refuses to proceed unless the observed IPv4 route uses proton0
-and the IPv6 route uses Proton or an observed blocking path. This is a snapshot,
-not a full leak test; the host VPN/kill switch remains responsible during runtime.
+```sh
+sysworkspace home service status
+sysworkspace home service doctor
+sysworkspace home service validate
+sysworkspace home service start --execute
+sysworkspace home service stop --execute
+```
 
-A local startup automation initializes only unknown postal-address helpers to
-empty strings; it preserves values already restored by Home Assistant. No
-geocoding or automatic GPS update is performed.
+Alternativa direta: `python3 home.py ACTION`. `start`, `stop`, `configure`,
+`backup` e `restore` apresentam plano sem `--execute`. `doctor` consulta o
+container, HTTP local e routing VPN; não faz scans nem certifica dispositivos
+inexistentes. `validate` verifica o contrato e as fontes; a validação YAML completa
+é feita pelo próprio Home Assistant. A imagem não é atualizada automaticamente.
 
+## Começar a programar a casa
 
-## Validated configuration (2026-11-07)
+Em **Definições → Áreas, etiquetas e zonas**, definir as divisões reais. Em
+**Definições → Automações e cenas**, criar automações, scripts e cenas. Os ficheiros
+`automations.yaml`, `scripts.yaml` e `scenes.yaml` são privados e editáveis pela UI.
+Os seeds começam vazios, sem equipamentos fictícios nem ações para hardware ausente.
+Criar auxiliares em **Definições → Dispositivos e serviços → Auxiliares** permite
+preparar lógica antes de adicionar equipamentos. Não considerar uma automação
+validada numa lâmpada real só porque funciona com um auxiliar.
 
-lab.json currently selects connected mode, explicitly authorized for map tiles
-and weather. The web port remains localhost-only, and a recorded comparison found
-host IPv4/IPv6 routes and rules unchanged across the transition. Map tiles fetched
-successfully and streets rendered in the authenticated browser. The Casa form
-rendered with six initially empty postal fields. GPS remains managed by Home
-Assistant's native home-zone editor. No postal address is included in source.
+Ao adicionar o primeiro dispositivo Wi-Fi, usar a integração nativa adequada ao
+modelo real. O bridge atual permite tentativas de ligação iniciadas pelo HA à LAN;
+descoberta multicast e callbacks iniciados pelos dispositivos não estão validados.
+Pode ser necessário configurar um IP explicitamente. Não abrir portas ou alterar
+firewall/VPN por tentativa. Matter/Thread não está pronto nesta instalação.
 
-The first transition hit a false busy-port result caused by recent TCP connections;
-the port preflight now uses SO_REUSEADDR while still refusing an active listener.
-A private pre-transition backup and local transition journal support recovery.
-Checks: Home Assistant check_config, local HTTP, localhost binding, fourteen unit
-tests and Ruff. This does not certify every integration or guarantee all future
-VPN/provider behavior. The host VPN/kill switch remains essential during runtime.
+## Morada e mapa
+
+**Casa** na barra lateral: http://127.0.0.1:18123/casa-lab/casa. Os campos guardam
+morada, número/complemento, código postal, localidade, município e país localmente.
+O texto não é convertido automaticamente para GPS. Definir o marcador preciso no
+editor nativo da zona Casa; nome e região em **Definições → Sistema → Informações
+da casa**. Mapa: http://127.0.0.1:18123/map. Não editar `zone.home` como uma entidade
+normal nem inventar unique_id. Os tiles precisam de Internet no servidor; a
+meteorologia usa coordenadas com autorização do utilizador. Nunca publicar esses dados.
+
+## Rede e segurança
+
+Somente `127.0.0.1:18123` é publicado. Não há acesso web direto pela LAN, abertura
+de portas do router, serviço privilegiado, USB, socket Docker ou rede host.
+O perfil conectado permite **saída para Internet e LAN**, sem garantir isolamento
+entre essas saídas. O arranque verifica a rota IPv4 pela Proton e a rota IPv6
+pela VPN ou caminho de bloqueio. É uma observação; a proteção durante a execução
+depende da VPN e do kill switch do Fedora. Não substitui um teste de fugas.
+
+Tailscale, firewall e redes dos outros containers não são geridos aqui. Acesso
+pelo telemóvel, publicação por Tailscale, mDNS, Bluetooth, Zigbee, Matter e Thread
+exigem validação e, quando aplicável, uma alteração de rede explicitamente revista.
+Não são declarados funcionais sem ensaio real. Home Assistant Container não inclui
+Supervisor/apps; Matter não tem o mesmo suporte que HAOS.
+
+## Arranque e disponibilidade
+
+A fonte da unidade `home-assistant.service` pertence ao sysworkspace. Quando
+ativada, acompanha este container e tenta recuperá-lo após terminar, com intervalo
+de 30 segundos e verificação VPN antes de iniciar. Consultar:
+
+```sh
+systemctl --user status home-assistant.service
+journalctl --user -u home-assistant.service -n 30
+```
+
+Não há mudança de suspensão, VPN ou política de login. O arranque antes do login
+depende do linger já configurado e de a VPN estar disponível; sem VPN o serviço
+recusa iniciar e tenta novamente. A disponibilidade 24/7 não é garantida num PC
+de uso pessoal. Não adicionar dependências globais pelo ambiente do projeto.
+
+## Configuração, backups e recuperação
+
+Os seeds só criam ficheiros ausentes. `home.py configure` mostra uma migração
+revista para os editores da UI. `--execute` exige o container parado, aceita apenas
+a configuração anterior exata ou a atual, e cria backup antes da substituição.
+Uma configuração personalizada exige revisão manual; nunca é sobrescrita.
+
+Para manutenção com a unidade ativa, **parar primeiro o gestor** para impedir que
+reinicie o container durante o backup:
+
+```sh
+systemctl --user stop home-assistant.service
+python3 home.py stop --execute
+python3 home.py backup --execute
+# Arquivo exato indicado pelo comando; não escolher automaticamente o mais recente.
+python3 home.py restore --backup /caminho/exato/backup.tar.gz --execute
+systemctl --user start home-assistant.service
+```
+
+Backups privados 0600 incluem credenciais e estado, checksum e imagem. O restauro
+exige a mesma imagem, recusa links/travessia de caminhos e guarda um backup anterior.
+Manter uma cópia cifrada fora desta máquina por procedimento privado; ter tudo no
+mesmo disco não protege de falha do disco. Não guardar backups ou `.storage` no Git.
+Não há retenção/apagamento automático. Remoção/recriação de recursos exige confirmar
+o label exato deste projeto; nunca usar prune. Não fazer rollback de versão com
+`git checkout` enquanto o serviço está ativo. Parar, rever o commit/digest, reter
+backup compatível e validar antes de reiniciar. Não restaurar um backup de imagem
+diferente para contornar a migração da base de dados.
+
+## Estado e evolução
+
+- Código e UI de configuração: preparados para utilização real no Fedora.
+- Descoberta/dispositivos físicos: pendentes de validação com os modelos reais.
+- Matter/Thread/Zigbee: não ativados; dependências específicas ainda por confirmar.
+- Segmentação VLAN: não aplicada; router/switch/AP adequados ainda por confirmar.
+- HAOS em anfitrião dedicado: evolução futura, sem compra necessária para começar.
+
+Referências oficiais: [Linux/Container](https://www.home-assistant.io/installation/linux/),
+[automações YAML](https://www.home-assistant.io/docs/automation/yaml/),
+[Matter](https://www.home-assistant.io/integrations/matter/).
+
+## Entregas versionadas
+
+O processo de promoção, releases automáticas e deploy local está em
+[CONTRIBUTING.md](CONTRIBUTING.md). A CI nunca acede à rede da casa.
