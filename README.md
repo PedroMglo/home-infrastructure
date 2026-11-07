@@ -1,5 +1,9 @@
 # Casa inteligente — Home Assistant no Fedora
 
+[![CI](https://img.shields.io/badge/CI-GitHub_Actions-blue)](https://github.com/PedroMglo/home-infrastructure/actions/workflows/pipeline.yml)
+[![Release](https://img.shields.io/badge/releases-GitHub-blue)](https://github.com/PedroMglo/home-infrastructure/releases)
+
+
 Este repositório gere a aplicação e a configuração inicial da casa. A instalação
 atual usa Home Assistant Container rootless, imagem oficial fixada por digest,
 2 CPUs e 2 GiB. O Fedora é o primeiro anfitrião de produção escolhido pelo
@@ -139,3 +143,8 @@ diferente para contornar a migração da base de dados.
 Referências oficiais: [Linux/Container](https://www.home-assistant.io/installation/linux/),
 [automações YAML](https://www.home-assistant.io/docs/automation/yaml/),
 [Matter](https://www.home-assistant.io/integrations/matter/).
+
+## Entregas versionadas
+
+O processo de promoção, releases automáticas e deploy local está em
+[CONTRIBUTING.md](CONTRIBUTING.md). A CI nunca acede à rede da casa.
