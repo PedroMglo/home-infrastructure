@@ -98,3 +98,62 @@ class LabTests(unittest.TestCase):
         sidecar.symlink_to(target)
         with self.assertRaises(ValueError):
             lab.validate_archive(path)
+
+
+    def seed_sources(self):
+        folder = self.root / 'seeds'
+        folder.mkdir()
+        for name in ('configuration.yaml', 'home-profile.yaml', 'home-dashboard.yaml', 'home-profile-automation.yaml'):
+            (folder / name).write_text('public seed\n')
+
+    def test_initialize_preserves_private_configuration_and_seeds_missing_files(self):
+        folder = self.data()
+        self.seed_sources()
+        before = (folder / 'configuration.yaml').read_bytes()
+        lab.initialize_config(folder)
+        self.assertEqual((folder / 'configuration.yaml').read_bytes(), before)
+        self.assertEqual((folder / 'home-profile.yaml').stat().st_mode & 0o777, 0o600)
+        (folder / 'home-profile.yaml').write_text('private user changes\n')
+        lab.initialize_config(folder)
+        self.assertEqual((folder / 'home-profile.yaml').read_text(), 'private user changes\n')
+
+    def test_initialize_rejects_dangling_symlink_before_writing(self):
+        folder = self.data()
+        self.seed_sources()
+        (folder / 'home-profile.yaml').symlink_to(self.root / 'missing')
+        with self.assertRaises(ValueError):
+            lab.initialize_config(folder)
+        self.assertFalse((folder / 'home-dashboard.yaml').exists())
+
+    def test_unreviewed_network_profile_is_refused(self):
+        data = lab.spec()
+        data['network_profile'] = 'host'
+        (self.root / 'lab.json').write_text(json.dumps(data))
+        with self.assertRaises(ValueError):
+            lab.spec()
+
+    def test_profile_change_never_reconfigures_an_existing_network(self):
+        from types import SimpleNamespace
+        data = lab.spec() | {'network_profile': 'connected'}
+        value = dict(internal=True, driver='bridge', labels={lab.LABEL: str(self.root)},
+                     subnets=[{'subnet': data['subnet']}])
+        with patch.object(lab, 'podman', return_value=SimpleNamespace(returncode=0, stdout=json.dumps([value]))) as call:
+            with self.assertRaises(ValueError):
+                lab.ensure_network(data)
+        self.assertEqual(call.call_count, 1)
+
+
+    def test_connected_start_refuses_physical_route_before_container_operations(self):
+        from types import SimpleNamespace
+        response = SimpleNamespace(returncode=0, stdout=json.dumps([{'dev': 'eth0'}]), stderr='')
+        with patch.object(lab, 'run', return_value=response), patch.object(lab, 'inspect') as inspect:
+            with self.assertRaises(ValueError):
+                lab.start(lab.spec() | {'network_profile': 'connected'})
+        inspect.assert_not_called()
+
+    def test_vpn_route_check_allows_proton_with_blocked_ipv6(self):
+        from types import SimpleNamespace
+        responses = [SimpleNamespace(returncode=0, stdout=json.dumps([{'dev': 'proton0'}]), stderr=''),
+                     SimpleNamespace(returncode=2, stdout='', stderr='Network is unreachable')]
+        with patch.object(lab, 'run', side_effect=responses):
+            lab.check_vpn_routes()

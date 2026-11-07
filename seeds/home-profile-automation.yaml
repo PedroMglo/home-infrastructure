@@ -1,0 +1,25 @@
+- id: lab_initialize_empty_home_profile
+  alias: Casa - inicializar campos vazios
+  triggers:
+    - trigger: homeassistant
+      event: start
+  actions:
+    - repeat:
+        for_each:
+          - input_text.home_street_address
+          - input_text.home_address_extra
+          - input_text.home_postal_code
+          - input_text.home_locality
+          - input_text.home_municipality
+          - input_text.home_country
+        sequence:
+          - if:
+              - condition: template
+                value_template: "{{ states(repeat.item) == 'unknown' }}"
+            then:
+              - action: input_text.set_value
+                target:
+                  entity_id: "{{ repeat.item }}"
+                data:
+                  value: ''
+  mode: single

@@ -44,6 +44,8 @@ def spec():
         raise ValueError('Contrato/imagem do laboratório inválido ou digest não fixado')
     if str(ipaddress.ip_network(data['subnet'])) != '10.203.0.0/24':
         raise ValueError('Prefixo do laboratório não revisto')
+    if data.get('network_profile', 'isolated') not in ('isolated', 'connected'):
+        raise ValueError('Perfil de rede não revisto')
     return data
 
 
@@ -118,11 +120,13 @@ def ensure_network(data):
     if p.returncode:
         if podman('network', 'exists', NET, allow_failure=True).returncode != 1:
             raise ValueError('Consulta de rede indisponível')
-        podman('network', 'create', '--internal', '--disable-dns', '--subnet', data['subnet'],
+        flags = ['--internal', '--disable-dns'] if data.get('network_profile', 'isolated') == 'isolated' else []
+        podman('network', 'create', *flags, '--subnet', data['subnet'],
                '--label', LABEL + '=' + str(ROOT), NET)
         p = podman('network', 'inspect', NET)
     value = json.loads(p.stdout)[0]
-    if (not value.get('internal') or value.get('driver') != 'bridge'
+    expected_internal = data.get('network_profile', 'isolated') == 'isolated'
+    if (value.get('internal') != expected_internal or value.get('driver') != 'bridge'
             or value.get('labels', {}).get(LABEL) != str(ROOT)
             or [r['subnet'] for r in value.get('subnets', [])] != [data['subnet']]):
         raise ValueError('Rede com propriedade/configuração diferente; não alterada')
@@ -130,10 +134,50 @@ def ensure_network(data):
 
 def bound_port():
     with socket.socket() as sock:
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         sock.bind(('127.0.0.1', 18123))
 
 
+def initialize_config(config):
+    """Seed only declared missing files; private user data is never overwritten."""
+    names = ('configuration.yaml', 'home-profile.yaml', 'home-dashboard.yaml', 'home-profile-automation.yaml')
+    for name in names:
+        source, target = ROOT / 'seeds' / name, config / name
+        if source.is_symlink() or not source.is_file() or target.is_symlink():
+            raise ValueError('Seed/configuração ausente ou redirecionada')
+        if target.exists() and not target.is_file():
+            raise ValueError('Destino de configuração não é um ficheiro')
+    for name in names:
+        target = config / name
+        if not target.exists():
+            fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+            with os.fdopen(fd, 'wb') as output:
+                output.write((ROOT / 'seeds' / name).read_bytes())
+
+
+
+def check_vpn_routes():
+    """Bounded observations, not a claim of packet-level kill-switch testing."""
+    for family, destination in (('-4', '1.1.1.1'), ('-6', '2606:4700:4700::1111')):
+        p = run(['ip', '-j', family, 'route', 'get', destination], allow_failure=True)
+        if p.returncode:
+            if family == '-6' and any(word in p.stderr.lower() for word in ('unreachable', 'no route')):
+                continue
+            raise ValueError('Não foi possível verificar routing VPN; perfil conectado não iniciado')
+        rows = json.loads(p.stdout)
+        if not isinstance(rows, list) or len(rows) != 1:
+            raise ValueError('Resposta de routing inesperada')
+        route = rows[0]
+        device = route.get('dev', '')
+        if family == '-4' and device != 'proton0':
+            raise ValueError('IPv4 não aponta para Proton; perfil conectado não iniciado')
+        if family == '-6' and device != 'proton0' and not device.startswith(('pvpnks', 'ipv6leak')):
+            if route.get('type') not in ('unreachable', 'blackhole', 'prohibit'):
+                raise ValueError('Routing IPv6 não confirmado como VPN/bloqueio')
+
 def start(data):
+    if data.get('network_profile', 'isolated') == 'connected':
+        check_vpn_routes()
     current = inspect()
     if current and current['State']['Running']:
         return dict(state='running', changed=False, url='http://127.0.0.1:18123')
@@ -145,12 +189,7 @@ def start(data):
         podman('pull', data['image'], timeout=600)
     isolation_probe(data)
     config = private_dir(ROOT / '.state/config')
-    target = config / 'configuration.yaml'
-    if not target.exists():
-        shutil.copyfile(ROOT / 'seeds/configuration.yaml', target)
-        target.chmod(0o600)
-    if target.is_symlink():
-        raise ValueError('Configuração redirecionada recusada')
+    initialize_config(config)
     if current:
         podman('start', NAME)
     else:
@@ -165,7 +204,7 @@ def start(data):
 
 
 def isolation_probe(data):
-    """Gate startup on real localhost forwarding and denied LAN/Internet egress."""
+    """Gate startup on localhost forwarding and the explicitly chosen network profile."""
     probe = NAME + '-probe'
     if podman('container', 'exists', probe, allow_failure=True).returncode != 1:
         raise ValueError('Nome de probe ocupado ou consulta indisponível; não removido')
@@ -180,6 +219,14 @@ for family, host, port in [(socket.AF_INET, GATEWAY, 80), (socket.AF_INET, '1.1.
         assert s.connect_ex((host,port)) != 0, 'External egress unexpectedly available'
 http.server.HTTPServer(('0.0.0.0',8123), http.server.SimpleHTTPRequestHandler).serve_forever()
 """.replace('GATEWAY', repr(gateway))
+    connected = data.get('network_profile', 'isolated') == 'connected'
+    if connected:
+        code = """import urllib.request, http.server
+request = urllib.request.Request('https://www.home-assistant.io/robots.txt', headers={'User-Agent': 'HomeAssistantLabSetup/1.0'})
+with urllib.request.urlopen(request, timeout=10) as response:
+    assert response.status == 200
+http.server.HTTPServer(('0.0.0.0',8123), http.server.SimpleHTTPRequestHandler).serve_forever()
+"""
     created = False
     try:
         podman('run', '--rm', '-d', '--name', probe, '--label', LABEL + '=' + str(ROOT),
@@ -191,7 +238,11 @@ http.server.HTTPServer(('0.0.0.0',8123), http.server.SimpleHTTPRequestHandler).s
             try:
                 if health():
                     proof = dict(at=dt.datetime.now(dt.timezone.utc).isoformat(), localhost=True,
-                                 lan_egress_blocked=True, internet_v4_blocked=True, internet_v6_blocked=True)
+                                 profile=data.get('network_profile', 'isolated'))
+                    if connected:
+                        proof.update(internet_https=True, lan_egress='permitted-not-probed')
+                    else:
+                        proof.update(lan_egress_blocked=True, internet_v4_blocked=True, internet_v6_blocked=True)
                     (ROOT / '.state/isolation.json').write_text(json.dumps(proof, indent=2))
                     return proof
             except (OSError, urllib.error.URLError):
@@ -302,7 +353,8 @@ def main():
         value = inspect()
         result = dict(exists=value is not None, running=bool(value and value['State']['Running']))
     elif args.action == 'plan' or not args.execute:
-        result = dict(execute=False, action=args.action, rootless=True, network_internal=True,
+        result = dict(execute=False, action=args.action, rootless=True, network_internal=data.get('network_profile', 'isolated') == 'isolated',
+                      network_profile=data.get('network_profile', 'isolated'),
                       image=data['image'], subnet=data['subnet'], bind='127.0.0.1:18123',
                       autostart=False, devices=[], backup_required=args.action == 'restore')
     else:

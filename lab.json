@@ -4,5 +4,6 @@
   "subnet": "10.203.0.0/24",
   "port": 18123,
   "cpus": 2,
-  "memory": "2g"
+  "memory": "2g",
+  "network_profile": "connected"
 }

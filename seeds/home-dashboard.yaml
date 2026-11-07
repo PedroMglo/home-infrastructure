@@ -1,0 +1,40 @@
+title: Casa
+views:
+  - title: A minha casa
+    path: casa
+    cards:
+      - type: markdown
+        title: Morada e localização
+        content: >-
+          Preenche a morada nos campos abaixo. Estes dados ficam privados no Home Assistant.
+          A morada postal não altera automaticamente as coordenadas GPS.
+          Para posicionar a casa, abre Zonas e usa o lápis junto de Home.
+      - type: entities
+        title: Morada completa
+        show_header_toggle: false
+        entities:
+          - input_text.home_street_address
+          - input_text.home_address_extra
+          - input_text.home_postal_code
+          - input_text.home_locality
+          - input_text.home_municipality
+          - input_text.home_country
+      - type: button
+        name: Editar posição GPS da casa
+        icon: mdi:map-marker-radius
+        tap_action:
+          action: navigate
+          navigation_path: /config/zone
+      - type: map
+        title: Localização da casa
+        entities:
+          - zone.home
+        default_zoom: 18
+        show_zone_radius: true
+        aspect_ratio: '4:3'
+      - type: markdown
+        content: >-
+          O fundo cartográfico necessita de acesso do servidor à Internet.
+          No perfil isolado pode aparecer apenas o marcador e o círculo da zona.
+          Código postal e número de porta ajudam a identificar a morada;
+          a precisão do marcador depende da latitude e longitude.

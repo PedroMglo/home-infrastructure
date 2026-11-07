@@ -1,3 +1,13 @@
-# Isolated UI/configuration lab. No default_config, discovery or cloud integrations.
+# Local UI and private home profile. No automatic discovery/cloud integrations.
 frontend:
 config:
+input_text: !include home-profile.yaml
+lovelace:
+  dashboards:
+    casa-lab:
+      mode: yaml
+      title: Casa
+      icon: mdi:home-map-marker
+      show_in_sidebar: true
+      filename: home-dashboard.yaml
+automation: !include home-profile-automation.yaml
