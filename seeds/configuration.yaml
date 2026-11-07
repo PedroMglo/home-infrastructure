@@ -1,4 +1,4 @@
-# Local UI and private home profile. No automatic discovery/cloud integrations.
+# Local production UI, private profile and editors. Discovery is integration-specific.
 frontend:
 config:
 input_text: !include home-profile.yaml
@@ -10,4 +10,7 @@ lovelace:
       icon: mdi:home-map-marker
       show_in_sidebar: true
       filename: home-dashboard.yaml
-automation: !include home-profile-automation.yaml
+automation: !include automations.yaml
+automation home_profile: !include home-profile-automation.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
