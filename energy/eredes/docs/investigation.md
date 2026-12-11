@@ -27,13 +27,14 @@ sem criar ficheiro; enumeração de metadados da raiz respondeu 200.
 O ensaio inicial com app partilhado rclone herdava permissões antigas amplas.
 Esse grant não é usado em cloud, não foi revogado e a configuração global cifrada
 permanece inalterada. A credencial exclusiva foi entregue via Secrets privados;
-cache rotativo AES-256 é validado por proveniência. Ainda falta execução real do
-workflow e prova depois da expiração natural. Refresh forçado não basta.
+cache rotativo AES-256 é validado por proveniência. Dois runners reais verificaram o original, repetição sem escrita e cache
+cifrado recuperado no segundo. A prova depois da expiração natural continua pendente. Refresh forçado não basta.
 
 Login novo num Chromium standard cloud preparado, sem stealth, sessão importada,
 CAPTCHA solver ou headers forjados. Uma única submissão normal, paragem perante
-desafio. Credenciais E-REDES ainda não entregues ao workflow. Login cloud,
-backfill e correções históricas reais continuam NOT_RUN.
+desafio. Secrets entregues pelo titular. Teste cloud efetuado: uma submissão normal,
+HTTP 403 com header recaptcha, paragem por desafio. Password não validada por
+esse resultado; backfill e correções históricas reais continuam NOT_RUN.
 
 ## Testes locais efetivamente realizados
 
@@ -170,3 +171,9 @@ expiração natural; consentimento/API oficial se faltar refresh; upload/downloa
 OneDrive com SHA-256; execução real cloud; repetição e correção histórica; PIF
 inventory/plan/run autorizados e verificação privada em PG. Não estão concluídas
 por existirem código de diagnóstico, fixtures ou uma issue.
+
+## Recibos cloud
+
+[Evidência sanitizada](cloud-acceptance-2026-12-11.json): dois runners OneDrive
+passaram, incluindo cache cifrado entre runners. O login E-REDES foi desafiado.
+[Pedido de via oficial](official-access-request.md) preparado, ainda não enviado.

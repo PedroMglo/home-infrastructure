@@ -82,12 +82,17 @@ novo cache cifrado; não exige apagar artifacts ou outras configurações. Troca
 chave de cifra exige o mesmo reset explícito. Nunca enviar tokens pelo chat.
 
 Uma renovação forçada demonstra funcionamento do refresh; **não substitui**
-um teste depois da expiração natural. Essa aceitação continua pendente até haver
+um teste depois da expiração natural. Os dois primeiros runners passaram, incluindo restore cifrado no segundo.
+O bootstrap expira em 11/12/2026 às 23:37:36 UTC. A aceitação pós-expiração
+continua pendente até haver
 um run posterior ao expiry do access token original e um recibo cloud verificado.
 
 ## Fonte E-REDES e dados pendentes
 
-O acesso manual e o Excel real funcionaram. Não foi demonstrado refresh E-REDES
+O acesso manual e o Excel real funcionaram. O login cloud standard em 11/12
+respondeu 403 com desafio após uma submissão; parou sem retry/bypass. Isso não
+valida a password nem prova indisponibilidade de toda a alternativa oficial.
+Não foi demonstrado refresh E-REDES
 autorizado nem foi configurado agendamento de login com token temporário.
 Os [termos públicos dos canais digitais](https://www.e-redes.pt/pt-pt/politica-e-condicoes/termos-e-condicoes)
 incluem uma restrição a mecanismos automáticos (8.f). A aplicabilidade e a via

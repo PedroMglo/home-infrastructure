@@ -25,11 +25,14 @@ Original e HAR privados preservados. Sem validação semântica PIF ainda.
 
 OAuth Microsoft pessoal com refresh token e scope efetivo AppFolder confirmado.
 Upload do original e manifesto para a app exclusiva, download com SHA-256 igual e
-repetição sem alterações passaram localmente. Refresh controlado passou; teste
-após expiração natural e aceitação por runners separados continuam pendentes.
+repetição sem alterações passaram localmente. Refresh controlado passou; aceitação em dois runners separados passou. O segundo recuperou a config cifrada
+do primeiro e confirmou novamente integridade e idempotência. O teste depois da
+expiração natural continua pendente.
 O workflow manual inclui essas verificações e cache de credenciais cifrado.
 
-O ensaio `eredes_auth_probe=true` usa Chromium normal novo num runner alojado,
+O ensaio real `eredes_auth_probe=true` recebeu HTTP 403 com desafio de segurança
+após uma submissão e parou. Não valida a password nem estabelece autonomia.
+Usa Chromium normal novo num runner alojado,
 sem importar sessão. Secrets `EREDES_USERNAME` e `EREDES_PASSWORD` são usados
 apenas no passo de login. Para em CAPTCHA/MFA/erro, sem retries de credenciais,
 sem stealth, sem imprimir valores e sem artifacts de navegador. Não faz extração.
@@ -55,7 +58,7 @@ navegador. O sumário também precisa de revisão humana antes de publicação.
 
 1. Login não interativo legítimo e nova execução depois da expiração real.
 2. Extração cloud de todos os conjuntos e backfill desde 26/10/2026.
-3. Aceitação OneDrive em runners separados e renovação após expiração natural.
+3. Renovação OneDrive após expiração natural (dois runners separados já passaram).
 4. Correções históricas reais, contratos Excel/API e semântica temporal/qualidade.
 5. Handoff/inventário scoped PIF e conexões aprovadas: [pedido #28](https://github.com/PedroMglo/PIF/issues/28).
 
@@ -66,3 +69,6 @@ credenciais de administração para ultrapassar esta dependência.
 Ver [operação e recuperação](docs/operations.md) e
 [evidência e investigação](docs/investigation.md). Dados reais e capturas são
 privados; este repositório guarda apenas código e conclusões sanitizadas.
+
+[Evidência cloud sanitizada](docs/cloud-acceptance-2026-12-11.json) e
+[pedido técnico à E-REDES, ainda não enviado](docs/official-access-request.md).

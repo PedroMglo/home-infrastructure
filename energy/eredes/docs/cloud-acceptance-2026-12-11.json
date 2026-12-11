@@ -1,0 +1,55 @@
+{
+  "contract": "eredes.cloud-acceptance/1",
+  "observed_at": "2026-12-11T23:10:40Z",
+  "repository": "PedroMglo/home-infrastructure",
+  "branch": "dev",
+  "commit": "01bef333f2ec1987d3a7c7d43406c63c75b54b2c",
+  "eredes_auth": {
+    "run": "https://github.com/PedroMglo/home-infrastructure/actions/runs/48895107718",
+    "job_id": 150371628155,
+    "at": "2026-12-11T23:08:30Z",
+    "browser": "stock Playwright Chromium, new headless mode",
+    "fresh_context": true,
+    "imported_session": false,
+    "credential_submissions": 1,
+    "signin_http_status": 403,
+    "recaptcha_response_header": true,
+    "status": "manual_security_challenge_required",
+    "credential_validity": "NOT_ESTABLISHED",
+    "extraction": "NOT_RUN",
+    "post_expiry_autonomy": "NOT_ESTABLISHED",
+    "action": "stopped without bypass or credential retry"
+  },
+  "onedrive": {
+    "cloud_folder": "Apps/Eredes",
+    "grant": "exclusive public client, personal account, AppFolder",
+    "original_bytes": 802677,
+    "sha256": "c271a0472ae07ee391b9293ed6ed36b4e14b9ac87cf5491deb7c8d44a3d5987d",
+    "first_runner": {
+      "run_id": 48895107718,
+      "job_id": 150371628080,
+      "credential_source": "bootstrap_secret",
+      "original_download_verified": true,
+      "repeat_was_noop": true,
+      "encrypted_cache_prepared": true
+    },
+    "second_runner": {
+      "run_id": 48895361532,
+      "job_id": 150372441419,
+      "url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/48895361532",
+      "credential_source": "encrypted_rotated_cache",
+      "original_download_verified": true,
+      "repeat_was_noop": true,
+      "encrypted_cache_prepared": true
+    },
+    "bootstrap_access_token_expiry": "2026-12-11T23:37:36Z",
+    "post_natural_expiry_refresh": "NOT_RUN",
+    "energy_data_in_github_artifacts": false
+  },
+  "limits": [
+    "The exported original was obtained through a prior manual portal login, not by the cloud job.",
+    "The 403 challenge does not establish whether the supplied username/password are valid.",
+    "A challenged stock cloud browser is not proof that every official non-interactive method is unavailable.",
+    "PIF ingestion, semantic validation, historical backfill and real correction recovery remain pending."
+  ]
+}
