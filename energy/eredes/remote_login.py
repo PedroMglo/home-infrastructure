@@ -41,8 +41,13 @@ error_log /dev/null;
 events { worker_connections 64; }
 http {
     access_log off;
+    map_hash_bucket_size 512;
+    server_names_hash_bucket_size 512;
     client_body_temp_path ROOT/nginx-body;
     proxy_temp_path ROOT/nginx-proxy;
+    fastcgi_temp_path ROOT/nginx-fastcgi;
+    uwsgi_temp_path ROOT/nginx-uwsgi;
+    scgi_temp_path ROOT/nginx-scgi;
     map $http_upgrade $connection_upgrade { default upgrade; '' close; }
     map "$http_upgrade|$http_origin" $bad_origin {
         default 0;
