@@ -28,7 +28,9 @@ O ensaio inicial com app partilhado rclone herdava permissões antigas amplas.
 Esse grant não é usado em cloud, não foi revogado e a configuração global cifrada
 permanece inalterada. A credencial exclusiva foi entregue via Secrets privados;
 cache rotativo AES-256 é validado por proveniência. Dois runners reais verificaram o original, repetição sem escrita e cache
-cifrado recuperado no segundo. A prova depois da expiração natural continua pendente. Refresh forçado não basta.
+cifrado recuperado no segundo. O terceiro run, 48899455376, recuperou o cache
+às 23:38:16 UTC, após expiry natural às 23:37:36; o token mudou e expiry avançou
+para 00:38:16 de 12/12. Integridade e repetição passaram, sem forçar expiração.
 
 Login novo num Chromium standard cloud preparado, sem stealth, sessão importada,
 CAPTCHA solver ou headers forjados. Uma única submissão normal, paragem perante
@@ -174,6 +176,8 @@ por existirem código de diagnóstico, fixtures ou uma issue.
 
 ## Recibos cloud
 
-[Evidência sanitizada](cloud-acceptance-2026-12-11.json): dois runners OneDrive
-passaram, incluindo cache cifrado entre runners. O login E-REDES foi desafiado.
+[Evidência sanitizada](cloud-acceptance-2026-12-11.json): três runners OneDrive
+passaram, incluindo cache cifrado entre runners e renovação após expiry natural.
+O login E-REDES foi desafiado. O gateway privado de login pelo telemóvel passou
+num ensaio sintético (48899250667); faltam OIDC Tailscale e login humano real.
 [Pedido de via oficial](official-access-request.md) preparado, ainda não enviado.

@@ -83,9 +83,13 @@ chave de cifra exige o mesmo reset explícito. Nunca enviar tokens pelo chat.
 
 Uma renovação forçada demonstra funcionamento do refresh; **não substitui**
 um teste depois da expiração natural. Os dois primeiros runners passaram, incluindo restore cifrado no segundo.
-O bootstrap expira em 11/12/2026 às 23:37:36 UTC. A aceitação pós-expiração
-continua pendente até haver
-um run posterior ao expiry do access token original e um recibo cloud verificado.
+O terceiro run [48899455376](https://github.com/PedroMglo/home-infrastructure/actions/runs/48899455376)
+recuperou o cache às 23:38:16 UTC, depois de o token expirar naturalmente às
+23:37:36 UTC. A auditoria privada dos artifacts cifrados anterior/posterior
+confirmou mudança do access token e avanço de expiry para 00:38:16 UTC de 12/12.
+Download SHA-256 e repetição sem escrita passaram. Nenhuma alteração de relógio
+ou expiry foi aplicada para esse ensaio. A prova de refresh natural refere-se
+à Microsoft, não à sessão E-REDES.
 
 ## Fonte E-REDES e dados pendentes
 

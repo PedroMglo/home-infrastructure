@@ -17,6 +17,10 @@ on:
         required: false
       EREDES_REMOTE_PASSWORD:
         required: false
+      EREDES_USERNAME:
+        required: false
+      EREDES_PASSWORD:
+        required: false
 
 permissions:
   contents: read
@@ -69,13 +73,20 @@ jobs:
           version: '1.104.5'
           sha256sum: '720cbbccbfc03d8b55df72afc19e5a72e31b0f65934700aa6fa38074d4ad7bf7'
           tailscaled-args: --tun=userspace-networking
-          args: --accept-routes=false --accept-dns=false
+          args: --accept-dns=false
           retry: '1'
           timeout: 60s
           log-mode: quiet
+      - name: Disable received routes before opening the private browser
+        if: ${{ !inputs.smoke }}
+        # The official action supplies --accept-routes to `up`; repeating it
+        # is rejected by this CLI. No kernel TUN or proxy exists in this job.
+        run: sudo tailscale set --accept-routes=false --accept-dns=false
       - name: Open private browser and await the owner's normal login
         env:
           EREDES_REMOTE_PASSWORD: ${{ secrets.EREDES_REMOTE_PASSWORD }}
+          EREDES_USERNAME: ${{ secrets.EREDES_USERNAME }}
+          EREDES_PASSWORD: ${{ secrets.EREDES_PASSWORD }}
           EREDES_FAMILY: ${{ inputs.family }}
           EREDES_REMOTE_SMOKE: ${{ inputs.smoke }}
         run: '"$RUNNER_TEMP/eredes-browser/bin/python" -m energy.eredes.remote_login'

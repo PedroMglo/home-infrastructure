@@ -221,6 +221,8 @@ jobs:
       TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
       TS_AUDIENCE: ${{ secrets.TS_AUDIENCE }}
       EREDES_REMOTE_PASSWORD: ${{ secrets.EREDES_REMOTE_PASSWORD }}
+      EREDES_USERNAME: ${{ secrets.EREDES_USERNAME }}
+      EREDES_PASSWORD: ${{ secrets.EREDES_PASSWORD }}
 
   eredes-daily:
     name: E-REDES daily data independent runner
@@ -236,6 +238,8 @@ jobs:
       TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
       TS_AUDIENCE: ${{ secrets.TS_AUDIENCE }}
       EREDES_REMOTE_PASSWORD: ${{ secrets.EREDES_REMOTE_PASSWORD }}
+      EREDES_USERNAME: ${{ secrets.EREDES_USERNAME }}
+      EREDES_PASSWORD: ${{ secrets.EREDES_PASSWORD }}
 
   promote:
     name: Prepare reviewed production promotion

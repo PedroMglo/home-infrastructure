@@ -2,12 +2,22 @@
 
 import base64
 import json
+import os
 import unittest
+from unittest.mock import patch
 
 from energy.eredes.auth_probe import is_signin_url, signin_result, timing
+from energy.eredes.remote_login import service_environment
 
 
 class ProbePrivacyTests(unittest.TestCase):
+    def test_gateway_services_do_not_receive_portal_or_cloud_credentials(self):
+        with patch.dict(os.environ, {"EREDES_PASSWORD": "SYNTHETIC_SECRET",
+                                     "EREDES_REMOTE_PASSWORD": "SYNTHETIC_SECRET",
+                                     "ACTIONS_ID_TOKEN_REQUEST_TOKEN": "SYNTHETIC_SECRET",
+                                     "GH_TOKEN": "SYNTHETIC_SECRET", "PATH": "/trusted/bin"}, clear=True):
+            self.assertEqual(service_environment(), {"PATH": "/trusted/bin"})
+
     def test_jwt_claims_are_allowlisted_and_not_authentication_proof(self):
         claims = {"iat": 1800000000, "exp": 1800005460,
                   "sub": "PRIVATE_SUBJECT", "address": "PRIVATE_ADDRESS"}

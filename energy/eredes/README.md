@@ -26,8 +26,8 @@ Original e HAR privados preservados. Sem validação semântica PIF ainda.
 OAuth Microsoft pessoal com refresh token e scope efetivo AppFolder confirmado.
 Upload do original e manifesto para a app exclusiva, download com SHA-256 igual e
 repetição sem alterações passaram localmente. Refresh controlado passou; aceitação em dois runners separados passou. O segundo recuperou a config cifrada
-do primeiro e confirmou novamente integridade e idempotência. O teste depois da
-expiração natural continua pendente.
+do primeiro e confirmou novamente integridade e idempotência. O terceiro runner renovou automaticamente o token após expiração natural
+e confirmou novamente o original e a idempotência.
 O workflow manual inclui essas verificações e cache de credenciais cifrado.
 
 O ensaio real `eredes_auth_probe=true` recebeu HTTP 403 com desafio de segurança
@@ -58,7 +58,7 @@ navegador. O sumário também precisa de revisão humana antes de publicação.
 
 1. Login não interativo legítimo e nova execução depois da expiração real.
 2. Extração cloud de todos os conjuntos e backfill desde 26/10/2026.
-3. Renovação OneDrive após expiração natural (dois runners separados já passaram).
+3. Login E-REDES humano no navegador cloud pelo telemóvel (gateway sintético passou).
 4. Correções históricas reais, contratos Excel/API e semântica temporal/qualidade.
 5. Handoff/inventário scoped PIF e conexões aprovadas: [pedido #28](https://github.com/PedroMglo/PIF/issues/28).
 
@@ -72,3 +72,6 @@ privados; este repositório guarda apenas código e conclusões sanitizadas.
 
 [Evidência cloud sanitizada](docs/cloud-acceptance-2026-12-11.json) e
 [pedido técnico à E-REDES, ainda não enviado](docs/official-access-request.md).
+
+[Login pelo telemóvel e jobs independentes](docs/phone-login.md). A renovação
+OneDrive após expiração natural passou no run 48899455376.

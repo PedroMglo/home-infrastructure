@@ -43,7 +43,18 @@
       "encrypted_cache_prepared": true
     },
     "bootstrap_access_token_expiry": "2026-12-11T23:37:36Z",
-    "post_natural_expiry_refresh": "NOT_RUN",
+    "post_natural_expiry_refresh": {
+      "contract": "eredes.onedrive-natural-expiry-proof/1",
+      "baseline_run_id": 48895361532,
+      "post_expiry_run_id": 48899455376,
+      "run_credential_restore_at": "2026-12-11T23:38:16+00:00",
+      "access_token_expiry_before": "2026-12-11T23:37:36.078164+00:00",
+      "access_token_expiry_after": "2026-12-12T00:38:16.427469+00:00",
+      "natural_expiry_preceded_cloud_restore": true,
+      "access_token_changed": true,
+      "expiry_advanced": true,
+      "cloud_sha256_and_repeat_verified": true
+    },
     "energy_data_in_github_artifacts": false
   },
   "limits": [
@@ -51,5 +62,19 @@
     "The 403 challenge does not establish whether the supplied username/password are valid.",
     "A challenged stock cloud browser is not proof that every official non-interactive method is unavailable.",
     "PIF ingestion, semantic validation, historical backfill and real correction recovery remain pending."
-  ]
+  ],
+  "phone_gateway": {
+    "run_id": 48899250667,
+    "job_id": 150385840798,
+    "url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/48899250667",
+    "status": "gateway_smoke_passed",
+    "headed_chromium": true,
+    "basic_auth_verified": true,
+    "websocket_verified": true,
+    "cross_origin_websocket_rejected": true,
+    "eredes_accessed": false,
+    "secrets_used": false,
+    "real_phone_access": "PENDING_TAILSCALE_OIDC_SETUP",
+    "eredes_human_cloud_login": "NOT_RUN"
+  }
 }

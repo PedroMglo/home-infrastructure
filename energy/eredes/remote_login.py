@@ -114,13 +114,19 @@ def check_gateway(password, name):
 
 
 def command(args, **kwargs):
-    result = subprocess.run(args, capture_output=True, timeout=60, **kwargs)
+    result = subprocess.run(args, capture_output=True, timeout=60, env=service_environment(), **kwargs)
     if result.returncode:
         raise SetupError("remote_setup_command_failed")
     return result.stdout
 
 
-def run(root, password, name, family, *, smoke=False):
+def service_environment():
+    return {key: value for key, value in os.environ.items()
+            if not key.startswith(("EREDES_", "ACTIONS_ID_TOKEN_"))
+            and key not in {"GH_TOKEN", "GITHUB_TOKEN", "ACTIONS_RUNTIME_TOKEN"}}
+
+
+def run(root, password, name, family, *, smoke=False, portal_credentials=None):
     from playwright.sync_api import sync_playwright
 
     if len(password) < 20 or len(password) > 128 or any(not 33 <= ord(c) <= 126 for c in password):
@@ -138,7 +144,7 @@ def run(root, password, name, family, *, smoke=False):
         diagnostics.append(log)
         with log.open("wb") as errors:
             processes.append(subprocess.Popen(args, stdout=subprocess.DEVNULL,
-                             stderr=errors, start_new_session=True))
+                             stderr=errors, start_new_session=True, env=service_environment()))
     report = {"test": "human_cloud_browser_login", "family": family,
               "fresh_context": True, "credential_submissions": 0,
               "status": "manual_login_timeout", "profile_response_confirmed": False}
@@ -172,8 +178,7 @@ def run(root, password, name, family, *, smoke=False):
                               "manual_wait_seconds": 600}), flush=True)
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=False, channel="chromium",
-                env={key: value for key, value in os.environ.items()
-                     if key != "EREDES_REMOTE_PASSWORD"} | {"DISPLAY": ":99"})
+                env=service_environment() | {"DISPLAY": ":99"})
             try:
                 context = browser.new_context(locale="pt-PT", timezone_id="Europe/Lisbon",
                                               viewport={"width": 1280, "height": 800})
@@ -202,6 +207,16 @@ def run(root, password, name, family, *, smoke=False):
                             "cross_origin_websocket_rejected": True,
                             "eredes_accessed": False, "secrets_used": False}
                 page.goto(BASE + "/login/residential", wait_until="domcontentloaded", timeout=45000)
+                # Previously authorized credentials may prefill the ordinary
+                # form. The owner submits it and completes any challenge.
+                username, portal_password = portal_credentials or ("", "")
+                if username and portal_password:
+                    try:
+                        page.locator('input#username[aria-label="username"]').fill(username, timeout=15000)
+                        page.locator('input#password[aria-label="password"]').fill(portal_password, timeout=15000)
+                        print(json.dumps({"status": "normal_login_form_prefilled_owner_submits"}), flush=True)
+                    except Exception:
+                        print(json.dumps({"status": "manual_form_entry_required"}), flush=True)
                 deadline = time.monotonic() + 600
                 while time.monotonic() < deadline:
                     page.wait_for_timeout(1000)
@@ -246,15 +261,17 @@ def main():
         if family not in {"load_profile", "daily"}:
             raise ValueError("unknown_family")
         smoke = os.environ.get("EREDES_REMOTE_SMOKE") == "true"
+        portal_credentials = tuple(os.environ.pop(key, "") for key in ("EREDES_USERNAME", "EREDES_PASSWORD"))
+        password = os.environ.pop("EREDES_REMOTE_PASSWORD", "")
         if smoke:
             import secrets
             name, password = "eredes-smoke.tail-test.ts.net", secrets.token_urlsafe(32)
         else:
             status = json.loads(command(["tailscale", "status", "--json"]))
             name = hostname(status["Self"]["DNSName"])
-            password = os.environ.get("EREDES_REMOTE_PASSWORD", "")
         report = run(Path(os.environ["RUNNER_TEMP"]) / "eredes-remote",
-                     password, name, family, smoke=smoke)
+                     password, name, family, smoke=smoke,
+                     portal_credentials=None if smoke else portal_credentials)
     except KeyboardInterrupt:
         report = {"status": "remote_login_cancelled"}
     except SetupError as error:

@@ -38,7 +38,8 @@ validação de Origin para WebSocket. Não é uma ligação do runner à rede do
 O input `eredes_remote_smoke=true` executa primeiro um teste sintético no runner,
 sem Secrets, sem aderir à tailnet e sem contactar E-REDES: Chromium visível,
 401 para acesso anónimo/password errada, 200 autenticado, WebSocket funcional,
-403 para WebSocket de outra origem. Não prova acesso pelo telefone nem login real.
+403 para WebSocket de outra origem. Passou no run [48899250667](https://github.com/PedroMglo/home-infrastructure/actions/runs/48899250667).
+Não prova acesso pelo telefone nem login real.
 
 Depois escolher **um** dos inputs manuais:
 
@@ -52,7 +53,9 @@ gh workflow run pipeline.yml --repo PedroMglo/home-infrastructure --ref dev \
 
 Abrir o resumo do job no GitHub e, com Tailscale ativo no telefone, seguir o link
 do navegador. Utilizador HTTP: `eredes`; password: `EREDES_REMOTE_PASSWORD`.
-Fazer pessoalmente login e qualquer CAPTCHA/MFA. O ensaio aguarda até dez minutos,
+Os Secrets E-REDES já existentes podem preencher o formulário normal; no
+telemóvel, premir Confirmar e completar pessoalmente qualquer CAPTCHA/MFA.
+Os serviços de acesso remoto não recebem esses Secrets no seu ambiente. O ensaio aguarda até dez minutos,
 confirma uma resposta autenticada de perfil e fecha o navegador. Não cria
 screenshots/HARs/cookies/artifacts de dados. Só imprime estados fixos e metadados
 de duração JWT não verificados. O nó efémero é removido no final do job.
