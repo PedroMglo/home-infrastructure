@@ -1,0 +1,252 @@
+"""Bounded human login in a headed cloud browser through private Tailscale Serve.
+
+No E-REDES credentials, cookies, screenshots or energy files are logged/exported.
+Only the owner operates the portal form and security challenge. This is an
+authentication proof, not yet an energy extraction job.
+"""
+
+import base64
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import socket
+import subprocess
+import time
+import urllib.error
+import urllib.request
+
+from energy.eredes.auth_probe import BASE, is_signin_url, timing
+
+
+class SetupError(Exception):
+    """Fixed internal codes only, safe at the CLI boundary."""
+
+
+def hostname(value):
+    value = value.rstrip(".")
+    if not re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+\.ts\.net", value):
+        raise ValueError("unexpected_tailnet_hostname")
+    return value
+
+
+def gateway_config(root, name):
+    name = hostname(name)
+    if not re.fullmatch(r"/[A-Za-z0-9/_-]+", str(root)):
+        raise ValueError("unsafe_gateway_root")
+    return '''worker_processes 1;
+pid ROOT/nginx.pid;
+error_log /dev/null;
+events { worker_connections 64; }
+http {
+    access_log off;
+    client_body_temp_path ROOT/nginx-body;
+    proxy_temp_path ROOT/nginx-proxy;
+    map $http_upgrade $connection_upgrade { default upgrade; '' close; }
+    map "$http_upgrade|$http_origin" $bad_origin {
+        default 0;
+        "websocket|https://HOST" 0;
+        ~*^websocket\\| 1;
+    }
+    server {
+        listen 127.0.0.1:6081;
+        server_name HOST;
+        auth_basic "Eredes private runner";
+        auth_basic_user_file ROOT/htpasswd;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy no-referrer always;
+        add_header Content-Security-Policy "frame-ancestors 'none'" always;
+        location / {
+            if ($bad_origin) { return 403; }
+            proxy_pass http://127.0.0.1:6080;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection $connection_upgrade;
+            proxy_set_header Authorization "";
+            proxy_buffering off;
+            proxy_request_buffering off;
+            proxy_read_timeout 600s;
+        }
+    }
+}
+'''.replace("ROOT", str(root)).replace("HOST", name)
+
+
+def ready(port, processes):
+    deadline = time.monotonic() + 20
+    while time.monotonic() < deadline:
+        if any(p.poll() is not None for p in processes):
+            raise SetupError("remote_service_start_failed")
+        try:
+            with socket.create_connection(("127.0.0.1", port), timeout=1):
+                return
+        except OSError:
+            time.sleep(0.2)
+    raise SetupError("remote_service_start_timeout")
+
+
+def check_gateway(password, name):
+    def request(headers):
+        req = urllib.request.Request("http://127.0.0.1:6081/vnc.html", headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=5) as response:
+                return response.status
+        except urllib.error.HTTPError as error:
+            code = error.code
+            error.close()
+            return code
+    auth = "Basic " + base64.b64encode(("eredes:" + password).encode()).decode()
+    if (request({}) != 401 or request({"Authorization": "Basic aW52YWxpZDppbnZhbGlk"}) != 401
+            or request({"Authorization": auth}) != 200
+            or request({"Authorization": auth, "Upgrade": "websocket",
+                        "Connection": "upgrade", "Origin": "https://untrusted.invalid"}) != 403):
+        raise SetupError("private_gateway_authentication_check_failed")
+    if request({"Authorization": auth, "Upgrade": "websocket", "Connection": "upgrade",
+                "Origin": "https://" + name, "Sec-WebSocket-Version": "13",
+                "Sec-WebSocket-Key": base64.b64encode(os.urandom(16)).decode()}) != 101:
+        raise SetupError("private_gateway_websocket_check_failed")
+
+
+def command(args, **kwargs):
+    result = subprocess.run(args, capture_output=True, timeout=60, **kwargs)
+    if result.returncode:
+        raise SetupError("remote_setup_command_failed")
+    return result.stdout
+
+
+def run(root, password, name, family, *, smoke=False):
+    from playwright.sync_api import sync_playwright
+
+    if len(password) < 20 or len(password) > 128 or any(not 33 <= ord(c) <= 126 for c in password):
+        raise ValueError("remote_password_must_be_20_to_128_printable_ascii_characters")
+    name = hostname(name)
+    root.mkdir(mode=0o700, parents=True, exist_ok=False)
+    config = root / "nginx.conf"
+    config.write_text(gateway_config(root, name))
+    command(["htpasswd", "-B", "-i", "-c", str(root / "htpasswd"), "eredes"],
+            input=(password + "\n").encode())
+    processes = []
+    def start(args):
+        processes.append(subprocess.Popen(args, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, start_new_session=True))
+    report = {"test": "human_cloud_browser_login", "family": family,
+              "fresh_context": True, "credential_submissions": 0,
+              "status": "manual_login_timeout", "profile_response_confirmed": False}
+    try:
+        start(["Xvfb", ":99", "-screen", "0", "1280x900x24", "-nolisten", "tcp", "-ac"])
+        deadline = time.monotonic() + 10
+        while not Path("/tmp/.X11-unix/X99").exists():
+            if time.monotonic() > deadline:
+                raise SetupError("private_display_failed")
+            time.sleep(0.2)
+        start(["x11vnc", "-display", ":99", "-localhost", "-rfbport", "5900",
+               "-forever", "-shared", "-noxdamage", "-repeat", "-quiet", "-nopw"])
+        ready(5900, processes)
+        start(["websockify", "--web", "/usr/share/novnc", "127.0.0.1:6080", "127.0.0.1:5900"])
+        ready(6080, processes)
+        start(["nginx", "-p", str(root) + "/", "-c", str(config), "-g", "daemon off;"])
+        ready(6081, processes)
+        check_gateway(password, name)
+        # Serve is tailnet-only. Never enable Funnel, routes, exit nodes or SSH.
+        if not smoke:
+            command(["sudo", "tailscale", "serve", "--bg", "--https=443", "http://127.0.0.1:6081"])
+            summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
+            with summary.open("a") as output:
+                output.write("### Login E-REDES na cloud\n\nAtiva Tailscale no telemóvel e abre "
+                         f"[o navegador privado](https://{name}/vnc.html?resize=scale&autoconnect=1).\n\n"
+                         "Utilizador: `eredes`. Password: a guardada em `EREDES_REMOTE_PASSWORD`. "
+                         "Faz pessoalmente o login/CAPTCHA. Este ensaio aguarda até 10 minutos "
+                         "e fecha ao confirmar a sessão. Ainda não extrai dados.\n")
+        if not smoke:
+            print(json.dumps({"status": "private_browser_ready", "gateway_checks_passed": True,
+                              "manual_wait_seconds": 600}), flush=True)
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=False, channel="chromium",
+                env={key: value for key, value in os.environ.items()
+                     if key != "EREDES_REMOTE_PASSWORD"} | {"DISPLAY": ":99"})
+            try:
+                context = browser.new_context(locale="pt-PT", timezone_id="Europe/Lisbon",
+                                              viewport={"width": 1280, "height": 800})
+                page = context.new_page()
+                def requested(request):
+                    if request.method == "POST" and is_signin_url(request.url):
+                        report["credential_submissions"] += 1
+                def responded(response):
+                    if response.url != BASE + "/ms/auth/user/get" or response.status != 200:
+                        return
+                    try:
+                        data = response.json()
+                        body = data.get("Body") if isinstance(data, dict) else None
+                        if isinstance(body, dict) and body.get("Success") is True and body.get("Result"):
+                            report["profile_response_confirmed"] = True
+                    except Exception:
+                        pass  # Never propagate a private response body/call log.
+                page.on("request", requested)
+                page.on("response", responded)
+                if smoke:
+                    page.goto("data:text/html,<title>Private runner smoke test</title>")
+                    if page.title() != "Private runner smoke test":
+                        raise SetupError("headed_browser_smoke_failed")
+                    return {"status": "gateway_smoke_passed", "headed_chromium": True,
+                            "basic_auth_verified": True, "websocket_verified": True,
+                            "cross_origin_websocket_rejected": True,
+                            "eredes_accessed": False, "secrets_used": False}
+                page.goto(BASE + "/login/residential", wait_until="domcontentloaded", timeout=45000)
+                deadline = time.monotonic() + 600
+                while time.monotonic() < deadline:
+                    page.wait_for_timeout(1000)
+                    if report["profile_response_confirmed"]:
+                        report.update(status="authenticated", **timing(context.cookies([BASE])))
+                        break
+            finally:
+                browser.close()
+    finally:
+        if not smoke:
+            subprocess.run(["sudo", "tailscale", "serve", "reset"], capture_output=True, timeout=20)
+        for process in reversed(processes):
+            if process.poll() is None:
+                os.killpg(process.pid, signal.SIGTERM)
+                try:
+                    process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    os.killpg(process.pid, signal.SIGKILL)
+                    process.wait(timeout=5)
+    return report
+
+
+def main():
+    os.umask(0o077)
+    def cancelled(signum, frame):
+        raise KeyboardInterrupt()
+    signal.signal(signal.SIGTERM, cancelled)
+    try:
+        if (os.environ.get("GITHUB_REPOSITORY") != "PedroMglo/home-infrastructure"
+                or os.environ.get("GITHUB_REF_NAME") != "dev"
+                or os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"):
+            raise ValueError("untrusted_context")
+        family = os.environ.get("EREDES_FAMILY")
+        if family not in {"load_profile", "daily"}:
+            raise ValueError("unknown_family")
+        smoke = os.environ.get("EREDES_REMOTE_SMOKE") == "true"
+        if smoke:
+            import secrets
+            name, password = "eredes-smoke.tail-test.ts.net", secrets.token_urlsafe(32)
+        else:
+            status = json.loads(command(["tailscale", "status", "--json"]))
+            name = hostname(status["Self"]["DNSName"])
+            password = os.environ.get("EREDES_REMOTE_PASSWORD", "")
+        report = run(Path(os.environ["RUNNER_TEMP"]) / "eredes-remote",
+                     password, name, family, smoke=smoke)
+    except KeyboardInterrupt:
+        report = {"status": "remote_login_cancelled"}
+    except SetupError as error:
+        report = {"status": str(error)}
+    except Exception:
+        report = {"status": "remote_login_failed_private_details_suppressed"}
+    print(json.dumps(report), flush=True)
+    raise SystemExit(0 if report["status"] in {"authenticated", "gateway_smoke_passed"} else 1)
+
+
+if __name__ == "__main__":
+    main()

@@ -26,6 +26,21 @@ on:
         required: false
         default: false
         type: boolean
+      eredes_remote_load_profile:
+        description: 'Private phone login proof for the load-profile runner; no extraction yet'
+        required: false
+        default: false
+        type: boolean
+      eredes_remote_daily:
+        description: 'Private phone login proof for the independent daily-data runner; no extraction yet'
+        required: false
+        default: false
+        type: boolean
+      eredes_remote_smoke:
+        description: 'Synthetic private-gateway/browser test on a hosted runner; no Secrets or E-REDES access'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -181,6 +196,47 @@ jobs:
           EREDES_PASSWORD: ${{ secrets.EREDES_PASSWORD }}
         run: '"$RUNNER_TEMP/eredes-browser/bin/python" -m energy.eredes.auth_probe'
 
+  eredes-remote-smoke:
+    needs: validate
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev' && inputs.eredes_remote_smoke
+    uses: ./.github/workflows/eredes-interactive.yml
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      family: load_profile
+      smoke: true
+
+  eredes-load-profile:
+    name: E-REDES load profile independent runner
+    needs: validate
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev' && inputs.eredes_remote_load_profile
+    uses: ./.github/workflows/eredes-interactive.yml
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      family: load_profile
+    secrets:
+      TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+      TS_AUDIENCE: ${{ secrets.TS_AUDIENCE }}
+      EREDES_REMOTE_PASSWORD: ${{ secrets.EREDES_REMOTE_PASSWORD }}
+
+  eredes-daily:
+    name: E-REDES daily data independent runner
+    needs: validate
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev' && inputs.eredes_remote_daily
+    uses: ./.github/workflows/eredes-interactive.yml
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      family: daily
+    secrets:
+      TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+      TS_AUDIENCE: ${{ secrets.TS_AUDIENCE }}
+      EREDES_REMOTE_PASSWORD: ${{ secrets.EREDES_REMOTE_PASSWORD }}
+
   promote:
     name: Prepare reviewed production promotion
     needs: validate
@@ -217,7 +273,8 @@ jobs:
           destination = Path('/tmp/home-promotion')
           subprocess.run(['git', 'worktree', 'add', '-b', branch, str(destination), 'origin/main'], check=True)
           files = ['home.py', 'lab.py', 'ci.py', 'deploy.py', 'README.md', 'AGENTS.md',
-                   '.github/workflows/pipeline.yml', '.github/CODEOWNERS', '.github/dependabot.yml',
+                   '.github/workflows/pipeline.yml', '.github/workflows/eredes-interactive.yml',
+                   '.github/CODEOWNERS', '.github/dependabot.yml',
                    'CONTRIBUTING.md', 'SECURITY.md']
           for name in files:
               target = destination / name

@@ -1,0 +1,81 @@
+name: Private E-REDES human login proof
+
+on:
+  workflow_call:
+    inputs:
+      family:
+        required: true
+        type: string
+      smoke:
+        required: false
+        default: false
+        type: boolean
+    secrets:
+      TS_OAUTH_CLIENT_ID:
+        required: false
+      TS_AUDIENCE:
+        required: false
+      EREDES_REMOTE_PASSWORD:
+        required: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  browser:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    concurrency:
+      group: eredes-human-${{ inputs.family }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Validate prerequisites without exposing credentials
+        if: ${{ !inputs.smoke }}
+        env:
+          CLIENT_PRESENT: ${{ secrets.TS_OAUTH_CLIENT_ID != '' }}
+          AUDIENCE_PRESENT: ${{ secrets.TS_AUDIENCE != '' }}
+          PASSWORD_PRESENT: ${{ secrets.EREDES_REMOTE_PASSWORD != '' }}
+          FAMILY: ${{ inputs.family }}
+        run: |
+          python3 - <<'PY'
+          import os
+          if os.environ['FAMILY'] not in {'load_profile', 'daily'}:
+              raise SystemExit('Unknown E-REDES job family')
+          if any(os.environ[name] != 'true' for name in ('CLIENT_PRESENT', 'AUDIENCE_PRESENT', 'PASSWORD_PRESENT')):
+              raise SystemExit('Configure the three private remote-login Secrets first')
+          PY
+      - name: Install official distribution desktop tools and locked browser before credentials
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb x11vnc novnc websockify nginx-light apache2-utils
+          sudo systemctl stop nginx
+          python3 -m venv "$RUNNER_TEMP/eredes-browser"
+          "$RUNNER_TEMP/eredes-browser/bin/pip" --disable-pip-version-check install \
+            --require-hashes -r energy/eredes/requirements-auth.lock
+          "$RUNNER_TEMP/eredes-browser/bin/python" -m playwright install --with-deps --no-shell chromium
+      - name: Join private Tailscale as an ephemeral node using repository-bound OIDC
+        if: ${{ !inputs.smoke }}
+        uses: tailscale/github-action@15aab698c4bc2ba4baecf36031adbc296b594f36 # reviewed 2026-12-11
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ secrets.TS_AUDIENCE }}
+          tags: tag:eredes-runner
+          hostname: eredes-${{ inputs.family == 'load_profile' && 'profile' || 'daily' }}
+          version: '1.104.5'
+          sha256sum: '720cbbccbfc03d8b55df72afc19e5a72e31b0f65934700aa6fa38074d4ad7bf7'
+          tailscaled-args: --tun=userspace-networking
+          args: --accept-routes=false --accept-dns=false
+          retry: '1'
+          timeout: 60s
+          log-mode: quiet
+      - name: Open private browser and await the owner's normal login
+        env:
+          EREDES_REMOTE_PASSWORD: ${{ secrets.EREDES_REMOTE_PASSWORD }}
+          EREDES_FAMILY: ${{ inputs.family }}
+          EREDES_REMOTE_SMOKE: ${{ inputs.smoke }}
+        run: '"$RUNNER_TEMP/eredes-browser/bin/python" -m energy.eredes.remote_login'
