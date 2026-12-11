@@ -127,9 +127,13 @@ def run(root, password, name, family, *, smoke=False):
     command(["htpasswd", "-B", "-i", "-c", str(root / "htpasswd"), "eredes"],
             input=(password + "\n").encode())
     processes = []
+    diagnostics = []
     def start(args):
-        processes.append(subprocess.Popen(args, stdout=subprocess.DEVNULL,
-                         stderr=subprocess.DEVNULL, start_new_session=True))
+        log = root / (Path(args[0]).name + ".log")
+        diagnostics.append(log)
+        with log.open("wb") as errors:
+            processes.append(subprocess.Popen(args, stdout=subprocess.DEVNULL,
+                             stderr=errors, start_new_session=True))
     report = {"test": "human_cloud_browser_login", "family": family,
               "fresh_context": True, "credential_submissions": 0,
               "status": "manual_login_timeout", "profile_response_confirmed": False}
@@ -201,6 +205,14 @@ def run(root, password, name, family, *, smoke=False):
                         break
             finally:
                 browser.close()
+    except SetupError:
+        # Only the synthetic job has no credentials, portal traffic or user
+        # content. Never expose startup/browser logs during a real login.
+        if smoke:
+            for path in diagnostics:
+                print(json.dumps({"synthetic_service": path.stem,
+                                  "startup_diagnostic": path.read_text(errors="replace")[-1600:]}), flush=True)
+        raise
     finally:
         if not smoke:
             subprocess.run(["sudo", "tailscale", "serve", "reset"], capture_output=True, timeout=20)
