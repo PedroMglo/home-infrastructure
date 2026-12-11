@@ -111,6 +111,10 @@ de uso pessoal. Não adicionar dependências globais pelo ambiente do projeto.
 
 ## Configuração, backups e recuperação
 
+A ingestão IoT e o modelo de dados PostgreSQL estão documentados em
+[iot/README.md](iot/README.md), incluindo o agendamento e o procedimento de
+recuperação.
+
 Os seeds só criam ficheiros ausentes. `home.py configure` mostra uma migração
 revista para os editores da UI. `--execute` exige o container parado, aceita apenas
 a configuração anterior exata ou a atual, e cria backup antes da substituição.
