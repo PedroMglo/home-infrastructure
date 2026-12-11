@@ -1,0 +1,35 @@
+{
+  "api_version": "pif/pipeline/v2",
+  "kind": "pipeline",
+  "project_id": "casa-inteligente",
+  "pipeline_id": "recorder.import_historico",
+  "revision": 1,
+  "source": {
+    "type": "sqlite_snapshot",
+    "connection_ref": "ref:recorder.sqlite.snapshot"
+  },
+  "policy": {
+    "default": "deny",
+    "classification_scopes": [
+      "technical"
+    ],
+    "source_selectors": {
+      "all": true
+    }
+  },
+  "processors": [],
+  "targets": [
+    {
+      "id": "staging",
+      "connection_ref": "ref:recorder.postgres.staging",
+      "dataset_ref": "recorder.staging",
+      "mode": "upsert",
+      "mapping": {
+        "id": "id",
+        "table_name": "table",
+        "source_key": "key",
+        "payload": "payload"
+      }
+    }
+  ]
+}

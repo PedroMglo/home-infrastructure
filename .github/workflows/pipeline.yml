@@ -67,8 +67,9 @@ jobs:
           if [ "$PRODUCTION" = true ]; then
             python3 ci.py --validation-source .validation
           else
-            /tmp/home-ci/bin/ruff check tests tools
+            /tmp/home-ci/bin/ruff check tests tools energy/eredes
             python3 ci.py
+            python3 -m unittest discover -s energy/eredes/tests -v
           fi
 
   promote:

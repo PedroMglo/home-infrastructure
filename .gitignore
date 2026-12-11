@@ -3,3 +3,8 @@
 backups/
 __pycache__/
 .ruff_cache/
+.venv*/
+.research/
+*.har
+*.xlsx
+*.xls

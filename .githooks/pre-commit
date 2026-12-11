@@ -1,8 +1,9 @@
 #!/usr/bin/bash
 set -euo pipefail
 python3 home.py validate
-ruff check home.py lab.py ci.py deploy.py tests tools
+ruff check home.py lab.py ci.py deploy.py tests tools energy/eredes
 python3 -m unittest discover -s tests
+python3 -m unittest discover -s energy/eredes/tests
 python3 - <<'PY'
 import subprocess
 import re

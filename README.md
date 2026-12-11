@@ -1,5 +1,11 @@
 # Casa inteligente — Home Assistant no Fedora
 
+O desenvolvimento da recolha E-REDES pertence a este projeto, em
+[`energy/eredes`](energy/eredes/README.md). O destino dos originais é OneDrive
+cloud e a execução pretendida usa runners alojados; não depende do PC estar
+ligado. Autenticação E-REDES autónoma e credenciais OneDrive de menor privilégio
+ainda estão em validação; não existe agendamento operacional ativo.
+
 [![CI](https://img.shields.io/badge/CI-GitHub_Actions-blue)](https://github.com/PedroMglo/home-infrastructure/actions/workflows/pipeline.yml)
 [![Release](https://img.shields.io/badge/releases-GitHub-blue)](https://github.com/PedroMglo/home-infrastructure/releases)
 
