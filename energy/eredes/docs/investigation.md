@@ -15,23 +15,25 @@ Cópia privada com bytes idênticos. HAR contém a resposta relevante; formato e
 semântica ainda não validados por PIF. Tentativa de exportação por datas desde
 26/10 não teve submissão/sucesso confirmado; não contar como backfill.
 
-OAuth Microsoft com `tenant=consumers` confirmou conta OneDrive `personal`,
-access token e refresh token. Graph approot HTTP 200 criou/identificou
-`Apps/rclone`; `rclone mkdir` criou `Apps/rclone/Eredes`. **Este é armazenamento
-cloud**, não pasta local. A pasta final de aplicação exclusiva pode ter outro nome.
+Aplicação Microsoft exclusiva Eredes registada e consentida pessoalmente pelo
+proprietário, apenas contas pessoais, cliente público sem segredo. Scope efetivo
+após refresh: `Files.ReadWrite.AppFolder`. Graph approot HTTP 200 confirmou
+**OneDrive → Apps → Eredes**. Upload real do Excel e manifesto concluído;
+download com SHA-256 igual; repetição imutável não alterou conteúdo. O transporte
+versionado repetiu a publicação e a segunda execução não escreveu objetos.
+O teste negativo de escrita sintética fora da AppFolder devolveu HTTP 404,
+sem criar ficheiro; enumeração de metadados da raiz respondeu 200.
 
-O teste negativo de enumeração da raiz retornou HTTP 200 fora de AppFolder.
-Um refresh controlado numa cópia isolada da config revelou os scopes efetivos
-`Files.ReadWrite.AppFolder Files.Read Files.ReadWrite Files.Read.All Files.ReadWrite.All`.
-São permissões herdadas do app rclone partilhado: não afirmar isolamento nem
-promover esse token para Actions. A conta/config global rclone cifrada permanece
-inalterada; revogar o grant comum poderia afetar outros consumidores e não foi
-feito. Aplicação Microsoft exclusiva em investigação, sem recurso pago criado.
-O refresh forçado passou, mas não satisfaz o critério de expiração natural.
+O ensaio inicial com app partilhado rclone herdava permissões antigas amplas.
+Esse grant não é usado em cloud, não foi revogado e a configuração global cifrada
+permanece inalterada. A credencial exclusiva foi entregue via Secrets privados;
+cache rotativo AES-256 é validado por proveniência. Ainda falta execução real do
+workflow e prova depois da expiração natural. Refresh forçado não basta.
 
-Testes atuais: 28 regressões do projeto e quatro testes de privacidade E-REDES
-passaram localmente; Ruff passou. Upload de Excel, cloud extraction, idempotência
-real e recuperação de correções históricas continuam NOT_RUN.
+Login novo num Chromium standard cloud preparado, sem stealth, sessão importada,
+CAPTCHA solver ou headers forjados. Uma única submissão normal, paragem perante
+desafio. Credenciais E-REDES ainda não entregues ao workflow. Login cloud,
+backfill e correções históricas reais continuam NOT_RUN.
 
 ## Testes locais efetivamente realizados
 
@@ -49,11 +51,11 @@ real e recuperação de correções históricas continuam NOT_RUN.
   `/consumptions/history` com instalação selecionada, sem divulgar identificadores.
 - Consulta inicial de dezembro mostrou erro do portal: «De momento não é possível
   aceder ao seu pedido. Por favor tente mais tarde.» Autenticação bem-sucedida e
-  disponibilidade do backend são evidências distintas. Teste de novembro em curso.
+  disponibilidade do backend são evidências distintas. Novembro funcionou posteriormente, conforme prova acima.
 - `gh auth status` com rede permitida confirmou acesso. A falha anterior no sandbox
   era conectividade; não exigiu trocar tokens ou reconfigurar a conta.
-- Config rclone existente está cifrada; não foi lida/desbloqueada/copied. Não há
-  prova de remote autorizado para este consumidor ou de upload OneDrive.
+- Config global rclone existente está cifrada; não foi lida/desbloqueada/copied.
+  O remote exclusivo foi autorizado e testado posteriormente, conforme acima.
 - Diagnóstico HAR: quatro testes sintéticos passaram. Testam privacidade e
   classificação, não extração E-REDES, dados reais ou autonomia cloud.
 
@@ -142,8 +144,7 @@ contador, saldo/medido/registado e revisões devem ser tratados separadamente.
 
 [Microsoft Graph app folder](https://learn.microsoft.com/en-us/graph/onedrive-sharepoint-appfolder)
 permite avaliar Files.ReadWrite.AppFolder. A pasta efetiva fica sob Apps/<app>,
-não numa pasta arbitrária da raiz. Preferência: estrutura SmartHome/Energy/EREDES
-relativa à app folder, se suportada no tipo de conta real e consentida.
+não numa pasta arbitrária da raiz. Destino consentido e confirmado: Apps/Eredes, com categorias diretamente sob essa pasta.
 
 [Rclone](https://rclone.org/onedrive/) reutiliza Graph mas os scopes padrão são
 amplos e limitar root_folder_id não é uma fronteira IAM. Se for escolhido, usar
@@ -155,7 +156,7 @@ renovação existe, mas pode haver revogação/invalid_grant e diferenças SPA/s
 Não declarar credenciais permanentes nem autonomia pós-expiração sem ensaio.
 
 GitHub Actions continua primeira opção para batches pequenos depois da prova de
-autenticação. Sem runner local, sem Postgres exposto, sem dados em artifacts/cache.
+autenticação. Sem runner local, sem Postgres exposto, sem dados energéticos em artifacts/cache (apenas credenciais cifradas).
 Planeamento inicial: daily 30 dias, mensal 90 dias e reconciliação mais antiga
 periódica, pois a E-REDES documenta publicação D+1/M+1/M+3/M+6 para agentes de
 mercado. Estes marcos não são um SLA do portal residencial. Custo esperado baixo,

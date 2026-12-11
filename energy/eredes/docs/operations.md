@@ -1,0 +1,135 @@
+# Operação e recuperação
+
+## Destino e fronteiras
+
+**OneDrive pessoal → Apps → Eredes** é a landing zone cloud da aplicação
+exclusiva Eredes. A resposta Graph `special/approot` confirmou esse nome. O app
+partilhado rclone foi usado apenas no diagnóstico inicial; o seu grant antigo
+não foi revogado, modificado ou enviado para runners.
+
+A credencial exclusiva foi consentida apenas para `Files.ReadWrite.AppFolder`
+e `offline_access`; refresh devolveu apenas `Files.ReadWrite.AppFolder`.
+É possível enumerar metadados da raiz com esse token (HTTP 200). Uma tentativa
+controlada de escrita sintética fora da AppFolder devolveu HTTP 404, sem criar
+ficheiro. Não interpretar a visibilidade de metadados como prova de um grant de
+escrita sobre toda a drive. O código fixa o root_folder_id da AppFolder e recusa
+config de outra aplicação, conta Business, secret confidencial ou scopes amplos.
+
+Originais seguem `{readings,load_profile,monthly_power,metadata}/AAAA/MM/SHA.ext`.
+`AAAA/MM` usa o mês UTC da extração. O nome original fica no manifesto privado.
+O índice `manifests/objects/SHA.json` permite reutilizar bytes idênticos mesmo
+em meses diferentes. Cada extração tem manifesto próprio em `manifests/AAAA/MM`;
+conteúdos corrigidos criam novos objetos, sem substituir anteriores.
+
+## Publicar um original autorizado
+
+```sh
+export EREDES_CLIENT_ID=IDENTIFICADOR_PUBLICO_DA_APP_EXCLUSIVA
+python3 -m energy.eredes.transport --config /PRIVADO/rclone.conf publish \
+  --file /PRIVADO/original.xlsx --metadata /PRIVADO/extracao.json
+```
+
+`extracao.json` contém source (URL oficial sem parâmetros privados), file_type,
+extracted_at com offset, reference_period com from/through inclusivos, sha256,
+original_name e contract_version da fonte. Não inventar a data da extração nem
+a semântica da fonte. O início mínimo é 26/10/2026.
+
+O processo verifica SHA local, envelope XLSX/XLS ou sintaxe JSON, publica bytes
+imutáveis, descarrega-os para confirmar SHA e só depois entrega o manifesto.
+Reexecução igual não escreve novamente; corrupção/conflito falha sem overwrite.
+Não interpreta folhas, headers, unidades, qualidade ou timestamps de medições.
+Essas validações, dedup lógica e quarentena semântica pertencem à PIF (#28).
+Não executar produtores locais concorrentes com jobs cloud de publicação.
+
+## Aceitação real num runner alojado
+
+O workflow já existente `pipeline.yml` recebe o input manual
+`eredes_verify_onedrive=true`, no ramo dev:
+
+```sh
+gh workflow run pipeline.yml --repo PedroMglo/home-infrastructure --ref dev \
+  -f eredes_verify_onedrive=true
+```
+
+O job instala rclone oficial fixado por versão/SHA antes de disponibilizar
+credenciais. Usa o Excel real autorizado de novembro já arquivado no OneDrive,
+descarrega-o, compara SHA, publica o manifesto canónico e repete a publicação.
+Não lê passwords E-REDES, não faz login E-REDES e não conta como extração E-REDES
+cloud autónoma. Não há runner local, túnel, PostgreSQL exposto ou dados energéticos
+em artifacts/cache GitHub. Este ensaio manual não ativa cron nem faz merge.
+
+## Persistência e renovação OAuth
+
+Secrets privados: `EREDES_RCLONE_CONFIG` (bootstrap) e `EREDES_CACHE_KEY` (chave
+aleatória de alta entropia). `EREDES_CLIENT_ID` é uma variável, não um segredo.
+O token não está no código, parâmetros CLI ou logs. A config em cada runner é
+0600, num diretório temporário 0700. Rclone renova tokens pelo fluxo Microsoft.
+
+Depois do run, a config atualizada é cifrada com GnuPG AES-256 e chave do Secret.
+**Só** `credentials.gpg` entra no artifact privado `eredes-auth-cache-v1`, até
+90 dias. O runner seguinte valida repositório, ramo, evento e workflow de origem,
+descarrega o último cache elegível e verifica a cifra antes de escrever plaintext.
+Um cache inválido falha fechado; não adota automaticamente o bootstrap antigo.
+O estado é persistido também se a verificação de dados falhar depois do restore.
+O GitHub serializa runs do mesmo workflow/ramo e limita este job a dez minutos.
+
+Se passar mais tempo do que a retenção sem execução, a Microsoft revogar o grant
+ou surgir `invalid_grant`, é necessária reautorização pessoal. Reautorizar apenas
+o app Eredes em `tenant=consumers`, manter AppFolder/offline_access e sem secret,
+atualizar `EREDES_RCLONE_CONFIG` pelo canal seguro e executar uma vez com ambos
+`eredes_verify_onedrive=true` e `eredes_reset_auth_cache=true`. Isso regista um
+novo cache cifrado; não exige apagar artifacts ou outras configurações. Trocar a
+chave de cifra exige o mesmo reset explícito. Nunca enviar tokens pelo chat.
+
+Uma renovação forçada demonstra funcionamento do refresh; **não substitui**
+um teste depois da expiração natural. Essa aceitação continua pendente até haver
+um run posterior ao expiry do access token original e um recibo cloud verificado.
+
+## Fonte E-REDES e dados pendentes
+
+O acesso manual e o Excel real funcionaram. Não foi demonstrado refresh E-REDES
+autorizado nem foi configurado agendamento de login com token temporário.
+Os [termos públicos dos canais digitais](https://www.e-redes.pt/pt-pt/politica-e-condicoes/termos-e-condicoes)
+incluem uma restrição a mecanismos automáticos (8.f). A aplicabilidade e a via
+autorizada para recolha pessoal recorrente no Balcão precisam de confirmação da
+E-REDES; não inferir autorização de ausência de CAPTCHA numa execução.
+
+O ensaio cloud autorizado pelo proprietário usa login standard novo, por
+`eredes_auth_probe=true`, com uma única submissão e paragem em CAPTCHA/MFA.
+Criar `EREDES_USERNAME` (NIF de login) e `EREDES_PASSWORD` diretamente nos Secrets
+Actions do repositório privado, nunca no chat. As dependências Playwright e
+Chromium são instaladas antes de disponibilizar as credenciais. O lockfile fixa
+versões/hashes Python; não se usam projetos scraper externos com credenciais.
+Apenas códigos de estado e duração/deadline JWT não verificados entram nos logs.
+Não há gravação de sessão, trace, screenshot, HAR ou cookie em artifacts.
+
+```sh
+gh workflow run pipeline.yml --repo PedroMglo/home-infrastructure --ref dev \
+  -f eredes_auth_probe=true
+```
+
+Uma falha de CAPTCHA não permite tentativas alternativas de evasão. Sucesso
+isolado também não demonstra recorrência sustentável ou autorização contratual.
+Continuar a investigar APIs/entrega oficial, consentimento e elegibilidade Smart
+Metering Plus. O pedido de conexões PIF está em
+https://github.com/PedroMglo/PIF/issues/28.
+
+Ainda faltam: backfill completo desde aquisição, leituras/potências/metadados
+reais, semântica Excel/API e DST, correções históricas reais, inventário/run PIF,
+persistência PG e extração E-REDES autónoma. Nenhum desses pontos é provado por
+fixtures ou CI verde. As views existentes preservam histórico, mas a ingestão
+terá de sinalizar explicitamente downgrades real→estimado/missing.
+
+## Custos e manutenção
+
+O ensaio usa runners standard Ubuntu do GitHub e o OneDrive existente; não criou
+recursos cloud pagos. Um futuro batch diário de 2–4 minutos consumiria cerca de
+60–120 minutos/mês, sujeito à quota partilhada e tarifário do plano. Não há custo
+zero garantido sem consultar o consumo total da conta. O cache cifrado tem poucos
+KiB por run; 90 cópias ocupam muito menos de 1 MiB. Os dados ficam no OneDrive e
+o conteúdo igual é reutilizado. Recorrência operacional ainda não está ativa.
+
+Ver as falhas na página Actions e ativar notificações de workflows falhados nas
+preferências GitHub. O job emite códigos fixos sem NIF/CPE/moradas/tokens. Atualizar
+rclone revendo a release e o SHA oficial; validar em dev antes de promover. Não
+atualizar dependências por `latest`, expor PostgreSQL ou alterar Tapo para recuperar.

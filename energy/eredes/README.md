@@ -10,13 +10,12 @@ separado da PIF; ingestão,
 normalização e persistência continuam na PIF. Código/ambiente deste consumidor
 permanecem neste repositório privado. PostgreSQL e Tapo não são alterados.
 
-A landing zone é uma pasta **cloud** do OneDrive. No ensaio com a aplicação
-partilhada rclone, Graph confirmou `Apps/rclone/Eredes`. O token desse ensaio
-herdou permissões antigas sobre toda a drive, pelo que **não é elegível para
-deploy cloud como credencial limitada a AppFolder**. Aplicação exclusiva pendente;
-o caminho final será confirmado pela resposta `special/approot` dessa aplicação.
+A landing zone é **OneDrive pessoal → Apps → Eredes**, confirmada pela Graph
+`special/approot` da aplicação exclusiva Eredes. Os dados ficam na cloud; não
+necessitam de sincronização local. A aplicação só recebeu AppFolder e manutenção
+de acesso. O grant antigo do app partilhado rclone não é usado nos runners.
 
-## Prova real obtida
+## Provas reais obtidas
 
 Login E-REDES manual legítimo; diagrama de novembro de 2026 observado; pedido
 `POST /ms/reading/data-usage/edm/get` HTTP 200; exportação XLSX original com
@@ -24,11 +23,16 @@ Login E-REDES manual legítimo; diagrama de novembro de 2026 observado; pedido
 `c271a0472ae07ee391b9293ed6ed36b4e14b9ac87cf5491deb7c8d44a3d5987d`.
 Original e HAR privados preservados. Sem validação semântica PIF ainda.
 
-Microsoft OAuth pessoal em tenant `consumers` devolveu access e refresh tokens.
-Graph `special/approot` e criação de Eredes funcionaram. Renovação forçada numa
-cópia de config isolada funcionou; é um ensaio de refresh, **não** uma prova após
-expiração natural. A resposta de refresh revelou scopes amplos herdados, logo o
-ensaio não prova isolamento de pasta. Não houve upload de dados energéticos.
+OAuth Microsoft pessoal com refresh token e scope efetivo AppFolder confirmado.
+Upload do original e manifesto para a app exclusiva, download com SHA-256 igual e
+repetição sem alterações passaram localmente. Refresh controlado passou; teste
+após expiração natural e aceitação por runners separados continuam pendentes.
+O workflow manual inclui essas verificações e cache de credenciais cifrado.
+
+O ensaio `eredes_auth_probe=true` usa Chromium normal novo num runner alojado,
+sem importar sessão. Secrets `EREDES_USERNAME` e `EREDES_PASSWORD` são usados
+apenas no passo de login. Para em CAPTCHA/MFA/erro, sem retries de credenciais,
+sem stealth, sem imprimir valores e sem artifacts de navegador. Não faz extração.
 
 ## Diagnóstico disponível
 
@@ -49,16 +53,16 @@ navegador. O sumário também precisa de revisão humana antes de publicação.
 
 ## Dependências que ainda precisam de prova
 
-1. Login manual legítimo e exportação real pelo portal, sem modificar reCAPTCHA.
-2. Renovação autorizada ou mecanismo oficial de entrega automática; testar nova
-   execução depois da expiração real, sem alterar relógios nem credenciais.
-3. OAuth OneDrive com permissões mínimas, upload/download e SHA-256 iguais.
-4. Execução real num runner cloud e repetição idempotente/correção histórica.
+1. Login não interativo legítimo e nova execução depois da expiração real.
+2. Extração cloud de todos os conjuntos e backfill desde 26/10/2026.
+3. Aceitação OneDrive em runners separados e renovação após expiração natural.
+4. Correções históricas reais, contratos Excel/API e semântica temporal/qualidade.
 5. Handoff/inventário scoped PIF e conexões aprovadas: [pedido #28](https://github.com/PedroMglo/PIF/issues/28).
 
 Não há identidade PIF de energia entregue ao consumidor; não é possível afirmar
 que um driver existe ou falta a partir do catálogo de outro projeto. Não usar
 credenciais de administração para ultrapassar esta dependência.
 
-Ver [evidência e investigação](docs/investigation.md). Dados reais e capturas são
+Ver [operação e recuperação](docs/operations.md) e
+[evidência e investigação](docs/investigation.md). Dados reais e capturas são
 privados; este repositório guarda apenas código e conclusões sanitizadas.
