@@ -1,0 +1,23 @@
+{
+  "contract": "eredes.pif-pipeline-revision-preparation/1",
+  "status": "OFFLINE_VALIDATED_NOT_REGISTERED",
+  "pipeline": "energy.eredes.originals@2",
+  "processor": "casa.eredes.original_contract@0.2.0",
+  "processor_sha256": "10343ff9b2b7e6898d415ba238da07dc6c6b143321c3ce6852ad5434f153a6f8",
+  "mode": "original_guard",
+  "pipeline_sha256": "0a7303dd206c534e4d213578f0c0d516b344ecff04ca7ae6abbe626fd66785ef",
+  "validation": "PASS against canonical DEV schema and native contracts",
+  "runtime_0_15_2_compatible": false,
+  "pending": "owner-tested platform release promotion, scoped plan/register/run/replay",
+  "unchanged": [
+    "processor wheel",
+    "source seven observed contracts",
+    "PostgreSQL bindings and grants",
+    "ingestion limits",
+    "pipeline revision 1 artifact"
+  ],
+  "opaque_original_payload": "preserved by platform outside processor sandbox",
+  "processor_input": "metadata view only; strict same order and cardinality passthrough",
+  "sandbox_byte_limit_raised": false,
+  "production_registration_or_run_by_consumer": false
+}
