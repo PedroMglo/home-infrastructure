@@ -196,6 +196,11 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None):
         check_gateway(password, name)
         # Serve is tailnet-only. Never enable Funnel, routes, exit nodes or SSH.
         if not smoke:
+            # Keep node identity in memory, but give ACME certs a private
+            # temporary VarRoot. Pre-issue before announcing readiness.
+            certificate_root = Path(os.environ["RUNNER_TEMP"]) / "eredes-tailscale"
+            command(["sudo", "tailscale", "cert", "--cert-file", str(certificate_root / "tls.crt"),
+                     "--key-file", str(certificate_root / "tls.key"), name])
             command(["sudo", "tailscale", "serve", "--bg", "--https=443", "http://127.0.0.1:6081"])
         if not smoke:
             print(json.dumps({"status": "private_browser_ready", "gateway_checks_passed": True,
@@ -246,6 +251,14 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None):
                     page.wait_for_timeout(1000)
                     if report["profile_response_confirmed"]:
                         report.update(status="authenticated", **timing(context.cookies([BASE])))
+                        cookies = [c for c in context.cookies([BASE]) if c.get("name") == "aat"
+                                   and c.get("domain", "").lstrip(".") in
+                                   {"balcaodigital.e-redes.pt", "e-redes.pt"}]
+                        if cookies:
+                            saved = root / "portal-session.json"
+                            saved.write_text(json.dumps({"origin": BASE, "cookies": cookies}))
+                            saved.chmod(0o600)
+                        report["portal_credential_captured"] = bool(cookies)
                         break
             finally:
                 browser.close()

@@ -223,6 +223,7 @@ jobs:
       EREDES_REMOTE_PASSWORD: ${{ secrets.EREDES_REMOTE_PASSWORD }}
       EREDES_USERNAME: ${{ secrets.EREDES_USERNAME }}
       EREDES_PASSWORD: ${{ secrets.EREDES_PASSWORD }}
+      EREDES_CACHE_KEY: ${{ secrets.EREDES_CACHE_KEY }}
 
   eredes-daily:
     name: E-REDES daily data independent runner
@@ -240,6 +241,7 @@ jobs:
       EREDES_REMOTE_PASSWORD: ${{ secrets.EREDES_REMOTE_PASSWORD }}
       EREDES_USERNAME: ${{ secrets.EREDES_USERNAME }}
       EREDES_PASSWORD: ${{ secrets.EREDES_PASSWORD }}
+      EREDES_CACHE_KEY: ${{ secrets.EREDES_CACHE_KEY }}
 
   promote:
     name: Prepare reviewed production promotion

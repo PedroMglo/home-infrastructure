@@ -3,7 +3,9 @@
 Estado: protótipo em dev. O login cloud automático recebeu desafio 403; este
 ensaio permite ao titular operar pessoalmente o formulário e CAPTCHA no mesmo
 Chromium do runner. Não é um CAPTCHA solver nem um login na app móvel E-REDES.
-Ainda não extrai dados, agenda recolhas ou persiste sessões E-REDES.
+Ainda não extrai dados nem agenda recolhas. Uma credencial de sessão obtida
+legitimamente pode ser preservada em arquivo cifrado experimental; isso não
+demonstra renovação ou autonomia pós-expiração dessa sessão.
 
 ## Preparação única
 
@@ -69,8 +71,16 @@ Os Secrets E-REDES já existentes podem preencher o formulário normal; no
 telemóvel, premir Confirmar e completar pessoalmente qualquer CAPTCHA/MFA.
 Os serviços de acesso remoto não recebem esses Secrets no seu ambiente. O ensaio aguarda até dez minutos,
 confirma uma resposta autenticada de perfil e fecha o navegador. Não cria
-screenshots/HARs/cookies/artifacts de dados. Só imprime estados fixos e metadados
+screenshots/HARs/artifacts de dados energéticos. Só imprime estados fixos e metadados
 de duração JWT não verificados. O nó efémero é removido no final do job.
+
+A identidade Tailscale permanece em memória; um diretório temporário 0700 serve
+o armazenamento TLS necessário ao HTTPS. `tailscale cert` é executado antes de
+anunciar prontidão. Chave TLS e eventual cookie `aat` autorizado são cifrados
+com `EREDES_CACHE_KEY` num passo posterior ao navegador. Só `credentials.gpg`
+entra no artifact privado por sete dias, sem dados energéticos ou passwords.
+Restauro de certificados/sessão e limites de emissão ACME ainda precisam de
+validação antes de ativar cron. Arquivo não torna um token temporário permanente.
 
 ## Próxima fase, depois da prova
 

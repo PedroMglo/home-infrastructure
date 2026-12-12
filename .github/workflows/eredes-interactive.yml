@@ -21,6 +21,8 @@ on:
         required: false
       EREDES_PASSWORD:
         required: false
+      EREDES_CACHE_KEY:
+        required: false
 
 permissions:
   contents: read
@@ -70,6 +72,9 @@ jobs:
           "$RUNNER_TEMP/eredes-browser/bin/pip" --disable-pip-version-check install \
             --require-hashes -r energy/eredes/requirements-auth.lock
           "$RUNNER_TEMP/eredes-browser/bin/python" -m playwright install --with-deps --no-shell chromium
+      - name: Prepare private temporary certificate storage
+        if: ${{ !inputs.smoke }}
+        run: install -d -m 0700 "$RUNNER_TEMP/eredes-tailscale"
       - name: Join private Tailscale as an ephemeral node using repository-bound OIDC
         if: ${{ !inputs.smoke }}
         uses: tailscale/github-action@15aab698c4bc2ba4baecf36031adbc296b594f36 # reviewed 2026-12-11
@@ -80,7 +85,7 @@ jobs:
           hostname: eredes-${{ inputs.family == 'load_profile' && 'profile' || 'daily' }}
           version: '1.104.5'
           sha256sum: '720cbbccbfc03d8b55df72afc19e5a72e31b0f65934700aa6fa38074d4ad7bf7'
-          tailscaled-args: --tun=userspace-networking
+          tailscaled-args: --tun=userspace-networking --statedir=${{ runner.temp }}/eredes-tailscale
           args: --accept-dns=false
           retry: '1'
           timeout: 60s
@@ -107,3 +112,18 @@ jobs:
           EREDES_FAMILY: ${{ inputs.family }}
           EREDES_REMOTE_SMOKE: ${{ inputs.smoke }}
         run: '"$RUNNER_TEMP/eredes-browser/bin/python" -m energy.eredes.remote_login'
+      - name: Encrypt temporary TLS and portal credentials for controlled recovery
+        id: credential_archive
+        if: always() && !inputs.smoke
+        env:
+          EREDES_CACHE_KEY: ${{ secrets.EREDES_CACHE_KEY }}
+          EREDES_FAMILY: ${{ inputs.family }}
+        run: python3 -m energy.eredes.interactive_archive
+      - name: Persist only encrypted credentials
+        if: always() && steps.credential_archive.outputs.ready == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: eredes-interactive-credentials-${{ inputs.family }}-v1
+          path: ${{ runner.temp }}/eredes-credential-archive/credentials.gpg
+          retention-days: 7
+          if-no-files-found: error
