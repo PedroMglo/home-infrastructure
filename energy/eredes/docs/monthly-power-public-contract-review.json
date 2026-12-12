@@ -1,0 +1,32 @@
+{
+  "contract": "eredes.public-power-adapter-review/1",
+  "reviewed_date": "2026-12-12",
+  "source": "https://balcaodigital.e-redes.pt/chunk-Bioj2a_3.js",
+  "public_javascript_sha256": "ca11063d67bd1772004f3558bb0190189fa86e272f0772a4af1d4414d169a584",
+  "evidence_type": "STATIC_PUBLIC_CLIENT_ONLY_NOT_INSTALLATION_DATA",
+  "observed_field_names": [
+    "meterReaderSerialNumber",
+    "meterReadings",
+    "readTimestamp",
+    "meterReading",
+    "unitMeasurementMeterReading"
+  ],
+  "display_behavior": {
+    "window": "six calendar months from selected filter month",
+    "chart_label": "kW",
+    "unit_strings_removed_before_chart_number_parsing": [
+      "kWh",
+      "kW"
+    ]
+  },
+  "inference_limit": "Chart labeling is not validation of the original measurement unit or interval semantics",
+  "source_request_type": "5",
+  "actual_installation_power_response": "NOT_CAPTURED",
+  "pif_admission": "EXCLUDED_UNTIL_OBSERVED_CONTRACT_REVIEW",
+  "required_follow_up": [
+    "capture original JSON through normal portal controls",
+    "inspect source unit and measurement timestamp semantics through approved PIF processing",
+    "distinguish requested window from observed month coverage",
+    "validate missing values and quality without zero fill"
+  ]
+}
