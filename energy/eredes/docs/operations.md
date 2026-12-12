@@ -182,3 +182,20 @@ apenas contagens/etiquetas estáticas e exige Excel capturado para passar o pass
 Só quando a exportação precisa de intervenção mantém o navegador até mais 3 min;
 ao obter o Excel fecha imediatamente. Fechar a página no telemóvel apenas
 termina a visualização noVNC; o runner e o upload continuam na cloud.
+
+
+No ensaio 48912546297, o separador privado no telemóvel permitiu entrar no noVNC.
+Os campos normais recebiam cliques, mas o proprietário reportou que o CAPTCHA
+não reagia ao toque nem a Tab/Espaço. O login não foi confirmado: terminou pelo
+limite de 10 min, sem qualquer original. O motivo do CAPTCHA inativo ainda não
+está estabelecido; não atribuir o problema ao servidor ou ao noVNC sem comparação.
+A revisão de diagnóstico aumenta a espera para 15 min e regista apenas estados
+HTTP agregados dos recursos recaptcha e o resultado fixo do signin, sem URLs,
+queries, imagens, respostas Google ou interação automática com o desafio.
+
+O certificado já emitido é agora restaurado separadamente do cookie E-REDES,
+apenas para o hostname exato do runner e com a proveniência cifrada validada.
+O cache oficial `certs/<hostname>.{crt,key}` foi revisto em
+https://github.com/tailscale/tailscale/blob/v1.104.5/feature/acme/certstore.go .
+O próprio Tailscale valida cadeia, hostname, chave e validade ao usá-lo. A prova
+cloud desta reutilização ainda está pendente; nenhum cron foi ativado.

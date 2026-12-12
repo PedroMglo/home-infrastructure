@@ -108,5 +108,18 @@
     "onedrive_original_upload": "no_export_queue",
     "workflow_conclusion": "success",
     "limitation": "The original proof reported auth success independently of export failure; the next revision requires an Excel capture to pass the load-profile step."
+  },
+  "mobile_challenge_attempt": {
+    "run_id": 48912546297,
+    "job_id": 150431476566,
+    "credential_submissions_by_owner": 1,
+    "profile_response_confirmed": false,
+    "status": "manual_login_timeout",
+    "source_json_count": 0,
+    "excel_count": 0,
+    "mobile_client": "Direct URL in private tab stayed open; link from normal tab had closed the phone tab/app. Exact cause unestablished.",
+    "owner_observation": "Ordinary fields accepted pointer input; the CAPTCHA checkbox did not react to pointer or keyboard focus/Space.",
+    "challenge_solved": false,
+    "automatic_challenge_interaction": false
   }
 }

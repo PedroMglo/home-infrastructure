@@ -16,8 +16,9 @@ import subprocess
 import time
 import urllib.error
 import urllib.request
+from urllib.parse import urlsplit
 
-from energy.eredes.auth_probe import BASE, is_signin_url, timing
+from energy.eredes.auth_probe import BASE, is_signin_url, signin_result, timing
 
 
 class SetupError(Exception):
@@ -137,7 +138,7 @@ def publish_handoff():
                      "Aguarda alguns segundos pelo arranque do navegador. Utilizador: `eredes`. "
                      "Password: a guardada em `EREDES_REMOTE_PASSWORD`. "
                      "Confirma pessoalmente o formulário E-REDES e qualquer CAPTCHA/MFA. "
-                     "Aguarda até 10 minutos pelo login. O runner de consumos tenta depois "
+                     "Aguarda até 15 minutos pelo login. O runner de consumos tenta depois "
                      "exportar novembro e fecha ao concluir. Só se for necessária ajuda, "
                      "aguarda até mais 3 minutos para selecionares a instalação, novembro "
                      "de 2026 e Exportar excel > Exportação diagrama atual > Exportar. "
@@ -208,7 +209,7 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None):
             command(["sudo", "tailscale", "serve", "--bg", "--https=443", "http://127.0.0.1:6081"])
         if not smoke:
             print(json.dumps({"status": "private_browser_ready", "gateway_checks_passed": True,
-                              "manual_wait_seconds": 600}), flush=True)
+                              "manual_wait_seconds": 900}), flush=True)
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=False, channel="chromium",
                 env=service_environment() | {"DISPLAY": ":99"})
@@ -220,6 +221,21 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None):
                     if request.method == "POST" and is_signin_url(request.url):
                         report["credential_submissions"] += 1
                 def responded(response):
+                    if is_signin_url(response.url):
+                        report["signin_http_status"] = response.status
+                        try:
+                            body = response.json()
+                        except Exception:
+                            body = None
+                        report["signin_result"] = signin_result(response.status, "recaptcha" in response.headers, body)
+                    parsed = urlsplit(response.url)
+                    if (parsed.hostname in {"www.google.com", "www.recaptcha.net", "www.gstatic.com"}
+                            and "/recaptcha/" in parsed.path):
+                        # Observe transport only; never inspect a puzzle,
+                        # click a challenge or preserve Google query tokens.
+                        counters = report.setdefault("challenge_transport_http_status_counts", {})
+                        key = str(response.status)
+                        counters[key] = counters.get(key, 0) + 1
                     if response.url != BASE + "/ms/auth/user/get" or response.status != 200:
                         return
                     try:
@@ -250,7 +266,7 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None):
                         print(json.dumps({"status": "normal_login_form_prefilled_owner_submits"}), flush=True)
                     except Exception:
                         print(json.dumps({"status": "manual_form_entry_required"}), flush=True)
-                deadline = time.monotonic() + 600
+                deadline = time.monotonic() + 900
                 while time.monotonic() < deadline:
                     page.wait_for_timeout(1000)
                     if report["profile_response_confirmed"]:

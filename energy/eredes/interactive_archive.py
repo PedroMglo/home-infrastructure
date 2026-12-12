@@ -47,7 +47,7 @@ def validate_envelope(envelope, family, run_id):
     return envelope
 
 
-def restore(root, family):
+def restore(root, family, *, tls_only=False):
     """Restore only a bounded cipher from an approved completed manual run."""
     trusted_context()
     if os.environ.get("GITHUB_REF_NAME") != "dev" or family not in {"load_profile", "daily"}:
@@ -81,6 +81,31 @@ def restore(root, family):
         directory.mkdir(mode=0o700, exist_ok=False)
         envelope = validate_envelope(json.loads(crypt(encrypted, directory,
                             os.environ.get("EREDES_CACHE_KEY", ""), decrypt=True)), family, run_id)
+        if tls_only:
+            state = subprocess.run(["tailscale", "status", "--json"], capture_output=True, timeout=10,
+                                   check=True, env=service_environment())
+            name = hostname(json.loads(state.stdout)["Self"]["DNSName"])
+            tls = envelope.get("tls", {})
+            if tls.get("dns_name") != name:
+                raise ValueError("tls_cache_hostname_mismatch")
+            target = root / "eredes-tailscale"
+            if target.is_symlink() or stat.S_IMODE(target.stat().st_mode) & 0o077:
+                raise ValueError("unsafe_tls_directory")
+            for field, local, suffix in (("certificate", "tls.crt", ".crt"), ("private_key", "tls.key", ".key")):
+                value = tls.get(field)
+                if not isinstance(value, str) or not 1 <= len(value) <= 32768 or not value.isascii():
+                    raise ValueError("invalid_tls_material")
+                path = target / local
+                with path.open("x") as output:
+                    output.write(value)
+                path.chmod(0o600)
+                # The exact cache layout is verified in Tailscale v1.104.5
+                # feature/acme/certstore.go. Tailscale validates the restored
+                # chain, hostname, private key and expiry before using it.
+                subprocess.run(["sudo", "install", "-D", "-m", "0600", str(path),
+                                str(target / "certs" / (name + suffix))],
+                               capture_output=True, timeout=10, check=True, env=service_environment())
+            return {"tls_cache_restored": True, "credential_run_id": run_id}
         if not envelope.get("portal"):
             raise ValueError("latest_archive_has_no_portal_session")
         target = directory / "portal-session.json"
@@ -94,6 +119,7 @@ def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=("seal", "restore"), default="seal", nargs="?")
+    parser.add_argument("--tls-only", action="store_true")
     args = parser.parse_args()
     try:
         trusted_context()
@@ -104,7 +130,7 @@ def main():
             raise ValueError("unknown_family")
         root = Path(os.environ["RUNNER_TEMP"])
         if args.operation == "restore":
-            print(json.dumps(restore(root, family)))
+            print(json.dumps(restore(root, family, tls_only=args.tls_only)))
             return
         certificate = private_read(root / "eredes-tailscale/tls.crt")
         key = private_read(root / "eredes-tailscale/tls.key")

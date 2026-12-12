@@ -35,7 +35,7 @@ jobs:
   browser:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev'
     runs-on: ubuntu-24.04
-    timeout-minutes: 24
+    timeout-minutes: 30
     concurrency:
       group: eredes-human-${{ inputs.family }}
       cancel-in-progress: false
@@ -123,6 +123,13 @@ jobs:
         # The official action supplies --accept-routes to `up`; repeating it
         # is rejected by this CLI. No kernel TUN or proxy exists in this job.
         run: sudo tailscale set --accept-routes=false --accept-dns=false
+      - name: Restore the previously issued TLS certificate without restoring a portal session
+        if: ${{ !inputs.smoke && inputs.family == 'load_profile' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EREDES_CACHE_KEY: ${{ secrets.EREDES_CACHE_KEY }}
+          EREDES_FAMILY: ${{ inputs.family }}
+        run: python3 -m energy.eredes.interactive_archive restore --tls-only
       - name: Publish the private phone link before awaiting authentication
         if: ${{ !inputs.smoke }}
         run: |

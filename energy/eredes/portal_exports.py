@@ -55,6 +55,16 @@ def collect(page, root):
         report["last_edm_http_status"] = response.status
         try:
             request = response.request.post_data_json
+            if isinstance(request, dict):
+                # Date/type diagnostics only; never identifiers or headers.
+                public = {}
+                for key in ("start_date", "end_date"):
+                    value = request.get(key)
+                    if isinstance(value, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2}:\d{2})?", value):
+                        public[key] = value
+                if request.get("request_type") in {"1", "2", "3", "4", "5", "6", "7", "8"}:
+                    public["request_type"] = request["request_type"]
+                report["last_edm_request_period"] = public
             if not observed_november(request) or response.status != 200:
                 return
             raw = response.body()
@@ -106,6 +116,8 @@ def collect(page, root):
         cards = page.locator("app-premises dsm34-card:visible")
         report["selectable_site_rows"] = rows.count()
         report["selectable_site_cards"] = cards.count()
+        report["site_widget_count"] = page.locator("app-premises").count()
+        report["loading_indicator_count"] = page.locator("dsm34-loader:visible").count()
         report["stage"] = "site_selection"
         stage = "site_selection"
         if rows.count() == 1:
