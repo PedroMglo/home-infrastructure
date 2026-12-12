@@ -153,7 +153,7 @@ Continuar a investigar APIs/entrega oficial, consentimento e elegibilidade Smart
 Metering Plus. O pedido de conexões PIF está em
 https://github.com/PedroMglo/PIF/issues/28.
 
-Ainda faltam: backfill completo desde aquisição, leituras/potências/metadados
+Ainda faltam: backfill completo desde aquisição, leituras/potências
 reais, semântica Excel/API e DST, correções históricas reais, inventário/run PIF,
 persistência PG e extração E-REDES autónoma. Nenhum desses pontos é provado por
 fixtures ou CI verde. As views existentes preservam histórico, mas a ingestão
@@ -162,11 +162,15 @@ terá de sinalizar explicitamente downgrades real→estimado/missing.
 ## Custos e manutenção
 
 O ensaio usa runners standard Ubuntu do GitHub e o OneDrive existente; não criou
-recursos cloud pagos. Um futuro batch diário de 2–4 minutos consumiria cerca de
-60–120 minutos/mês, sujeito à quota partilhada e tarifário do plano. Não há custo
+recursos cloud pagos. Os lotes reais de diagramas demoraram alguns minutos;
+dois lotes diários semelhantes, incluindo validação e lançadores, representam
+uma estimativa da ordem de 400–600 minutos/mês. O lote de leituras/potências ainda
+precisa de medição com dados reais. Está sujeito à quota partilhada e tarifário
+do plano. Não há custo
 zero garantido sem consultar o consumo total da conta. O cache cifrado tem poucos
 KiB por run; 90 cópias ocupam muito menos de 1 MiB. Os dados ficam no OneDrive e
-o conteúdo igual é reutilizado. Recorrência operacional ainda não está ativa.
+o conteúdo igual é reutilizado. Os horários diários estão ativos; a exploração
+de 15 minutos permanece desativada pelo incidente de autenticação.
 
 Ver as falhas na página Actions e ativar notificações de workflows falhados nas
 preferências GitHub. O job emite códigos fixos sem NIF/CPE/moradas/tokens. Atualizar

@@ -1,4 +1,4 @@
-name: Private E-REDES human login proof
+name: E-REDES original collector
 
 on:
   workflow_call:
@@ -169,7 +169,7 @@ jobs:
           publish_handoff()
           print('Private phone link published in the job summary')
           PY
-      - name: Open private browser and await the owner's normal login
+      - name: Run isolated browser and requested collection
         # The handoff link is uploaded before this blocking step starts.
         env:
           EREDES_REMOTE_PASSWORD: ${{ !inputs.unattended && secrets.EREDES_REMOTE_PASSWORD || '' }}

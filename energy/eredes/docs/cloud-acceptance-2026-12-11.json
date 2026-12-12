@@ -647,5 +647,27 @@
     "open_incident": "https://github.com/PedroMglo/home-infrastructure/issues/4",
     "deadline_utc": "2026-12-12T10:12:36+00:00",
     "host_production_checkout_changed": false
+  },
+  "year_boundary_offline_acceptance": {
+    "controller_run_id": 48930790448,
+    "child_run_id": 48930801547,
+    "job_id": 150492396363,
+    "commit": "fea144a",
+    "report": {
+      "status": "headed_browser_smoke_passed",
+      "headed_chromium": true,
+      "private_gateway_started": false,
+      "basic_auth_verified": false,
+      "websocket_verified": false,
+      "cross_origin_websocket_rejected": false,
+      "eredes_accessed": false,
+      "secrets_used": false,
+      "portal_dialog_stacking_fixture_passed": true,
+      "delayed_normal_form_fixture_passed": true,
+      "year_boundary_calendar_fixture_passed": true,
+      "visible_security_gate_respected": true
+    },
+    "actual_future_source_export": "NOT_RUN_FUTURE_DATE",
+    "monthly_window_planning": "unit tested, including ownership boundary and closed 90-day months"
   }
 }
