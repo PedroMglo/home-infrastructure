@@ -266,7 +266,7 @@
     "secrets_used": false,
     "provider_requests_aborted": true,
     "provider_iframe_source_and_parent_preserved": true,
-    "real_human_challenge_validation": "PENDING"
+    "real_human_challenge_validation": "OWNER_COULD_INTERACT_WITH_PUZZLE_AUTHENTICATION_NOT_COMPLETED"
   },
   "rolling_unattended_cloud": {
     "run_id": 48923018414,
@@ -404,5 +404,19 @@
     ],
     "source_interval_semantics": "NOT_VALIDATED",
     "real_human_challenge_validation": "NOT_EXERCISED_IN_THIS_RUN"
+  },
+  "daily_human_challenge_attempt": {
+    "run_id": 48924218701,
+    "job_id": 150470755060,
+    "url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/48924218701",
+    "commit": "fb522fe",
+    "conclusion": "cancelled",
+    "portal_dialog_presentations_adjusted": 2,
+    "owner_observation": "Human could interact with the puzzle after presentation adjustment, but many challenges were required; owner suspected session expiry. A further normal login again showed manual_security_challenge_required.",
+    "runner_active_during_report": true,
+    "original_upload": "no_export_queue",
+    "readings_and_power_acceptance": "NOT_ESTABLISHED",
+    "action": "Stopped the controlled trial; no further challenge attempts requested",
+    "source_session_expiry": "NOT_VALIDATED"
   }
 }

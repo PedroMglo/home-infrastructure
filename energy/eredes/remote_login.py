@@ -171,11 +171,13 @@ def validate_remote_password(password):
     return password
 
 
-def run(root, password, name, family, *, smoke=False, portal_credentials=None, automatic_login=False):
+def run(root, password, name, family, *, smoke=False, portal_credentials=None,
+        automatic_login=False, unattended=False):
     from playwright.sync_api import sync_playwright
 
-    password = validate_remote_password(password)
-    name = hostname(name)
+    if not unattended:
+        password = validate_remote_password(password)
+        name = hostname(name)
     root.mkdir(mode=0o700, parents=True, exist_ok=False)
     def phase(value):
         pending = root / "status.pending"
@@ -183,10 +185,11 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None, a
         pending.chmod(0o600)
         pending.replace(root / "status.json")
     phase("starting")
-    config = root / "nginx.conf"
-    config.write_text(gateway_config(root, name))
-    command(["htpasswd", "-B", "-i", "-c", str(root / "htpasswd"), "eredes"],
-            input=(password + "\n").encode())
+    if not unattended:
+        config = root / "nginx.conf"
+        config.write_text(gateway_config(root, name))
+        command(["htpasswd", "-B", "-i", "-c", str(root / "htpasswd"), "eredes"],
+                input=(password + "\n").encode())
     processes = []
     diagnostics = []
     def start(args):
@@ -197,7 +200,9 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None, a
                              stderr=errors, start_new_session=True, env=service_environment()))
     report = {"test": "cloud_browser_login", "family": family,
               "fresh_context": True, "credential_submissions": 0,
-              "status": "manual_login_timeout", "profile_response_confirmed": False}
+              "status": "automatic_login_timeout" if unattended else "manual_login_timeout",
+              "profile_response_confirmed": False, "unattended": unattended,
+              "private_gateway_started": not unattended}
     try:
         start(["Xvfb", ":99", "-screen", "0", "1280x900x24", "-nolisten", "tcp", "-ac"])
         deadline = time.monotonic() + 10
@@ -205,23 +210,24 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None, a
             if time.monotonic() > deadline:
                 raise SetupError("private_display_failed")
             time.sleep(0.2)
-        start(["x11vnc", "-display", ":99", "-localhost", "-rfbport", "5900",
-               "-forever", "-shared", "-noxdamage", "-repeat", "-quiet", "-nopw"])
-        ready(5900, processes)
-        start(["websockify", "--web", "/usr/share/novnc", "127.0.0.1:6080", "127.0.0.1:5900"])
-        ready(6080, processes)
-        start(["nginx", "-p", str(root) + "/", "-c", str(config), "-g", "daemon off;"])
-        ready(6081, processes)
-        check_gateway(password, name)
+        if not unattended:
+            start(["x11vnc", "-display", ":99", "-localhost", "-rfbport", "5900",
+                   "-forever", "-shared", "-noxdamage", "-repeat", "-quiet", "-nopw"])
+            ready(5900, processes)
+            start(["websockify", "--web", "/usr/share/novnc", "127.0.0.1:6080", "127.0.0.1:5900"])
+            ready(6080, processes)
+            start(["nginx", "-p", str(root) + "/", "-c", str(config), "-g", "daemon off;"])
+            ready(6081, processes)
+            check_gateway(password, name)
         # Serve is tailnet-only. Never enable Funnel, routes, exit nodes or SSH.
-        if not smoke:
+        if not smoke and not unattended:
             # Keep node identity in memory, but give ACME certs a private
             # temporary VarRoot. Pre-issue before announcing readiness.
             certificate_root = Path(os.environ["RUNNER_TEMP"]) / "eredes-tailscale"
             command(["sudo", "tailscale", "cert", "--cert-file", str(certificate_root / "tls.crt"),
                      "--key-file", str(certificate_root / "tls.key"), name])
             command(["sudo", "tailscale", "serve", "--bg", "--https=443", "http://127.0.0.1:6081"])
-        if not smoke:
+        if not smoke and not unattended:
             print(json.dumps({"status": "private_browser_ready", "gateway_checks_passed": True,
                               "manual_wait_seconds": 900}), flush=True)
         with sync_playwright() as playwright:
@@ -236,6 +242,7 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None, a
                         report["credential_submissions"] += 1
                 def responded(response):
                     if response.url.startswith(BASE + "/ms/") and response.status == 403 and "recaptcha" in response.headers:
+                        report["security_challenge_required"] = True
                         phase("manual_security_challenge_required")
                     if is_signin_url(response.url):
                         report["signin_http_status"] = response.status
@@ -243,8 +250,19 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None, a
                             body = response.json()
                         except Exception:
                             body = None
+                        envelope = body.get("Body") if isinstance(body, dict) else None
+                        result = envelope.get("Result") if isinstance(envelope, dict) else None
+                        report["signin_response_token_present"] = isinstance(result, dict) and bool(result.get("token"))
                         report["signin_result"] = signin_result(response.status, "recaptcha" in response.headers, body)
                         phase(report["signin_result"])
+                    if response.url == BASE + "/session":
+                        report["session_hint_http_status"] = response.status
+                        try:
+                            hint = response.json()
+                            if isinstance(hint, dict) and isinstance(hint.get("token"), bool):
+                                report["session_hint_token"] = hint["token"]
+                        except Exception:
+                            pass
                     parsed = urlsplit(response.url)
                     if (parsed.hostname in {"www.google.com", "www.recaptcha.net", "www.gstatic.com"}
                             and "/recaptcha/" in parsed.path):
@@ -273,9 +291,10 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None, a
                         raise SetupError("headed_browser_smoke_failed")
                     from energy.eredes.browser_ui import smoke as ui_smoke
                     ui_smoke(page)
-                    return {"status": "gateway_smoke_passed", "headed_chromium": True,
-                            "basic_auth_verified": True, "websocket_verified": True,
-                            "cross_origin_websocket_rejected": True,
+                    return {"status": "headed_browser_smoke_passed" if unattended else "gateway_smoke_passed",
+                            "headed_chromium": True, "private_gateway_started": not unattended,
+                            "basic_auth_verified": not unattended, "websocket_verified": not unattended,
+                            "cross_origin_websocket_rejected": not unattended,
                             "eredes_accessed": False, "secrets_used": False,
                             "portal_dialog_stacking_fixture_passed": True}
                 page.goto(BASE + "/login/residential", wait_until="domcontentloaded", timeout=45000)
@@ -294,8 +313,12 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None, a
                             page.locator("button#submit").click(timeout=15000)
                     except Exception:
                         print(json.dumps({"status": "manual_form_entry_required"}), flush=True)
-                deadline = time.monotonic() + 900
+                deadline = time.monotonic() + (90 if unattended else 900)
                 def maintain_layout():
+                    if unattended:
+                        if report.get("security_challenge_required"):
+                            raise SetupError("manual_security_challenge_required")
+                        return
                     from energy.eredes.browser_ui import maintain_portal_layout
                     adjusted = maintain_portal_layout(page)
                     if adjusted:
@@ -304,17 +327,21 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None, a
                                           "dialogs": adjusted, "human_challenge_still_required": True}), flush=True)
                 while time.monotonic() < deadline:
                     page.wait_for_timeout(1000)
+                    if unattended and (report.get("security_challenge_required") or
+                            page.get_by_role("heading", name="Validação de Segurança").is_visible()):
+                        report["status"] = "manual_security_challenge_required"
+                        break
                     maintain_layout()
                     if report["profile_response_confirmed"]:
                         report.update(status="authenticated", **timing(context.cookies([BASE])))
                         cookies = [c for c in context.cookies([BASE]) if c.get("name") == "aat"
                                    and c.get("domain", "").lstrip(".") in
                                    {"balcaodigital.e-redes.pt", "e-redes.pt"}]
-                        if cookies:
+                        if cookies and not unattended:
                             saved = root / "portal-session.json"
                             saved.write_text(json.dumps({"origin": BASE, "cookies": cookies}))
                             saved.chmod(0o600)
-                        report["portal_credential_captured"] = bool(cookies)
+                        report["portal_credential_captured"] = bool(cookies) and not unattended
                         if family == "load_profile":
                             from energy.eredes.portal_exports import collect
                         else:
@@ -324,6 +351,8 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None, a
                         report["extraction"] = collect(page, root / "exports", state_changed=phase,
                                                        maintain_layout=maintain_layout)
                         break
+                report["source_cookie_present_at_close"] = any(
+                    cookie.get("name") == "aat" for cookie in context.cookies([BASE]))
             finally:
                 browser.close()
     except SetupError:
@@ -335,7 +364,7 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None, a
                                   "startup_diagnostic": path.read_text(errors="replace")[-1600:]}), flush=True)
         raise
     finally:
-        if not smoke:
+        if not smoke and not unattended:
             subprocess.run(["sudo", "tailscale", "serve", "reset"], capture_output=True, timeout=20)
         for process in reversed(processes):
             if process.poll() is None:
@@ -364,11 +393,18 @@ def main():
             raise ValueError("unknown_family")
         smoke = os.environ.get("EREDES_REMOTE_SMOKE") == "true"
         automatic_login = os.environ.pop("EREDES_AUTOMATIC_LOGIN", "") == "true"
+        unattended = os.environ.pop("EREDES_UNATTENDED", "") == "true"
+        if unattended and not automatic_login and not smoke:
+            raise ValueError("unattended_requires_one_normal_login")
         portal_credentials = tuple(os.environ.pop(key, "") for key in ("EREDES_USERNAME", "EREDES_PASSWORD"))
+        if unattended and not smoke and not all(portal_credentials):
+            raise ValueError("unattended_portal_credentials_required")
         password = os.environ.pop("EREDES_REMOTE_PASSWORD", "")
         if smoke:
             import secrets
             name, password = "eredes-smoke.tail-test.ts.net", secrets.token_urlsafe(32)
+        elif unattended:
+            name, password = "", ""
         else:
             stage = "remote_password_format"
             password = validate_remote_password(password)
@@ -379,7 +415,7 @@ def main():
         report = run(Path(os.environ["RUNNER_TEMP"]) / "eredes-remote",
                      password, name, family, smoke=smoke,
                      portal_credentials=None if smoke else portal_credentials,
-                     automatic_login=automatic_login and not smoke)
+                     automatic_login=automatic_login and not smoke, unattended=unattended)
     except KeyboardInterrupt:
         report = {"status": "remote_login_cancelled"}
     except SetupError as error:
@@ -387,7 +423,7 @@ def main():
     except Exception:
         report = {"status": "remote_login_failed_private_details_suppressed", "failure_stage": stage}
     print(json.dumps(report), flush=True)
-    accepted = report["status"] in {"authenticated", "gateway_smoke_passed"}
+    accepted = report["status"] in {"authenticated", "gateway_smoke_passed", "headed_browser_smoke_passed"}
     if report.get("test") == "cloud_browser_login":
         accepted = accepted and report.get("extraction", {}).get("all_requested_exports_captured") is True
     raise SystemExit(0 if accepted else 1)

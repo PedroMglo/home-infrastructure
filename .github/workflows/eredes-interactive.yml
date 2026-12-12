@@ -14,6 +14,10 @@ on:
         required: false
         default: false
         type: boolean
+      unattended:
+        required: false
+        default: false
+        type: boolean
       smoke:
         required: false
         default: false
@@ -43,7 +47,7 @@ jobs:
   browser:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: ${{ inputs.unattended && 10 || 30 }}
     concurrency:
       group: eredes-human-${{ inputs.family }}
       cancel-in-progress: false
@@ -57,17 +61,27 @@ jobs:
           CLIENT_PRESENT: ${{ secrets.TS_OAUTH_CLIENT_ID != '' }}
           AUDIENCE_PRESENT: ${{ secrets.TS_AUDIENCE != '' }}
           PASSWORD_PRESENT: ${{ secrets.EREDES_REMOTE_PASSWORD != '' }}
-          EREDES_REMOTE_PASSWORD: ${{ secrets.EREDES_REMOTE_PASSWORD }}
+          EREDES_REMOTE_PASSWORD: ${{ !inputs.unattended && secrets.EREDES_REMOTE_PASSWORD || '' }}
           FAMILY: ${{ inputs.family }}
           PERIOD: ${{ inputs.period }}
+          UNATTENDED: ${{ inputs.unattended }}
+          AUTOMATIC_LOGIN: ${{ inputs.automatic_login }}
+          PORTAL_USERNAME_PRESENT: ${{ secrets.EREDES_USERNAME != '' }}
+          PORTAL_PASSWORD_PRESENT: ${{ secrets.EREDES_PASSWORD != '' }}
         run: |
           python3 - <<'PY'
           import os
           from energy.eredes.remote_login import SetupError, validate_remote_password
           from energy.eredes.portal_exports import requested_months
-          requested_months(os.environ['PERIOD'])
           if os.environ['FAMILY'] not in {'load_profile', 'daily'}:
               raise SystemExit('Unknown E-REDES job family')
+          if os.environ['FAMILY'] == 'load_profile':
+              requested_months(os.environ['PERIOD'])
+          if os.environ['UNATTENDED'] == 'true':
+              if any(os.environ[name] != 'true' for name in ('AUTOMATIC_LOGIN', 'PORTAL_USERNAME_PRESENT', 'PORTAL_PASSWORD_PRESENT')):
+                  raise SystemExit('Unattended mode requires one normal login and both configured portal Secrets')
+              print('Unattended configuration validated; no private gateway required')
+              raise SystemExit(0)
           if any(os.environ[name] != 'true' for name in ('CLIENT_PRESENT', 'AUDIENCE_PRESENT', 'PASSWORD_PRESENT')):
               raise SystemExit('Configure the three private remote-login Secrets first')
           try:
@@ -78,10 +92,16 @@ jobs:
               raise SystemExit(str(error)) from None
           PY
       - name: Install official distribution desktop tools and locked browser before credentials
+        env:
+          UNATTENDED: ${{ inputs.unattended }}
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends xvfb x11vnc novnc websockify nginx-light apache2-utils
-          sudo systemctl stop nginx
+          if [ "$UNATTENDED" = true ]; then
+            sudo apt-get install -y --no-install-recommends xvfb
+          else
+            sudo apt-get install -y --no-install-recommends xvfb x11vnc novnc websockify nginx-light apache2-utils
+            sudo systemctl stop nginx
+          fi
           python3 -m venv "$RUNNER_TEMP/eredes-browser"
           "$RUNNER_TEMP/eredes-browser/bin/pip" --disable-pip-version-check install \
             --require-hashes -r energy/eredes/requirements-auth.lock
@@ -112,10 +132,10 @@ jobs:
               print(root, file=output)
           PY
       - name: Prepare private temporary certificate storage
-        if: ${{ !inputs.smoke }}
+        if: ${{ !inputs.smoke && !inputs.unattended }}
         run: install -d -m 0700 "$RUNNER_TEMP/eredes-tailscale"
       - name: Join private Tailscale as an ephemeral node using repository-bound OIDC
-        if: ${{ !inputs.smoke }}
+        if: ${{ !inputs.smoke && !inputs.unattended }}
         uses: tailscale/github-action@15aab698c4bc2ba4baecf36031adbc296b594f36 # reviewed 2026-12-11
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
@@ -130,19 +150,19 @@ jobs:
           timeout: 60s
           log-mode: quiet
       - name: Disable received routes before opening the private browser
-        if: ${{ !inputs.smoke }}
+        if: ${{ !inputs.smoke && !inputs.unattended }}
         # The official action supplies --accept-routes to `up`; repeating it
         # is rejected by this CLI. No kernel TUN or proxy exists in this job.
         run: sudo tailscale set --accept-routes=false --accept-dns=false
       - name: Restore the previously issued TLS certificate without restoring a portal session
-        if: ${{ !inputs.smoke }}
+        if: ${{ !inputs.smoke && !inputs.unattended }}
         env:
           GH_TOKEN: ${{ github.token }}
           EREDES_CACHE_KEY: ${{ secrets.EREDES_CACHE_KEY }}
           EREDES_FAMILY: ${{ inputs.family }}
         run: python3 -m energy.eredes.interactive_archive restore --tls-only --allow-missing
       - name: Publish the private phone link before awaiting authentication
-        if: ${{ !inputs.smoke }}
+        if: ${{ !inputs.smoke && !inputs.unattended }}
         run: |
           python3 - <<'PY'
           from energy.eredes.remote_login import publish_handoff
@@ -152,12 +172,13 @@ jobs:
       - name: Open private browser and await the owner's normal login
         # The handoff link is uploaded before this blocking step starts.
         env:
-          EREDES_REMOTE_PASSWORD: ${{ secrets.EREDES_REMOTE_PASSWORD }}
+          EREDES_REMOTE_PASSWORD: ${{ !inputs.unattended && secrets.EREDES_REMOTE_PASSWORD || '' }}
           EREDES_USERNAME: ${{ secrets.EREDES_USERNAME }}
           EREDES_PASSWORD: ${{ secrets.EREDES_PASSWORD }}
           EREDES_FAMILY: ${{ inputs.family }}
           EREDES_REMOTE_SMOKE: ${{ inputs.smoke }}
           EREDES_AUTOMATIC_LOGIN: ${{ inputs.automatic_login }}
+          EREDES_UNATTENDED: ${{ inputs.unattended }}
           EREDES_PERIOD: ${{ inputs.period }}
         run: '"$RUNNER_TEMP/eredes-browser/bin/python" -m energy.eredes.remote_login'
       - name: Restore OneDrive credentials after the browser has closed
@@ -192,7 +213,7 @@ jobs:
           if-no-files-found: error
       - name: Encrypt temporary TLS and portal credentials for controlled recovery
         id: credential_archive
-        if: always() && !inputs.smoke
+        if: always() && !inputs.smoke && !inputs.unattended
         env:
           EREDES_CACHE_KEY: ${{ secrets.EREDES_CACHE_KEY }}
           EREDES_FAMILY: ${{ inputs.family }}

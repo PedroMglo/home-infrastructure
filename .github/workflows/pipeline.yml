@@ -51,6 +51,11 @@ on:
         required: false
         default: false
         type: boolean
+      eredes_unattended:
+        description: 'No remote gateway or saved portal session; stop promptly for human security challenges'
+        required: false
+        default: false
+        type: boolean
       eredes_remote_smoke:
         description: 'Synthetic private-gateway/browser test on a hosted runner; no Secrets or E-REDES access'
         required: false
@@ -207,6 +212,8 @@ jobs:
           persist-credentials: false
       - name: Install locked browser before restoring credentials
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xauth
           python3 -m venv "$RUNNER_TEMP/eredes-browser"
           "$RUNNER_TEMP/eredes-browser/bin/pip" --disable-pip-version-check install \
             --require-hashes -r energy/eredes/requirements-auth.lock
@@ -218,7 +225,7 @@ jobs:
           EREDES_FAMILY: load_profile
         run: python3 -m energy.eredes.interactive_archive restore
       - name: Verify the session and inspect only reviewed static export controls
-        run: '"$RUNNER_TEMP/eredes-browser/bin/python" -m energy.eredes.session_reuse'
+        run: 'xvfb-run -a --server-args="-screen 0 1280x900x24 -nolisten tcp" "$RUNNER_TEMP/eredes-browser/bin/python" -m energy.eredes.session_reuse'
 
   eredes-login:
     name: E-REDES fresh cloud login experiment
@@ -255,6 +262,7 @@ jobs:
     with:
       family: load_profile
       smoke: true
+      unattended: ${{ inputs.eredes_unattended }}
 
   eredes-load-profile:
     name: E-REDES load profile independent runner
@@ -269,6 +277,7 @@ jobs:
       family: load_profile
       automatic_login: ${{ inputs.eredes_automatic_login }}
       period: ${{ inputs.eredes_period }}
+      unattended: ${{ inputs.eredes_unattended }}
     secrets:
       TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
       TS_AUDIENCE: ${{ secrets.TS_AUDIENCE }}
@@ -290,6 +299,7 @@ jobs:
     with:
       family: daily
       automatic_login: ${{ inputs.eredes_automatic_login }}
+      unattended: ${{ inputs.eredes_unattended }}
     secrets:
       TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
       TS_AUDIENCE: ${{ secrets.TS_AUDIENCE }}
@@ -298,6 +308,61 @@ jobs:
       EREDES_PASSWORD: ${{ secrets.EREDES_PASSWORD }}
       EREDES_CACHE_KEY: ${{ secrets.EREDES_CACHE_KEY }}
       EREDES_RCLONE_CONFIG: ${{ secrets.EREDES_RCLONE_CONFIG }}
+
+  eredes-incident:
+    name: Report E-REDES failure without private data
+    needs: [validate, eredes-load-profile, eredes-daily]
+    if: >-
+      always() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev' &&
+      (inputs.eredes_remote_load_profile || inputs.eredes_remote_daily) &&
+      (needs.validate.result == 'failure' || needs.eredes-load-profile.result == 'failure' || needs.eredes-daily.result == 'failure')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      issues: write
+      actions: write
+    steps:
+      - name: Update one private incident and stop bounded exploration after unattended failure
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROFILE: ${{ inputs.eredes_remote_load_profile }}
+          UNATTENDED: ${{ inputs.eredes_unattended }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          repo = 'PedroMglo/home-infrastructure'
+          def api(method, path, body=None):
+              command = ['gh', 'api', '--method', method, 'repos/' + repo + '/' + path]
+              if body is not None:
+                  command += ['--input', '-']
+              result = subprocess.run(command, input=None if body is None else json.dumps(body),
+                                      text=True, capture_output=True, timeout=30)
+              if result.returncode:
+                  raise RuntimeError('github_incident_api_failed_private_details_suppressed')
+              return json.loads(result.stdout) if result.stdout.strip() else None
+          if os.environ.get('UNATTENDED') == 'true':
+              # This workflow may not have been promoted to main yet.
+              result = subprocess.run(['gh', 'api', '--method', 'PUT', 'repos/' + repo +
+                  '/actions/workflows/eredes-explore.yml/disable'], capture_output=True, timeout=30)
+              print('Bounded exploration stop requested; workflow available=' + str(result.returncode == 0).lower())
+          title = 'E-REDES: falha na recolha cloud'
+          family = 'load_profile' if os.environ.get('PROFILE') == 'true' else 'daily'
+          run = 'https://github.com/' + repo + '/actions/runs/' + os.environ['GITHUB_RUN_ID']
+          body = ('A última recolha `' + family + '` falhou: ' + run + '\n\n'
+              'Consultar os códigos fixos do job; esta notificação não atribui a falha a credenciais inválidas. '
+              'Se houver CAPTCHA/MFA, executar manualmente o mesmo coletor em dev, com login normal e '
+              'eredes_unattended=false, e completar pessoalmente o desafio no navegador privado. '
+              'Os originais já entregues no OneDrive são preservados. Não enviar credenciais por issue/chat.\n\n'
+              'A exploração de 15 minutos é interrompida após falha não acompanhada. '
+              'Resolver a causa antes de a reativar; o agendamento diário é independente.')
+          issues = api('GET', 'issues?state=open&per_page=100')
+          matches = [issue for issue in issues if issue.get('title') == title and not issue.get('pull_request')]
+          if matches:
+              issue = api('PATCH', 'issues/' + str(matches[0]['number']), {'body': body})
+          else:
+              issue = api('POST', 'issues', {'title': title, 'body': body, 'assignees': ['PedroMglo']})
+          print('Private E-REDES incident: ' + issue['html_url'])
+          PY
 
   promote:
     name: Prepare reviewed production promotion

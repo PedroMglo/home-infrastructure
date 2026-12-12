@@ -45,11 +45,13 @@ def probe(path):
 
     portal = json.loads(path.read_text())
     report = {"test": "authorized_session_reuse", "credential_submissions": 0,
-              "profile_response_confirmed": False, "status": "session_not_confirmed"}
+              "profile_response_confirmed": False, "status": "session_not_confirmed",
+              "headed_chromium": True}
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=True, channel="chromium", env=service_environment())
+        browser = playwright.chromium.launch(headless=False, channel="chromium", env=service_environment())
         try:
-            context = browser.new_context(locale="pt-PT", timezone_id="Europe/Lisbon")
+            context = browser.new_context(locale="pt-PT", timezone_id="Europe/Lisbon",
+                                          viewport={"width": 1280, "height": 800})
             context.add_cookies(portal["cookies"])
             page = context.new_page()
             def observed(response):
