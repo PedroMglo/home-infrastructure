@@ -149,9 +149,11 @@ def discover(db, windows, settings, accepted, now):
                 continue
             if start >= end or end.timestamp() > now:
                 raise ValueError("a janela de recuperação não está encerrada")
-            if any(left < end and start < right for left, right in accepted):
+            if any(left <= start and end <= right for left, right in accepted):
                 disposition = "accepted"
-            elif window["start_is_estimated"] is not False:
+            elif window["start_is_estimated"] is not False or any(
+                left < end and start < right for left, right in accepted
+            ):
                 disposition = "review"
             else:
                 disposition = "scheduled"

@@ -111,6 +111,15 @@ class RecoveryTest(unittest.TestCase):
         self.assertEqual(len(pif.started), 1)
         self.assertEqual(deliveries, ["reconciled"])
 
+    def test_partially_confirmed_window_is_flagged_for_review(self):
+        previously_tested = (date(WINDOW["period_start"]), date("2026-01-03T08:15:00Z"))
+        with closing(open_journal(self.journal, 0)) as db:
+            discover(db, [WINDOW], SETTINGS, [previously_tested], NOW)
+            self.assertEqual(
+                db.execute("SELECT disposition FROM windows").fetchone()[0], "review"
+            )
+            self.assertEqual(db.execute("SELECT count(*) FROM jobs").fetchone()[0], 0)
+
     def test_failed_run_has_one_retry_and_then_stops(self):
         pif = Worker()
         pif.state = "failed"
