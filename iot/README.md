@@ -170,6 +170,32 @@ intervalo completo dentro de uma paragem com limites conhecidos. Eventos T300,
 potência e energia P110 permanecem em raw até à validação dos respetivos
 contratos canónicos. A cobertura `empty` nunca cria um zero ou um estado seco.
 
+### Contadores de energia antes e depois de uma paragem
+
+`15_energy_outage_balances.sql` disponibiliza
+`iot_analytics.v_energy_outage_balances`. Por janela do Recorder e canal,
+procura uma leitura de contador de cada lado, da mesma fonte e do mesmo
+mapeamento. Dá prioridade a pares utilizáveis e ao menor intervalo entre as
+leituras. A fonte canónica desempata pares de duração igual. Os contadores de
+energia importada e exportada permanecem em canais distintos.
+
+O resultado mantém a janela candidata e as horas reais das duas leituras.
+`observed_difference` é a diferença acumulada entre essas leituras e pode
+abranger tempo adicional à janela. Um zero significa que as duas leituras
+eram iguais. Se faltarem leituras, houver uma descida de contador ou uma
+leitura ambígua ou indisponível, a diferença fica a NULL. Um reinício sem
+descida observável continua possível. A vista destina-se a inspecionar cada
+paragem. Os seus intervalos podem sobrepor-se, pelo que a análise horária e
+diária continua a usar as séries em direto e as regras de agregação próprias.
+
+```sql
+SELECT candidate_window, start_is_estimated, metric_code, source_code,
+       previous_at, next_at, balance_quality, observed_delta_kwh
+FROM iot_analytics.v_energy_outage_balances
+WHERE device_id = (SELECT id FROM iot.devices WHERE inventory_key = 'p410m')
+ORDER BY resumed_run_id, metric_code;
+```
+
 Para preparar uma execução isolada em DEV, produzir o recibo da janela com a
 leitura autenticada da PIF e escolher uma janela desse recibo. O caller usa o
 controlo SQLite DEV existente, valida as refs ativas e preserva as janelas
