@@ -65,6 +65,9 @@ class RecoveryTest(unittest.TestCase):
         reviewed = {**WINDOW, "period_start": "2026-01-03T08:15:00Z"}
         with closing(open_journal(self.journal, 0)) as db:
             discover(db, [candidate, newer], SETTINGS, [], NOW)
+            job = db.execute("SELECT id FROM jobs WHERE window_id=2").fetchone()[0]
+            with db:
+                db.execute("UPDATE jobs SET state='reconciled' WHERE id=?", (job,))
             discover(db, [reviewed], SETTINGS, [], NOW)
             discover(db, [reviewed], SETTINGS, [], NOW)
             self.assertEqual(
@@ -72,8 +75,11 @@ class RecoveryTest(unittest.TestCase):
                 "scheduled",
             )
             self.assertEqual(
-                db.execute("SELECT count(*) FROM jobs WHERE window_id=2").fetchone()[0],
-                1,
+                [
+                    tuple(r)
+                    for r in db.execute("SELECT id,state FROM jobs WHERE window_id=2")
+                ],
+                [(job, "delivered")],
             )
             self.assertEqual(
                 db.execute(
@@ -82,7 +88,7 @@ class RecoveryTest(unittest.TestCase):
                 4,
             )
 
-    def test_preexisting_and_estimated_windows_are_not_dispatched(self):
+    def test_estimated_window_is_scheduled_once_and_previous_proof_is_reused(self):
         previous = (date(WINDOW["period_start"]), date(WINDOW["period_end"]))
         uncertain = {
             **WINDOW,
@@ -93,6 +99,13 @@ class RecoveryTest(unittest.TestCase):
         }
         with closing(open_journal(self.journal, 0)) as db:
             discover(db, [WINDOW, uncertain], SETTINGS, [previous], NOW)
+            discover(
+                db,
+                [{**uncertain, "period_start": "2026-01-03T08:50:00Z"}],
+                SETTINGS,
+                [previous],
+                NOW,
+            )
             self.assertEqual(
                 list(
                     map(
@@ -100,9 +113,12 @@ class RecoveryTest(unittest.TestCase):
                         db.execute("SELECT id,disposition FROM windows ORDER BY id"),
                     )
                 ),
-                [(2, "accepted"), (3, "review")],
+                [(2, "accepted"), (3, "estimated")],
             )
-            self.assertEqual(db.execute("SELECT count(*) FROM jobs").fetchone()[0], 0)
+            self.assertEqual(
+                [tuple(r) for r in db.execute("SELECT window_id,state FROM jobs")],
+                [(3, "pending")],
+            )
             self.assertEqual(
                 db.execute("SELECT value FROM checkpoint").fetchone()[0], 3
             )

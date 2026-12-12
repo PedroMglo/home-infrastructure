@@ -170,6 +170,7 @@ def discover(db, windows, settings, accepted, now):
         for window in sorted(windows, key=lambda row: row["window_id"]):
             window_id = window["window_id"]
             start, end = date(window["period_start"]), date(window["period_end"])
+            estimated = window["start_is_estimated"] is not False
             previous = db.execute(
                 "SELECT start_at,end_at,disposition FROM windows WHERE id=?",
                 (window_id,),
@@ -180,12 +181,20 @@ def discover(db, windows, settings, accepted, now):
                     date(previous["end_at"]),
                 )
                 reviewed = (
-                    previous["disposition"] == "review"
-                    and window["start_is_estimated"] is False
+                    previous["disposition"] in ("review", "estimated")
+                    and not estimated
                     and prior_start <= start
                     and end <= prior_end
                 )
                 if not reviewed:
+                    if (
+                        estimated
+                        and end == prior_end
+                        and previous["disposition"]
+                        in ("review", "estimated", "accepted")
+                    ):
+                        # Late direct states can move the lower estimate after discovery.
+                        continue
                     if (prior_start, prior_end) != (start, end):
                         raise ValueError("a identidade da janela mudou")
                     continue
@@ -195,10 +204,10 @@ def discover(db, windows, settings, accepted, now):
                 raise ValueError("a janela de recuperação não está encerrada")
             if any(left <= start and end <= right for left, right in accepted):
                 disposition = "accepted"
-            elif window["start_is_estimated"] is not False or any(
-                left < end and start < right for left, right in accepted
-            ):
+            elif any(left < end and start < right for left, right in accepted):
                 disposition = "review"
+            elif estimated:
+                disposition = "estimated"
             else:
                 disposition = "scheduled"
             if previous and disposition == "review":
@@ -208,7 +217,15 @@ def discover(db, windows, settings, accepted, now):
                 start_at=excluded.start_at,end_at=excluded.end_at,disposition=excluded.disposition""",
                 (window_id, start.isoformat(), end.isoformat(), disposition),
             )
-            if disposition == "scheduled":
+            if previous and previous["disposition"] == "estimated":
+                # The wider search already has jobs. Confirmed bounds only change
+                # which of the persisted results can enter the canonical model.
+                db.execute(
+                    """UPDATE jobs SET state='delivered',due=0
+                       WHERE window_id=? AND state='reconciled'""",
+                    (window_id,),
+                )
+            elif disposition in ("scheduled", "estimated"):
                 for source, metrics in sorted(settings["sources"].items()):
                     args = SimpleNamespace(
                         source_ref=source, metric=metrics, **settings["limits"]
@@ -461,7 +478,7 @@ def main():
                 if (
                     client.local
                     or not db.execute(
-                        "SELECT 1 FROM windows WHERE id=? AND disposition='review'",
+                        "SELECT 1 FROM windows WHERE id=? AND disposition IN ('review','estimated')",
                         (args.recheck_window,),
                     ).fetchone()
                 ):

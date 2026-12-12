@@ -200,16 +200,18 @@ e usa `run retry` para o mesmo run quando a PIF permite uma nova tentativa.
 Cada consulta SQL em leitura usa uma chave nova, conforme o contrato da PIF.
 Se essa consulta falhar, o ciclo pode continuar a acompanhar os runs já no diário.
 As falhas de reconciliação repetem só essa etapa. Uma falha em qualquer fase
-fica no diário depois de atingir o limite. Janelas estimadas ou apenas
-parcialmente cobertas por um ensaio anterior ficam para revisão.
+fica no diário depois de atingir o limite. Após um encerramento abrupto, o
+histórico é procurado automaticamente na janela estimada e guardado em raw.
+As médias aguardam confirmação dos limites para entrar no modelo canónico.
+Janelas que só em parte coincidem com um ensaio anterior ficam para revisão.
 
 `14_recorder_reviewed_windows.sql` permite ao operador registar um intervalo
 interior comprovado após um encerramento abrupto. A revisão identifica ambas as
 sessões do Recorder, mantém a evidência e só é usada quando continua contida na
-janela original. O caller reaproveita a entrada em revisão sem voltar atrás no
-checkpoint. Para rever um arranque anterior ao checkpoint atual, executar um
-ciclo com `--recheck-window ID`. O role PIF continua a ler apenas a view e não
-pode escrever revisões. Os limites fora da janela confirmada continuam incertos.
+janela original. O caller reaproveita os resultados recebidos para reconciliar
+os dados na janela confirmada. Para rever um arranque anterior ao checkpoint
+atual, executar um ciclo com `--recheck-window ID`. O role PIF continua a ler
+apenas a view. Os limites fora da janela confirmada continuam incertos.
 
 A configuração privada contém `sources` como mapa de ref aprovada para lista
 de métricas, `limits` com os cinco budgets Tapo, `max_attempts`, `poll_seconds`
