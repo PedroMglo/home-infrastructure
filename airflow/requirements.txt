@@ -1,0 +1,2 @@
+# Ambiente isolado gerido e fixado pelo Airflow-Management.
+# Sem dependências Python adicionais nesta fase.
