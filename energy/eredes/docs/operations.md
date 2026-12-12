@@ -199,3 +199,23 @@ O cache oficial `certs/<hostname>.{crt,key}` foi revisto em
 https://github.com/tailscale/tailscale/blob/v1.104.5/feature/acme/certstore.go .
 O próprio Tailscale valida cadeia, hostname, chave e validade ao usá-lo. A prova
 cloud desta reutilização ainda está pendente; nenhum cron foi ativado.
+
+
+Prova real 48914358150: login humano no computador, sem CAPTCHA apresentado,
+resposta de perfil confirmada; instalação selecionada automaticamente. O seletor
+por regex do mês falhou apesar de `get_by_text("nov", exact=True)` encontrar uma
+célula. O operador escolheu novembro e confirmou a exportação normal através do
+noVNC. O runner capturou JSON (372502 B) e XLSX (802677 B), publicou os originais
+no OneDrive, verificou SHA-256 por readback e repetiu ambas as publicações sem
+criar outro binário/manifesto. O navegador fechou logo após capturar o Excel.
+Isto prova o percurso cloud com assistência, não extração autónoma completa.
+
+A revisão seguinte corrige o seletor com texto exato normalizado. O input manual
+`eredes_automatic_login=true`, usado juntamente com `eredes_remote_load_profile`,
+testa uma única submissão do formulário normal em Chromium headed. Não muda
+flags de deteção, não interage com CAPTCHA/MFA nem repete credenciais. O estado
+mínimo em `/status.json` fica protegido pelo mesmo HTTP Basic e grant Tailscale;
+só contém fases fixas, sem identificadores, URLs da origem, tokens ou valores.
+Autonomia após expiração, backfill desde 26/10, outros tipos e semântica PIF
+continuam pendentes. Não ativar cron a fingir que uma sessão temporária resolve
+as verificações de segurança da origem.

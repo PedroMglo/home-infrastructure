@@ -6,6 +6,10 @@ on:
       family:
         required: true
         type: string
+      automatic_login:
+        required: false
+        default: false
+        type: boolean
       smoke:
         required: false
         default: false
@@ -146,6 +150,7 @@ jobs:
           EREDES_PASSWORD: ${{ secrets.EREDES_PASSWORD }}
           EREDES_FAMILY: ${{ inputs.family }}
           EREDES_REMOTE_SMOKE: ${{ inputs.smoke }}
+          EREDES_AUTOMATIC_LOGIN: ${{ inputs.automatic_login }}
         run: '"$RUNNER_TEMP/eredes-browser/bin/python" -m energy.eredes.remote_login'
       - name: Restore OneDrive credentials after the browser has closed
         id: restore_onedrive

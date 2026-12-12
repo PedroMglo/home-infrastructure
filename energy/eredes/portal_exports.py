@@ -24,7 +24,7 @@ def observed_november(request):
             and request.get("end_date") == "2026-12-01 00:00:00")
 
 
-def collect(page, root):
+def collect(page, root, *, state_changed=None):
     root.mkdir(mode=0o700, exist_ok=False)
     records = []
     report = {"export_status": "not_started", "source_json_count": 0, "excel_count": 0}
@@ -133,7 +133,9 @@ def collect(page, root):
         page.wait_for_timeout(3000)
         calendar.click()
         page.wait_for_timeout(500)
-        november = [node for node in page.get_by_text(re.compile(r"^nov(?:embro)?\.?$", re.IGNORECASE)).all()
+        # Exact text normalizes the source template's surrounding whitespace;
+        # the previous anchored regex did not match the observed "nov" cell.
+        november = [node for node in page.get_by_text("nov", exact=True).all()
                     if node.is_visible()]
         report["november_month_options"] = len(november)
         if len(november) != 1:
@@ -152,6 +154,8 @@ def collect(page, root):
         export.click(timeout=15000)
         page.wait_for_timeout(1000)
         if not report["excel_count"]:
+            if state_changed:
+                state_changed("manual_export_assistance_required")
             confirm = page.get_by_role("button", name="Exportar", exact=True)
             if confirm.count() == 1 and confirm.is_visible():
                 confirm.click()

@@ -2,7 +2,8 @@
 
 No credentials, screenshots or energy values are logged. Only encrypted
 credentials enter private artifacts; original exports go to OneDrive separately.
-Only the owner operates the login form and security challenge.
+An optional test submits the ordinary login form once. Only the owner operates
+any interactive security challenge; there are no automated credential retries.
 """
 
 import base64
@@ -63,6 +64,11 @@ http {
         add_header X-Content-Type-Options nosniff always;
         add_header Referrer-Policy no-referrer always;
         add_header Content-Security-Policy "frame-ancestors 'none'" always;
+        location = /status.json {
+            alias ROOT/status.json;
+            default_type application/json;
+            add_header Cache-Control "no-store" always;
+        }
         location / {
             if ($bad_origin) { return 403; }
             proxy_pass http://127.0.0.1:6080;
@@ -93,8 +99,8 @@ def ready(port, processes):
 
 
 def check_gateway(password, name):
-    def request(headers):
-        req = urllib.request.Request("http://127.0.0.1:6081/vnc.html", headers=headers)
+    def request(headers, path="/vnc.html"):
+        req = urllib.request.Request("http://127.0.0.1:6081" + path, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=5) as response:
                 return response.status
@@ -105,6 +111,8 @@ def check_gateway(password, name):
     auth = "Basic " + base64.b64encode(("eredes:" + password).encode()).decode()
     if (request({}) != 401 or request({"Authorization": "Basic aW52YWxpZDppbnZhbGlk"}) != 401
             or request({"Authorization": auth}) != 200
+            or request({}, "/status.json") != 401
+            or request({"Authorization": auth}, "/status.json") != 200
             or request({"Authorization": auth, "Upgrade": "websocket",
                         "Connection": "upgrade", "Origin": "https://untrusted.invalid"}) != 403):
         raise SetupError("private_gateway_authentication_check_failed")
@@ -163,12 +171,18 @@ def validate_remote_password(password):
     return password
 
 
-def run(root, password, name, family, *, smoke=False, portal_credentials=None):
+def run(root, password, name, family, *, smoke=False, portal_credentials=None, automatic_login=False):
     from playwright.sync_api import sync_playwright
 
     password = validate_remote_password(password)
     name = hostname(name)
     root.mkdir(mode=0o700, parents=True, exist_ok=False)
+    def phase(value):
+        pending = root / "status.pending"
+        pending.write_text(json.dumps({"phase": value}))
+        pending.chmod(0o600)
+        pending.replace(root / "status.json")
+    phase("starting")
     config = root / "nginx.conf"
     config.write_text(gateway_config(root, name))
     command(["htpasswd", "-B", "-i", "-c", str(root / "htpasswd"), "eredes"],
@@ -228,6 +242,7 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None):
                         except Exception:
                             body = None
                         report["signin_result"] = signin_result(response.status, "recaptcha" in response.headers, body)
+                        phase(report["signin_result"])
                     parsed = urlsplit(response.url)
                     if (parsed.hostname in {"www.google.com", "www.recaptcha.net", "www.gstatic.com"}
                             and "/recaptcha/" in parsed.path):
@@ -259,11 +274,16 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None):
                 # Previously authorized credentials may prefill the ordinary
                 # form. The owner submits it and completes any challenge.
                 username, portal_password = portal_credentials or ("", "")
+                phase("manual_login_required")
                 if username and portal_password:
                     try:
                         page.locator('input#username[aria-label="username"]').fill(username, timeout=15000)
                         page.locator('input#password[aria-label="password"]').fill(portal_password, timeout=15000)
                         print(json.dumps({"status": "normal_login_form_prefilled_owner_submits"}), flush=True)
+                        if automatic_login and not page.get_by_role("heading", name="Validação de Segurança").is_visible():
+                            phase("automatic_normal_form_submission")
+                            report["automatic_form_attempts"] = 1
+                            page.locator("button#submit").click(timeout=15000)
                     except Exception:
                         print(json.dumps({"status": "manual_form_entry_required"}), flush=True)
                 deadline = time.monotonic() + 900
@@ -282,7 +302,8 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None):
                         if family == "load_profile":
                             from energy.eredes.portal_exports import collect
                             print(json.dumps({"status": "authenticated_starting_normal_portal_export"}), flush=True)
-                            report["extraction"] = collect(page, root / "exports")
+                            phase("extracting")
+                            report["extraction"] = collect(page, root / "exports", state_changed=phase)
                         break
             finally:
                 browser.close()
@@ -323,6 +344,7 @@ def main():
         if family not in {"load_profile", "daily"}:
             raise ValueError("unknown_family")
         smoke = os.environ.get("EREDES_REMOTE_SMOKE") == "true"
+        automatic_login = os.environ.pop("EREDES_AUTOMATIC_LOGIN", "") == "true"
         portal_credentials = tuple(os.environ.pop(key, "") for key in ("EREDES_USERNAME", "EREDES_PASSWORD"))
         password = os.environ.pop("EREDES_REMOTE_PASSWORD", "")
         if smoke:
@@ -337,7 +359,8 @@ def main():
         stage = "private_gateway"
         report = run(Path(os.environ["RUNNER_TEMP"]) / "eredes-remote",
                      password, name, family, smoke=smoke,
-                     portal_credentials=None if smoke else portal_credentials)
+                     portal_credentials=None if smoke else portal_credentials,
+                     automatic_login=automatic_login and not smoke)
     except KeyboardInterrupt:
         report = {"status": "remote_login_cancelled"}
     except SetupError as error:

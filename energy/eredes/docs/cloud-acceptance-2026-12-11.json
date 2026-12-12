@@ -121,5 +121,54 @@
     "owner_observation": "Ordinary fields accepted pointer input; the CAPTCHA checkbox did not react to pointer or keyboard focus/Space.",
     "challenge_solved": false,
     "automatic_challenge_interaction": false
-  }
+  },
+  "november_cloud_originals": {
+    "run_id": 48914358150,
+    "job_id": 150437553912,
+    "url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/48914358150",
+    "signin_http_status": 200,
+    "signin_success": true,
+    "human_login": true,
+    "interactive_challenge_shown_to_owner": false,
+    "profile_response_confirmed": true,
+    "tls_cache_restored": true,
+    "extraction_status": "originals_captured_with_owner_assistance",
+    "assistance": "Owner login; assistant selected November and confirmed normal export through private noVNC. Browser closed immediately after capture.",
+    "automation_gap": "Anchored month regex matched zero options; normalized exact text found one nov cell. Next revision uses normalized exact text.",
+    "reference_period": {
+      "from": "2026-11-01",
+      "through": "2026-11-30"
+    },
+    "source_request": {
+      "request_type": "3",
+      "start_date": "2026-11-01 00:15:00",
+      "end_date": "2026-12-01 00:00:00"
+    },
+    "originals": [
+      {
+        "format": "json",
+        "sha256": "1f92ab8d94c9834e80be38ce7a863ecf6bab011dd803631166f08dcf2e62193e",
+        "bytes": 372502,
+        "remote_integrity_verified": true,
+        "repeat_was_noop": true
+      },
+      {
+        "format": "xlsx",
+        "sha256": "46911ab7723afc99428d49250ce79dbbad34b5e283eecc2e6de253e99550bc65",
+        "bytes": 802677,
+        "remote_integrity_verified": true,
+        "repeat_was_noop": true
+      }
+    ],
+    "landing_folder": "Apps/Eredes/load_profile/2026/12",
+    "pif_semantic_validation": "PENDING_AUTHORIZED_IDENTITY_AND_PROCESSOR",
+    "post_expiry_autonomy": "NOT_ESTABLISHED",
+    "binary_comparison": {
+      "manual_source_json_bytes": 372502,
+      "source_json_binary_matches_manual_capture": false,
+      "xlsx_binary_matches_manual_export": false,
+      "interpretation": "Different bytes alone do not prove an energy correction. Semantic comparison is pending PIF."
+    }
+  },
+  "pif_handoff_issue": "https://github.com/PedroMglo/PIF/issues/28#issuecomment-7641706666"
 }
