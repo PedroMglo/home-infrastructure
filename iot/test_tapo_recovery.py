@@ -1,0 +1,164 @@
+"""Recovery journal tests with a PIF double and no network."""
+
+import tempfile
+import unittest
+from contextlib import closing
+from pathlib import Path
+from unittest.mock import patch
+
+from tapo_recovery import Pif, date, discover, dispatch, open_journal
+
+WINDOW = {
+    "window_id": 2,
+    "period_start": "2026-01-03T08:00:00Z",
+    "period_end": "2026-01-03T08:45:00Z",
+    "start_is_estimated": False,
+}
+NOW = int(date("2026-01-03T09:00:00Z").timestamp())
+SETTINGS = {
+    "sources": {"ref:iot.tapo-history.test.v1": ["humidity"]},
+    "limits": {
+        "max_records": 10,
+        "max_bytes": 4096,
+        "timeout_seconds": 10,
+        "page_size": 2,
+        "max_pages": 2,
+    },
+    "max_attempts": 2,
+    "poll_seconds": 10,
+    "jobs_per_tick": 1,
+}
+
+
+class Worker:
+    def __init__(self):
+        self.started = set()
+        self.starts = []
+        self.retries = 0
+        self.state = "succeeded"
+        self.lose_first_reply = False
+
+    def start(self, job):
+        self.starts.append(job["id"])
+        self.started.add(job["id"])
+        if self.lose_first_reply and len(self.starts) == 1:
+            raise RuntimeError("network response lost")
+        return {"run_id": "fixture-run"}
+
+    def call(self, operation, action, identifier):
+        assert operation == "run" and identifier == "fixture-run"
+        if action == "retry":
+            self.retries += 1
+        return {"state": self.state}
+
+
+class RecoveryTest(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.journal = Path(self.temporary.name) / "checkpoint.sqlite"
+
+    def test_preexisting_and_estimated_windows_are_not_dispatched(self):
+        previous = (date(WINDOW["period_start"]), date(WINDOW["period_end"]))
+        uncertain = {
+            **WINDOW,
+            "window_id": 3,
+            "period_start": "2026-01-03T08:45:00Z",
+            "period_end": "2026-01-03T09:00:00Z",
+            "start_is_estimated": True,
+        }
+        with closing(open_journal(self.journal, 0)) as db:
+            discover(db, [WINDOW, uncertain], SETTINGS, [previous], NOW)
+            self.assertEqual(
+                list(
+                    map(
+                        tuple,
+                        db.execute("SELECT id,disposition FROM windows ORDER BY id"),
+                    )
+                ),
+                [(2, "accepted"), (3, "review")],
+            )
+            self.assertEqual(db.execute("SELECT count(*) FROM jobs").fetchone()[0], 0)
+            self.assertEqual(
+                db.execute("SELECT value FROM checkpoint").fetchone()[0], 3
+            )
+
+    def test_lost_admission_response_keeps_same_key_across_restart(self):
+        pif = Worker()
+        pif.lose_first_reply = True
+        deliveries = []
+        with closing(open_journal(self.journal, 0)) as db:
+            discover(db, [WINDOW], SETTINGS, [], NOW)
+            dispatch(db, pif, deliveries.append, SETTINGS, NOW)
+            self.assertEqual(
+                db.execute("SELECT state FROM jobs").fetchone()[0], "submitting"
+            )
+        with closing(open_journal(self.journal, 0)) as db:
+            discover(db, [WINDOW], SETTINGS, [], NOW + 10)
+            for seconds in (10, 20, 30, 40):
+                dispatch(
+                    db,
+                    pif,
+                    lambda: deliveries.append("reconciled"),
+                    SETTINGS,
+                    NOW + seconds,
+                )
+            self.assertEqual(
+                tuple(db.execute("SELECT state,attempts,run_id FROM jobs").fetchone()),
+                ("reconciled", 2, "fixture-run"),
+            )
+        self.assertEqual(len(pif.starts), 2)
+        self.assertEqual(len(pif.started), 1)
+        self.assertEqual(deliveries, ["reconciled"])
+
+    def test_failed_run_has_one_retry_and_then_stops(self):
+        pif = Worker()
+        pif.state = "failed"
+        with closing(open_journal(self.journal, 0)) as db:
+            discover(db, [WINDOW], SETTINGS, [], NOW)
+            for seconds in (0, 10, 20, 30, 40):
+                dispatch(db, pif, self.fail, SETTINGS, NOW + seconds)
+            self.assertEqual(
+                tuple(db.execute("SELECT state,attempts FROM jobs").fetchone()),
+                ("exhausted", 2),
+            )
+        self.assertEqual(pif.retries, 1)
+        self.assertEqual(len(pif.starts), 1)
+
+    def test_reconciliation_failure_does_not_reread_the_device(self):
+        pif = Worker()
+
+        def faulty_reconciliation():
+            raise RuntimeError("database unavailable")
+
+        with closing(open_journal(self.journal, 0)) as db:
+            discover(db, [WINDOW], SETTINGS, [], NOW)
+            for seconds in (0, 10, 20, 30, 40):
+                dispatch(db, pif, faulty_reconciliation, SETTINGS, NOW + seconds)
+            self.assertEqual(
+                tuple(db.execute("SELECT state,attempts FROM jobs").fetchone()),
+                ("exhausted", 1),
+            )
+        self.assertEqual(pif.retries, 0)
+        self.assertEqual(len(pif.starts), 1)
+
+    def test_production_requires_an_operational_handoff(self):
+        with (
+            patch.dict(
+                "os.environ",
+                {
+                    "PIF_PROJECT": "casa-inteligente",
+                    "PIF_URL": "https://pif.example.invalid",
+                },
+            ),
+            self.assertRaisesRegex(ValueError, "handoff aprovado"),
+        ):
+            Pif(
+                "production",
+                set(),
+                {"production_approved": True, "deployment_performed": False},
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()

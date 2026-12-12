@@ -42,15 +42,26 @@ erDiagram
 | `iot.metric_types`, `channels` | Semântica da medição e canal lógico do equipamento |
 | `iot.source_addresses`, `channel_sources`, `channel_capabilities` | Endereço técnico, associação temporal e capacidades anunciadas |
 | `iot.observations` | Um valor tipado por registo raw e associação de origem |
+| `iot.observation_aggregates` | Um valor agregado por métrica, associação histórica, tipo de estatística e intervalo |
 
 O identificador interno representa a unidade física. Números de série
 confirmados e identidades do registo HA são evidência adicional. Um dispositivo
 pode manter o mesmo identificador interno depois de mudar de localização ou
 endereço. Os dois T300 com o mesmo nome têm identificadores internos distintos.
-O P110 está no inventário com zero canais observados. As localizações sem
-evidência ficaram a NULL e a primeira observação conhecida delimita a
-localização inicial dos sensores ambientais. Data de instalação e data de
-desativação são preenchidas apenas quando confirmadas.
+As localizações sem evidência ficaram a NULL e a primeira observação conhecida
+delimita a localização inicial dos sensores ambientais. Data de instalação e
+data de desativação são preenchidas apenas quando confirmadas.
+
+A tomada P110 usa a integração local TP-Link Smart Home do Home Assistant. O
+inventário privado associa o endereço MAC verificado ao equipamento existente e
+os identificadores das entidades do Home Assistant aos canais. A integração
+fornece relé, potência ativa, tensão, corrente, totais acumulados do dia e do mês,
+nível ordinal de sinal, sobrecarga e estado da ligação ao serviço do fabricante.
+O estado da ligação ao serviço do fabricante é independente da disponibilidade
+da tomada na rede local. Os valores de energia do dia e do mês sobrepõem-se e têm
+códigos de métrica distintos. As views de consumo por diferenças de contadores
+utilizam apenas as séries acumuladas ao longo da vida do equipamento. Os dois
+totais da P110 podem ser consultados em `iot_analytics.v_device_current_state`.
 
 As exclusões GiST sobre intervalos nativos garantem períodos sem sobreposição
 por associação técnica, canal canónico, localização, propriedade e capacidade.
@@ -112,6 +123,109 @@ possível lacuna após nove dias sem reconciliação, antes da retenção habitu
 Uma purga fora desse intervalo pode exigir recuperar um backup. O Matter
 fornece o último valor conhecido e as alterações entre duas amostras podem
 ficar invisíveis. Eventos do Recorder preservam as alterações que chegam ao HA.
+
+`iot_raw.recorder_restart_windows` identifica janelas de recuperação a partir
+das sessões do Recorder. Num encerramento normal, a janela começa na hora de
+fim da sessão. Após um encerramento abrupto, começa no último estado IoT já
+arquivado na sessão, ou no seu início se só houver a hora de arranque. Ambos os
+casos de encerramento abrupto são assinalados como estimados. A janela termina
+no arranque seguinte. Serve para orientar a pesquisa de histórico, sem implicar
+uma perda de dados nem detetar falhas de rede sem reinício. A importação da Tapo
+depende de uma fonte de histórico aprovada.
+[Pedido de acesso na PIF](https://github.com/PedroMglo/PIF/issues/29)
+
+O histórico local dos T310/T315 fornece médias de 15 minutos e o timestamp da
+fonte indica o início do intervalo em UTC. Em cada intervalo completo, guardar
+um registo raw de `kind='statistic'` com o payload original e chave estável por
+sensor, início e resolução. Associar-lhe uma média de temperatura e uma de
+humidade nos canais físicos existentes, através de mapeamentos históricos
+próprios. Usar `statistic='mean'`, `period_start=recorded_at` e
+`period_end=recorded_at + interval '15 minutes'`. Confirmar a semântica e as
+unidades do payload real antes de transformar.
+[Semântica do registo T310/T315](https://docs.rs/tapo/latest/tapo/responses/struct.TemperatureHumidityRecord.html)
+
+`iot_analytics.v_observation_aggregates` expõe as médias com a resolução e a
+origem. As consultas de estado atual e as séries ponderadas em direto leem
+`iot.observations`. Uma média que abranja só parcialmente uma janela de falha
+continua a representar o intervalo inteiro. O replay deve preservar o payload
+original e declarar essa cobertura parcial, sem recortar ou interpolar a média.
+
+O replay local usa `casa_tapo_pif_windows` para ler a view de intervalos e
+`casa_tapo_pif_raw` para inserir dados na receção `iot_raw.tapo_history_receipts`
+e no ledger de entregas `public.pif_append_receipts`. O destino PIF usa o
+dataset `iot.tapo-history.raw`, chave `id` e `append` com `require_identical`.
+Aplicar primeiro `deploy/sql/append_target/001_append_receipts.sql` da PIF e
+depois `11_tapo_history_reception.sql`. Os roles são criados sem login até à
+emissão privada das credenciais do ensaio. A transformação canónica lê a
+receção a partir de uma identidade do consumidor. As referências de ligação e
+os certificados do ensaio são fornecidos no handoff privado.
+
+A migração `12_tapo_history_reconciliation.sql`, validada em PostgreSQL DEV,
+distingue recibos de cobertura, médias admissíveis, médias com sobreposição
+de dados em direto e linhas que ainda só podem ficar em raw. A projeção
+`iot_analytics.v_tapo_history_gap_means` dá precedência aos pontos válidos em
+direto, inclusive quando chegam depois da importação da média. A média original
+continua auditável. Só se promovem médias T310/T315 com unidade confirmada e
+intervalo completo dentro de uma paragem com limites conhecidos. Eventos T300,
+potência e energia P110 permanecem em raw até à validação dos respetivos
+contratos canónicos. A cobertura `empty` nunca cria um zero ou um estado seco.
+
+Para preparar uma execução isolada em DEV, produzir o recibo da janela com a
+leitura autenticada da PIF e escolher uma janela desse recibo. O caller usa o
+controlo SQLite DEV existente, valida as refs ativas e preserva as janelas
+constantes do recibo privado de ensaios aceites. `pif --local sql execute` usa
+o plano SQL remoto, pelo que a sessão DEV embebida recebe o recibo já aprovado
+em vez de executar SQL à margem do catálogo. O exemplo apenas produz um plano.
+
+```sh
+"$PIF_DEV_PYTHON" iot/tapo_replay.py \
+  --window-receipt "$APPROVED_WINDOW_RECEIPT" --accepted-windows "$ACCEPTED_WINDOW_RECEIPT" \
+  --window-id "$WINDOW_ID" --source-ref "$APPROVED_SOURCE_REF" --metric humidity \
+  --max-records 1000 --max-bytes 1048576 --timeout-seconds 60 --page-size 20 --max-pages 20
+```
+
+`--submit` admite uma única execução efémera com chave estável por janela,
+origem e métricas. A candidata DEV não ativa agendamento. O ensaio real já
+aceite cobriu uma janela de 11 segundos com 15 recibos e zero medições. Os
+testes de reconciliação com médias usam fixtures isoladas.
+
+### Recuperação automática
+
+`tapo_recovery.py` executa um ciclo. Em produção, consulta as novas janelas por
+SQL READ na API PIF. Em DEV, aceita um recibo privado de leitura já concluída.
+O diário SQLite do consumidor guarda o checkpoint da descoberta, os pedidos
+por janela/origem, as chaves de idempotência e os IDs dos runs PIF. O caller
+persiste a tentativa antes da admissão, reutiliza a chave se perder a resposta
+e usa `run retry` para o mesmo run quando a PIF permite uma nova tentativa.
+As falhas de reconciliação repetem só essa etapa. Uma falha em qualquer fase
+fica no diário depois de atingir o limite. Janelas estimadas ficam para revisão.
+
+A configuração privada contém `sources` como mapa de ref aprovada para lista
+de métricas, `limits` com os cinco budgets Tapo, `max_attempts`, `poll_seconds`
+e `jobs_per_tick`. `first_window` é opcional e define o checkpoint apenas ao
+criar o diário. Conservar o diário e o recibo de janelas já ensaiadas durante as
+atualizações. A perda do diário exige conferir os runs e recibos PIF antes de
+retomar. A retenção da view do Recorder também limita a descoberta de janelas
+antigas que nunca tenham sido incorporadas no diário.
+
+O reconciliador `reconcile_tapo.py` usa o role IoT já existente para promover
+médias elegíveis. O recibo de cobertura continua em raw e distingue vazio,
+parcial, completo e fora da retenção. O sucesso do run confirma a entrega,
+sem garantir que uma janela inteira foi recuperada. A precedência das médias
+em `v_tapo_history_gap_means` é reavaliada quando chega um valor em direto.
+
+Antes de instalar um agendamento, obter do mantenedor PIF o handoff do runtime
+de produção aprovado e disponível, o principal de serviço e as refs ativadas
+para o projeto. O ficheiro privado `--approval` confirma `production_approved`,
+`deployment_performed`, `project`, `endpoint`, `image_digest` e `connection_refs`.
+O caller só admite runs com `--dispatch` e com o reconciliador configurado.
+A instalação do timer e a sua ativação seguem o repositório sysworkspace.
+
+Para reverter uma ativação, parar primeiro o timer de replay e conservar o
+diário, os recibos e as médias já armazenadas. Conferir os runs em execução no
+controlo PIF antes de desativar as refs de serviço. A reconciliação e o replay
+usam cursores próprios. O Recorder e o temporizador de recolha em direto podem
+continuar a funcionar durante a reversão.
 
 A conta de serviço Linux usa o acesso Docker e libvirt que a estação já
 tinha. O arranque do psql autentica por peer no container e muda a identidade
@@ -189,8 +303,11 @@ só depois de verificar que é a mesma unidade física. Um contador com a
 associação nova começa uma nova série de deltas. Para editar firmware ou
 localização, registar a data de efeito e manter o intervalo anterior.
 
-A sequência de instalação é 01 a 04. Os ficheiros 05 a 07 são o procedimento
-histórico de migração. O backfill importou estados do modelo antigo,
+A sequência de instalação é 01 a 04, seguida de `08_metered_plug_metrics.sql`
+para instalar as métricas adicionais antes de carregar o inventário, de
+`09_recorder_restart_windows.sql` para expor os intervalos entre sessões e de
+`10_observation_aggregates.sql` para instalar o destino canónico das médias históricas.
+Os ficheiros 05 a 07 são o procedimento histórico de migração. O backfill importou estados do modelo antigo,
 estatísticas SQLite dos dispositivos e versões dos agregados do Recorder.
 O cutover serializou a última captura com o Recorder e removeu apenas o
 trigger antigo do projeto. Antes da eliminação, ficou comprovada uma execução
