@@ -84,20 +84,25 @@ def poll(config, force_matter=False):
     failure = False
     try:
         registry = read_matter(config["vm"], registry_only=True)
-        count = postgres(
+        result = postgres(
             "BEGIN; CREATE TEMP TABLE current_registry (document jsonb);"
             "GRANT SELECT ON current_registry TO casa_iot_runtime;\n"
             + copy_json("current_registry", [registry])
             + "SET SESSION AUTHORIZATION casa_iot_runtime;"
             "SELECT iot_raw.verify_ha_identity(document) FROM current_registry;"
-            "SELECT iot_raw.sync_home_assistant(); COMMIT;",
+            "SELECT iot_raw.sync_home_assistant() AS inserted\n\\gset\n"
+            "SELECT :inserted;"
+            "SELECT CASE WHEN :inserted > 0 THEN iot_raw.capture_tapo_connectivity_windows() ELSE 0 END; COMMIT;",
             config["database"], config["container"],
-        ).splitlines()[-1]
+        ).splitlines()
+        count, closed_windows = result[-2:]
         if count == "-1":
             failure = True
             print("home_assistant paused (watermark regressed)", file=sys.stderr)
         else:
             print(f"home_assistant inserted={count}", flush=True)
+            if closed_windows != "0":
+                print(f"tapo connectivity_windows_closed={closed_windows}", flush=True)
     except Exception as error:
         failure = True
         kind = "identity_changed" if "registry changed" in str(error) else type(error).__name__

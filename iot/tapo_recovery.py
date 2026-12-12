@@ -31,6 +31,12 @@ SELECT resumed_run_id AS window_id, lower(candidate_window) AS period_start,
 FROM iot_raw.recorder_restart_windows WHERE resumed_run_id >= %(after)s
 ORDER BY resumed_run_id LIMIT 50
 """
+CONNECTIVITY_WINDOWS = "ref:iot.tapo-history.connectivity-windows.v1"
+CONNECTIVITY_QUERY = """
+SELECT window_id,device_key,period_start,period_end
+FROM iot_raw.tapo_connectivity_windows WHERE window_id > %(after)s
+ORDER BY window_id LIMIT 50
+"""
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS windows (
     id INTEGER PRIMARY KEY, start_at TEXT NOT NULL, end_at TEXT NOT NULL, disposition TEXT NOT NULL
@@ -123,21 +129,24 @@ class Pif:
             raise RuntimeError(f"PIF {args[0]} falhou")
         return json.loads(result.stdout)
 
-    def windows(self, after, now):
+    def windows(self, after, now, *, connectivity=False):
         request = json.dumps({"after": after})
+        connection = CONNECTIVITY_WINDOWS if connectivity else WINDOWS
+        query = CONNECTIVITY_QUERY if connectivity else WINDOW_QUERY
+        key_kind = "connectivity" if connectivity else "window"
         result = self.call(
             "sql",
             "execute",
             "--mode",
             "read",
             "--connection",
-            WINDOWS,
+            connection,
             "--query",
-            WINDOW_QUERY,
+            query,
             "--params",
             request,
             "--key",
-            f"tapo-window-poll-{after}-{now // 60}-{uuid.uuid4().hex}",
+            f"tapo-{key_kind}-poll-{after}-{now // 60}-{uuid.uuid4().hex}",
             "--max-rows",
             "50",
             principal="sql_reader",
@@ -162,15 +171,23 @@ class Pif:
             )
 
 
-def discover(db, windows, settings, accepted, now):
+def discover(db, windows, settings, accepted, now, *, connectivity=False):
+    stream = "connectivity_window" if connectivity else "window"
     with db:
         after = db.execute(
-            "SELECT value FROM checkpoint WHERE name='window'"
+            "SELECT value FROM checkpoint WHERE name=?", (stream,)
         ).fetchone()[0]
         for window in sorted(windows, key=lambda row: row["window_id"]):
-            window_id = window["window_id"]
+            cursor = window["window_id"]
+            # The journal already uses positive Recorder IDs. Connectivity IDs
+            # form a separate namespace and keep a separate discovery cursor.
+            window_id = -cursor if connectivity else cursor
             start, end = date(window["period_start"]), date(window["period_end"])
-            estimated = window["start_is_estimated"] is not False
+            estimated = not connectivity and window["start_is_estimated"] is not False
+            source_refs = settings["sources"]
+            if connectivity:
+                target = settings["connectivity_sources"].get(window["device_key"])
+                source_refs = {target: source_refs[target]} if target else {}
             previous = db.execute(
                 "SELECT start_at,end_at,disposition FROM windows WHERE id=?",
                 (window_id,),
@@ -198,11 +215,13 @@ def discover(db, windows, settings, accepted, now):
                     if (prior_start, prior_end) != (start, end):
                         raise ValueError("a identidade da janela mudou")
                     continue
-            elif window_id <= after:
+            elif cursor <= after:
                 continue
             if start >= end or end.timestamp() > now:
                 raise ValueError("a janela de recuperação não está encerrada")
-            if any(left <= start and end <= right for left, right in accepted):
+            if not source_refs:
+                disposition = "unmapped"
+            elif any(left <= start and end <= right for left, right in accepted):
                 disposition = "accepted"
             elif any(left < end and start < right for left, right in accepted):
                 disposition = "review"
@@ -226,7 +245,7 @@ def discover(db, windows, settings, accepted, now):
                     (window_id,),
                 )
             elif disposition in ("scheduled", "estimated"):
-                for source, metrics in sorted(settings["sources"].items()):
+                for source, metrics in sorted(source_refs.items()):
                     args = SimpleNamespace(
                         source_ref=source, metric=metrics, **settings["limits"]
                     )
@@ -236,8 +255,8 @@ def discover(db, windows, settings, accepted, now):
                         "INSERT INTO jobs (id,window_id,document) VALUES (?,?,?)",
                         (key, window_id, json.dumps(document)),
                     )
-            after = max(after, window_id)
-            db.execute("UPDATE checkpoint SET value=? WHERE name='window'", (after,))
+            after = max(after, cursor)
+            db.execute("UPDATE checkpoint SET value=? WHERE name=?", (after, stream))
 
 
 def transition(
@@ -351,6 +370,7 @@ def open_journal(path, first_window):
         db.execute(
             "INSERT OR IGNORE INTO checkpoint VALUES ('window',?)", (first_window,)
         )
+        db.execute("INSERT OR IGNORE INTO checkpoint VALUES ('connectivity_window',0)")
     return db
 
 
@@ -366,7 +386,10 @@ def validate_catalog(client, scopes, sources):
             for r in reader_inventory["connections"]
             if r.get("active")
         }
-        if reader != {WINDOWS: "postgres"} or WINDOWS in active:
+        expected_reader = {WINDOWS: "postgres"}
+        if CONNECTIVITY_WINDOWS in scopes:
+            expected_reader[CONNECTIVITY_WINDOWS] = "postgres"
+        if reader != expected_reader or expected_reader.keys() & active.keys():
             raise ValueError(
                 "os catálogos de produção não separam leitura de janelas e execução"
             )
@@ -403,6 +426,8 @@ def main():
         help="Admitir ou acompanhar os trabalhos descobertos.",
     )
     args = parser.parse_args()
+    if args.recheck_window is not None and args.recheck_window < 1:
+        parser.error("--recheck-window requer um ID positivo de sessão do Recorder")
     os.umask(0o077)
     settings = private_json(args.config)
     accepted = [
@@ -424,6 +449,16 @@ def main():
     ):
         parser.error("a configuração deve declarar as origens e os limites de execução")
     scopes = {WINDOWS, TARGET, *settings["sources"]}
+    connectivity = settings.get("connectivity_sources")
+    if connectivity:
+        if not isinstance(connectivity, dict) or any(
+            not isinstance(ref, str) or ref not in settings["sources"]
+            for ref in connectivity.values()
+        ):
+            parser.error(
+                "os equipamentos de conectividade devem usar origens Tapo aprovadas"
+            )
+        scopes.add(CONNECTIVITY_WINDOWS)
     client = Pif(
         os.getenv("PIF_MODE"),
         scopes,
@@ -497,6 +532,29 @@ def main():
                     upcoming = []
                     discovery = "deferred"
             discover(db, upcoming, settings, accepted, now)
+            connectivity_discovery = "disabled"
+            if connectivity and not client.local:
+                connectivity_discovery = "deferred"
+                if catalog == "ok" and args.recheck_window is None:
+                    connectivity_after = db.execute(
+                        "SELECT value FROM checkpoint WHERE name='connectivity_window'"
+                    ).fetchone()[0]
+                    try:
+                        interruptions = client.windows(
+                            connectivity_after, now, connectivity=True
+                        )
+                    except (RuntimeError, subprocess.SubprocessError):
+                        pass
+                    else:
+                        discover(
+                            db,
+                            interruptions,
+                            settings,
+                            accepted,
+                            now,
+                            connectivity=True,
+                        )
+                        connectivity_discovery = "ok"
             if args.dispatch:
                 dispatch(
                     db,
@@ -515,6 +573,7 @@ def main():
                         "dispatch": args.dispatch,
                         "catalog": catalog,
                         "discovery": discovery,
+                        "connectivity_discovery": connectivity_discovery,
                     }
                 )
             )

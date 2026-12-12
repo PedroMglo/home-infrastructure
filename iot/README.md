@@ -255,6 +255,24 @@ os dados na janela confirmada. Para rever um arranque anterior ao checkpoint
 atual, executar um ciclo com `--recheck-window ID`. O role PIF continua a ler
 apenas a view. Os limites fora da janela confirmada continuam incertos.
 
+`16_tapo_connectivity_windows.sql` deteta interrupções de telemetria enquanto
+o Recorder continua na mesma sessão. Só fecha uma janela por dispositivo
+quando um canal de referência passa de válido a indisponível e regressa a
+válido. O início é o primeiro estado de indisponibilidade observado. Um
+período sem mudanças ou uma falha que impeça o Recorder de gravar estes
+estados fica sem evidência suficiente. Uma janela que atravesse um reinício
+continua a ser tratada pelo fluxo de reinícios.
+
+Para ligar o replay a estas janelas usar a ref de leitura aprovada
+`ref:iot.tapo-history.connectivity-windows.v1` no perfil `sql_reader` e
+configurar `connectivity_sources` como mapa de `inventory_key` para a ref
+Tapo já autorizada de cada equipamento. O cursor `connectivity_window`
+no diário é independente. Só a origem do equipamento afetado é consultada.
+Médias de 15 minutos só entram na vista canónica quando o intervalo completo
+cabe na janela do próprio dispositivo e não há observação válida em direto.
+Para reverter só este fluxo, coordenar a remoção da ref do perfil e da
+configuração privada do caller, preservando o diário e a migração instalada.
+
 A configuração privada contém `sources` como mapa de ref aprovada para lista
 de métricas, `limits` com os cinco budgets Tapo, `max_attempts`, `poll_seconds`
 e `jobs_per_tick`. `first_window` é opcional e define o checkpoint apenas ao

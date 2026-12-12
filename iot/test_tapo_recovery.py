@@ -1,5 +1,6 @@
 """Recovery journal tests with a PIF double and no network."""
 
+import json
 import tempfile
 import unittest
 from contextlib import closing
@@ -7,7 +8,14 @@ from pathlib import Path
 from subprocess import CompletedProcess
 from unittest.mock import patch
 
-from tapo_recovery import Pif, date, discover, dispatch, open_journal
+from tapo_recovery import (
+    CONNECTIVITY_WINDOWS,
+    Pif,
+    date,
+    discover,
+    dispatch,
+    open_journal,
+)
 
 WINDOW = {
     "window_id": 2,
@@ -120,8 +128,48 @@ class RecoveryTest(unittest.TestCase):
                 [(3, "pending")],
             )
             self.assertEqual(
-                db.execute("SELECT value FROM checkpoint").fetchone()[0], 3
+                db.execute(
+                    "SELECT value FROM checkpoint WHERE name='window'"
+                ).fetchone()[0],
+                3,
             )
+
+    def test_connectivity_replay_keeps_one_device_and_a_separate_durable_cursor(self):
+        ref = next(iter(SETTINGS["sources"]))
+        settings = {
+            **SETTINGS,
+            "sources": {
+                **SETTINGS["sources"],
+                "ref:iot.tapo-history.other.v1": ["humidity"],
+            },
+            "connectivity_sources": {"fixture-env": ref},
+        }
+        gap = {**WINDOW, "device_key": "fixture-env"}
+        unmapped = {**gap, "window_id": 3, "device_key": "unknown-device"}
+        with closing(open_journal(self.journal, 0)) as db:
+            discover(db, [WINDOW], settings, [], NOW)
+            discover(db, [gap, unmapped], settings, [], NOW, connectivity=True)
+        with closing(open_journal(self.journal, 0)) as db:
+            discover(db, [gap, unmapped], settings, [], NOW, connectivity=True)
+            self.assertEqual(
+                dict(db.execute("SELECT name,value FROM checkpoint")),
+                {
+                    "window": 2,
+                    "connectivity_window": 3,
+                },
+            )
+            self.assertEqual(
+                dict(db.execute("SELECT id,disposition FROM windows")),
+                {
+                    -3: "unmapped",
+                    -2: "scheduled",
+                    2: "scheduled",
+                },
+            )
+            jobs = list(db.execute("SELECT document FROM jobs WHERE window_id=-2"))
+            self.assertEqual(len(jobs), 1)
+            self.assertIn(ref, json.dumps(json.loads(jobs[0][0])))
+            self.assertNotIn("tapo-history.other", jobs[0][0])
 
     def test_lost_admission_response_keeps_same_key_across_restart(self):
         pif = Worker()
@@ -275,6 +323,16 @@ class RecoveryTest(unittest.TestCase):
             second = invoke.call_args.args[0]
             self.assertNotEqual(
                 first[first.index("--key") + 1], second[second.index("--key") + 1]
+            )
+            self.assertEqual(client.windows(0, NOW, connectivity=True), [])
+            connectivity = invoke.call_args.args[0]
+            self.assertEqual(
+                connectivity[connectivity.index("--connection") + 1],
+                CONNECTIVITY_WINDOWS,
+            )
+            self.assertIn(
+                "iot_raw.tapo_connectivity_windows",
+                connectivity[connectivity.index("--query") + 1],
             )
             client.call("run", "status", "fixture-run")
             self.assertEqual(
