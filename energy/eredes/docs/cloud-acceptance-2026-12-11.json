@@ -74,7 +74,18 @@
     "cross_origin_websocket_rejected": true,
     "eredes_accessed": false,
     "secrets_used": false,
-    "real_phone_access": "PENDING_TAILSCALE_OIDC_SETUP",
-    "eredes_human_cloud_login": "NOT_RUN"
+    "real_phone_access": "VERIFIED",
+    "eredes_human_cloud_login": "authenticated",
+    "human_login_run_id": 48908297702,
+    "human_login_job_id": 150416920454,
+    "human_login_at": "2026-12-12T00:57:27Z",
+    "profile_response_confirmed": true,
+    "portal_cookie_captured": true,
+    "encrypted_archive_uploaded": true,
+    "unverified_jwt_lifetime_seconds": 5460,
+    "unverified_jwt_expires_at": "2026-12-12T02:27:20+00:00",
+    "browser_disconnected_because": "runner deliberately closed the browser after the authenticated profile response",
+    "source_session_reuse": "PENDING",
+    "source_post_expiry_autonomy": "NOT_ESTABLISHED"
   }
 }

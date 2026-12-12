@@ -142,3 +142,18 @@ Ver as falhas na página Actions e ativar notificações de workflows falhados n
 preferências GitHub. O job emite códigos fixos sem NIF/CPE/moradas/tokens. Atualizar
 rclone revendo a release e o SHA oficial; validar em dev antes de promover. Não
 atualizar dependências por `latest`, expor PostgreSQL ou alterar Tapo para recuperar.
+
+
+Em 12/12/2026, o login humano pelo telemóvel no navegador cloud foi confirmado
+pela resposta autenticada `/ms/auth/user/get` (run 48908297702). O navegador
+fechou intencionalmente após a confirmação: um erro noVNC ao tentar reconectar
+nessa altura é esperado. O cookie `aat` foi preservado apenas no arquivo cifrado
+de credenciais, com retenção de 7 dias. Claims não verificadas indicam 5460 s;
+isto não prova renovação nem autonomia após expiração.
+
+O input manual `eredes_reuse_session` testa a sessão num novo runner sem enviar
+passwords ou interagir com CAPTCHA/MFA. A restauração exige proveniência do
+repositório/workflow/branch/família, ZIP limitado a um ficheiro e integridade GPG.
+Apenas etiquetas estáticas revistas e atributos de controlos são diagnosticados;
+sem DOM bruto, valores pessoais ou respostas privadas nos logs. Certificados
+continuam arquivados para recuperação; a reutilização TLS ainda não está ativa.

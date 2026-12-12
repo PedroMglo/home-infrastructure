@@ -5,12 +5,16 @@ TLS recovery material. Restore, certificate reuse and source session longevity
 remain separate acceptance tests; archival alone does not establish autonomy.
 """
 
+import argparse
+import io
 import json
 import os
 from pathlib import Path
+import stat
 import subprocess
+import zipfile
 
-from energy.eredes.auth_cache import crypt, trusted_context
+from energy.eredes.auth_cache import LIMIT, REPO, api, command, crypt, trusted_context
 from energy.eredes.remote_login import BASE, hostname, service_environment
 
 
@@ -24,8 +28,73 @@ def private_read(path):
     return result.stdout.decode("ascii")
 
 
+def validate_envelope(envelope, family, run_id):
+    if (envelope.get("contract") != "eredes.interactive-credentials/1"
+            or envelope.get("repository") != REPO or envelope.get("branch") != "dev"
+            or envelope.get("family") != family or envelope.get("run_id") != str(run_id)):
+        raise ValueError("untrusted_interactive_envelope")
+    portal = envelope.get("portal")
+    if portal is not None:
+        if (portal.get("origin") != BASE or not isinstance(portal.get("cookies"), list)
+                or not 1 <= len(portal["cookies"]) <= 4):
+            raise ValueError("unexpected_portal_origin")
+        for cookie in portal["cookies"]:
+            if (cookie.get("name") != "aat" or cookie.get("domain", "").lstrip(".") not in
+                    {"balcaodigital.e-redes.pt", "e-redes.pt"}
+                    or cookie.get("path") != "/" or cookie.get("secure") is not True
+                    or not isinstance(cookie.get("value"), str) or not 1 <= len(cookie["value"]) <= 16384):
+                raise ValueError("unexpected_portal_cookie")
+    return envelope
+
+
+def restore(root, family):
+    """Restore only a bounded cipher from an approved completed manual run."""
+    trusted_context()
+    if os.environ.get("GITHUB_REF_NAME") != "dev" or family not in {"load_profile", "daily"}:
+        raise ValueError("unapproved_interactive_context")
+    artifact = f"eredes-interactive-credentials-{family}-v1"
+    listing = api(f"actions/artifacts?name={artifact}&per_page=100")
+    candidates = [a for a in listing["artifacts"] if a.get("name") == artifact
+                  and not a.get("expired") and a.get("workflow_run", {}).get("head_branch") == "dev"
+                  and str(a.get("workflow_run", {}).get("id")) != os.environ["GITHUB_RUN_ID"]]
+    for candidate in sorted(candidates, key=lambda a: a["id"], reverse=True):
+        run_id = int(candidate["workflow_run"]["id"])
+        run = api(f"actions/runs/{run_id}")
+        if (run.get("status") != "completed" or run.get("head_branch") != "dev"
+                or run.get("event") != "workflow_dispatch"
+                or run.get("repository", {}).get("full_name") != REPO
+                or run.get("path") != ".github/workflows/pipeline.yml"):
+            continue
+        if not 0 < candidate.get("size_in_bytes", 0) <= LIMIT:
+            raise ValueError("interactive_archive_size_limit")
+        raw = command(["gh", "api", "--method", "GET",
+                       f"repos/{REPO}/actions/artifacts/{int(candidate['id'])}/zip"])
+        if len(raw) > LIMIT:
+            raise ValueError("interactive_archive_size_limit")
+        with zipfile.ZipFile(io.BytesIO(raw)) as zipped:
+            entries = zipped.infolist()
+            if (len(entries) != 1 or entries[0].filename != "credentials.gpg"
+                    or entries[0].file_size > LIMIT or stat.S_ISLNK(entries[0].external_attr >> 16)):
+                raise ValueError("unexpected_interactive_archive")
+            encrypted = zipped.read(entries[0])
+        directory = root / "eredes-interactive-restore"
+        directory.mkdir(mode=0o700, exist_ok=False)
+        envelope = validate_envelope(json.loads(crypt(encrypted, directory,
+                            os.environ.get("EREDES_CACHE_KEY", ""), decrypt=True)), family, run_id)
+        if not envelope.get("portal"):
+            raise ValueError("latest_archive_has_no_portal_session")
+        target = directory / "portal-session.json"
+        target.write_text(json.dumps(envelope["portal"]))
+        target.chmod(0o600)
+        return {"portal_credential_restored": True, "credential_run_id": run_id}
+    raise ValueError("no_trusted_interactive_credentials")
+
+
 def main():
     os.umask(0o077)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("operation", choices=("seal", "restore"), default="seal", nargs="?")
+    args = parser.parse_args()
     try:
         trusted_context()
         if os.environ.get("GITHUB_REF_NAME") != "dev":
@@ -34,6 +103,9 @@ def main():
         if family not in {"load_profile", "daily"}:
             raise ValueError("unknown_family")
         root = Path(os.environ["RUNNER_TEMP"])
+        if args.operation == "restore":
+            print(json.dumps(restore(root, family)))
+            return
         certificate = private_read(root / "eredes-tailscale/tls.crt")
         key = private_read(root / "eredes-tailscale/tls.key")
         if not certificate or not key:
