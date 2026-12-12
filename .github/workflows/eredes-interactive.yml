@@ -88,7 +88,16 @@ jobs:
         # The official action supplies --accept-routes to `up`; repeating it
         # is rejected by this CLI. No kernel TUN or proxy exists in this job.
         run: sudo tailscale set --accept-routes=false --accept-dns=false
+      - name: Publish the private phone link before awaiting authentication
+        if: ${{ !inputs.smoke }}
+        run: |
+          python3 - <<'PY'
+          from energy.eredes.remote_login import publish_handoff
+          publish_handoff()
+          print('Private phone link published in the job summary')
+          PY
       - name: Open private browser and await the owner's normal login
+        # The handoff link is uploaded before this blocking step starts.
         env:
           EREDES_REMOTE_PASSWORD: ${{ secrets.EREDES_REMOTE_PASSWORD }}
           EREDES_USERNAME: ${{ secrets.EREDES_USERNAME }}

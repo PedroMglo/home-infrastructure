@@ -22,8 +22,8 @@ Fedora nem adicionar rotas, exit nodes, Funnel ou acesso ao PostgreSQL.
 3. Nos [Secrets Actions do repositório](https://github.com/PedroMglo/home-infrastructure/settings/secrets/actions),
    criar `TS_OAUTH_CLIENT_ID`, `TS_AUDIENCE` e `EREDES_REMOTE_PASSWORD`.
    Os dois primeiros são identificadores públicos do OIDC; não há secret OAuth
-   permanente. A password é exclusiva para acesso ao navegador, com pelo menos
-   20 caracteres ASCII visíveis, guardada no gestor de passwords. Não reutilizar
+   permanente. Para a password exclusiva do navegador, gerar 32 caracteres
+   usando apenas A–Z, a–z e 0–9 e guardar no gestor de passwords. Não reutilizar
    a password E-REDES nem enviar valores pelo chat.
 
 O Subject acima foi confirmado pela API do repositório e pelo erro de validação

@@ -126,6 +126,21 @@ def service_environment():
             and key not in {"GH_TOKEN", "GITHUB_TOKEN", "ACTIONS_RUNTIME_TOKEN"}}
 
 
+def publish_handoff():
+    status = json.loads(command(["tailscale", "status", "--json"]))
+    name = hostname(status["Self"]["DNSName"])
+    # GitHub uploads a step summary only when its step finishes. Publish the
+    # link in a separate short step, before the ten-minute human wait starts.
+    with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as output:
+        output.write("### Login E-REDES na cloud\n\nAtiva Tailscale no telemóvel e abre "
+                     f"[o navegador privado](https://{name}/vnc.html?resize=scale&autoconnect=1).\n\n"
+                     "Aguarda alguns segundos pelo arranque do navegador. Utilizador: `eredes`. "
+                     "Password: a guardada em `EREDES_REMOTE_PASSWORD`. "
+                     "Confirma pessoalmente o formulário E-REDES e qualquer CAPTCHA/MFA. "
+                     "Este ensaio aguarda até 10 minutos e fecha ao confirmar a sessão. "
+                     "Ainda não extrai dados.\n")
+
+
 def validate_remote_password(password):
     if len(password) < 20 or len(password) > 128 or any(not 33 <= ord(c) <= 126 for c in password):
         raise SetupError("remote_password_must_be_20_to_128_printable_ascii_characters")
@@ -170,13 +185,6 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None):
         # Serve is tailnet-only. Never enable Funnel, routes, exit nodes or SSH.
         if not smoke:
             command(["sudo", "tailscale", "serve", "--bg", "--https=443", "http://127.0.0.1:6081"])
-            summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
-            with summary.open("a") as output:
-                output.write("### Login E-REDES na cloud\n\nAtiva Tailscale no telemóvel e abre "
-                         f"[o navegador privado](https://{name}/vnc.html?resize=scale&autoconnect=1).\n\n"
-                         "Utilizador: `eredes`. Password: a guardada em `EREDES_REMOTE_PASSWORD`. "
-                         "Faz pessoalmente o login/CAPTCHA. Este ensaio aguarda até 10 minutos "
-                         "e fecha ao confirmar a sessão. Ainda não extrai dados.\n")
         if not smoke:
             print(json.dumps({"status": "private_browser_ready", "gateway_checks_passed": True,
                               "manual_wait_seconds": 600}), flush=True)
