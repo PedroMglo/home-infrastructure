@@ -1,9 +1,11 @@
-# casa.eredes.original_contract@0.1.0
+# casa.eredes.original_contract@0.2.0
 
 Processor consumidor da casa, interface 1 e SDK **==0.3.11**. Aceita apenas os
 contratos de originais já observados: diagrama XLSX, resposta EDM JSON e snapshot
-JSON de metadados. As leituras/potências não entram antes de haver um contrato
-real validado. Um contrato desconhecido faz falhar o lote antes da entrega.
+JSON de metadados, leituras EDM JSON e Excel de leituras. São sete combinações
+de tipo/fonte/versão comprovadas. Potência mensal e landing3 continuam excluídos
+até haver um contrato real capturado. Um contrato desconhecido faz falhar o lote
+antes da entrega, sem filtrar originais únicos para fazer passar o snapshot.
 
 A PIF trata do transporte, integridade, parsing XLSX/JSON e persistência. Este
 processor apenas restringe a fonte/tipo/versão e o período de referência à

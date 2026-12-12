@@ -41,7 +41,7 @@
   },
   "processors": [
     {
-      "use": "casa.eredes.original_contract@0.1.0",
+      "use": "casa.eredes.original_contract@0.2.0",
       "with": {}
     }
   ],

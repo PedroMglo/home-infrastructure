@@ -6,8 +6,8 @@
   },
   "artifact": {
     "entry_point": "casa_eredes_originals:Guard",
-    "package": "casa_eredes_original_contract-0.1.0-py3-none-any.whl",
-    "sha256": "ab0d3c8e5cf23b5fb8511cc89a2628208de6f9741b3ec899e565753d9a7949d0"
+    "package": "casa_eredes_original_contract-0.2.0-py3-none-any.whl",
+    "sha256": "10343ff9b2b7e6898d415ba238da07dc6c6b143321c3ce6852ad5434f153a6f8"
   },
   "batch_scope": "any",
   "capabilities": {
@@ -33,5 +33,5 @@
   },
   "outputs": "record_batch",
   "sdk_compatibility": "==0.3.11",
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

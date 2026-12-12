@@ -1,0 +1,75 @@
+{
+  "contract": "eredes.manifest-inventory/1",
+  "observed_date": "2026-12-12",
+  "scope": "AppFolder manifest administrative review",
+  "energy_blobs_read": 0,
+  "canonical_manifests": 21,
+  "families": {
+    "load_profile": 12,
+    "readings": 4,
+    "metadata": 5
+  },
+  "unique_binaries_by_family": {
+    "load_profile": 12,
+    "readings": 4,
+    "metadata": 5
+  },
+  "contracts": [
+    {
+      "family": "load_profile",
+      "source_contract": "eredes.portal.chart-xlsx/observed-2026-12-11",
+      "landing_contract": "eredes.landing/1",
+      "manifest_count": 2
+    },
+    {
+      "family": "load_profile",
+      "source_contract": "eredes.portal.chart-xlsx/observed-2026-12-11",
+      "landing_contract": "eredes.landing/2",
+      "manifest_count": 3
+    },
+    {
+      "family": "load_profile",
+      "source_contract": "eredes.portal.edm.calendar-month/1",
+      "landing_contract": "eredes.landing/2",
+      "manifest_count": 4
+    },
+    {
+      "family": "load_profile",
+      "source_contract": "eredes.portal.edm.request-3/observed-2026-12-11",
+      "landing_contract": "eredes.landing/1",
+      "manifest_count": 2
+    },
+    {
+      "family": "load_profile",
+      "source_contract": "eredes.portal.xlsx/observed-unparsed-v1",
+      "landing_contract": "eredes.landing/1",
+      "manifest_count": 1
+    },
+    {
+      "family": "metadata",
+      "source_contract": "eredes.portal.contract-metadata/observed-2026-12-12",
+      "landing_contract": "eredes.landing/1",
+      "manifest_count": 5
+    },
+    {
+      "family": "readings",
+      "source_contract": "eredes.portal.edm.request-1/observed-2026-12-12",
+      "landing_contract": "eredes.landing/1",
+      "manifest_count": 2
+    },
+    {
+      "family": "readings",
+      "source_contract": "eredes.portal.readings-xlsx/observed-2026-12-12",
+      "landing_contract": "eredes.landing/1",
+      "manifest_count": 2
+    }
+  ],
+  "auxiliary_manifests": {
+    "objects": 21,
+    "runs": 5
+  },
+  "legacy_aliases_canonical_equivalence_verified": 1,
+  "unknown_paths": 0,
+  "unknown_original_contracts": 0,
+  "measurement_coverage_validation": "PENDING_PIF"
+}

@@ -6,17 +6,19 @@ Esta pipeline usa o driver OneDrive e o destino de originais da PIF; o processor
 da casa só aplica a política de admissão dos contratos observados. Não replica
 parsers, conectores, registry ou normalização do framework.
 
-**Estado: preparado para revisão, sem ingestão ou alterações PostgreSQL.**
-O contrato foi validado offline contra a candidata PIF 0.15.1, commit
-`ea16fa997dca4dbfed67bf64780f2c991f624df9`, SDK0.3.11, PR32. A última evidência de
-produção foi reobservada em core0.15.0/SDK0.3.11/schema9, promovida por outra
-sessão. Essa release ainda não inclui os ajustes E-REDES da 0.15.1. CI/merge e um wheel local
-não provam promoção, identidades ou conexões ativas.
+**Estado em 12/12/2026: consumidor em revisão, sem ingestão energética.**
+O responsável PIF confirmou a promoção operacional de core0.15.2/SDK0.3.11,
+incluindo isolamento do secret Microsoft com renovação atómica. Confirmou também
+a aplicação autorizada do DDL/grants e testes positivos/negativos com identidade
+PostgreSQL dedicada e mTLS verify-full. As duas tabelas raw existentes foram
+preservadas. O onboarding E-REDES continua suspenso até fechar os contratos
+daily e aprovar os artefactos do consumidor. Promoção da plataforma e preparação
+de credenciais não provam conexões ou perfis E-REDES ativos.
 
 ## Artefactos
 
 - `pipelines/originals.v1.json`: `energy.eredes.originals`, revisão1, processor
-  pinned `casa.eredes.original_contract@0.1.0`, dois destinos append por record_type.
+  pinned `casa.eredes.original_contract@0.2.0`, dois destinos append por record_type.
 - `processors/original_contract/`: wheel sem dependências nem capabilities,
   manifest com SHA real, fixture sintética e contrato de admissão.
 - `connections/onedrive.template.json`: ligação **inativa**, placeholders de
@@ -28,11 +30,19 @@ não provam promoção, identidades ou conexões ativas.
   DBA, nunca executadas pelo coletor ou pelo processor.
 - `evidence/acceptance.json`: testes e gates, sem originais, IDs privados ou tokens.
 
-O catálogo existente foi inspecionado anteriormente e o DDL de referência é
-`/home/pmglo/Downloads/eredes_schema_acounting.sql`. A nova revalidação read-only
-não autenticou (`fe_sendauth: no password supplied`), pelo que a revisão final do
-catálogo live fica pendente de uma identidade autorizada. Não se adotam as
-credenciais administrativas do contentor nem as identidades Recorder/Tapo.
+A versão 0.2.0 admite sete contratos comprovados: os cinco já conhecidos de
+diagramas/metadados e dois de leituras (JSON EDM e Excel). **Potência mensal e
+landing3 ficam excluídos**, pois os ensaios não capturaram um original dessa
+família. Um original desconhecido faz falhar a descoberta/admissão; não se
+filtram ficheiros únicos para fazer passar o snapshot. O coletor pode continuar
+a detetar novos formatos, mas estes exigem revisão e nova versão antes de entrar.
+
+O catálogo existente foi revalidado antes da aplicação pelo responsável DBA.
+As seis tabelas raw e os grants foram confirmados com SELECT/INSERT permitidos
+e UPDATE/DELETE/CREATE/acesso ao schema curado negados. A identidade usa certificado
+clientAuth próprio; não reutiliza identidades Recorder/Tapo. O coletor não aplica
+SQL. O registo histórico de preparação em `evidence/acceptance.json` antecede
+esta aplicação e deve ser lido com esta atualização.
 
 ## Bindings e grants propostos
 
@@ -96,13 +106,13 @@ por essa utilização ([documentação oficial](https://learn.microsoft.com/en-u
 
 ## Aceitação operacional pendente
 
-1. Owner promove uma release compatível e entrega recibo/hash/endpoint e perfis
+1. Owner entrega recibo/hash/endpoint e perfis
    scoped `casa-inteligente.author`/`casa-inteligente.originals_runner`, sem
    herdar conexões de outros consumidores.
 2. Owner revê AppRoot/host, schemas legacy e aliases exatos; provisiona as refs
    `ref:energy.eredes.onedrive.v1` e `ref:energy.eredes.postgres.v1` e seus secrets.
-3. DBA revalida o catálogo e autoriza/aplica a migração/grants com rollback
-   revisto. Não executar os SQL como parte de uma tentativa de recolha.
+3. Consumidor recebe a referência scoped do perfil PostgreSQL já provisionado
+   pelo DBA. Não repetir o DDL/grants nem executar SQL durante uma recolha.
 4. Com a identidade entregue: inventory e plan autenticados, publicação e
    aprovação do processor, run real, recibos em ambos os destinos, replay sem
    novas linhas, revisão binária preservando a anterior e negativas de âmbito.
@@ -114,6 +124,30 @@ nem prova de cobertura. Originais iguais têm dedup binária na PIF; a revisão
 com bytes diferentes mantém outro SHA. Dedup lógica e prioridade real/estimado
 continuam pendentes da normalização. Não se afirma que o replay recuperou já
 uma correção energética real. A falta de 26/10–02/11 não representa zero consumo.
+
+## Execução periódica após onboarding
+
+O coletor e o OneDrive funcionam na cloud. A PIF/PostgreSQL desta instalação
+precisam do seu anfitrião disponível para ingerir; se estiver desligado, os
+originais continuam arquivados no OneDrive. O mecanismo PIF existente é
+`trigger tick`, com journal durável e chave idempotente. Não há timer E-REDES
+instalado neste estado de preparação. Exemplo para o operador, depois de receber
+URL, token scoped e referência da pipeline aprovada:
+
+```sh
+PIF_URL="$EREDES_PIF_URL" PIF_TOKEN_FILE="$EREDES_RUNNER_TOKEN_FILE" \
+  pif trigger tick --project casa-inteligente \
+  --pipeline "$EREDES_PIPELINE_REF" --state "$EREDES_TRIGGER_STATE" \
+  --interval-seconds 86400 --deferred-policy pause
+```
+
+O token fica num ficheiro privado relido em cada tick, nunca no runner GitHub.
+Uma execução ativa não gera outra; um POST incerto conserva a chave. Falha ou
+entrega parcial pausa o trigger para revisão e retoma oficial. Depois de o
+anfitrião voltar, um tick ingere o snapshot atual, sem acumular um job por dia
+perdido. Os recibos deduplicam os originais. A instalação de um timer exige o
+procedimento owner/sysworkspace; não usar cron concorrente, expor a API ou
+PostgreSQL à internet, nem instalar um extrator local substituto.
 
 A fonte atual faz snapshot bounded: limites explícitos na pipeline (512
 ficheiros, 128MiB de downloads, 200000 linhas, 900s). Inclui manifestos/auxiliares

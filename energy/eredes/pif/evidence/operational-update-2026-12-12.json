@@ -1,0 +1,117 @@
+{
+  "contract": "eredes.pif-consumer-status/1",
+  "observed_date": "2026-12-12",
+  "status": "ONBOARDING_HELD_PENDING_FINAL_CONTRACTS",
+  "platform": {
+    "source_of_evidence": "PIF owner operational handoff",
+    "core": "0.15.2",
+    "sdk": "0.3.11",
+    "release": "https://github.com/PedroMglo/PIF/releases/tag/v0.15.2",
+    "deployment_confirmed_by_owner": true,
+    "microsoft_refresh_root_isolated": true,
+    "consumer_refs_or_api_profiles_delivered": false
+  },
+  "postgres": {
+    "source_of_evidence": "authorized DBA application and scoped positive/negative tests",
+    "existing_raw_tables_preserved": 2,
+    "new_raw_tables": 4,
+    "dedicated_role": true,
+    "tls": "mTLS verify-full, TLS1.3",
+    "allowed": [
+      "CONNECT",
+      "USAGE on scoped schema and identity sequences",
+      "SELECT and column-scoped INSERT"
+    ],
+    "denied": [
+      "UPDATE",
+      "DELETE",
+      "CREATE",
+      "curated schema access"
+    ],
+    "energy_ingestion_run": false,
+    "curated_or_tapo_changes": false,
+    "client_certificate_renewal_review_before": "2027-09-08",
+    "client_certificate_expires": "2027-10-08",
+    "automatic_certificate_renewal_installed": false
+  },
+  "source_evidence": {
+    "readings": {
+      "run": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49010805426",
+      "json_bytes": 3505,
+      "xlsx_bytes": 8415,
+      "metadata_bytes": 5217,
+      "uploaded_originals": 3,
+      "sha256_readback": "PASS",
+      "repeat_publish_without_writes": "PASS",
+      "result_shape": "Body.Result array of objects",
+      "complete_daily_batch": false
+    },
+    "daily_after_human_security": {
+      "run": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49021550187",
+      "accepted_normal_signin_submissions": 1,
+      "human_security_pauses": 1,
+      "readings_json_bytes": 3505,
+      "readings_xlsx_bytes": 8415,
+      "metadata_bytes": 5215,
+      "originals_verified_in_onedrive": 3,
+      "repeat_publish_without_writes": "PASS",
+      "manual_site_period_or_export_selection": false,
+      "batch_status": "PARTIAL_MONTHLY_POWER_CALENDAR",
+      "monthly_power_originals": 0
+    },
+    "monthly_power": "NOT_CAPTURED_EXCLUDED_FROM_0.2.0",
+    "renewed_login_navigation_fixture": {
+      "run": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49020711353",
+      "result": "PASS_SYNTHETIC_ONLY"
+    },
+    "natural_cron_execution": "NOT_OBSERVED",
+    "energy_semantics": "PENDING_PIF",
+    "real_historical_correction_recovery": "NOT_DEMONSTRATED",
+    "latest_trial": {
+      "run": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49022982205",
+      "accepted_signins_observed": 1,
+      "originals_captured": 0,
+      "final_portal_route": "/login",
+      "reauthentication_required": true,
+      "successful_renewed_login": "NOT_CONFIRMED",
+      "status": "FAILED_AUTHENTICATION_RECOVERY"
+    },
+    "fresh_profile_recovery_fixture": {
+      "run": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49025379555",
+      "result": "PASS_SYNTHETIC_ONLY",
+      "actual_recovery_after_expiry": "NOT_DEMONSTRATED"
+    },
+    "historical_request3_contract_review": {
+      "producer_commit": "87d3fda",
+      "replacement_commit": "f47a902",
+      "canonical_manifests": 2,
+      "source": "https://balcaodigital.e-redes.pt/ms/reading/data-usage/edm/get",
+      "source_contract": "eredes.portal.edm.request-3/observed-2026-12-11",
+      "landing_contract": "eredes.landing/1",
+      "envelope_capture_check": "Body.Success true, Body.Result object, nonempty utilitiesDevices",
+      "request_timestamp_bounds": "November 1 00:15:00 through December 1 00:00:00",
+      "units_timezone_quality_and_interval_semantics": "PENDING_PIF"
+    }
+  },
+  "separation": {
+    "collector_oauth_config_separate_from_pif": true,
+    "pif_sole_writer_of_operational_oauth": true,
+    "old_bootstrap_must_not_overwrite_rotating_credentials": true,
+    "consumer_modified_core_or_deployment": false,
+    "new_paid_resources": false
+  },
+  "consumer_candidate": {
+    "processor": "casa.eredes.original_contract@0.2.0",
+    "sdk": "0.3.11",
+    "wheel_sha256": "10343ff9b2b7e6898d415ba238da07dc6c6b143321c3ce6852ad5434f153a6f8",
+    "supported_contracts": 7,
+    "supported_landing_contracts": [
+      "eredes.landing/1",
+      "eredes.landing/2"
+    ],
+    "power_admitted": false,
+    "official_processor_sandbox": "PASS",
+    "consumer_tests": 46,
+    "canonical_manifest_schemas_validated": 21
+  }
+}

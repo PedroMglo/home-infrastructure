@@ -12,8 +12,14 @@ CONTRACTS = {
         BASE + "/consumptions/history",
     ("pif.original.json.v1", "load_profile", "eredes.portal.edm.calendar-month/1"):
         BASE + "/ms/reading/data-usage/edm/get",
+    ("pif.original.json.v1", "load_profile", "eredes.portal.edm.request-3/observed-2026-12-11"):
+        BASE + "/ms/reading/data-usage/edm/get",
     ("pif.original.json.v1", "metadata", "eredes.portal.contract-metadata/observed-2026-12-12"):
         BASE + "/ms/masterdata/contract/get-contract-details",
+    ("pif.original.json.v1", "readings", "eredes.portal.edm.request-1/observed-2026-12-12"):
+        BASE + "/ms/reading/data-usage/edm/get",
+    ("pif.original.xlsx.v1", "readings", "eredes.portal.readings-xlsx/observed-2026-12-12"):
+        BASE + "/readings/history",
 }
 
 

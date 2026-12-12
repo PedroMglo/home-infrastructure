@@ -9,6 +9,27 @@ from energy.eredes.pif.processors.original_contract.casa_eredes_originals.policy
 
 
 class OriginalPolicyTests(unittest.TestCase):
+    def test_existing_request3_original_is_retained_with_pending_semantics(self):
+        record = copy.deepcopy(self.record)
+        record["metadata"].update(contract_version="eredes.portal.edm.request-3/observed-2026-12-11",
+                                  landing_contract_version="eredes.landing/1")
+        record["metadata"].pop("reference_period_semantics")
+        before = copy.deepcopy(record)
+        self.assertIsNone(validate_record(record))
+        self.assertEqual(record, before)
+
+    def test_unobserved_power_contract_is_rejected_before_delivery(self):
+        record = copy.deepcopy(self.record)
+        record["file_type"] = record["metadata"]["file_type"] = "monthly_power"
+        record["metadata"].update(contract_version="eredes.portal.edm.request-5/observed-2026-12-12",
+                                  landing_contract_version="eredes.landing/3",
+                                  reference_period_semantics="source_requested_power_window",
+                                  reference_period={"from": "2026-11-03", "through": "2027-04-30"})
+        self.assertEqual(validate_record(record), "eredes_original_contract_unknown")
+        self.assertEqual(record["metadata"]["semantic_validation"], "PENDING_PIF")
+        record["metadata"]["reference_period"]["through"] = "2027-05-01"
+        self.assertEqual(validate_record(record), "eredes_original_contract_unknown")
+
     def setUp(self):
         case = Path(__file__).parents[1] / "pif/processors/original_contract/test-case.json"
         self.record = json.loads(case.read_text())["input"][0]

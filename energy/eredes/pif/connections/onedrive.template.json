@@ -47,7 +47,6 @@
             "enum": [
               "readings",
               "load_profile",
-              "monthly_power",
               "metadata"
             ]
           },
@@ -88,7 +87,10 @@
               "eredes.portal.edm.calendar-month/1",
               "eredes.portal.chart-xlsx/observed-2026-12-11",
               "eredes.portal.contract-metadata/observed-2026-12-12",
-              "eredes.portal.xlsx/observed-unparsed-v1"
+              "eredes.portal.xlsx/observed-unparsed-v1",
+              "eredes.portal.edm.request-1/observed-2026-12-12",
+              "eredes.portal.readings-xlsx/observed-2026-12-12",
+              "eredes.portal.edm.request-3/observed-2026-12-11"
             ]
           },
           "bytes": {
@@ -97,7 +99,7 @@
           },
           "remote_path": {
             "type": "string",
-            "pattern": "^(readings|load_profile|monthly_power|metadata)/[0-9]{4}/[0-9]{2}/[a-f0-9]{64}\\.(xlsx|json)$"
+            "pattern": "^(readings|load_profile|metadata)/[0-9]{4}/[0-9]{2}/[a-f0-9]{64}\\.(xlsx|json)$"
           },
           "status": {
             "const": "verified_uploaded"
@@ -186,6 +188,63 @@
               },
               "original_name": {
                 "pattern": "\\.xlsx$"
+              }
+            }
+          },
+          {
+            "properties": {
+              "contract_version": {
+                "const": "eredes.portal.edm.request-1/observed-2026-12-12"
+              },
+              "source": {
+                "const": "https://balcaodigital.e-redes.pt/ms/reading/data-usage/edm/get"
+              },
+              "file_type": {
+                "const": "readings"
+              },
+              "remote_path": {
+                "pattern": "\\.json$"
+              },
+              "original_name": {
+                "pattern": "\\.json$"
+              }
+            }
+          },
+          {
+            "properties": {
+              "contract_version": {
+                "const": "eredes.portal.readings-xlsx/observed-2026-12-12"
+              },
+              "source": {
+                "const": "https://balcaodigital.e-redes.pt/readings/history"
+              },
+              "file_type": {
+                "const": "readings"
+              },
+              "remote_path": {
+                "pattern": "\\.xlsx$"
+              },
+              "original_name": {
+                "pattern": "\\.xlsx$"
+              }
+            }
+          },
+          {
+            "properties": {
+              "contract_version": {
+                "const": "eredes.portal.edm.request-3/observed-2026-12-11"
+              },
+              "source": {
+                "const": "https://balcaodigital.e-redes.pt/ms/reading/data-usage/edm/get"
+              },
+              "file_type": {
+                "const": "load_profile"
+              },
+              "remote_path": {
+                "pattern": "\\.json$"
+              },
+              "original_name": {
+                "pattern": "\\.json$"
               }
             }
           }
