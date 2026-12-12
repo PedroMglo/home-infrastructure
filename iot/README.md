@@ -197,12 +197,26 @@ dos extremos. Um reinício sem descida observável continua possível. A vista d
 paragem. Os seus intervalos podem sobrepor-se, pelo que a análise horária e
 diária continua a usar as séries em direto e as regras de agregação próprias.
 
-Na P410M, o replay por intervalo depende de uma leitura histórica local
-bidirecional aprovada. Os atributos Matter periódicos representam a medição
-mais recente e os saldos acima usam apenas leituras observadas. O teste
-planeado confronta uma janela fechada em DEV com uma referência privada já
-exportada pela app, sem incorporar essa exportação no modelo IoT.
+Na P410M, `17_p410m_hourly_history.sql` disponibiliza as horas completas do
+histórico local por direção, associadas aos canais de energia por intervalo
+do equipamento. A vista conserva a ligação ao recibo, o valor original em Wh
+inteiros e a conversão para kWh. Os zeros recebidos ficam distintos dos valores
+em falta. A consulta é independente dos saldos de contadores e das observações
+em direto. Somar as duas séries pode contar a mesma energia duas vezes.
+
+O conector candidato devolveu duas séries, `data` para importação e
+`charge_data` para exportação. A comparação de uma hora fechada confirmou a
+importação ao Wh inteiro. A exportação observada foi zero. A retenção máxima
+e a exportação positiva ainda carecem de prova real. O agendamento de produção
+depende do runtime e da ligação P410M aprovados pelo mantenedor. As exportações
+da app são usadas apenas como referência pontual de validação.
 [Pedido da capacidade local na PIF](https://github.com/PedroMglo/PIF/issues/38)
+
+```sql
+SELECT period_start, period_end, metric_code, energy_wh, energy_kwh, source_quality
+FROM iot_analytics.v_p410m_hourly_history
+ORDER BY period_start, metric_code;
+```
 
 ```sql
 SELECT candidate_window, start_is_estimated, metric_code, source_code,
