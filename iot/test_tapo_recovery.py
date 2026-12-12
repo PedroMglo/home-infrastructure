@@ -59,6 +59,29 @@ class RecoveryTest(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.journal = Path(self.temporary.name) / "checkpoint.sqlite"
 
+    def test_confirmed_subwindow_recovers_prior_review_without_moving_checkpoint(self):
+        candidate = {**WINDOW, "start_is_estimated": True}
+        newer = {**candidate, "window_id": 4}
+        reviewed = {**WINDOW, "period_start": "2026-01-03T08:15:00Z"}
+        with closing(open_journal(self.journal, 0)) as db:
+            discover(db, [candidate, newer], SETTINGS, [], NOW)
+            discover(db, [reviewed], SETTINGS, [], NOW)
+            discover(db, [reviewed], SETTINGS, [], NOW)
+            self.assertEqual(
+                db.execute("SELECT disposition FROM windows WHERE id=2").fetchone()[0],
+                "scheduled",
+            )
+            self.assertEqual(
+                db.execute("SELECT count(*) FROM jobs WHERE window_id=2").fetchone()[0],
+                1,
+            )
+            self.assertEqual(
+                db.execute(
+                    "SELECT value FROM checkpoint WHERE name='window'"
+                ).fetchone()[0],
+                4,
+            )
+
     def test_preexisting_and_estimated_windows_are_not_dispatched(self):
         previous = (date(WINDOW["period_start"]), date(WINDOW["period_end"]))
         uncertain = {
@@ -111,6 +134,33 @@ class RecoveryTest(unittest.TestCase):
         self.assertEqual(len(pif.starts), 2)
         self.assertEqual(len(pif.started), 1)
         self.assertEqual(deliveries, ["reconciled"])
+
+    def test_catalog_outage_only_processes_confirmed_deliveries(self):
+        reconciled = []
+        with closing(open_journal(self.journal, 0)) as db:
+            for window_id in (2, 3, 4):
+                discover(db, [{**WINDOW, "window_id": window_id}], SETTINGS, [], NOW)
+            with db:
+                db.execute("UPDATE jobs SET state='running' WHERE window_id=3")
+                db.execute("UPDATE jobs SET state='delivered' WHERE window_id=4")
+            dispatch(
+                db,
+                None,
+                lambda: reconciled.append(True),
+                SETTINGS,
+                NOW,
+                deliveries_only=True,
+            )
+            self.assertEqual(
+                [
+                    tuple(row)
+                    for row in db.execute(
+                        "SELECT state,attempts,errors FROM jobs ORDER BY window_id"
+                    )
+                ],
+                [("pending", 0, 0), ("running", 0, 0), ("reconciled", 0, 0)],
+            )
+        self.assertEqual(reconciled, [True])
 
     def test_partially_confirmed_window_is_flagged_for_review(self):
         previously_tested = (date(WINDOW["period_start"]), date("2026-01-03T08:15:00Z"))

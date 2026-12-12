@@ -206,9 +206,10 @@ parcialmente cobertas por um ensaio anterior ficam para revisão.
 `14_recorder_reviewed_windows.sql` permite ao operador registar um intervalo
 interior comprovado após um encerramento abrupto. A revisão identifica ambas as
 sessões do Recorder, mantém a evidência e só é usada quando continua contida na
-janela original. Inserir a revisão antes de admitir a janela no diário. O role
-PIF continua a ler apenas a view e não pode escrever revisões. Os limites fora
-da janela confirmada continuam incertos.
+janela original. O caller reaproveita a entrada em revisão sem voltar atrás no
+checkpoint. Para rever um arranque anterior ao checkpoint atual, executar um
+ciclo com `--recheck-window ID`. O role PIF continua a ler apenas a view e não
+pode escrever revisões. Os limites fora da janela confirmada continuam incertos.
 
 A configuração privada contém `sources` como mapa de ref aprovada para lista
 de métricas, `limits` com os cinco budgets Tapo, `max_attempts`, `poll_seconds`
@@ -232,6 +233,8 @@ e `token_files` com caminhos privados distintos para `sql_reader` e `runner`.
 O leitor vê só a ref das janelas. O runner submete e acompanha os runs com
 as refs Tapo e raw. Cada chamada carrega o token do próprio ficheiro.
 O caller só admite runs com `--dispatch` e com o reconciliador configurado.
+Durante uma pausa da API PIF, o caller mantém o checkpoint e adia a descoberta
+e a admissão de trabalhos. Pode reconciliar entregas previamente confirmadas.
 A instalação do timer e a sua ativação seguem o repositório sysworkspace.
 
 `13_tapo_history_production_access.sql` aplica os grants dos roles dedicados de

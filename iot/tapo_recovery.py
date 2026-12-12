@@ -171,11 +171,25 @@ def discover(db, windows, settings, accepted, now):
             window_id = window["window_id"]
             start, end = date(window["period_start"]), date(window["period_end"])
             previous = db.execute(
-                "SELECT start_at,end_at FROM windows WHERE id=?", (window_id,)
+                "SELECT start_at,end_at,disposition FROM windows WHERE id=?",
+                (window_id,),
             ).fetchone()
-            if previous and tuple(previous) != (start.isoformat(), end.isoformat()):
-                raise ValueError("a identidade da janela mudou")
-            if window_id <= after:
+            if previous:
+                prior_start, prior_end = (
+                    date(previous["start_at"]),
+                    date(previous["end_at"]),
+                )
+                reviewed = (
+                    previous["disposition"] == "review"
+                    and window["start_is_estimated"] is False
+                    and prior_start <= start
+                    and end <= prior_end
+                )
+                if not reviewed:
+                    if (prior_start, prior_end) != (start, end):
+                        raise ValueError("a identidade da janela mudou")
+                    continue
+            elif window_id <= after:
                 continue
             if start >= end or end.timestamp() > now:
                 raise ValueError("a janela de recuperação não está encerrada")
@@ -187,8 +201,11 @@ def discover(db, windows, settings, accepted, now):
                 disposition = "review"
             else:
                 disposition = "scheduled"
+            if previous and disposition == "review":
+                continue
             db.execute(
-                "INSERT INTO windows VALUES (?,?,?,?)",
+                """INSERT INTO windows VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET
+                start_at=excluded.start_at,end_at=excluded.end_at,disposition=excluded.disposition""",
                 (window_id, start.isoformat(), end.isoformat(), disposition),
             )
             if disposition == "scheduled":
@@ -202,7 +219,7 @@ def discover(db, windows, settings, accepted, now):
                         "INSERT INTO jobs (id,window_id,document) VALUES (?,?,?)",
                         (key, window_id, json.dumps(document)),
                     )
-            after = window_id
+            after = max(after, window_id)
             db.execute("UPDATE checkpoint SET value=? WHERE name='window'", (after,))
 
 
@@ -217,13 +234,14 @@ def transition(
         )
 
 
-def dispatch(db, client, reconcile, settings, now):
+def dispatch(db, client, reconcile, settings, now, *, deliveries_only=False):
     limit = settings["max_attempts"]
     pause = settings["poll_seconds"]
     jobs = db.execute(
         """SELECT * FROM jobs WHERE state NOT IN ('reconciled','exhausted') AND due<=?
+        AND (NOT ? OR state='delivered')
         ORDER BY due, window_id, id LIMIT ?""",
-        (now, settings["jobs_per_tick"]),
+        (now, deliveries_only, settings["jobs_per_tick"]),
     ).fetchall()
     for job in jobs:
         key, state, run_id, attempts = (
@@ -319,6 +337,30 @@ def open_journal(path, first_window):
     return db
 
 
+def validate_catalog(client, scopes, sources):
+    inventory = client.call("inventory", "--json")
+    active = {
+        r["ref"]: r["driver"] for r in inventory["connections"] if r.get("active")
+    }
+    if not client.local:
+        reader_inventory = client.call("inventory", "--json", principal="sql_reader")
+        reader = {
+            r["ref"]: r["driver"]
+            for r in reader_inventory["connections"]
+            if r.get("active")
+        }
+        if reader != {WINDOWS: "postgres"} or WINDOWS in active:
+            raise ValueError(
+                "os catálogos de produção não separam leitura de janelas e execução"
+            )
+        active.update(reader)
+    if any(
+        active.get(ref) != ("tapo_history" if ref in sources else "postgres")
+        for ref in scopes
+    ):
+        raise ValueError("uma ligação está fora do catálogo ativo")
+
+
 def main():
     import fcntl
 
@@ -327,6 +369,11 @@ def main():
     parser.add_argument("--journal", type=Path, required=True)
     parser.add_argument("--accepted-windows", type=Path, required=True)
     parser.add_argument("--window-receipt", type=Path)
+    parser.add_argument(
+        "--recheck-window",
+        type=int,
+        help="Reler uma janela antiga em revisão sem recuar o checkpoint.",
+    )
     parser.add_argument("--approval", type=Path)
     parser.add_argument(
         "--reconcile-command",
@@ -373,28 +420,15 @@ def main():
         not args.reconcile_command or not args.reconcile_command.is_absolute()
     ):
         parser.error("a execução requer o reconciliador aprovado do consumidor")
-    inventory = client.call("inventory", "--json")
-    active = {
-        r["ref"]: r["driver"] for r in inventory["connections"] if r.get("active")
-    }
-    if not client.local:
-        reader_inventory = client.call("inventory", "--json", principal="sql_reader")
-        reader = {
-            r["ref"]: r["driver"]
-            for r in reader_inventory["connections"]
-            if r.get("active")
-        }
-        if reader != {WINDOWS: "postgres"} or WINDOWS in active:
-            parser.error(
-                "os catálogos de produção não separam leitura de janelas e execução"
-            )
-        active.update(reader)
-    if any(
-        active.get(ref)
-        != ("tapo_history" if ref in settings["sources"] else "postgres")
-        for ref in scopes
-    ):
-        parser.error("uma ligação está fora do catálogo ativo")
+    catalog = "ok"
+    try:
+        validate_catalog(client, scopes, settings["sources"])
+    except ValueError as exc:
+        parser.error(str(exc))
+    except (RuntimeError, subprocess.SubprocessError):
+        if client.local or not args.dispatch or args.recheck_window is not None:
+            raise
+        catalog = "deferred"
 
     def reconcile():
         result = subprocess.run(
@@ -423,8 +457,21 @@ def main():
             after = db.execute(
                 "SELECT value FROM checkpoint WHERE name='window'"
             ).fetchone()[0]
+            if args.recheck_window is not None:
+                if (
+                    client.local
+                    or not db.execute(
+                        "SELECT 1 FROM windows WHERE id=? AND disposition='review'",
+                        (args.recheck_window,),
+                    ).fetchone()
+                ):
+                    parser.error("a releitura exige uma janela de produção em revisão")
+                after = args.recheck_window
             discovery = "ok"
-            if client.local:
+            if catalog == "deferred":
+                upcoming = []
+                discovery = "deferred"
+            elif client.local:
                 upcoming = receipt_rows(args.window_receipt)
             else:
                 try:
@@ -434,7 +481,14 @@ def main():
                     discovery = "deferred"
             discover(db, upcoming, settings, accepted, now)
             if args.dispatch:
-                dispatch(db, client, reconcile, settings, now)
+                dispatch(
+                    db,
+                    client,
+                    reconcile,
+                    settings,
+                    now,
+                    deliveries_only=catalog == "deferred",
+                )
             counts = dict(db.execute("SELECT state,count(*) FROM jobs GROUP BY state"))
             print(
                 json.dumps(
@@ -442,6 +496,7 @@ def main():
                         "state": "ok",
                         "jobs": counts,
                         "dispatch": args.dispatch,
+                        "catalog": catalog,
                         "discovery": discovery,
                     }
                 )
