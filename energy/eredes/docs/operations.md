@@ -1,5 +1,16 @@
 # Operação e recuperação
 
+## Agendamento em preparação
+
+Os lançadores revistos estão em `.github/EREDES_SCHEDULE.md`. Só os ficheiros de
+controlo GitHub serão propostos a main; a aplicação/rede de produção permanece
+na release existente. A PR não faz merge integral de dev. O checkout auxiliar
+`/home/pmglo/home-infrastructure-eredes-schedule` pertence a esta tarefa da casa,
+é fonte T1 no armazenamento interno, partilha objetos Git e não recebe ambientes,
+credenciais ou dados. Retenção até revisão/integração da PR; remoção só após
+autorização concreta. Rollback: não integrar ou reverter apenas esses ficheiros
+de agendamento, sem alterar a release local ou os originais OneDrive.
+
 ## Destino e fronteiras
 
 **OneDrive pessoal → Apps → Eredes** é a landing zone cloud da aplicação

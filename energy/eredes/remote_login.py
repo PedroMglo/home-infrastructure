@@ -171,6 +171,63 @@ def validate_remote_password(password):
     return password
 
 
+def prepare_normal_login(page, username, password, *, automatic, deadline, report, phase):
+    """Await ordinary controls, then fill once; never submit through a security gate."""
+    report["normal_form_stage"] = "waiting_for_controls"
+    controls = {"username": page.locator('input#username[aria-label="username"]'),
+                "password": page.locator('input#password[aria-label="password"]')}
+    try:
+        while time.monotonic() < deadline:
+            if page.get_by_role("heading", name="Validação de Segurança").is_visible():
+                report["status"] = "manual_security_challenge_required"
+                return False
+            if report.get("profile_response_confirmed"):
+                return True
+            if all(control.count() == 1 and control.is_visible() and control.is_enabled()
+                   for control in controls.values()):
+                break
+            page.wait_for_timeout(500)
+        else:
+            report["normal_form_control_counts"] = {key: control.count() for key, control in controls.items()}
+            report["status"] = "login_ui_not_ready"
+            return False
+        for key, value in (("username", username), ("password", password)):
+            report["normal_form_stage"] = "fill_" + key
+            controls[key].fill(value, timeout=10000)
+        report["normal_form_stage"] = "prefilled"
+        if automatic:
+            if page.get_by_role("heading", name="Validação de Segurança").is_visible():
+                report["status"] = "manual_security_challenge_required"
+                return False
+            report["normal_form_stage"] = "submit"
+            phase("automatic_normal_form_submission")
+            report["automatic_form_attempts"] = 1
+            page.locator("button#submit").click(timeout=15000)
+            report["normal_form_stage"] = "submitted"
+        return True
+    except Exception:
+        report["status"] = "normal_login_ui_failed_private_details_suppressed"
+        return False
+
+
+def normal_form_smoke(page):
+    """Offline delayed DOM fixture, plus a visible gate that must never submit."""
+    page.set_content('''<script>setTimeout(() => {document.body.innerHTML =
+      '<input id="username" aria-label="username"><input id="password" aria-label="password" type="password">' +
+      '<button id="submit" onclick="document.body.dataset.submissions=1">Submit fixture</button>';}, 300)</script>''')
+    report = {}
+    assert prepare_normal_login(page, "SYNTHETIC", "SYNTHETIC", automatic=True,
+                                deadline=time.monotonic() + 5, report=report, phase=lambda value: None)
+    assert report["automatic_form_attempts"] == 1
+    assert page.locator("body").get_attribute("data-submissions") == "1"
+    page.set_content('<h1>Validação de Segurança</h1>')
+    report = {}
+    assert not prepare_normal_login(page, "SYNTHETIC", "SYNTHETIC", automatic=True,
+                                    deadline=time.monotonic() + 5, report=report, phase=lambda value: None)
+    assert report["status"] == "manual_security_challenge_required"
+    assert report.get("automatic_form_attempts", 0) == 0
+
+
 def run(root, password, name, family, *, smoke=False, portal_credentials=None,
         automatic_login=False, unattended=False):
     from playwright.sync_api import sync_playwright
@@ -291,29 +348,28 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                         raise SetupError("headed_browser_smoke_failed")
                     from energy.eredes.browser_ui import smoke as ui_smoke
                     ui_smoke(page)
+                    normal_form_smoke(page)
                     return {"status": "headed_browser_smoke_passed" if unattended else "gateway_smoke_passed",
                             "headed_chromium": True, "private_gateway_started": not unattended,
                             "basic_auth_verified": not unattended, "websocket_verified": not unattended,
                             "cross_origin_websocket_rejected": not unattended,
                             "eredes_accessed": False, "secrets_used": False,
-                            "portal_dialog_stacking_fixture_passed": True}
+                            "portal_dialog_stacking_fixture_passed": True,
+                            "delayed_normal_form_fixture_passed": True,
+                            "visible_security_gate_respected": True}
+                deadline = time.monotonic() + (90 if unattended else 900)
                 page.goto(BASE + "/login/residential", wait_until="domcontentloaded", timeout=45000)
                 # Previously authorized credentials may prefill the ordinary
                 # form. The owner submits it and completes any challenge.
                 username, portal_password = portal_credentials or ("", "")
                 phase("manual_login_required")
+                form_ready = True
                 if username and portal_password:
-                    try:
-                        page.locator('input#username[aria-label="username"]').fill(username, timeout=15000)
-                        page.locator('input#password[aria-label="password"]').fill(portal_password, timeout=15000)
-                        print(json.dumps({"status": "normal_login_form_prefilled_owner_submits"}), flush=True)
-                        if automatic_login and not page.get_by_role("heading", name="Validação de Segurança").is_visible():
-                            phase("automatic_normal_form_submission")
-                            report["automatic_form_attempts"] = 1
-                            page.locator("button#submit").click(timeout=15000)
-                    except Exception:
-                        print(json.dumps({"status": "manual_form_entry_required"}), flush=True)
-                deadline = time.monotonic() + (90 if unattended else 900)
+                    form_ready = prepare_normal_login(page, username, portal_password,
+                        automatic=automatic_login, deadline=min(deadline, time.monotonic() + 60),
+                        report=report, phase=phase)
+                    print(json.dumps({"status": "normal_form_prepared" if form_ready else "normal_form_not_prepared",
+                                      "stage": report["normal_form_stage"]}), flush=True)
                 def maintain_layout():
                     if unattended:
                         if report.get("security_challenge_required"):
@@ -325,7 +381,7 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                         report["portal_dialog_presentations_adjusted"] = report.get("portal_dialog_presentations_adjusted", 0) + adjusted
                         print(json.dumps({"status": "portal_dialog_presentation_adjusted",
                                           "dialogs": adjusted, "human_challenge_still_required": True}), flush=True)
-                while time.monotonic() < deadline:
+                while time.monotonic() < deadline and (form_ready or not unattended):
                     page.wait_for_timeout(1000)
                     if unattended and (report.get("security_challenge_required") or
                             page.get_by_role("heading", name="Validação de Segurança").is_visible()):

@@ -92,7 +92,10 @@ com rato físico. Uma compatibilidade de apresentação remove o modo popover
 apenas do diálogo do portal que contém a caixa de verificação, preservando o
 iframe e os handlers do fornecedor. Não responde ao desafio. A fixture offline
 passou no run [48922391204](https://github.com/PedroMglo/home-infrastructure/actions/runs/48922391204);
-a eficácia no desafio real ainda precisa de confirmação humana.
+no run 48924218701 o titular conseguiu interagir com o desafio real, mas recebeu
+muitos desafios e não completou a autenticação. O runner continuava ativo quando
+foi reportada possível expiração no portal; esse prazo não foi validado. O ensaio
+foi encerrado sem originais, sem pedir mais repetições.
 
 A identidade Tailscale permanece em memória; um diretório temporário 0700 serve
 o armazenamento TLS necessário ao HTTPS. `tailscale cert` é executado antes de

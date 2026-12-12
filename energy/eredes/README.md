@@ -102,6 +102,17 @@ Se surgir CAPTCHA/MFA, só o proprietário o completa no navegador privado. O
 navegador cloud fecha após as exportações; fechar o noVNC no telemóvel não cancela
 o runner. Ainda não há cron ativo nem ingestão PIF autorizada.
 
+Para execução sem acompanhamento, acrescentar `-f eredes_unattended=true` ao
+dispatch automático. O Chromium continua normal e headed, mas sem gateway,
+Tailscale ou arquivo da sessão E-REDES. Aguarda os controlos do login por condição,
+faz no máximo uma submissão e termina se exigir validação humana. Falhas abrem
+ou atualizam uma issue privada atribuída ao proprietário. O primeiro ensaio
+desse modo não chegou a submeter credenciais: a espera do formulário está a ser
+corrigida e ainda precisa de aceitação real. Não confundir timeout de UI com CAPTCHA.
+Os lançadores de cron estão preparados em
+[.github/EREDES_SCHEDULE.md](../../.github/EREDES_SCHEDULE.md), pendentes de promoção
+revista a main, sem merge integral de dev.
+
 Segundo coletor, implementado mas ainda sem aceitação real: `eredes_remote_daily=true`
 em vez de `eredes_remote_load_profile=true`. Recolhe o JSON e Excel das leituras
 e JSON da potência máxima mensal pelos controlos normais do portal. Pedidos com

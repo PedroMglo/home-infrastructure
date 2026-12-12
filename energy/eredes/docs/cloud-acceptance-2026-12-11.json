@@ -418,5 +418,44 @@
     "readings_and_power_acceptance": "NOT_ESTABLISHED",
     "action": "Stopped the controlled trial; no further challenge attempts requested",
     "source_session_expiry": "NOT_VALIDATED"
+  },
+  "headed_session_reuse": {
+    "run_id": 48925893625,
+    "job_id": 150476356648,
+    "url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/48925893625",
+    "commit": "880bda5",
+    "credential_run_id": 48923018414,
+    "credential_submissions": 0,
+    "profile_response_confirmed": false,
+    "status": "session_not_confirmed",
+    "headed_chromium": true,
+    "visible_security_gate": true,
+    "before_source_claimed_expiry": true,
+    "finding": "A fresh normal headed browser also received validation with the previously authorized aat cookie; expiry alone does not explain the challenge."
+  },
+  "unattended_offline_smoke": {
+    "run_id": 48925893625,
+    "job_id": 150476357001,
+    "status": "headed_browser_smoke_passed",
+    "private_gateway_started": false,
+    "eredes_accessed": false,
+    "secrets_used": false
+  },
+  "unattended_initial_trial": {
+    "run_id": 48926161952,
+    "job_id": 150477149940,
+    "url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/48926161952",
+    "commit": "880bda5",
+    "status": "automatic_login_timeout",
+    "credential_submissions": 0,
+    "profile_response_confirmed": false,
+    "private_gateway_started": false,
+    "session_hint_http_status": 200,
+    "session_hint_token": false,
+    "source_cookie_present_at_close": false,
+    "original_upload": "no_export_queue",
+    "incident_url": "https://github.com/PedroMglo/home-infrastructure/issues/4",
+    "incident_job_success": true,
+    "finding": "Normal form entry failed before any submission. Not classified as CAPTCHA or invalid credentials. Add bounded readiness wait and fixed form-stage diagnostics."
   }
 }
