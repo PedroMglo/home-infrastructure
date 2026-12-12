@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from contextlib import closing
 from pathlib import Path
+from subprocess import CompletedProcess
 from unittest.mock import patch
 
 from tapo_recovery import Pif, date, discover, dispatch, open_journal
@@ -167,6 +168,49 @@ class RecoveryTest(unittest.TestCase):
                 set(),
                 {"production_approved": True, "deployment_performed": False},
             )
+
+    def test_production_uses_distinct_token_files_per_operation(self):
+        root = Path(self.temporary.name)
+        reader, runner = root / "reader", root / "runner"
+        for token in (reader, runner):
+            token.touch(mode=0o600)
+        endpoint = "https://pif.example.invalid"
+        approval = {
+            "production_approved": True,
+            "deployment_performed": True,
+            "project": "casa-inteligente",
+            "endpoint": endpoint,
+            "image_digest": "sha256:" + "a" * 64,
+            "connection_refs": [],
+            "token_files": {"sql_reader": str(reader), "runner": str(runner)},
+        }
+        response = CompletedProcess(
+            [], 0, stdout='{"state":"succeeded","rows":[],"truncated":false}'
+        )
+        with (
+            patch.dict(
+                "os.environ",
+                {
+                    "PIF_PROJECT": "casa-inteligente",
+                    "PIF_URL": endpoint,
+                    "PIF_TOKEN": "ignored",
+                },
+            ),
+            patch("tapo_recovery.subprocess.run", return_value=response) as invoke,
+        ):
+            client = Pif("production", set(), approval)
+            self.assertEqual(client.windows(0, NOW), [])
+            self.assertEqual(
+                invoke.call_args.kwargs["env"]["PIF_TOKEN_FILE"], str(reader)
+            )
+            self.assertNotIn("PIF_TOKEN", invoke.call_args.kwargs["env"])
+            client.call("run", "status", "fixture-run")
+            self.assertEqual(
+                invoke.call_args.kwargs["env"]["PIF_TOKEN_FILE"], str(runner)
+            )
+            approval["token_files"]["runner"] = str(reader)
+            with self.assertRaisesRegex(ValueError, "principais distintos"):
+                Pif("production", set(), approval)
 
 
 if __name__ == "__main__":

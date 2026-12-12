@@ -218,9 +218,18 @@ em `v_tapo_history_gap_means` é reavaliada quando chega um valor em direto.
 Antes de instalar um agendamento, obter do mantenedor PIF o handoff do runtime
 de produção aprovado e disponível, o principal de serviço e as refs ativadas
 para o projeto. O ficheiro privado `--approval` confirma `production_approved`,
-`deployment_performed`, `project`, `endpoint`, `image_digest` e `connection_refs`.
+`deployment_performed`, `project`, `endpoint`, `image_digest`, `connection_refs`
+e `token_files` com caminhos privados distintos para `sql_reader` e `runner`.
+O leitor vê só a ref das janelas. O runner submete e acompanha os runs com
+as refs Tapo e raw. Cada chamada carrega o token do próprio ficheiro.
 O caller só admite runs com `--dispatch` e com o reconciliador configurado.
 A instalação do timer e a sua ativação seguem o repositório sysworkspace.
+
+`13_tapo_history_production_access.sql` aplica os grants dos roles dedicados de
+produção, inicialmente sem login. A emissão privada de credenciais autentica
+cada role com o seu certificado TLS e SCRAM. Os certificados e passfiles da
+leitura e da escrita têm diretórios distintos para montar separadamente na API
+e no worker quando o operador aprovar a topologia do runtime.
 
 Para reverter uma ativação, parar primeiro o timer de replay e conservar o
 diário, os recibos e as médias já armazenadas. Conferir os runs em execução no

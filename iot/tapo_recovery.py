@@ -59,6 +59,7 @@ class Pif:
     def __init__(self, mode, scopes, approval=None):
         self.local = mode == "development"
         self.executable = str(Path(sys.executable).with_name("pif"))
+        self.token_files = {}
         if os.getenv("PIF_PROJECT") != PROJECT:
             raise ValueError("o projeto PIF deve ser casa-inteligente")
         if self.local:
@@ -84,11 +85,38 @@ class Pif:
             raise ValueError(
                 "falta o handoff aprovado do runtime e das ligações de produção"
             )
+        if not self.local:
+            for principal in ("sql_reader", "runner"):
+                path = Path(approval.get("token_files", {}).get(principal, ""))
+                if (
+                    not path.is_absolute()
+                    or path.is_symlink()
+                    or not path.is_file()
+                    or path.stat().st_mode & 0o077
+                    or path.stat().st_uid != os.getuid()
+                ):
+                    raise ValueError(
+                        "falta a referência privada de um principal de serviço"
+                    )
+                self.token_files[principal] = path
+            if self.token_files["sql_reader"].samefile(self.token_files["runner"]):
+                raise ValueError(
+                    "leitura de janelas e execução requerem principais distintos"
+                )
 
-    def call(self, *args):
+    def call(self, *args, principal="runner"):
         prefix = [self.executable, "--local"] if self.local else [self.executable]
+        env = os.environ.copy()
+        if not self.local:
+            env.pop("PIF_TOKEN", None)
+            env["PIF_TOKEN_FILE"] = str(self.token_files[principal])
         result = subprocess.run(
-            [*prefix, *args], check=False, capture_output=True, text=True, timeout=30
+            [*prefix, *args],
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=30,
+            env=env,
         )
         if result.returncode:
             raise RuntimeError(f"PIF {args[0]} falhou")
@@ -111,6 +139,7 @@ class Pif:
             f"tapo-window-poll-{after}-{now // 60}",
             "--max-rows",
             "50",
+            principal="sql_reader",
         )
         if result.get("state") != "succeeded" or result.get("truncated") is not False:
             raise RuntimeError("a PIF não devolveu a lista completa de janelas")
@@ -347,6 +376,18 @@ def main():
     active = {
         r["ref"]: r["driver"] for r in inventory["connections"] if r.get("active")
     }
+    if not client.local:
+        reader_inventory = client.call("inventory", "--json", principal="sql_reader")
+        reader = {
+            r["ref"]: r["driver"]
+            for r in reader_inventory["connections"]
+            if r.get("active")
+        }
+        if reader != {WINDOWS: "postgres"} or WINDOWS in active:
+            parser.error(
+                "os catálogos de produção não separam leitura de janelas e execução"
+            )
+        active.update(reader)
     if any(
         active.get(ref)
         != ("tapo_history" if ref in settings["sources"] else "postgres")
