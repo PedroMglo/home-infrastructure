@@ -181,6 +181,14 @@ jobs:
           EREDES_UNATTENDED: ${{ inputs.unattended }}
           EREDES_PERIOD: ${{ inputs.period }}
         run: '"$RUNNER_TEMP/eredes-browser/bin/python" -m energy.eredes.remote_login'
+      - name: Save synthetic phone layout evidence
+        if: always() && inputs.smoke
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: eredes-mobile-smoke
+          path: ${{ runner.temp }}/eredes-remote/mobile-smoke.png
+          retention-days: 7
+          if-no-files-found: warn
       - name: Restore OneDrive credentials after the browser has closed
         id: restore_onedrive
         if: always() && !inputs.smoke

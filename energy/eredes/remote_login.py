@@ -64,10 +64,14 @@ http {
         add_header X-Content-Type-Options nosniff always;
         add_header Referrer-Policy no-referrer always;
         add_header Content-Security-Policy "frame-ancestors 'none'" always;
+        add_header Cache-Control "no-store" always;
+        location = / {
+            alias ROOT/mobile.html;
+            default_type text/html;
+        }
         location = /status.json {
             alias ROOT/status.json;
             default_type application/json;
-            add_header Cache-Control "no-store" always;
         }
         location / {
             if ($bad_origin) { return 403; }
@@ -110,6 +114,7 @@ def check_gateway(password, name):
             return code
     auth = "Basic " + base64.b64encode(("eredes:" + password).encode()).decode()
     if (request({}) != 401 or request({"Authorization": "Basic aW52YWxpZDppbnZhbGlk"}) != 401
+            or request({}, "/") != 401 or request({"Authorization": auth}, "/") != 200
             or request({"Authorization": auth}) != 200
             or request({}, "/status.json") != 401
             or request({"Authorization": auth}, "/status.json") != 200
@@ -142,14 +147,12 @@ def publish_handoff():
     # link in a separate short step, before the ten-minute human wait starts.
     with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as output:
         output.write("### Login E-REDES na cloud\n\nAtiva Tailscale no telemóvel e abre "
-                     f"[o navegador privado](https://{name}/vnc.html?resize=scale&autoconnect=1).\n\n"
+                     f"[a entrada para telemóvel](https://{name}/).\n\n"
                      "Aguarda alguns segundos pelo arranque do navegador. Utilizador: `eredes`. "
-                     "Password: a guardada em `EREDES_REMOTE_PASSWORD`. "
+                     "Password: a guardada no KeePass para o navegador cloud. "
                      "Confirma pessoalmente o formulário E-REDES e qualquer CAPTCHA/MFA. "
-                     "Aguarda até 15 minutos pelo login. O runner de consumos tenta depois "
-                     "exportar novembro e fecha ao concluir. Só se for necessária ajuda, "
-                     "aguarda até mais 3 minutos para selecionares a instalação, novembro "
-                     "de 2026 e Exportar excel > Exportação diagrama atual > Exportar. "
+                     "A automação seleciona a instalação, os períodos e as exportações. "
+                     "O navegador remoto fecha ao terminar. "
                      "Podes fechar a página do telemóvel depois dos passos necessários; "
                      "isso não interrompe a execução cloud.\n")
 
@@ -243,6 +246,10 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
         pending.replace(root / "status.json")
     phase("starting")
     if not unattended:
+        from energy.eredes.remote_mobile import entry_html
+        entry = root / "mobile.html"
+        entry.write_text(entry_html(os.environ.get("GITHUB_RUN_ID", "")))
+        entry.chmod(0o600)
         config = root / "nginx.conf"
         config.write_text(gateway_config(root, name))
         command(["htpasswd", "-B", "-i", "-c", str(root / "htpasswd"), "eredes"],
@@ -261,7 +268,8 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
               "profile_response_confirmed": False, "unattended": unattended,
               "private_gateway_started": not unattended}
     try:
-        start(["Xvfb", ":99", "-screen", "0", "1280x900x24", "-nolisten", "tcp", "-ac"])
+        screen = "1280x900x24" if unattended else "480x960x24"
+        start(["Xvfb", ":99", "-screen", "0", screen, "-nolisten", "tcp", "-ac"])
         deadline = time.monotonic() + 10
         while not Path("/tmp/.X11-unix/X99").exists():
             if time.monotonic() > deadline:
@@ -289,10 +297,12 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                               "manual_wait_seconds": 900}), flush=True)
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=False, channel="chromium",
+                args=[] if unattended else ["--window-size=480,960", "--window-position=0,0"],
                 env=service_environment() | {"DISPLAY": ":99"})
             try:
                 context = browser.new_context(locale="pt-PT", timezone_id="Europe/Lisbon",
-                                              viewport={"width": 1280, "height": 800})
+                                              viewport=({"width": 1280, "height": 800} if unattended
+                                                        else {"width": 460, "height": 840}))
                 page = context.new_page()
                 def requested(request):
                     if request.method == "POST" and is_signin_url(request.url):
@@ -343,6 +353,9 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                 page.on("request", requested)
                 page.on("response", responded)
                 if smoke:
+                    # Existing geometric fixtures deliberately use a desktop
+                    # canvas. Phone rendering is checked in an isolated client.
+                    page.set_viewport_size({"width": 1280, "height": 800})
                     page.goto("data:text/html,<title>Private runner smoke test</title>")
                     if page.title() != "Private runner smoke test":
                         raise SetupError("headed_browser_smoke_failed")
@@ -353,6 +366,8 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                     calendar_smoke(page)
                     from energy.eredes.portal_daily_exports import smoke_site_navigation
                     smoke_site_navigation(page)
+                    from energy.eredes.remote_mobile import mobile_entry_smoke
+                    mobile_entry_smoke(playwright, service_environment(), root / "mobile-smoke.png")
                     return {"status": "headed_browser_smoke_passed" if unattended else "gateway_smoke_passed",
                             "headed_chromium": True, "private_gateway_started": not unattended,
                             "basic_auth_verified": not unattended, "websocket_verified": not unattended,
@@ -362,6 +377,7 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                             "delayed_normal_form_fixture_passed": True,
                             "year_boundary_calendar_fixture_passed": True,
                             "independent_history_site_selection_fixture_passed": True,
+                            "mobile_entry_layout_and_touch_fixture_passed": True,
                             "visible_security_gate_respected": True}
                 deadline = time.monotonic() + (90 if unattended else 900)
                 page.goto(BASE + "/login/residential", wait_until="domcontentloaded", timeout=45000)

@@ -35,6 +35,16 @@ class DailySourceBoundaries(unittest.TestCase):
                 requested_period({**request, **overrides}, date(2026, 12, 12))
         self.assertEqual(requested_period(request, date(2026, 12, 12))["through"], "2026-11-30")
 
+    def test_only_the_known_six_month_power_horizon_can_include_future_months(self):
+        request = {"request_type": "5", "start_date": "2026-11-01 00:00:00",
+                   "end_date": "2027-04-30 23:59:59"}
+        self.assertEqual(requested_period(request, date(2026, 12, 12))["through"], "2027-04-30")
+        for invalid in ({**request, "request_type": "1"},
+                        {**request, "end_date": "2027-05-01 23:59:59"},
+                        {**request, "start_date": "2026-06-01 00:00:00"}):
+            with self.assertRaises(ValueError):
+                requested_period(invalid, date(2026, 12, 12))
+
 
 if __name__ == "__main__":
     unittest.main()

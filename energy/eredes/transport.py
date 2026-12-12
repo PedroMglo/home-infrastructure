@@ -19,6 +19,7 @@ from zoneinfo import ZoneInfo
 MAX_BYTES = 64 * 1024 * 1024
 START = date(2026, 10, 26)
 KINDS = {"readings", "load_profile", "monthly_power", "metadata"}
+POWER_WINDOW_SEMANTICS = "source_requested_power_window"
 SOURCES = {"https://balcaodigital.e-redes.pt" + path for path in (
     "/consumptions/history", "/readings/history", "/premises/detail",
     "/ms/reading/data-usage/edm/get",
@@ -104,6 +105,12 @@ class OneDrive:
             raise TransportError("remote_readback_mismatch")
 
 
+def power_window_end(start):
+    month = start.year * 12 + start.month - 1 + 5
+    year, index = divmod(month, 12)
+    return date(year, index + 1, calendar.monthrange(year, index + 1)[1])
+
+
 def validated_export(content, metadata):
     if not content or len(content) > MAX_BYTES:
         raise TransportError("local_size_limit")
@@ -118,14 +125,21 @@ def validated_export(content, metadata):
     start, end = date.fromisoformat(period["from"]), date.fromisoformat(period["through"])
     today = datetime.now(ZoneInfo("Europe/Lisbon")).date()
     requested_month = metadata.get("reference_period_semantics") == "source_requested_calendar_month"
-    if "reference_period_semantics" in metadata and not requested_month:
+    requested_power = metadata.get("reference_period_semantics") == POWER_WINDOW_SEMANTICS
+    if "reference_period_semantics" in metadata and not (requested_month or requested_power):
         raise TransportError("unknown_reference_period_semantics")
     if requested_month and metadata["file_type"] != "load_profile":
         raise TransportError("requested_calendar_month_requires_load_profile")
     if requested_month and (start.day != 1 or end != start.replace(day=calendar.monthrange(start.year, start.month)[1])):
         raise TransportError("invalid_requested_calendar_month")
+    if requested_power and (metadata["file_type"] != "monthly_power"
+                            or metadata.get("source") != "https://balcaodigital.e-redes.pt/ms/reading/data-usage/edm/get"
+                            or Path(metadata["original_name"]).suffix.lower() != ".json"
+                            or end > power_window_end(start)):
+        raise TransportError("invalid_requested_power_window")
     future_current_month = (requested_month and start.year == today.year and start.month == today.month)
-    if not (START <= start <= end and (end <= today or future_current_month)):
+    future_power_window = requested_power and start <= today and end == power_window_end(start)
+    if not (START <= start <= end and (end <= today or future_current_month or future_power_window)):
         raise TransportError("invalid_reference_period")
     name = metadata["original_name"]
     if not isinstance(name, str) or not name or len(name) > 255 or any(c in name for c in "/\\\x00"):
@@ -154,8 +168,8 @@ def validated_export(content, metadata):
         "source", "file_type", "extracted_at", "reference_period", "sha256",
         "original_name", "contract_version",
     )}
-    if requested_month:
-        clean["reference_period_semantics"] = "source_requested_calendar_month"
+    if requested_month or requested_power:
+        clean["reference_period_semantics"] = metadata["reference_period_semantics"]
     return clean, extracted.astimezone(timezone.utc).strftime("%Y/%m"), suffix
 
 
@@ -180,7 +194,9 @@ def publish(remote, content, metadata):
         remote.put(ledger_path, canonical({"sha256": digest, "remote_path": blob}))
     extraction_id = hashlib.sha256(canonical(clean)).hexdigest()
     manifest_path = f"manifests/{month}/{extraction_id}.json"
-    contract = "eredes.landing/2" if "reference_period_semantics" in clean else "eredes.landing/1"
+    semantics = clean.get("reference_period_semantics")
+    contract = ("eredes.landing/3" if semantics == POWER_WINDOW_SEMANTICS else
+                "eredes.landing/2" if semantics else "eredes.landing/1")
     manifest = canonical({**clean, "landing_contract_version": contract,
                           "bytes": len(content), "remote_path": blob,
                           "status": "verified_uploaded", "remote_integrity": "sha256_readback_verified",

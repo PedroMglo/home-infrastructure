@@ -38,6 +38,23 @@ def metadata(content, **overrides):
 
 
 class LandingScenarios(unittest.TestCase):
+    def test_power_original_keeps_requested_horizon_without_claiming_future_measurements(self):
+        content = b'{"Body":{"Success":true,"Result":{"utilitiesDevices":[]}}}'
+        description = metadata(content, file_type="monthly_power",
+                               source="https://balcaodigital.e-redes.pt/ms/reading/data-usage/edm/get",
+                               contract_version="eredes.portal.edm.request-5/observed-2026-12-12",
+                               reference_period={"from": "2026-11-01", "through": "2027-04-30"},
+                               reference_period_semantics="source_requested_power_window")
+        landing = MemoryLanding()
+        published = publish(landing, content, description)
+        manifest = json.loads(landing.files[published["manifest_path"]])
+        self.assertEqual(manifest["landing_contract_version"], "eredes.landing/3")
+        self.assertEqual(manifest["reference_period_semantics"], "source_requested_power_window")
+        self.assertEqual(manifest["semantic_validation"], "PENDING_PIF")
+        self.assertEqual(landing.files[published["remote_path"]], content)
+        with self.assertRaises(TransportError):
+            publish(MemoryLanding(), content, {**description, "file_type": "readings"})
+
     def test_current_month_is_explicitly_a_requested_window_not_complete_measurements(self):
         today = datetime.now(ZoneInfo("Europe/Lisbon")).date()
         start = today.replace(day=1)
