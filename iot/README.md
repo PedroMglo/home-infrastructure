@@ -197,6 +197,8 @@ O diário SQLite do consumidor guarda o checkpoint da descoberta, os pedidos
 por janela/origem, as chaves de idempotência e os IDs dos runs PIF. O caller
 persiste a tentativa antes da admissão, reutiliza a chave se perder a resposta
 e usa `run retry` para o mesmo run quando a PIF permite uma nova tentativa.
+Cada consulta SQL em leitura usa uma chave nova, conforme o contrato da PIF.
+Se essa consulta falhar, o ciclo pode continuar a acompanhar os runs já no diário.
 As falhas de reconciliação repetem só essa etapa. Uma falha em qualquer fase
 fica no diário depois de atingir o limite. Janelas estimadas ou apenas
 parcialmente cobertas por um ensaio anterior ficam para revisão.

@@ -204,6 +204,12 @@ class RecoveryTest(unittest.TestCase):
                 invoke.call_args.kwargs["env"]["PIF_TOKEN_FILE"], str(reader)
             )
             self.assertNotIn("PIF_TOKEN", invoke.call_args.kwargs["env"])
+            first = invoke.call_args.args[0]
+            self.assertEqual(client.windows(0, NOW), [])
+            second = invoke.call_args.args[0]
+            self.assertNotEqual(
+                first[first.index("--key") + 1], second[second.index("--key") + 1]
+            )
             client.call("run", "status", "fixture-run")
             self.assertEqual(
                 invoke.call_args.kwargs["env"]["PIF_TOKEN_FILE"], str(runner)

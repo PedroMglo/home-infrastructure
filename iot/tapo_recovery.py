@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import uuid
 from contextlib import closing
 from pathlib import Path
 from types import SimpleNamespace
@@ -136,7 +137,7 @@ class Pif:
             "--params",
             request,
             "--key",
-            f"tapo-window-poll-{after}-{now // 60}",
+            f"tapo-window-poll-{after}-{now // 60}-{uuid.uuid4().hex}",
             "--max-rows",
             "50",
             principal="sql_reader",
@@ -422,17 +423,28 @@ def main():
             after = db.execute(
                 "SELECT value FROM checkpoint WHERE name='window'"
             ).fetchone()[0]
-            upcoming = (
-                receipt_rows(args.window_receipt)
-                if client.local
-                else client.windows(after, now)
-            )
+            discovery = "ok"
+            if client.local:
+                upcoming = receipt_rows(args.window_receipt)
+            else:
+                try:
+                    upcoming = client.windows(after, now)
+                except (RuntimeError, subprocess.SubprocessError):
+                    upcoming = []
+                    discovery = "deferred"
             discover(db, upcoming, settings, accepted, now)
             if args.dispatch:
                 dispatch(db, client, reconcile, settings, now)
             counts = dict(db.execute("SELECT state,count(*) FROM jobs GROUP BY state"))
             print(
-                json.dumps({"state": "ok", "jobs": counts, "dispatch": args.dispatch})
+                json.dumps(
+                    {
+                        "state": "ok",
+                        "jobs": counts,
+                        "dispatch": args.dispatch,
+                        "discovery": discovery,
+                    }
+                )
             )
 
 
