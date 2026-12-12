@@ -1,0 +1,9 @@
+{
+  "grants": [
+    {
+      "src": ["pedromglo@github"],
+      "dst": ["tag:eredes-runner"],
+      "ip": ["tcp:443"]
+    }
+  ]
+}

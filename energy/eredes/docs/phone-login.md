@@ -35,9 +35,11 @@ desativar a proteção de IDs imutáveis no GitHub. **OAuth Keys** é uma permis
 diferente; não é necessária para este cliente. O scope final é `auth_keys`,
 restrito à tag exclusiva do runner.
 
-Se a política atual bloquear acesso do telemóvel ao novo nó, preparar uma regra
-limitada ao utilizador do titular → `tag:eredes-runner` TCP 443 e rever antes de
-aplicar. Não substituir a política inteira nem atribuir acesso amplo por omissão.
+A regra de acesso deste projeto está em `../tailscale-access.json` e foi
+acrescentada à política existente em 12/12/2026, preservando as outras cinco
+regras. Permite apenas `pedromglo@github` → `tag:eredes-runner` em TCP 443.
+Apenas criar a tag/credencial não permite acesso de rede ao novo nó.
+Rollback: remover só esse grant; não substituir a política inteira.
 O protótipo usa rede userspace sem proxy SOCKS/HTTP, sem rotas/DNS recebidos e
 sem interface TUN. Os processos da aplicação só escutam em loopback; a única
 publicação é HTTPS privada no Tailscale Serve, com Basic Auth adicional e
