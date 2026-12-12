@@ -5,7 +5,8 @@ SELECT iot.seed_inventory('{
    {"key":"fixture-counters","manufacturer":"Test","model":"X","category":"plug","name":"Fixture counters"},
    {"key":"fixture-reset","manufacturer":"Test","model":"X","category":"plug","name":"Fixture reset"},
    {"key":"fixture-source-switch","manufacturer":"Test","model":"X","category":"plug","name":"Fixture source switch"},
-   {"key":"fixture-interrupted","manufacturer":"Test","model":"X","category":"plug","name":"Fixture interrupted"}],
+   {"key":"fixture-interrupted","manufacturer":"Test","model":"X","category":"plug","name":"Fixture interrupted"},
+   {"key":"fixture-ambiguous","manufacturer":"Test","model":"X","category":"plug","name":"Fixture ambiguous"}],
  "bindings":[
    {"device":"fixture-counters","source":"ha-home","key":"fixture-import-ha","metric":"energy_imported_total","raw_unit":"kWh"},
    {"device":"fixture-counters","source":"matter-home","key":"fixture-import-matter","metric":"energy_imported_total","canonical":false},
@@ -13,7 +14,8 @@ SELECT iot.seed_inventory('{
    {"device":"fixture-reset","source":"matter-home","key":"fixture-reset","metric":"energy_imported_total"},
    {"device":"fixture-source-switch","source":"ha-home","key":"fixture-switch-ha","metric":"energy_imported_total","raw_unit":"kWh"},
    {"device":"fixture-source-switch","source":"matter-home","key":"fixture-switch-matter","metric":"energy_imported_total","canonical":false},
-   {"device":"fixture-interrupted","source":"matter-home","key":"fixture-interrupted","metric":"energy_imported_total"}]
+   {"device":"fixture-interrupted","source":"matter-home","key":"fixture-interrupted","metric":"energy_imported_total"},
+   {"device":"fixture-ambiguous","source":"matter-home","key":"fixture-ambiguous","metric":"energy_imported_total"}]
 }');
 
 INSERT INTO recorder_live.recorder_runs (run_id,start,"end",closed_incorrect) VALUES
@@ -34,10 +36,13 @@ WITH samples(technical_key,observed_at,raw_value) AS (
            ('fixture-switch-matter','2026-01-01 15:22Z','66'),
            ('fixture-interrupted','2026-01-01 08:40Z','52'),
            ('fixture-interrupted','2026-01-01 11:00Z','unavailable'),
-           ('fixture-interrupted','2026-01-01 15:20Z','55')
+           ('fixture-interrupted','2026-01-01 15:20Z','55'),
+           ('fixture-ambiguous','2026-01-01 08:40Z','52'),
+           ('fixture-ambiguous','2026-01-01 08:40Z','53'),
+           ('fixture-ambiguous','2026-01-01 15:20Z','55')
 ), inserted AS (
     INSERT INTO iot_raw.records (source_code,kind,event_key,event_at,payload)
-    SELECT a.source_code,'state',samples.technical_key || '/' || samples.observed_at,
+    SELECT a.source_code,'state',samples.technical_key || '/' || samples.observed_at || '/' || samples.raw_value,
            samples.observed_at::timestamptz,
            jsonb_build_object('key',samples.technical_key,'value',samples.raw_value)
     FROM samples JOIN iot.source_addresses a USING (technical_key)
@@ -70,10 +75,15 @@ BEGIN
     ) THEN RAISE EXCEPTION 'readings from different sources were combined'; END IF;
     IF NOT EXISTS (
         SELECT FROM iot_analytics.v_energy_outage_balances
-        WHERE device_name='Fixture interrupted' AND balance_quality='unavailable_or_ambiguous'
+        WHERE device_name='Fixture interrupted' AND balance_quality='observed_difference'
+          AND observed_delta_kwh=3 AND had_unavailable_readings AND readings_inside_window=0
+    ) THEN RAISE EXCEPTION 'the observed difference lost its quality interruption'; END IF;
+    IF NOT EXISTS (
+        SELECT FROM iot_analytics.v_energy_outage_balances
+        WHERE device_name='Fixture ambiguous' AND balance_quality='ambiguous_timestamps'
           AND observed_delta_kwh IS NULL
-    ) THEN RAISE EXCEPTION 'a quality interruption was counted as a valid difference'; END IF;
-    IF (SELECT count(*) FROM iot_analytics.v_energy_outage_balances)<>5 THEN
+    ) THEN RAISE EXCEPTION 'an ambiguous boundary was used as an anchor'; END IF;
+    IF (SELECT count(*) FROM iot_analytics.v_energy_outage_balances)<>6 THEN
         RAISE EXCEPTION 'a source was counted twice';
     END IF;
 END
