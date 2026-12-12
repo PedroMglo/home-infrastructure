@@ -3,10 +3,19 @@
 from datetime import date
 import unittest
 
-from energy.eredes.portal_daily_exports import requested_period
+from energy.eredes.portal_daily_exports import requested_period, supported_result
 
 
 class DailySourceBoundaries(unittest.TestCase):
+    def test_readings_array_is_distinct_from_monthly_power_envelope(self):
+        # Shape from the public portal adapters, not invented energy values.
+        self.assertTrue(supported_result("readings", [{"Readings": {}}]))
+        self.assertTrue(supported_result("readings", []))
+        self.assertFalse(supported_result("readings", {"utilitiesDevices": []}))
+        self.assertTrue(supported_result("monthly_power", {"utilitiesDevices": []}))
+        self.assertFalse(supported_result("monthly_power", []))
+        self.assertFalse(supported_result("readings", [None]))
+
     def test_calendar_dates_are_not_converted_from_an_unverified_z_suffix(self):
         request = {"request_type": "1", "start_date": "2026-11-03 00:00:00",
                    "end_date": "2026-12-12 23:59:59"}

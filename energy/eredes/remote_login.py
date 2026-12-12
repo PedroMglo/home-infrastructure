@@ -351,6 +351,8 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                     normal_form_smoke(page)
                     from energy.eredes.portal_exports import calendar_smoke
                     calendar_smoke(page)
+                    from energy.eredes.portal_daily_exports import smoke_site_navigation
+                    smoke_site_navigation(page)
                     return {"status": "headed_browser_smoke_passed" if unattended else "gateway_smoke_passed",
                             "headed_chromium": True, "private_gateway_started": not unattended,
                             "basic_auth_verified": not unattended, "websocket_verified": not unattended,
@@ -359,6 +361,7 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                             "portal_dialog_stacking_fixture_passed": True,
                             "delayed_normal_form_fixture_passed": True,
                             "year_boundary_calendar_fixture_passed": True,
+                            "independent_history_site_selection_fixture_passed": True,
                             "visible_security_gate_respected": True}
                 deadline = time.monotonic() + (90 if unattended else 900)
                 page.goto(BASE + "/login/residential", wait_until="domcontentloaded", timeout=45000)

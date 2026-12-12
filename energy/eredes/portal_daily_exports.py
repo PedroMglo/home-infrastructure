@@ -17,6 +17,52 @@ from energy.eredes.portal_exports import EDM, METADATA, START
 from energy.eredes.session_reuse import inventory
 
 
+def supported_result(kind, result):
+    """Observed portal adapters use different envelopes for the two datasets."""
+    if kind == "readings":
+        return isinstance(result, list) and all(isinstance(item, dict) for item in result)
+    return (kind == "monthly_power" and isinstance(result, dict)
+            and isinstance(result.get("utilitiesDevices"), list))
+
+
+def select_single_site(page, ready_selector, wait):
+    """Each history route has its own installation selection after navigation."""
+    ready = page.locator(ready_selector)
+    rows = page.locator("app-premises tbody tr:visible")
+    cards = page.locator("app-premises dsm34-card:visible")
+    if not wait(lambda: ready.count() > 0 or rows.count() > 0 or cards.count() > 0):
+        raise ValueError("daily_site_loading_timeout")
+    counts = {"rows": rows.count(), "cards": cards.count()}
+    if ready.count() > 0:
+        return counts
+    if counts["rows"] == 1:
+        rows.click()
+    elif counts["cards"] == 1:
+        cards.click()
+    else:
+        raise ValueError("daily_site_selection_ambiguous")
+    if not wait(lambda: ready.count() > 0):
+        raise ValueError("daily_site_selection_not_confirmed")
+    return counts
+
+
+def smoke_site_navigation(page):
+    """Two independent synthetic history routes; no portal or provider traffic."""
+    page.route("**/*", lambda route: route.abort())
+    def wait(predicate):
+        for _ in range(10):
+            if predicate():
+                return True
+            page.wait_for_timeout(50)
+        return False
+    for ready in ("app-readings", "app-consumptions-filters"):
+        page.set_content('<app-premises><dsm34-card style="display:block;padding:20px" '
+                         'onclick="this.parentElement.outerHTML=\'<'+ready+'>Ready</'+ready+'>\'">'
+                         'Synthetic installation</dsm34-card></app-premises>')
+        assert select_single_site(page, ready + ":visible", wait) == {"rows": 0, "cards": 1}
+        assert page.locator(ready + ":visible").count() == 1
+
+
 def requested_period(request, today=None):
     """Reject unreviewed kinds, timestamps and any pre-ownership/future window."""
     today = today or datetime.now(ZoneInfo("Europe/Lisbon")).date()
@@ -43,6 +89,12 @@ def collect(page, root, *, state_changed=None, maintain_layout=None):
               "out_of_scope_requests_blocked": 0}
     stage = "readings_navigation"
     readings_period = None
+
+    def set_stage(value):
+        nonlocal stage
+        stage = value
+        if state_changed:
+            state_changed(value)
 
     def tick(milliseconds=500):
         page.wait_for_timeout(milliseconds)
@@ -93,10 +145,11 @@ def collect(page, root, *, state_changed=None, maintain_layout=None):
             raw = response.body()
             envelope = json.loads(raw).get("Body", {})
             result = envelope.get("Result")
-            if envelope.get("Success") is not True or not isinstance(result, dict):
+            if envelope.get("Success") is not True:
                 return
             if response.url == METADATA:
-                if (report["metadata_json_count"] or not isinstance(result.get("pointOfDelivery"), dict)
+                if (report["metadata_json_count"] or not isinstance(result, dict)
+                        or not isinstance(result.get("pointOfDelivery"), dict)
                         or not isinstance(result.get("contractData"), dict)):
                     return
                 day = datetime.now(ZoneInfo("Europe/Lisbon")).date().isoformat()
@@ -108,10 +161,11 @@ def collect(page, root, *, state_changed=None, maintain_layout=None):
             if not isinstance(request, dict) or request.get("request_type") not in {"1", "5"}:
                 return
             period = requested_period(request)
-            if not isinstance(result.get("utilitiesDevices"), list):
+            kind = "readings" if request["request_type"] == "1" else "monthly_power"
+            report.setdefault("source_http_status", {})[kind] = response.status
+            if not supported_result(kind, result):
                 report["source_envelope_changed"] = True
                 return
-            kind = "readings" if request["request_type"] == "1" else "monthly_power"
             save(raw, kind + "-response.json", EDM, kind, period,
                  "eredes.portal.edm.request-" + request["request_type"] + "/observed-2026-12-12")
             report["source_json_count"] += 1
@@ -138,36 +192,31 @@ def collect(page, root, *, state_changed=None, maintain_layout=None):
     page.on("response", responded)
     page.on("download", downloaded)
     try:
+        set_stage("readings_navigation")
         page.goto(BASE + "/readings/history", wait_until="domcontentloaded", timeout=45000)
-        wait_for(lambda: report["readings_json_count"] > 0 or page.locator(
-            "app-premises tbody tr:visible,app-premises dsm34-card:visible,"
-            "app-history dsm34-datepicker:visible").count() > 0)
         reject = page.locator("#onetrust-reject-all-handler")
         if reject.is_visible():
             reject.click()
-        rows = page.locator("app-premises tbody tr:visible")
-        cards = page.locator("app-premises dsm34-card:visible")
-        report["selectable_site_rows"], report["selectable_site_cards"] = rows.count(), cards.count()
-        if rows.count() == 1:
-            rows.click()
-        elif cards.count() == 1:
-            cards.click()
-        elif not report["readings_json_count"]:
-            report["site_selection_requires_review"] = True
-        stage = "readings_response"
+        set_stage("readings_site_selection")
+        selected = select_single_site(page, "app-readings dsm34-datepicker:visible", wait_for)
+        report["selectable_site_rows"], report["selectable_site_cards"] = selected["rows"], selected["cards"]
+        set_stage("readings_response")
         if wait_for(lambda: report["readings_json_count"] > 0):
-            stage = "readings_export"
+            set_stage("readings_export")
             page.get_by_role("button", name=re.compile(r"^Exportar excel$", re.IGNORECASE)).click(timeout=15000)
             wait_for(lambda: report["excel_count"] > 0, 30)
-        stage = "power_navigation"
+        set_stage("power_navigation")
         link = page.locator('a[href="/consumptions/history"]:visible')
         if link.count() == 1:
             link.click()
         else:
             page.goto(BASE + "/consumptions/history", wait_until="domcontentloaded", timeout=45000)
+        set_stage("power_site_selection")
+        selected = select_single_site(page, "app-consumptions-filters:visible", wait_for)
+        report["power_site_rows"], report["power_site_cards"] = selected["rows"], selected["cards"]
         tab = page.locator("dsm34-tab:visible").filter(has_text=re.compile(r"^\s*Potência máxima tomada mensal\s*$"))
         tab.wait_for(state="visible", timeout=45000)
-        stage = "power_response"
+        set_stage("power_response")
         tab.click()
         wait_for(lambda: report["monthly_power_json_count"] > 0)
     except Exception:
