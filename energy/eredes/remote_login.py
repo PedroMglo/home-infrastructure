@@ -254,9 +254,12 @@ def wait_for_owner_security(page, *, deadline, report, phase, layout):
     if not blocked():
         return 0
     started = time.monotonic()
+    generation = report.get("accepted_login_generation", 0)
     report["interactive_security_pauses"] = report.get("interactive_security_pauses", 0) + 1
     phase("manual_security_challenge_required")
     while blocked():
+        if report.get("accepted_login_generation", 0) > generation:
+            break
         if time.monotonic() >= deadline:
             report["interactive_security_wait_expired"] = True
             raise SetupError("manual_security_challenge_timeout")
@@ -276,6 +279,14 @@ def post_login_security_smoke(page):
                                    phase=phases.append, layout=lambda: None) > 0
     assert phases == ["manual_security_challenge_required"]
     assert report["interactive_security_pauses"] == 1
+    # An accepted new login is a navigation recovery signal, never proof that
+    # a different page's still-visible challenge has been completed.
+    page.set_content('<h1>Validação de Segurança</h1>')
+    renewed = {"status": "authenticated", "accepted_login_generation": 1}
+    wait_for_owner_security(page, deadline=time.monotonic() + 3, report=renewed,
+                            phase=lambda value: None,
+                            layout=lambda: renewed.update(accepted_login_generation=2))
+    assert page.get_by_role("heading", name="Validação de Segurança").is_visible()
     page.set_content('<h1>Validação de Segurança</h1>')
     try:
         wait_for_owner_security(page, deadline=time.monotonic() - 1, report=report,
@@ -384,6 +395,9 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                         result = envelope.get("Result") if isinstance(envelope, dict) else None
                         report["signin_response_token_present"] = isinstance(result, dict) and bool(result.get("token"))
                         report["signin_result"] = signin_result(response.status, "recaptcha" in response.headers, body)
+                        if report["signin_result"] == "signin_accepted":
+                            report["accepted_login_generation"] = report.get("accepted_login_generation", 0) + 1
+                            report["source_session_reauthentication_required"] = False
                         phase(report["signin_result"])
                     if response.url == BASE + "/session":
                         report["session_hint_http_status"] = response.status
@@ -444,8 +458,10 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                             "independent_history_site_selection_fixture_passed": True,
                             "mobile_entry_layout_and_touch_fixture_passed": True,
                             "post_login_human_security_pause_fixture_passed": True,
+                            "accepted_login_ui_recovery_signal_fixture_passed": True,
                             "visible_security_gate_respected": True}
                 deadline = time.monotonic() + (90 if unattended else 900)
+                interaction_hard_deadline = time.monotonic() + (90 if unattended else 1200)
                 page.goto(BASE + "/login/residential", wait_until="domcontentloaded", timeout=45000)
                 # Previously authorized credentials may prefill the ordinary
                 # form. The owner submits it and completes any challenge.
@@ -458,7 +474,20 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                         report=report, phase=phase)
                     print(json.dumps({"status": "normal_form_prepared" if form_ready else "normal_form_not_prepared",
                                       "stage": report["normal_form_stage"]}), flush=True)
+                active_login_generation = None
                 def maintain_layout():
+                    nonlocal active_login_generation
+                    def check_renewed_login():
+                        nonlocal active_login_generation, deadline
+                        generation = report.get("accepted_login_generation", 0)
+                        if active_login_generation is not None and generation > active_login_generation:
+                            from energy.eredes.browser_ui import PortalLoginRenewed
+                            active_login_generation = generation
+                            if not unattended:
+                                deadline = min(interaction_hard_deadline, time.monotonic() + 900)
+                            phase("resuming_after_login")
+                            raise PortalLoginRenewed()
+                    check_renewed_login()
                     if unattended:
                         if report.get("security_challenge_required"):
                             raise SetupError("manual_security_challenge_required")
@@ -472,10 +501,14 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                                               "dialogs": adjusted, "human_challenge_still_required": True}), flush=True)
                     layout()
                     resume = last_automation_phase
+                    generation = report.get("accepted_login_generation", 0)
                     paused = wait_for_owner_security(page, deadline=deadline, report=report,
                                                      phase=phase, layout=layout)
                     if paused:
                         phase(resume)
+                        if (report.get("status") == "authenticated"
+                                and report.get("accepted_login_generation", 0) > generation):
+                            check_renewed_login()
                 while time.monotonic() < deadline and (form_ready or not unattended):
                     page.wait_for_timeout(1000)
                     if unattended and (report.get("security_challenge_required") or
@@ -499,6 +532,9 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                             from energy.eredes.portal_daily_exports import collect
                         print(json.dumps({"status": "authenticated_starting_normal_portal_export"}), flush=True)
                         phase("extracting")
+                        active_login_generation = report.get("accepted_login_generation", 0)
+                        if not unattended:
+                            deadline = min(interaction_hard_deadline, time.monotonic() + 900)
                         report["extraction"] = collect(page, root / "exports", state_changed=phase,
                             maintain_layout=maintain_layout,
                             **({"allow_manual": False} if family == "load_profile" else {}))

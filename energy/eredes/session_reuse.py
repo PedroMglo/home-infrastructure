@@ -26,6 +26,7 @@ STATIC_VALUE = re.compile(r"(?:text|search|radio|checkbox|button|submit|combobox
                           r"period|date|range|month|year|startDate|endDate|equipment|meterReader|"
                           r"indicator|calendar|Pesquisar|Selecione|Selecione a data)")
 ROUTES = {"/home", "/home/consumptions", "/consumptions/history", "/readings/history", "/premises/detail"}
+ROUTES |= {"/home/readings", "/login", "/login/residential"}
 
 
 def inventory(page):

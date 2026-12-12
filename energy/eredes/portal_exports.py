@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 
 from energy.eredes.auth_probe import BASE
 from energy.eredes.session_reuse import inventory
+from energy.eredes.browser_ui import PortalLoginRenewed
 
 EDM = BASE + "/ms/reading/data-usage/edm/get"
 METADATA = BASE + "/ms/masterdata/contract/get-contract-details"
@@ -228,91 +229,100 @@ def collect_month(page, root, month, *, state_changed=None, maintain_layout=None
     page.on("response", response_received)
     page.on("download", downloaded)
     try:
-        report["stage"] = "history_navigation"
-        existing = page.locator("app-consumptions-filters:visible").count() == 1
-        if not existing:
-            history = page.locator('a[href="/consumptions/history"]:visible')
-            if history.count() == 1:
-                history.click()
-            else:
-                page.goto(BASE + "/consumptions/history", wait_until="domcontentloaded", timeout=45000)
-        stage = "site_loading"
-        deadline = time.monotonic() + 60
-        while time.monotonic() < deadline:
-            if page.get_by_text("Validação de Segurança", exact=True).is_visible():
-                deadline += tick()
-                continue
-            if (page.locator("app-premises tbody tr:visible,app-premises dsm34-card:visible,"
-                             "app-consumptions-filters:visible").count()):
-                break
-            deadline += tick()
-        reject = page.locator("#onetrust-reject-all-handler")
-        if reject.is_visible():
-            reject.click()
-        rows = page.locator("app-premises tbody tr:visible")
-        cards = page.locator("app-premises dsm34-card:visible")
-        report["selectable_site_rows"] = rows.count()
-        report["selectable_site_cards"] = cards.count()
-        report["site_widget_count"] = page.locator("app-premises").count()
-        report["loading_indicator_count"] = page.locator("dsm34-loader:visible").count()
-        report["stage"] = "site_selection"
-        stage = "site_selection"
-        if rows.count() == 1:
-            rows.click()
-        elif cards.count() == 1:
-            cards.click()
-        elif page.locator("app-consumptions-filters:visible").count() != 1:
-            return stop("site_selection_requires_owner")
-        calendar = page.locator("app-consumptions-filters dsm34-datepicker:visible")
-        report["stage"] = "calendar"
-        stage = "calendar"
-        if not wait_condition(lambda: calendar.is_visible(), tick, 45):
-            return stop("calendar_not_ready")
-        if not existing:
-            deadline = time.monotonic() + 60
-            while time.monotonic() < deadline and "last_edm_http_status" not in report:
-                deadline += tick()
-            tick()
-        if not report["source_json_count"]:
-            calendar.click()
-            tick()
-            year = [node for node in page.get_by_text(str(start.year), exact=True).all() if node.is_visible()]
-            known_panel = page.locator(".ant-picker-month-panel:visible").count() == 1
-            if known_panel:
-                correct_year = navigate_calendar_year(page, start.year, tick)
-            else:
-                correct_year = len(year) == 1 and start.year == datetime.now(ZoneInfo("Europe/Lisbon")).year
-            if not correct_year:
-                return stop("calendar_year_navigation_requires_review")
-            options = [node for node in page.get_by_text(MONTH_LABELS[start.month - 1], exact=True).all()
-                       if node.is_visible()]
-            report["month_options"] = len(options)
-            if len(options) != 1:
-                return stop("month_control_requires_review")
-            options[0].click()
-        report["stage"] = "month_response"
-        stage = "month_response"
-        deadline = time.monotonic() + 60
-        while time.monotonic() < deadline and not report["source_json_count"]:
-            deadline += tick()
-        if not report["source_json_count"]:
-            return stop("requested_source_response_not_confirmed")
-        export = page.get_by_role("button", name=re.compile(r"^Exportar excel$", re.IGNORECASE))
-        report["stage"] = "export_control"
-        stage = "export_control"
-        tick(0)
-        export.click(timeout=15000)
-        tick(1000)
-        if not report["excel_count"]:
-            confirm = page.get_by_role("button", name="Exportar", exact=True)
-            if confirm.count() == 1 and confirm.is_visible():
+        for attempt in range(3):
+            try:
+                report["stage"] = "history_navigation"
+                existing = page.locator("app-consumptions-filters:visible").count() == 1
+                if not existing:
+                    history = page.locator('a[href="/consumptions/history"]:visible')
+                    if (history.count() == 1 and not page.get_by_role(
+                            "heading", name="Validação de Segurança").is_visible()):
+                        history.click()
+                    else:
+                        page.goto(BASE + "/consumptions/history", wait_until="domcontentloaded", timeout=45000)
+                stage = "site_loading"
+                deadline = time.monotonic() + 60
+                while time.monotonic() < deadline:
+                    if page.get_by_text("Validação de Segurança", exact=True).is_visible():
+                        deadline += tick()
+                        continue
+                    if (page.locator("app-premises tbody tr:visible,app-premises dsm34-card:visible,"
+                                     "app-consumptions-filters:visible").count()):
+                        break
+                    deadline += tick()
+                reject = page.locator("#onetrust-reject-all-handler")
+                if reject.is_visible():
+                    reject.click()
+                rows = page.locator("app-premises tbody tr:visible")
+                cards = page.locator("app-premises dsm34-card:visible")
+                report["selectable_site_rows"] = rows.count()
+                report["selectable_site_cards"] = cards.count()
+                report["site_widget_count"] = page.locator("app-premises").count()
+                report["loading_indicator_count"] = page.locator("dsm34-loader:visible").count()
+                report["stage"] = "site_selection"
+                stage = "site_selection"
+                if rows.count() == 1:
+                    rows.click()
+                elif cards.count() == 1:
+                    cards.click()
+                elif page.locator("app-consumptions-filters:visible").count() != 1:
+                    return stop("site_selection_requires_owner")
+                calendar = page.locator("app-consumptions-filters dsm34-datepicker:visible")
+                report["stage"] = "calendar"
+                stage = "calendar"
+                if not wait_condition(lambda: calendar.is_visible(), tick, 45):
+                    return stop("calendar_not_ready")
+                if not existing:
+                    deadline = time.monotonic() + 60
+                    while time.monotonic() < deadline and "last_edm_http_status" not in report:
+                        deadline += tick()
+                    tick()
+                if not report["source_json_count"]:
+                    calendar.click()
+                    tick()
+                    year = [node for node in page.get_by_text(str(start.year), exact=True).all() if node.is_visible()]
+                    known_panel = page.locator(".ant-picker-month-panel:visible").count() == 1
+                    if known_panel:
+                        correct_year = navigate_calendar_year(page, start.year, tick)
+                    else:
+                        correct_year = len(year) == 1 and start.year == datetime.now(ZoneInfo("Europe/Lisbon")).year
+                    if not correct_year:
+                        return stop("calendar_year_navigation_requires_review")
+                    options = [node for node in page.get_by_text(MONTH_LABELS[start.month - 1], exact=True).all()
+                               if node.is_visible()]
+                    report["month_options"] = len(options)
+                    if len(options) != 1:
+                        return stop("month_control_requires_review")
+                    options[0].click()
+                report["stage"] = "month_response"
+                stage = "month_response"
+                deadline = time.monotonic() + 60
+                while time.monotonic() < deadline and not report["source_json_count"]:
+                    deadline += tick()
+                if not report["source_json_count"]:
+                    return stop("requested_source_response_not_confirmed")
+                export = page.get_by_role("button", name=re.compile(r"^Exportar excel$", re.IGNORECASE))
+                report["stage"] = "export_control"
+                stage = "export_control"
                 tick(0)
-                confirm.click()
-        deadline = time.monotonic() + 30
-        while time.monotonic() < deadline and not report["excel_count"]:
-            deadline += tick()
-        report["export_status"] = "originals_captured" if report["excel_count"] else "excel_download_not_confirmed"
-        return report
+                export.click(timeout=15000)
+                tick(1000)
+                if not report["excel_count"]:
+                    confirm = page.get_by_role("button", name="Exportar", exact=True)
+                    if confirm.count() == 1 and confirm.is_visible():
+                        tick(0)
+                        confirm.click()
+                deadline = time.monotonic() + 30
+                while time.monotonic() < deadline and not report["excel_count"]:
+                    deadline += tick()
+                report["export_status"] = "originals_captured" if report["excel_count"] else "excel_download_not_confirmed"
+                return report
+            except PortalLoginRenewed:
+                report["reauthentication_navigation_restarts"] = attempt + 1
+                for key in ("source_json_count", "excel_count", "metadata_json_count"):
+                    report[key] = 0
+                if attempt == 2:
+                    raise
     except Exception:
         report.update(export_status="export_ui_failed_private_details_suppressed", stage=stage, ui=inventory(page))
         return report

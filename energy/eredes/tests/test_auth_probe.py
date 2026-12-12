@@ -4,13 +4,25 @@ import base64
 import json
 import os
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from energy.eredes.auth_probe import is_signin_url, signin_result, timing
-from energy.eredes.remote_login import SetupError, service_environment, validate_remote_password
+from energy.eredes.remote_login import SetupError, service_environment, validate_remote_password, wait_for_owner_security
 
 
 class ProbePrivacyTests(unittest.TestCase):
+    def test_a_new_accepted_login_releases_the_old_page_wait_for_ui_recovery(self):
+        page = Mock()
+        page.get_by_role.return_value.is_visible.return_value = True
+        report, phases = {"status": "authenticated", "accepted_login_generation": 1}, []
+        with patch("energy.eredes.remote_login.time.monotonic", side_effect=[0, 0, 1]):
+            elapsed = wait_for_owner_security(page, deadline=5, report=report,
+                phase=phases.append, layout=lambda: report.update(accepted_login_generation=2))
+        self.assertEqual(elapsed, 1)
+        self.assertEqual(phases, ["manual_security_challenge_required"])
+        page.wait_for_timeout.assert_called_once()
+        page.click.assert_not_called()
+
     def test_password_format_error_never_echoes_the_value(self):
         private_value = "SYNTHETIC_very_private\npassword"
         with self.assertRaises(SetupError) as error:

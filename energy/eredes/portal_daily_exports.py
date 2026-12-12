@@ -11,8 +11,10 @@ from pathlib import Path
 import re
 import time
 from zoneinfo import ZoneInfo
+from urllib.parse import urlsplit
 
 from energy.eredes.auth_probe import BASE
+from energy.eredes.browser_ui import PortalLoginRenewed
 from energy.eredes.portal_exports import EDM, METADATA, MONTH_LABELS, START, navigate_calendar_year, requested_months, wait_condition
 from energy.eredes.session_reuse import inventory
 from energy.eredes.transport import POWER_WINDOW_SEMANTICS, power_window_end
@@ -196,55 +198,71 @@ def collect(page, root, *, state_changed=None, maintain_layout=None):
     page.on("response", responded)
     page.on("download", downloaded)
     try:
-        set_stage("readings_navigation")
-        page.goto(BASE + "/readings/history", wait_until="domcontentloaded", timeout=45000)
-        reject = page.locator("#onetrust-reject-all-handler")
-        if reject.is_visible():
-            reject.click()
-        set_stage("readings_site_selection")
-        selected = select_single_site(page, "app-readings dsm34-datepicker:visible", wait_for)
-        report["selectable_site_rows"], report["selectable_site_cards"] = selected["rows"], selected["cards"]
-        set_stage("readings_response")
-        if wait_for(lambda: report["readings_json_count"] > 0):
-            set_stage("readings_export")
-            page.get_by_role("button", name=re.compile(r"^Exportar excel$", re.IGNORECASE)).click(timeout=15000)
-            wait_for(lambda: report["excel_count"] > 0, 30)
-        set_stage("power_navigation")
-        link = page.locator('a[href="/consumptions/history"]:visible')
-        if link.count() == 1:
-            link.click()
-        else:
-            page.goto(BASE + "/consumptions/history", wait_until="domcontentloaded", timeout=45000)
-        set_stage("power_site_selection")
-        selected = select_single_site(page, "app-consumptions-filters:visible", wait_for)
-        report["power_site_rows"], report["power_site_cards"] = selected["rows"], selected["cards"]
-        tab = page.locator("dsm34-tab:visible").filter(has_text=re.compile(r"^\s*Potência máxima tomada mensal\s*$"))
-        tab.wait_for(state="visible", timeout=45000)
-        set_stage("power_response")
-        tab.click()
-        set_stage("power_period_selection")
-        # The portal's public MonthlyPower component always requests six
-        # months. Select the earliest closed month in the reconciliation window
-        # through its normal calendar, rather than its pre-ownership default.
-        month = requested_months("reconcile")[-1]
-        selected_month = date.fromisoformat(month + "-01")
-        calendar = page.locator("app-monthly-power-filters dsm34-datepicker:visible")
-        if not wait_for(lambda: calendar.is_visible(), 45):
-            raise ValueError("power_calendar_not_ready")
-        wait_for(lambda: calendar.locator("input:visible").count() != 1
-                 or calendar.locator("input:visible").is_enabled(), 15)
-        calendar.click()
-        tick()
-        if not navigate_calendar_year(page, selected_month.year, tick):
-            raise ValueError("power_calendar_year_requires_review")
-        panel = page.locator(".ant-picker-month-panel:visible")
-        choice = panel.get_by_text(MONTH_LABELS[selected_month.month - 1], exact=True)
-        if choice.count() != 1:
-            raise ValueError("power_calendar_month_requires_review")
-        report["power_filter_month"] = month
-        choice.click()
-        set_stage("power_response")
-        wait_for(lambda: report["monthly_power_json_count"] > 0)
+        for attempt in range(3):
+            try:
+                set_stage("readings_navigation")
+                if urlsplit(page.url).path != "/readings/history":
+                    history = page.locator('a[href="/readings/history"]:visible')
+                    if (history.count() == 1 and not page.get_by_role(
+                            "heading", name="Validação de Segurança").is_visible()):
+                        history.click()
+                    else:
+                        page.goto(BASE + "/readings/history", wait_until="domcontentloaded", timeout=45000)
+                reject = page.locator("#onetrust-reject-all-handler")
+                if reject.is_visible():
+                    reject.click()
+                set_stage("readings_site_selection")
+                selected = select_single_site(page, "app-readings dsm34-datepicker:visible", wait_for)
+                report["selectable_site_rows"], report["selectable_site_cards"] = selected["rows"], selected["cards"]
+                set_stage("readings_response")
+                if wait_for(lambda: report["readings_json_count"] > 0):
+                    set_stage("readings_export")
+                    page.get_by_role("button", name=re.compile(r"^Exportar excel$", re.IGNORECASE)).click(timeout=15000)
+                    wait_for(lambda: report["excel_count"] > 0, 30)
+                set_stage("power_navigation")
+                link = page.locator('a[href="/consumptions/history"]:visible')
+                if link.count() == 1:
+                    link.click()
+                else:
+                    page.goto(BASE + "/consumptions/history", wait_until="domcontentloaded", timeout=45000)
+                set_stage("power_site_selection")
+                selected = select_single_site(page, "app-consumptions-filters:visible", wait_for)
+                report["power_site_rows"], report["power_site_cards"] = selected["rows"], selected["cards"]
+                tab = page.locator("dsm34-tab:visible").filter(has_text=re.compile(r"^\s*Potência máxima tomada mensal\s*$"))
+                tab.wait_for(state="visible", timeout=45000)
+                set_stage("power_response")
+                tab.click()
+                set_stage("power_period_selection")
+                # The portal's public MonthlyPower component always requests six
+                # months. Select the earliest closed month in the reconciliation window
+                # through its normal calendar, rather than its pre-ownership default.
+                month = requested_months("reconcile")[-1]
+                selected_month = date.fromisoformat(month + "-01")
+                calendar = page.locator("app-monthly-power-filters dsm34-datepicker:visible")
+                if not wait_for(lambda: calendar.is_visible(), 45):
+                    raise ValueError("power_calendar_not_ready")
+                wait_for(lambda: calendar.locator("input:visible").count() != 1
+                         or calendar.locator("input:visible").is_enabled(), 15)
+                calendar.click()
+                tick()
+                if not navigate_calendar_year(page, selected_month.year, tick):
+                    raise ValueError("power_calendar_year_requires_review")
+                panel = page.locator(".ant-picker-month-panel:visible")
+                choice = panel.get_by_text(MONTH_LABELS[selected_month.month - 1], exact=True)
+                if choice.count() != 1:
+                    raise ValueError("power_calendar_month_requires_review")
+                report["power_filter_month"] = month
+                choice.click()
+                set_stage("power_response")
+                wait_for(lambda: report["monthly_power_json_count"] > 0)
+                break
+            except PortalLoginRenewed:
+                report["reauthentication_navigation_restarts"] = attempt + 1
+                for key in ("source_json_count", "excel_count", "metadata_json_count", "readings_json_count", "monthly_power_json_count"):
+                    report[key] = 0
+                readings_period = None
+                if attempt == 2:
+                    raise
     except Exception:
         report.update(ui_failed_private_details_suppressed=True, ui=inventory(page))
     finally:

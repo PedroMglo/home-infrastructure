@@ -8,6 +8,10 @@ answer, token, network request, browser detection flag or verification result.
 
 from energy.eredes.auth_probe import BASE
 
+
+class PortalLoginRenewed(Exception):
+    """The owner renewed login; restart normal navigation with fresh UI state."""
+
 PORTAL_DIALOG_LAYOUT = r"""() => {
     let adjusted = 0;
     for (const host of document.querySelectorAll('.cdk-overlay-popover[popover]')) {

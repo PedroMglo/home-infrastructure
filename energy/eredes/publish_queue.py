@@ -21,7 +21,7 @@ def main():
         if path.is_symlink() or path.stat().st_size > 65536:
             raise TransportError("unsafe_export_queue")
         queue = json.loads(path.read_text())
-        if not isinstance(queue, list) or not 1 <= len(queue) <= 16:
+        if not isinstance(queue, list) or not 1 <= len(queue) <= 48:
             raise TransportError("unexpected_export_queue")
         remote = OneDrive(root / "eredes-auth/rclone.conf", os.environ.get("EREDES_CLIENT_ID", ""))
         reports = []
