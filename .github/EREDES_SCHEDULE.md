@@ -9,7 +9,8 @@ predefinido. Não fazer merge integral de `dev`.
 ## Funcionamento
 
 - `eredes-schedule.yml`: diariamente às 05:17 UTC, diagrama do mês atual e
-  anterior para sobreposição de 30 dias. Também permite dispatch manual.
+  anterior para sobreposição de 30 dias; às 06:17 UTC, runner experimental
+  independente de leituras/potências. Também permite dispatch manual.
 - `eredes-explore.yml`: sondagem do mês atual às :07/:22/:37/:52, apenas dentro
   de uma janela UTC explicitamente configurada com duração restante até 24 h.
   Sem janela, com prazo ultrapassado ou com incidente aberto, desativa-se.
@@ -28,8 +29,10 @@ isto não é um SLA nem prova de publicação dos dados a cada 15 minutos.
 
 As duas famílias têm VMs separadas. A autenticação OAuth OneDrive rotativa é
 serializada pelo workflow filho; não selecionar ambos os coletores no mesmo
-dispatch. A família `daily` de leituras/potências ainda aguarda aceitação real
-e só está disponível manualmente. Sem ingestão PIF nem acesso PG nestes runners.
+dispatch. A família `daily` de leituras/potências ainda aguarda aceitação real:
+o teste 48927854546 parou em HTTP 403 com desafio, após uma única submissão.
+O seu agendamento é exploração diária, sem garantia de extração; tem a mesma
+paragem e aviso. Sem ingestão PIF nem acesso PG nestes runners.
 
 ## Ativar a exploração limitada
 
@@ -62,7 +65,10 @@ Não é necessário parar a casa nem modificar Tailscale/OneDrive/PostgreSQL.
 Só runners standard alojados GitHub e OneDrive já existentes; nenhum recurso
 cloud pago novo. O teste de dois meses demorou cerca de cinco minutos incluindo
 validação e readback; um lote diário dessa ordem consome cerca de 150–180 minutos
-de runner por mês, além do lançador. A exploração de seis horas tem até 24
+de runner por mês, além do lançador e do segundo coletor experimental. Dois
+lotes de duração semelhante representariam cerca de 300–360 minutos/mês mais
+os lançadores; o segundo ainda precisa de medição com dados reais.
+A exploração de seis horas tem até 24
 sondagens e deve ser medida antes de prolongar. São estimativas, não teto de
 faturação; a quota GitHub Pro é partilhada com os outros workflows da conta.
 Os originais ficam na AppFolder OneDrive, sem artifacts energéticos no GitHub.

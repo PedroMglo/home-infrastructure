@@ -1,8 +1,9 @@
-name: E-REDES daily load profile
+name: E-REDES independent daily collection
 
 on:
   schedule:
     - cron: '17 5 * * *'
+    - cron: '17 6 * * *'
   workflow_dispatch:
     inputs:
       family:
@@ -32,5 +33,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EREDES_DISPATCH_MODE: daily
-          EREDES_DISPATCH_FAMILY: ${{ inputs.family || 'load_profile' }}
+          EREDES_DISPATCH_FAMILY: ${{ inputs.family || (github.event.schedule == '17 6 * * *' && 'daily' || 'load_profile') }}
         run: python3 .github/eredes_dispatch.py
