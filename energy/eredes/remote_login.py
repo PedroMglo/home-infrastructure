@@ -256,10 +256,22 @@ def wait_for_owner_security(page, *, deadline, report, phase, layout):
         return 0
     started = time.monotonic()
     generation = report.get("accepted_login_generation", 0)
-    report["interactive_security_pauses"] = report.get("interactive_security_pauses", 0) + 1
-    confirming = report.get("profile_reconfirmation_required", False)
-    phase("confirming_session" if confirming else "manual_security_challenge_required")
+    announced = None
+    counted = set()
     while blocked():
+        if page.get_by_role("heading", name="Validação de Segurança").is_visible():
+            state = "manual_security_challenge_required"
+        elif report.get("profile_reconfirmation_required", False):
+            state = "confirming_session"
+        else:
+            state = "manual_login_required"
+        if state != announced:
+            phase(state)
+            announced = state
+        counter = "profile_confirmation_pauses" if state == "confirming_session" else "interactive_security_pauses"
+        if counter not in counted:
+            report[counter] = report.get(counter, 0) + 1
+            counted.add(counter)
         if (report.get("accepted_login_generation", 0) > generation
                 and report.get("profile_response_confirmed", False)):
             break
@@ -269,7 +281,8 @@ def wait_for_owner_security(page, *, deadline, report, phase, layout):
         layout()
         page.wait_for_timeout(250)
     elapsed = time.monotonic() - started
-    report["interactive_security_wait_seconds"] = round(report.get("interactive_security_wait_seconds", 0) + elapsed, 1)
+    metric = "interactive_security_wait_seconds" if "interactive_security_pauses" in counted else "profile_confirmation_wait_seconds"
+    report[metric] = round(report.get(metric, 0) + elapsed, 1)
     return elapsed
 
 
