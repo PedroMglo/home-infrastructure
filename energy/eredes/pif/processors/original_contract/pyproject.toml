@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "casa-eredes-original-contract"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.entry-points."pif.processors"]
+"casa.eredes.original_contract" = "casa_eredes_originals:Guard"
+
+[tool.setuptools.packages.find]
+include = ["casa_eredes_originals*"]

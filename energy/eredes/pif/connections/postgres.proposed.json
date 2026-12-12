@@ -1,0 +1,122 @@
+{
+  "api_version": "pif/connection/v1",
+  "kind": "connection",
+  "ref": "ref:energy.eredes.postgres.v1",
+  "driver": "postgres",
+  "active": false,
+  "secret_ref": "env:PIF_EREDES_PG_DSN",
+  "config": {
+    "mode": "write",
+    "datasets": {
+      "energy.eredes.xlsx": {
+        "schema": "eredes_raw",
+        "table": "import_files",
+        "columns": [
+          "original"
+        ],
+        "original_store": {
+          "files_table": "import_files",
+          "rows_table": "import_rows",
+          "receipts_table": "originals_xlsx_receipts",
+          "file_columns": {
+            "id": "file_id",
+            "content": "file_content",
+            "sha256": "sha256",
+            "file_type": "file_type",
+            "original_name": "file_name",
+            "captured_at": "captured_at",
+            "metadata": "metadata"
+          },
+          "row_columns": {
+            "file_id": "file_id",
+            "sheet_name": "sheet_name",
+            "row_number": "row_number",
+            "raw_values": "raw_values"
+          },
+          "file_types": [
+            "readings",
+            "load_profile",
+            "monthly_power"
+          ],
+          "raw_values_format": "jsonb"
+        },
+        "record_types": [
+          "pif.original.xlsx.v1"
+        ],
+        "record_schemas": {
+          "pif.original.xlsx.v1": {
+            "type": "object",
+            "required": [
+              "record_type",
+              "source_id",
+              "source_revision",
+              "sha256",
+              "content_base64",
+              "rows"
+            ],
+            "properties": {
+              "record_type": {
+                "const": "pif.original.xlsx.v1"
+              }
+            }
+          }
+        }
+      },
+      "energy.eredes.json": {
+        "schema": "eredes_raw",
+        "table": "json_originals",
+        "columns": [
+          "original"
+        ],
+        "original_store": {
+          "files_table": "json_originals",
+          "rows_table": "json_originals_rows",
+          "receipts_table": "originals_json_receipts",
+          "file_columns": {
+            "id": "file_id",
+            "content": "file_content",
+            "sha256": "sha256",
+            "file_type": "file_type",
+            "original_name": "file_name",
+            "captured_at": "captured_at",
+            "metadata": "metadata"
+          },
+          "row_columns": {
+            "file_id": "file_id",
+            "sheet_name": "sheet_name",
+            "row_number": "row_number",
+            "raw_values": "raw_values"
+          },
+          "file_types": [
+            "readings",
+            "load_profile",
+            "monthly_power",
+            "metadata"
+          ],
+          "raw_values_format": "jsonb"
+        },
+        "record_types": [
+          "pif.original.json.v1"
+        ],
+        "record_schemas": {
+          "pif.original.json.v1": {
+            "type": "object",
+            "required": [
+              "record_type",
+              "source_id",
+              "source_revision",
+              "sha256",
+              "content_base64",
+              "rows"
+            ],
+            "properties": {
+              "record_type": {
+                "const": "pif.original.json.v1"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

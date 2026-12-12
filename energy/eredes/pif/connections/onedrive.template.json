@@ -1,0 +1,337 @@
+{
+  "api_version": "pif/connection/v1",
+  "kind": "connection",
+  "ref": "ref:energy.eredes.onedrive.v1",
+  "driver": "onedrive",
+  "active": false,
+  "secret_ref": "file:energy.eredes.onedrive.v1",
+  "config": {
+    "drive_id": "OWNER_CONFIGURES_DRIVE_ID",
+    "root_id": "OWNER_CONFIGURES_APPROOT_ID",
+    "scope": "energy.eredes",
+    "classification": "restricted",
+    "manifest_directory": "manifests",
+    "download_hosts": [
+      "owner-configures-download-host.example"
+    ],
+    "manifest_schemas": {
+      "eredes.landing/1": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "file_type",
+          "extracted_at",
+          "reference_period",
+          "sha256",
+          "original_name",
+          "contract_version",
+          "bytes",
+          "remote_path",
+          "status",
+          "remote_integrity",
+          "semantic_validation",
+          "landing_contract_version"
+        ],
+        "properties": {
+          "source": {
+            "enum": [
+              "https://balcaodigital.e-redes.pt/consumptions/history",
+              "https://balcaodigital.e-redes.pt/readings/history",
+              "https://balcaodigital.e-redes.pt/premises/detail",
+              "https://balcaodigital.e-redes.pt/ms/reading/data-usage/edm/get",
+              "https://balcaodigital.e-redes.pt/ms/masterdata/contract/get-contract-details"
+            ]
+          },
+          "file_type": {
+            "enum": [
+              "readings",
+              "load_profile",
+              "monthly_power",
+              "metadata"
+            ]
+          },
+          "extracted_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reference_period": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "through"
+            ],
+            "properties": {
+              "from": {
+                "type": "string",
+                "format": "date"
+              },
+              "through": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "original_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "pattern": "^[^/\\\\\u0000]+$"
+          },
+          "contract_version": {
+            "enum": [
+              "eredes.portal.edm.calendar-month/1",
+              "eredes.portal.chart-xlsx/observed-2026-12-11",
+              "eredes.portal.contract-metadata/observed-2026-12-12",
+              "eredes.portal.xlsx/observed-unparsed-v1"
+            ]
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "remote_path": {
+            "type": "string",
+            "pattern": "^(readings|load_profile|monthly_power|metadata)/[0-9]{4}/[0-9]{2}/[a-f0-9]{64}\\.(xlsx|json)$"
+          },
+          "status": {
+            "const": "verified_uploaded"
+          },
+          "remote_integrity": {
+            "const": "sha256_readback_verified"
+          },
+          "semantic_validation": {
+            "const": "PENDING_PIF"
+          },
+          "landing_contract_version": {
+            "const": "eredes.landing/1"
+          }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "contract_version": {
+                "const": "eredes.portal.edm.calendar-month/1"
+              },
+              "source": {
+                "const": "https://balcaodigital.e-redes.pt/ms/reading/data-usage/edm/get"
+              },
+              "file_type": {
+                "const": "load_profile"
+              },
+              "remote_path": {
+                "pattern": "\\.json$"
+              },
+              "original_name": {
+                "pattern": "\\.json$"
+              }
+            }
+          },
+          {
+            "properties": {
+              "contract_version": {
+                "const": "eredes.portal.chart-xlsx/observed-2026-12-11"
+              },
+              "source": {
+                "const": "https://balcaodigital.e-redes.pt/consumptions/history"
+              },
+              "file_type": {
+                "const": "load_profile"
+              },
+              "remote_path": {
+                "pattern": "\\.xlsx$"
+              },
+              "original_name": {
+                "pattern": "\\.xlsx$"
+              }
+            }
+          },
+          {
+            "properties": {
+              "contract_version": {
+                "const": "eredes.portal.contract-metadata/observed-2026-12-12"
+              },
+              "source": {
+                "const": "https://balcaodigital.e-redes.pt/ms/masterdata/contract/get-contract-details"
+              },
+              "file_type": {
+                "const": "metadata"
+              },
+              "remote_path": {
+                "pattern": "\\.json$"
+              },
+              "original_name": {
+                "pattern": "\\.json$"
+              }
+            }
+          },
+          {
+            "properties": {
+              "contract_version": {
+                "const": "eredes.portal.xlsx/observed-unparsed-v1"
+              },
+              "source": {
+                "const": "https://balcaodigital.e-redes.pt/consumptions/history"
+              },
+              "file_type": {
+                "const": "load_profile"
+              },
+              "remote_path": {
+                "pattern": "\\.xlsx$"
+              },
+              "original_name": {
+                "pattern": "\\.xlsx$"
+              }
+            }
+          }
+        ]
+      },
+      "eredes.landing/2": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "file_type",
+          "extracted_at",
+          "reference_period",
+          "sha256",
+          "original_name",
+          "contract_version",
+          "bytes",
+          "remote_path",
+          "status",
+          "remote_integrity",
+          "semantic_validation",
+          "landing_contract_version",
+          "reference_period_semantics"
+        ],
+        "properties": {
+          "source": {
+            "enum": [
+              "https://balcaodigital.e-redes.pt/consumptions/history",
+              "https://balcaodigital.e-redes.pt/readings/history",
+              "https://balcaodigital.e-redes.pt/premises/detail",
+              "https://balcaodigital.e-redes.pt/ms/reading/data-usage/edm/get",
+              "https://balcaodigital.e-redes.pt/ms/masterdata/contract/get-contract-details"
+            ]
+          },
+          "file_type": {
+            "const": "load_profile"
+          },
+          "extracted_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reference_period": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "through"
+            ],
+            "properties": {
+              "from": {
+                "type": "string",
+                "format": "date"
+              },
+              "through": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "original_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "pattern": "^[^/\\\\\u0000]+$"
+          },
+          "contract_version": {
+            "enum": [
+              "eredes.portal.edm.calendar-month/1",
+              "eredes.portal.chart-xlsx/observed-2026-12-11",
+              "eredes.portal.contract-metadata/observed-2026-12-12"
+            ]
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "remote_path": {
+            "type": "string",
+            "pattern": "^(readings|load_profile|monthly_power|metadata)/[0-9]{4}/[0-9]{2}/[a-f0-9]{64}\\.(xlsx|json)$"
+          },
+          "status": {
+            "const": "verified_uploaded"
+          },
+          "remote_integrity": {
+            "const": "sha256_readback_verified"
+          },
+          "semantic_validation": {
+            "const": "PENDING_PIF"
+          },
+          "landing_contract_version": {
+            "const": "eredes.landing/2"
+          },
+          "reference_period_semantics": {
+            "const": "source_requested_calendar_month"
+          }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "contract_version": {
+                "const": "eredes.portal.edm.calendar-month/1"
+              },
+              "source": {
+                "const": "https://balcaodigital.e-redes.pt/ms/reading/data-usage/edm/get"
+              },
+              "file_type": {
+                "const": "load_profile"
+              },
+              "remote_path": {
+                "pattern": "\\.json$"
+              },
+              "original_name": {
+                "pattern": "\\.json$"
+              }
+            }
+          },
+          {
+            "properties": {
+              "contract_version": {
+                "const": "eredes.portal.chart-xlsx/observed-2026-12-11"
+              },
+              "source": {
+                "const": "https://balcaodigital.e-redes.pt/consumptions/history"
+              },
+              "file_type": {
+                "const": "load_profile"
+              },
+              "remote_path": {
+                "pattern": "\\.xlsx$"
+              },
+              "original_name": {
+                "pattern": "\\.xlsx$"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "auxiliary_manifest_directories": [
+      "objects",
+      "runs"
+    ],
+    "auxiliary_manifest_files": []
+  }
+}

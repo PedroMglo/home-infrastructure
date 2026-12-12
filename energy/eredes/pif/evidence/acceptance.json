@@ -1,0 +1,93 @@
+{
+  "contract": "eredes.pif-consumer-preparation/1",
+  "observed_at": "2026-12-12T14:47:36.115903+00:00",
+  "status": "PREPARED_NOT_DEPLOYED",
+  "project": "casa-inteligente",
+  "pif_candidate": {
+    "core": "0.15.1",
+    "sdk": "0.3.11",
+    "commit": "ea16fa997dca4dbfed67bf64780f2c991f624df9",
+    "pr": "https://github.com/PedroMglo/PIF/pull/32",
+    "production_receipt_last_delivered_core": "0.13.3"
+  },
+  "processor": {
+    "release": "casa.eredes.original_contract@0.1.0",
+    "wheel": "casa_eredes_original_contract-0.1.0-py3-none-any.whl",
+    "sha256": "ab0d3c8e5cf23b5fb8511cc89a2628208de6f9741b3ec899e565753d9a7949d0",
+    "source_date_epoch": 1797033600,
+    "setuptools": "84.2.1",
+    "dependencies": [],
+    "capabilities": {
+      "database_read": false,
+      "database_write": false,
+      "filesystem": false,
+      "llm": false,
+      "network": false,
+      "secrets": false,
+      "side_effects": false
+    }
+  },
+  "tests": {
+    "ruff": "PASS",
+    "consumer_unittest": {
+      "passed": 37
+    },
+    "official_processor_sandbox": {
+      "passed": true,
+      "fixture": "synthetic JSON only",
+      "pif_home": "isolated temporary directory",
+      "production_registry_used": false,
+      "core_commit": "ea16fa997dca4dbfed67bf64780f2c991f624df9"
+    },
+    "offline_contracts_validated": 4,
+    "postgres_bindings_validated": 2,
+    "source_policy_and_limits": "PASS with synthetic root/drive IDs",
+    "reproducible_wheel_sha256": true
+  },
+  "postgres": {
+    "ddl_applied": false,
+    "grants_applied": false,
+    "ingestion_run": false,
+    "reference_ddl": "eredes_schema_acounting.sql",
+    "raw_values_format": "jsonb",
+    "live_catalog_revalidation": "BLOCKED_NO_AUTHORIZED_PASSWORD",
+    "proposed_new_tables": [
+      "eredes_raw.json_originals",
+      "eredes_raw.json_originals_rows",
+      "eredes_raw.originals_xlsx_receipts",
+      "eredes_raw.originals_json_receipts"
+    ],
+    "reference_ddl_sha256": "5fea1666be173b9259ad4117e7abbb1b1a494fd416a32c7494a55cc13b3a31eb"
+  },
+  "pending_gates": [
+    "PIF production promotion receipt and scoped author/runner profiles",
+    "owner approval and provisioning of new connection refs and private OAuth/DSN",
+    "owner review of exact Graph download host and legacy schema/alias policy",
+    "DBA live catalog review, authorization and migration/grants",
+    "authenticated scoped inventory and plan",
+    "real ingestion, replay, revision retention and out-of-scope negatives",
+    "energy semantic validation, Excel/JSON comparison and real correction recovery"
+  ],
+  "energy_semantics": "PENDING_PIF",
+  "measurement_coverage_validation": "PENDING_PIF",
+  "side_effects": {
+    "postgres": false,
+    "pif_core_edits": false,
+    "pif_production_registry": false,
+    "tapo": false,
+    "host_global_config": false,
+    "new_paid_resources": false
+  },
+  "private_handoff": {
+    "prepared": true,
+    "git_ignored": true,
+    "directory_mode": "0700",
+    "file_mode": "0600",
+    "canonical_alias_equivalent": true,
+    "energy_bytes_downloaded": false,
+    "graph_redirect_followed": false,
+    "active_connection": false,
+    "refresh_owner": "PIF sole operational writer; separate collector config",
+    "download_host_approval": "PENDING_OWNER_REVIEW_OF_EXACT_HOST"
+  }
+}

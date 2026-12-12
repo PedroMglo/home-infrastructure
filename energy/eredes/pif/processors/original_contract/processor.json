@@ -1,0 +1,37 @@
+{
+  "api_version": "pif/processor/v1",
+  "args_schema": {
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "artifact": {
+    "entry_point": "casa_eredes_originals:Guard",
+    "package": "casa_eredes_original_contract-0.1.0-py3-none-any.whl",
+    "sha256": "ab0d3c8e5cf23b5fb8511cc89a2628208de6f9741b3ec899e565753d9a7949d0"
+  },
+  "batch_scope": "any",
+  "capabilities": {
+    "database_read": false,
+    "database_write": false,
+    "filesystem": false,
+    "llm": false,
+    "network": false,
+    "secrets": false,
+    "side_effects": false
+  },
+  "deterministic": true,
+  "engine": "python",
+  "error_policy": "fail",
+  "id": "casa.eredes.original_contract",
+  "inputs": "record_batch",
+  "interface_version": "1",
+  "kind": "processor",
+  "limits": {
+    "cpu_cores": 1,
+    "memory_mb": 512,
+    "timeout_seconds": 30
+  },
+  "outputs": "record_batch",
+  "sdk_compatibility": "==0.3.11",
+  "version": "0.1.0"
+}

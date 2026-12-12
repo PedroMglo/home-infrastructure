@@ -106,7 +106,10 @@ O alargamento rolling/metadados passou no run 48923018414; a repetição após
 expiração efetivamente validada continua pendente.
 Se surgir CAPTCHA/MFA, só o proprietário o completa no navegador privado. O
 navegador cloud fecha após as exportações; fechar o noVNC no telemóvel não cancela
-o runner. O cron diário está ativo; a exploração de 15 minutos desativou-se
+o runner. O cron diário está configurado e ativo; às 14:39 UTC de 12/12 ainda
+não havia runs com `event=schedule`. O encadeamento manual sem credenciais passou
+no [run 48984293794](https://github.com/PedroMglo/home-infrastructure/actions/runs/48984293794),
+mas não demonstra disparo natural do cron. A exploração de 15 minutos desativou-se
 perante o incidente aberto #4. Ainda não há ingestão PIF autorizada.
 
 Para execução sem acompanhamento, acrescentar `-f eredes_unattended=true` ao
@@ -132,3 +135,8 @@ datas anteriores à aquisição ou futuras são bloqueados, sem reescrever pedid
 Os dois coletores usam VMs independentes, em dispatches separados para serializar
 a configuração OAuth rotativa do OneDrive. O passo só passa com os originais
 obrigatórios capturados; a ingestão/qualidade semântica continua na PIF.
+
+A preparação da integração está em [pif/README.md](pif/README.md): pipeline e
+processor pinned, bindings JSONB compatíveis com o DDL existente, propostas de
+destino próprio para JSON e grants mínimos. Handoff privado fora do Git;
+produção/perfis/conexões e aplicação do DDL continuam dependentes do owner PIF.

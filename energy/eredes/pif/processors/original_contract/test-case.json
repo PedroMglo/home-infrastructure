@@ -1,0 +1,80 @@
+{
+  "arguments": {},
+  "context": {
+    "batch_scope": "dataset"
+  },
+  "input": [
+    {
+      "id": "660de6a23442c5e6f1f28ffa5bf3f05321c2a85983c4915a6a1d6d4daedc137b",
+      "source_id": "original:660de6a23442c5e6f1f28ffa5bf3f05321c2a85983c4915a6a1d6d4daedc137b",
+      "source_revision": "660de6a23442c5e6f1f28ffa5bf3f05321c2a85983c4915a6a1d6d4daedc137b",
+      "record_type": "pif.original.json.v1",
+      "sha256": "660de6a23442c5e6f1f28ffa5bf3f05321c2a85983c4915a6a1d6d4daedc137b",
+      "content_base64": "eyJCb2R5Ijp7IlN1Y2Nlc3MiOnRydWUsIlJlc3VsdCI6eyJ1dGlsaXRpZXNEZXZpY2VzIjpbXX19fQ==",
+      "file_type": "load_profile",
+      "original_name": "SYNTHETIC-edm-response.json",
+      "captured_at": "2026-12-12T00:00:00+00:00",
+      "metadata": {
+        "source": "https://balcaodigital.e-redes.pt/ms/reading/data-usage/edm/get",
+        "file_type": "load_profile",
+        "extracted_at": "2026-12-12T00:00:00+00:00",
+        "reference_period": {
+          "from": "2026-11-01",
+          "through": "2026-11-30"
+        },
+        "sha256": "660de6a23442c5e6f1f28ffa5bf3f05321c2a85983c4915a6a1d6d4daedc137b",
+        "original_name": "SYNTHETIC-edm-response.json",
+        "contract_version": "eredes.portal.edm.calendar-month/1",
+        "bytes": 58,
+        "remote_path": "load_profile/2026/12/660de6a23442c5e6f1f28ffa5bf3f05321c2a85983c4915a6a1d6d4daedc137b.json",
+        "status": "verified_uploaded",
+        "remote_integrity": "sha256_readback_verified",
+        "semantic_validation": "PENDING_PIF",
+        "landing_contract_version": "eredes.landing/2",
+        "reference_period_semantics": "source_requested_calendar_month",
+        "pif_original": {
+          "parser": "pif.originals/1",
+          "sheets": []
+        }
+      },
+      "rows": []
+    }
+  ],
+  "expected": [
+    {
+      "id": "660de6a23442c5e6f1f28ffa5bf3f05321c2a85983c4915a6a1d6d4daedc137b",
+      "source_id": "original:660de6a23442c5e6f1f28ffa5bf3f05321c2a85983c4915a6a1d6d4daedc137b",
+      "source_revision": "660de6a23442c5e6f1f28ffa5bf3f05321c2a85983c4915a6a1d6d4daedc137b",
+      "record_type": "pif.original.json.v1",
+      "sha256": "660de6a23442c5e6f1f28ffa5bf3f05321c2a85983c4915a6a1d6d4daedc137b",
+      "content_base64": "eyJCb2R5Ijp7IlN1Y2Nlc3MiOnRydWUsIlJlc3VsdCI6eyJ1dGlsaXRpZXNEZXZpY2VzIjpbXX19fQ==",
+      "file_type": "load_profile",
+      "original_name": "SYNTHETIC-edm-response.json",
+      "captured_at": "2026-12-12T00:00:00+00:00",
+      "metadata": {
+        "source": "https://balcaodigital.e-redes.pt/ms/reading/data-usage/edm/get",
+        "file_type": "load_profile",
+        "extracted_at": "2026-12-12T00:00:00+00:00",
+        "reference_period": {
+          "from": "2026-11-01",
+          "through": "2026-11-30"
+        },
+        "sha256": "660de6a23442c5e6f1f28ffa5bf3f05321c2a85983c4915a6a1d6d4daedc137b",
+        "original_name": "SYNTHETIC-edm-response.json",
+        "contract_version": "eredes.portal.edm.calendar-month/1",
+        "bytes": 58,
+        "remote_path": "load_profile/2026/12/660de6a23442c5e6f1f28ffa5bf3f05321c2a85983c4915a6a1d6d4daedc137b.json",
+        "status": "verified_uploaded",
+        "remote_integrity": "sha256_readback_verified",
+        "semantic_validation": "PENDING_PIF",
+        "landing_contract_version": "eredes.landing/2",
+        "reference_period_semantics": "source_requested_calendar_month",
+        "pif_original": {
+          "parser": "pif.originals/1",
+          "sheets": []
+        }
+      },
+      "rows": []
+    }
+  ]
+}

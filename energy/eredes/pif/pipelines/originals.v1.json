@@ -1,0 +1,74 @@
+{
+  "api_version": "pif/pipeline/v2",
+  "kind": "pipeline",
+  "project_id": "casa-inteligente",
+  "pipeline_id": "energy.eredes.originals",
+  "revision": 1,
+  "source": {
+    "type": "onedrive",
+    "connection_ref": "ref:energy.eredes.onedrive.v1"
+  },
+  "execution": {
+    "profile": "dataset",
+    "ingestion_limits": {
+      "max_files": 512,
+      "max_directories": 64,
+      "max_depth": 6,
+      "max_file_bytes": 16777216,
+      "max_download_bytes": 134217728,
+      "max_metadata_bytes": 8388608,
+      "max_records": 200000,
+      "max_output_bytes": 268435456,
+      "timeout_seconds": 900,
+      "xlsx_max_members": 1024,
+      "xlsx_max_uncompressed_bytes": 67108864,
+      "xlsx_max_cells": 1000000,
+      "xlsx_max_columns": 512,
+      "sql_timeout_ms": 60000
+    },
+    "budgets": {
+      "pipeline_seconds": 1800
+    }
+  },
+  "policy": {
+    "default": "deny",
+    "classification_scopes": [
+      "energy.eredes"
+    ],
+    "source_selectors": {
+      "all": true
+    }
+  },
+  "processors": [
+    {
+      "use": "casa.eredes.original_contract@0.1.0",
+      "with": {}
+    }
+  ],
+  "targets": [
+    {
+      "id": "xlsx",
+      "connection_ref": "ref:energy.eredes.postgres.v1",
+      "dataset_ref": "energy.eredes.xlsx",
+      "mode": "append",
+      "mapping": {
+        "original": "$record"
+      },
+      "record_types": [
+        "pif.original.xlsx.v1"
+      ]
+    },
+    {
+      "id": "json",
+      "connection_ref": "ref:energy.eredes.postgres.v1",
+      "dataset_ref": "energy.eredes.json",
+      "mode": "append",
+      "mapping": {
+        "original": "$record"
+      },
+      "record_types": [
+        "pif.original.json.v1"
+      ]
+    }
+  ]
+}

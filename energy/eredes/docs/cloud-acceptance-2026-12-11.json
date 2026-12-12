@@ -669,5 +669,18 @@
     },
     "actual_future_source_export": "NOT_RUN_FUTURE_DATE",
     "monthly_window_planning": "unit tested, including ownership boundary and closed 90-day months"
+  },
+  "cron_observation_2026_12_12": {
+    "observed_at": "2026-12-12T14:39:18Z",
+    "default_branch": "main",
+    "daily_workflow_state": "active",
+    "event_schedule_runs": 0,
+    "natural_cron_execution": "NOT_ESTABLISHED",
+    "manual_source_free_controller": "https://github.com/PedroMglo/home-infrastructure/actions/runs/48984270955",
+    "manual_source_free_child": "https://github.com/PedroMglo/home-infrastructure/actions/runs/48984293794",
+    "manual_controller_conclusion": "success",
+    "manual_child_conclusion": "success",
+    "source_credentials_used": false,
+    "claim": "Manual dispatch does not prove natural cron scheduling."
   }
 }
