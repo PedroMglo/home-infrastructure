@@ -107,8 +107,13 @@ dispatch automático. O Chromium continua normal e headed, mas sem gateway,
 Tailscale ou arquivo da sessão E-REDES. Aguarda os controlos do login por condição,
 faz no máximo uma submissão e termina se exigir validação humana. Falhas abrem
 ou atualizam uma issue privada atribuída ao proprietário. O primeiro ensaio
-desse modo não chegou a submeter credenciais: a espera do formulário está a ser
-corrigida e ainda precisa de aceitação real. Não confundir timeout de UI com CAPTCHA.
+desse modo não chegou a submeter credenciais. A espera foi corrigida e o
+[run 48927455128](https://github.com/PedroMglo/home-infrastructure/actions/runs/48927455128)
+passou com uma submissão normal, perfil autenticado e quatro originais entregues
+e verificados, sem intervenção humana ou arquivo de sessão. A fixture offline
+também passou com formulário atrasado e bloqueio perante um desafio visível.
+Não confundir timeout de UI com CAPTCHA; a recorrência continua condicionada
+pelos desafios que o portal pode exigir.
 Os lançadores de cron estão preparados em
 [.github/EREDES_SCHEDULE.md](../../.github/EREDES_SCHEDULE.md), pendentes de promoção
 revista a main, sem merge integral de dev.

@@ -457,5 +457,170 @@
     "incident_url": "https://github.com/PedroMglo/home-infrastructure/issues/4",
     "incident_job_success": true,
     "finding": "Normal form entry failed before any submission. Not classified as CAPTCHA or invalid credentials. Add bounded readiness wait and fixed form-stage diagnostics."
+  },
+  "unattended_collection_acceptance": {
+    "run_id": 48927455128,
+    "url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/48927455128",
+    "commit": "081b88a",
+    "reports": [
+      {
+        "test": "cloud_browser_login",
+        "family": "load_profile",
+        "fresh_context": true,
+        "credential_submissions": 1,
+        "status": "authenticated",
+        "profile_response_confirmed": true,
+        "unattended": true,
+        "private_gateway_started": false,
+        "normal_form_stage": "submitted",
+        "challenge_transport_http_status_counts": {
+          "200": 67
+        },
+        "session_hint_http_status": 200,
+        "session_hint_token": true,
+        "automatic_form_attempts": 1,
+        "signin_http_status": 200,
+        "signin_response_token_present": true,
+        "signin_result": "signin_accepted",
+        "profile_http_status": 200,
+        "unverified_jwt_lifetime_seconds": 5460,
+        "unverified_jwt_expires_at": "2026-12-12T05:22:30+00:00",
+        "portal_credential_captured": false,
+        "extraction": {
+          "months": [
+            {
+              "export_status": "originals_captured",
+              "source_json_count": 2,
+              "excel_count": 1,
+              "metadata_json_count": 1,
+              "month": "2026-12",
+              "stage": "export_control",
+              "selectable_site_rows": 0,
+              "selectable_site_cards": 1,
+              "site_widget_count": 1,
+              "loading_indicator_count": 0,
+              "last_edm_http_status": 200,
+              "last_edm_request_period": {
+                "start_date": "2026-12-01 00:15:00",
+                "end_date": "2027-01-01 00:00:00",
+                "request_type": "3"
+              },
+              "month_options": 1
+            }
+          ],
+          "requested_months": [
+            "2026-12"
+          ],
+          "extracted_at": "2026-12-12T03:53:24.628982+00:00",
+          "source_json_count": 2,
+          "excel_count": 1,
+          "metadata_json_count": 1,
+          "all_requested_exports_captured": true,
+          "missing_exports": [],
+          "measurement_coverage_validation": "PENDING_PIF"
+        },
+        "source_cookie_present_at_close": true
+      },
+      {
+        "original_upload": "verified",
+        "originals": [
+          {
+            "status": "verified",
+            "sha256": "c368761018a697d09a973c831a44be6a5b1b358f3eec7e86a7d9d8ef909bbbd8",
+            "bytes": 5243,
+            "new_binary": true,
+            "new_manifest": true,
+            "remote_path": "metadata/2026/12/c368761018a697d09a973c831a44be6a5b1b358f3eec7e86a7d9d8ef909bbbd8.json",
+            "manifest_path": "manifests/2026/12/9f20d8580d23a0c6f764ae90939d3f2b8b8f695457efd3d84e967350d331b90a.json",
+            "repeat_was_noop": true
+          },
+          {
+            "status": "verified",
+            "sha256": "7d7c7e94f2aadd2a29a13a09a879d0efef15a0cab97fbc3cb298e2c569f75d77",
+            "bytes": 129509,
+            "new_binary": true,
+            "new_manifest": true,
+            "remote_path": "load_profile/2026/12/7d7c7e94f2aadd2a29a13a09a879d0efef15a0cab97fbc3cb298e2c569f75d77.json",
+            "manifest_path": "manifests/2026/12/15a2de086ce813d816e521706b7fa47603b1609a6005ca210e00a8660f250565.json",
+            "repeat_was_noop": true
+          },
+          {
+            "status": "verified",
+            "sha256": "310dd31da557e0f27464ae3819082fa7ddbfc251b45b971a73c999faea8d4a90",
+            "bytes": 129509,
+            "new_binary": true,
+            "new_manifest": true,
+            "remote_path": "load_profile/2026/12/310dd31da557e0f27464ae3819082fa7ddbfc251b45b971a73c999faea8d4a90.json",
+            "manifest_path": "manifests/2026/12/30752d071d451bbfff9a04c32c4fb288a566cdf5fd5ab7a957ad30804d3a7e32.json",
+            "repeat_was_noop": true
+          },
+          {
+            "status": "verified",
+            "sha256": "65712319f462d9b131cb790ff7ac25b053dd3cf27bab25e7f63b1e9121657550",
+            "bytes": 269353,
+            "new_binary": true,
+            "new_manifest": true,
+            "remote_path": "load_profile/2026/12/65712319f462d9b131cb790ff7ac25b053dd3cf27bab25e7f63b1e9121657550.xlsx",
+            "manifest_path": "manifests/2026/12/432e01bfd8160b953609110c6b97df2ae0be262c7e221b3c2c9474f2d653c391.json",
+            "repeat_was_noop": true
+          }
+        ]
+      },
+      {
+        "status": "headed_browser_smoke_passed",
+        "headed_chromium": true,
+        "private_gateway_started": false,
+        "basic_auth_verified": false,
+        "websocket_verified": false,
+        "cross_origin_websocket_rejected": false,
+        "eredes_accessed": false,
+        "secrets_used": false,
+        "portal_dialog_stacking_fixture_passed": true,
+        "delayed_normal_form_fixture_passed": true,
+        "visible_security_gate_respected": true
+      }
+    ],
+    "human_assistance": false,
+    "portal_session_imported": false,
+    "portal_session_archived": false,
+    "source_session_expiry_not_inferred_from_claims": true,
+    "scope": "One fresh normal login, current-month originals, OneDrive integrity and repeatability; CAPTCHA remains conditional human dependency."
+  },
+  "daily_unattended_security_stop": {
+    "run_id": 48927854546,
+    "job_id": 150483281141,
+    "url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/48927854546",
+    "commit": "081b88a",
+    "reports": [
+      {
+        "test": "cloud_browser_login",
+        "family": "daily",
+        "fresh_context": true,
+        "credential_submissions": 1,
+        "status": "manual_security_challenge_required",
+        "profile_response_confirmed": false,
+        "unattended": true,
+        "private_gateway_started": false,
+        "normal_form_stage": "submitted",
+        "challenge_transport_http_status_counts": {
+          "200": 21
+        },
+        "session_hint_http_status": 200,
+        "session_hint_token": false,
+        "automatic_form_attempts": 1,
+        "security_challenge_required": true,
+        "signin_http_status": 403,
+        "signin_response_token_present": false,
+        "signin_result": "manual_security_challenge_required",
+        "source_cookie_present_at_close": false
+      },
+      {
+        "original_upload": "no_export_queue"
+      }
+    ],
+    "incident_updated": true,
+    "incident_url": "https://github.com/PedroMglo/home-infrastructure/issues/4",
+    "readings_and_power_extraction": "NOT_ESTABLISHED",
+    "action": "Stopped after one ordinary credential submission; no manual challenge requested and no credential retry."
   }
 }
