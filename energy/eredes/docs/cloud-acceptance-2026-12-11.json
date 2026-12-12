@@ -85,7 +85,15 @@
     "unverified_jwt_lifetime_seconds": 5460,
     "unverified_jwt_expires_at": "2026-12-12T02:27:20+00:00",
     "browser_disconnected_because": "runner deliberately closed the browser after the authenticated profile response",
-    "source_session_reuse": "PENDING",
+    "source_session_reuse": {
+      "run_id": 48910309471,
+      "job_id": 150423835446,
+      "status": "manual_security_challenge_required",
+      "credential_submissions": 0,
+      "profile_response_confirmed": false,
+      "restored_cookie": "aat only",
+      "claim": "does not prove source session expiry or general impossibility of authorized session reuse"
+    },
     "source_post_expiry_autonomy": "NOT_ESTABLISHED"
   }
 }

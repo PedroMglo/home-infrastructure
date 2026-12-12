@@ -259,6 +259,10 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None):
                             saved.write_text(json.dumps({"origin": BASE, "cookies": cookies}))
                             saved.chmod(0o600)
                         report["portal_credential_captured"] = bool(cookies)
+                        if family == "load_profile":
+                            from energy.eredes.portal_exports import collect
+                            print(json.dumps({"status": "authenticated_starting_normal_portal_export"}), flush=True)
+                            report["extraction"] = collect(page, root / "exports")
                         break
             finally:
                 browser.close()

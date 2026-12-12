@@ -27,7 +27,7 @@ on:
         default: false
         type: boolean
       eredes_remote_load_profile:
-        description: 'Private phone login proof for the load-profile runner; no extraction yet'
+        description: 'Human phone login, then normal November Excel/JSON export and OneDrive upload'
         required: false
         default: false
         type: boolean
@@ -235,6 +235,7 @@ jobs:
     uses: ./.github/workflows/eredes-interactive.yml
     permissions:
       contents: read
+      actions: read
       id-token: write
     with:
       family: load_profile
@@ -247,6 +248,7 @@ jobs:
     uses: ./.github/workflows/eredes-interactive.yml
     permissions:
       contents: read
+      actions: read
       id-token: write
     with:
       family: load_profile
@@ -257,6 +259,7 @@ jobs:
       EREDES_USERNAME: ${{ secrets.EREDES_USERNAME }}
       EREDES_PASSWORD: ${{ secrets.EREDES_PASSWORD }}
       EREDES_CACHE_KEY: ${{ secrets.EREDES_CACHE_KEY }}
+      EREDES_RCLONE_CONFIG: ${{ secrets.EREDES_RCLONE_CONFIG }}
 
   eredes-daily:
     name: E-REDES daily data independent runner
@@ -265,6 +268,7 @@ jobs:
     uses: ./.github/workflows/eredes-interactive.yml
     permissions:
       contents: read
+      actions: read
       id-token: write
     with:
       family: daily

@@ -19,6 +19,8 @@ LABELS = ("Histórico de Consumos", "Histórico de Leituras", "Consumos", "Leitu
           "Potências", "Potências mensais", "Exportar excel", "Exportar Excel", "Exportar",
           "Consultar", "Ver histórico", "Novembro", "Dezembro", "2026", "Mensal", "Diário",
           "Produção, consumos e potências", "Validação de Segurança")
+LABELS += ("nov", "nov.", "NOV", "NOV.", "novembro", "Consultar histórico", "Período",
+           "Escolher uma data até um ano", "Exportação diagrama atual", "Potência máxima tomada mensal")
 ATTRIBUTES = {"id", "type", "role", "formcontrolname", "placeholder"}
 STATIC_VALUE = re.compile(r"(?:text|search|radio|checkbox|button|submit|combobox|textbox|"
                           r"period|date|range|month|year|startDate|endDate|equipment|meterReader|"

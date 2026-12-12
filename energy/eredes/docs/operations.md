@@ -157,3 +157,18 @@ repositório/workflow/branch/família, ZIP limitado a um ficheiro e integridade 
 Apenas etiquetas estáticas revistas e atributos de controlos são diagnosticados;
 sem DOM bruto, valores pessoais ou respostas privadas nos logs. Certificados
 continuam arquivados para recuperação; a reutilização TLS ainda não está ativa.
+
+
+O ensaio 48910309471 restaurou o cookie com integridade e proveniência corretas,
+mas o novo navegador apresentou «Validação de Segurança», sem confirmar o perfil.
+Não houve submissão de password nem interação automática com esse controlo.
+Não se conclui que o token tenha expirado ou que outra sessão completa funcionaria.
+
+O runner interativo `load_profile` tenta agora a exportação de novembro no próprio
+contexto em que o proprietário confirma o login. Seleciona apenas uma instalação
+inequívoca e usa o calendário e exportação normais. Só aceita o contrato observado
+`request_type=3`, de `2026-11-01 00:15:00` a `2026-12-01 00:00:00`; estes timestamps
+são limites pedidos pela interface, sem inferir UTC ou semântica dos intervalos.
+Preserva resposta JSON e Excel original no OneDrive, com manifesto/SHA/readback e
+republicação idempotente. Casos desconhecidos param com diagnóstico estático.
+É ainda um ensaio exploratório: backfill completo, semântica e PIF pendentes.

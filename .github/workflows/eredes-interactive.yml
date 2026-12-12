@@ -23,9 +23,12 @@ on:
         required: false
       EREDES_CACHE_KEY:
         required: false
+      EREDES_RCLONE_CONFIG:
+        required: false
 
 permissions:
   contents: read
+  actions: read
   id-token: write
 
 jobs:
@@ -72,6 +75,31 @@ jobs:
           "$RUNNER_TEMP/eredes-browser/bin/pip" --disable-pip-version-check install \
             --require-hashes -r energy/eredes/requirements-auth.lock
           "$RUNNER_TEMP/eredes-browser/bin/python" -m playwright install --with-deps --no-shell chromium
+      - name: Install official rclone binary with pinned version and SHA-256
+        if: ${{ !inputs.smoke && inputs.family == 'load_profile' }}
+        env:
+          RCLONE_VERSION: '1.75.2'
+          RCLONE_SHA256: '349ac8fba6ff65d6247043f1750cdcb518ec5d500ef91463a10d37c0ccdf3702'
+        run: |
+          umask 077
+          mkdir -p "$RUNNER_TEMP/eredes-bin"
+          curl --fail --silent --show-error --location --max-time 60 \
+            "https://downloads.rclone.org/v${RCLONE_VERSION}/rclone-v${RCLONE_VERSION}-linux-amd64.zip" \
+            --output "$RUNNER_TEMP/eredes-bin/rclone.zip"
+          python3 - <<'PY'
+          import hashlib, os, zipfile
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP']) / 'eredes-bin'
+          archive = root / 'rclone.zip'
+          if hashlib.sha256(archive.read_bytes()).hexdigest() != os.environ['RCLONE_SHA256']:
+              raise SystemExit('Official rclone checksum mismatch')
+          with zipfile.ZipFile(archive) as source:
+              executable = root / 'rclone'
+              executable.write_bytes(source.read('rclone-v' + os.environ['RCLONE_VERSION'] + '-linux-amd64/rclone'))
+              executable.chmod(0o700)
+          with open(os.environ['GITHUB_PATH'], 'a') as output:
+              print(root, file=output)
+          PY
       - name: Prepare private temporary certificate storage
         if: ${{ !inputs.smoke }}
         run: install -d -m 0700 "$RUNNER_TEMP/eredes-tailscale"
@@ -112,6 +140,35 @@ jobs:
           EREDES_FAMILY: ${{ inputs.family }}
           EREDES_REMOTE_SMOKE: ${{ inputs.smoke }}
         run: '"$RUNNER_TEMP/eredes-browser/bin/python" -m energy.eredes.remote_login'
+      - name: Restore OneDrive credentials after the browser has closed
+        id: restore_onedrive
+        if: always() && !inputs.smoke && inputs.family == 'load_profile'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EREDES_RCLONE_CONFIG: ${{ secrets.EREDES_RCLONE_CONFIG }}
+          EREDES_CACHE_KEY: ${{ secrets.EREDES_CACHE_KEY }}
+          EREDES_CLIENT_ID: ${{ vars.EREDES_CLIENT_ID }}
+        run: python3 -m energy.eredes.auth_cache restore --directory "$RUNNER_TEMP/eredes-auth"
+      - name: Publish only captured originals and verify integrity and repeatability
+        if: always() && steps.restore_onedrive.outcome == 'success'
+        env:
+          EREDES_CLIENT_ID: ${{ vars.EREDES_CLIENT_ID }}
+        run: python3 -m energy.eredes.publish_queue
+      - name: Seal the rotated OneDrive credential
+        id: seal_onedrive
+        if: always() && steps.restore_onedrive.outcome == 'success'
+        env:
+          EREDES_CACHE_KEY: ${{ secrets.EREDES_CACHE_KEY }}
+          EREDES_CLIENT_ID: ${{ vars.EREDES_CLIENT_ID }}
+        run: python3 -m energy.eredes.auth_cache seal --directory "$RUNNER_TEMP/eredes-auth"
+      - name: Persist only encrypted OneDrive credentials
+        if: always() && steps.seal_onedrive.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: eredes-auth-cache-v1
+          path: ${{ runner.temp }}/eredes-auth/credentials.gpg
+          retention-days: 90
+          if-no-files-found: error
       - name: Encrypt temporary TLS and portal credentials for controlled recovery
         id: credential_archive
         if: always() && !inputs.smoke
