@@ -247,3 +247,21 @@ Os metadados de contrato/instalação/contador são preservados passivamente na
 resposta original `get-contract-details`, sem chamadas adicionais e sem valores
 pessoais nos logs. Nenhuma interpretação de kW/kWh/kVA, flags ou timestamps foi
 introduzida no coletor. PIF continua a precisar do handoff da issue #28.
+
+
+O ensaio 48919408437 começou após o prazo declarado no primeiro JWT. A origem
+pediu validação humana; o proprietário identificou o desafio atrás da janela
+E-REDES, não um problema exclusivo do toque. Houve duas submissões observadas,
+com signin final 200/Success, mas nenhum perfil autenticado confirmado: terminou
+por timeout sem originais. A execução autónoma após expiração não ficou provada.
+O mesmo cookie original em `/session` deu token=true antes e depois do exp;
+esse endpoint não demonstra por si a duração/renovação da sessão.
+
+Investigação visual: o módulo público `chunk-DVLofJZ7.js` configura overlays CDK
+com `usePopover=true` por omissão; estes ficam na top layer, acima de elementos
+externos, independentemente do z-index. A revisão prepara compatibilidade só para
+um popover da própria E-REDES que contenha um iframe de verificação visível.
+Conserva a janela, o iframe e os handlers; muda apenas a apresentação para a
+pilha CDK clássica. Não lê respostas, puzzles ou tokens, não clica nem assinala
+CAPTCHA e não altera deteção do browser. A validação real humana continua a ser
+necessária. Primeiro testar fixture offline sem Secrets, com rede abortada.

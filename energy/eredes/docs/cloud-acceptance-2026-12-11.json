@@ -210,5 +210,49 @@
     "test_run_id": 48914358150,
     "same_certificate_preserved": true,
     "https_certificate_validation_passed": true
+  },
+  "post_claimed_expiry_attempt": {
+    "run_id": 48919408437,
+    "job_id": 150454622781,
+    "url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/48919408437",
+    "commit": "f47a902",
+    "automatic_form_attempts": 1,
+    "credential_submissions_observed": 2,
+    "signin_http_status_final": 200,
+    "signin_result_final": "signin_accepted",
+    "profile_response_confirmed": false,
+    "status": "manual_login_timeout",
+    "originals_captured": 0,
+    "owner_observation": "The provider puzzle appeared behind the E-REDES checkbox dialog; neither phone nor physical mouse could complete it while obscured.",
+    "autonomous_after_expiry": "NOT_ESTABLISHED",
+    "action": "No challenge answered automatically; investigate application overlay compatibility."
+  },
+  "source_session_hint_expiry_audit": {
+    "baseline_run_id": 48908297702,
+    "before": {
+      "baseline_run_id": 48908297702,
+      "probe_at": "2026-12-12T02:14:19.991865+00:00",
+      "http_status": 200,
+      "session_token_field_present": true,
+      "session_token_truthy": true,
+      "token_field_type": "bool",
+      "unverified_jwt_lifetime_seconds": 5460,
+      "unverified_jwt_expires_at": "2026-12-12T02:27:20+00:00",
+      "interpretation": "session endpoint hint; no authenticated profile request in this audit"
+    },
+    "after": {
+      "baseline_run_id": 48908297702,
+      "probe_at": "2026-12-12T02:28:43.347959+00:00",
+      "http_status": 200,
+      "session_token_field_present": true,
+      "session_token_truthy": true,
+      "token_field_type": "bool",
+      "unverified_jwt_lifetime_seconds": 5460,
+      "unverified_jwt_expires_at": "2026-12-12T02:27:20+00:00",
+      "interpretation": "session endpoint hint; no authenticated profile request in this audit"
+    },
+    "same_cookie": true,
+    "clock_or_token_modified": false,
+    "finding": "/session token=true persists past the JWT exp claim; this endpoint hint is not authenticated-profile proof or a validated session-expiry mechanism."
   }
 }

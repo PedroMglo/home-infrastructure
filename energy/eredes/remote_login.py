@@ -235,6 +235,8 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None, a
                     if request.method == "POST" and is_signin_url(request.url):
                         report["credential_submissions"] += 1
                 def responded(response):
+                    if response.url.startswith(BASE + "/ms/") and response.status == 403 and "recaptcha" in response.headers:
+                        phase("manual_security_challenge_required")
                     if is_signin_url(response.url):
                         report["signin_http_status"] = response.status
                         try:
@@ -251,7 +253,10 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None, a
                         counters = report.setdefault("challenge_transport_http_status_counts", {})
                         key = str(response.status)
                         counters[key] = counters.get(key, 0) + 1
-                    if response.url != BASE + "/ms/auth/user/get" or response.status != 200:
+                    if response.url != BASE + "/ms/auth/user/get":
+                        return
+                    report["profile_http_status"] = response.status
+                    if response.status != 200:
                         return
                     try:
                         data = response.json()
@@ -266,10 +271,13 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None, a
                     page.goto("data:text/html,<title>Private runner smoke test</title>")
                     if page.title() != "Private runner smoke test":
                         raise SetupError("headed_browser_smoke_failed")
+                    from energy.eredes.browser_ui import smoke as ui_smoke
+                    ui_smoke(page)
                     return {"status": "gateway_smoke_passed", "headed_chromium": True,
                             "basic_auth_verified": True, "websocket_verified": True,
                             "cross_origin_websocket_rejected": True,
-                            "eredes_accessed": False, "secrets_used": False}
+                            "eredes_accessed": False, "secrets_used": False,
+                            "portal_dialog_stacking_fixture_passed": True}
                 page.goto(BASE + "/login/residential", wait_until="domcontentloaded", timeout=45000)
                 # Previously authorized credentials may prefill the ordinary
                 # form. The owner submits it and completes any challenge.
@@ -287,8 +295,16 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None, a
                     except Exception:
                         print(json.dumps({"status": "manual_form_entry_required"}), flush=True)
                 deadline = time.monotonic() + 900
+                def maintain_layout():
+                    from energy.eredes.browser_ui import maintain_portal_layout
+                    adjusted = maintain_portal_layout(page)
+                    if adjusted:
+                        report["portal_dialog_presentations_adjusted"] = report.get("portal_dialog_presentations_adjusted", 0) + adjusted
+                        print(json.dumps({"status": "portal_dialog_presentation_adjusted",
+                                          "dialogs": adjusted, "human_challenge_still_required": True}), flush=True)
                 while time.monotonic() < deadline:
                     page.wait_for_timeout(1000)
+                    maintain_layout()
                     if report["profile_response_confirmed"]:
                         report.update(status="authenticated", **timing(context.cookies([BASE])))
                         cookies = [c for c in context.cookies([BASE]) if c.get("name") == "aat"
@@ -303,7 +319,8 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None, a
                             from energy.eredes.portal_exports import collect
                             print(json.dumps({"status": "authenticated_starting_normal_portal_export"}), flush=True)
                             phase("extracting")
-                            report["extraction"] = collect(page, root / "exports", state_changed=phase)
+                            report["extraction"] = collect(page, root / "exports", state_changed=phase,
+                                                           maintain_layout=maintain_layout)
                         break
             finally:
                 browser.close()

@@ -59,7 +59,7 @@ def observed_november(request):
     return observed_month(request, "2026-11")
 
 
-def collect_month(page, root, month, *, state_changed=None):
+def collect_month(page, root, month, *, state_changed=None, maintain_layout=None):
     root.mkdir(mode=0o700, exist_ok=False)
     start, end = month_period(month)
     period = {"from": start.isoformat(), "through": end.isoformat()}
@@ -67,6 +67,11 @@ def collect_month(page, root, month, *, state_changed=None):
     report = {"export_status": "not_started", "source_json_count": 0, "excel_count": 0,
               "metadata_json_count": 0, "month": month}
     stage = "history_navigation"
+
+    def tick(milliseconds=500):
+        page.wait_for_timeout(milliseconds)
+        if maintain_layout:
+            maintain_layout()
 
     def stop(status):
         report.update(export_status=status, stage=stage, ui=inventory(page))
@@ -168,7 +173,7 @@ def collect_month(page, root, month, *, state_changed=None):
                              "app-consumptions-filters:visible").count()
                     or page.get_by_text("Validação de Segurança", exact=True).is_visible()):
                 break
-            page.wait_for_timeout(500)
+            tick()
         reject = page.locator("#onetrust-reject-all-handler")
         if reject.is_visible():
             reject.click()
@@ -193,11 +198,11 @@ def collect_month(page, root, month, *, state_changed=None):
         if not existing:
             deadline = time.monotonic() + 60
             while time.monotonic() < deadline and "last_edm_http_status" not in report:
-                page.wait_for_timeout(500)
-            page.wait_for_timeout(500)
+                tick()
+            tick()
         if not report["source_json_count"]:
             calendar.click()
-            page.wait_for_timeout(500)
+            tick()
             year = [node for node in page.get_by_text(str(start.year), exact=True).all() if node.is_visible()]
             if len(year) != 1:
                 return stop("calendar_year_navigation_requires_review")
@@ -211,21 +216,21 @@ def collect_month(page, root, month, *, state_changed=None):
         stage = "month_response"
         deadline = time.monotonic() + 60
         while time.monotonic() < deadline and not report["source_json_count"]:
-            page.wait_for_timeout(500)
+            tick()
         if not report["source_json_count"]:
             return stop("requested_source_response_not_confirmed")
         export = page.get_by_role("button", name=re.compile(r"^Exportar excel$", re.IGNORECASE))
         report["stage"] = "export_control"
         stage = "export_control"
         export.click(timeout=15000)
-        page.wait_for_timeout(1000)
+        tick(1000)
         if not report["excel_count"]:
             confirm = page.get_by_role("button", name="Exportar", exact=True)
             if confirm.count() == 1 and confirm.is_visible():
                 confirm.click()
         deadline = time.monotonic() + 30
         while time.monotonic() < deadline and not report["excel_count"]:
-            page.wait_for_timeout(500)
+            tick()
         report["export_status"] = "originals_captured" if report["excel_count"] else "excel_download_not_confirmed"
         return report
     except Exception:
@@ -241,7 +246,7 @@ def collect_month(page, root, month, *, state_changed=None):
                               "stage": stage}), flush=True)
             deadline = time.monotonic() + 180
             while time.monotonic() < deadline and not report["excel_count"]:
-                page.wait_for_timeout(500)
+                tick()
             if report["excel_count"]:
                 report["export_status"] = "originals_captured_with_owner_assistance"
         page.remove_listener("response", response_received)
@@ -249,7 +254,7 @@ def collect_month(page, root, month, *, state_changed=None):
 
 
 
-def collect(page, root, *, state_changed=None):
+def collect(page, root, *, state_changed=None, maintain_layout=None):
     root.mkdir(mode=0o700, exist_ok=False)
     months = requested_months(os.environ.get("EREDES_PERIOD", "2026-11"))
     queue = []
@@ -258,7 +263,7 @@ def collect(page, root, *, state_changed=None):
         if state_changed:
             state_changed("extracting")
         directory = root / month
-        report = collect_month(page, directory, month, state_changed=state_changed)
+        report = collect_month(page, directory, month, state_changed=state_changed, maintain_layout=maintain_layout)
         reports.append(report)
         path = directory / "queue.json"
         if path.exists():
