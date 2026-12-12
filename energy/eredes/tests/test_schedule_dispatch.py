@@ -13,6 +13,20 @@ spec.loader.exec_module(schedule)
 
 
 class ScheduleBoundaries(unittest.TestCase):
+    def test_phone_assistance_is_explicit_and_never_opens_from_a_schedule(self):
+        self.assertFalse(schedule.inputs("daily", False, True)["eredes_unattended"])
+        self.assertTrue(schedule.inputs("daily", False)["eredes_unattended"])
+        env = {"GITHUB_REPOSITORY": schedule.REPO, "GITHUB_REF_NAME": "main",
+               "GITHUB_EVENT_NAME": "schedule", "EREDES_DISPATCH_MODE": "daily",
+               "EREDES_DISPATCH_INTERACTIVE": "true"}
+        with patch.dict(os.environ, env), patch.object(schedule, "api") as api:
+            with self.assertRaisesRegex(ValueError, "interactive_requires_manual_dispatch"):
+                schedule.main()
+        api.assert_not_called()
+        for family, explore in (("load_profile", True), ("smoke", False)):
+            with self.assertRaises(ValueError):
+                schedule.inputs(family, explore, True)
+
     def test_controller_smoke_cannot_select_a_real_source_collector(self):
         self.assertEqual(schedule.inputs("smoke", False),
                          {"eredes_remote_smoke": True, "eredes_unattended": True})

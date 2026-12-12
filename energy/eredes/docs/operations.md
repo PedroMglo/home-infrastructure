@@ -4,7 +4,10 @@
 
 Os lançadores revistos estão em `.github/EREDES_SCHEDULE.md`, integrados pela
 [PR #5](https://github.com/PedroMglo/home-infrastructure/pull/5). O diário está
-ativo: diagramas às 05:17 UTC e leituras/potências experimentais às 06:17 UTC.
+configurado: diagramas às 05:17 UTC e leituras/potências experimentais às 06:17 UTC.
+Em 12/12/2026, a API Actions ainda não mostrava qualquer execução natural
+`event=schedule`, incluindo a canary sem credenciais da PR #6. A configuração
+instalada e os lançamentos manuais não demonstram funcionamento do cron.
 A exploração de 15 minutos foi desativada pelo incidente aberto de autenticação;
 não afirmar que está a extrair nessa frequência. O teste cloud do lançador,
 48929427920 → 48929438727, passou sem contactar a fonte ou depender do PC.
@@ -153,9 +156,16 @@ Continuar a investigar APIs/entrega oficial, consentimento e elegibilidade Smart
 Metering Plus. O pedido de conexões PIF está em
 https://github.com/PedroMglo/PIF/issues/28.
 
-Ainda faltam: backfill completo desde aquisição, leituras/potências
-reais, semântica Excel/API e DST, correções históricas reais, inventário/run PIF,
-persistência PG e extração E-REDES autónoma. Nenhum desses pontos é provado por
+O ensaio [49010805426](https://github.com/PedroMglo/home-infrastructure/actions/runs/49010805426)
+obteve leituras JSON (3505 bytes), Excel (8415 bytes) e metadados (5217 bytes).
+Os três originais passaram upload, download com SHA e repetição sem escrita.
+O job ficou parcial por faltar potência mensal; sucesso dos três ficheiros não
+equivale a sucesso do lote completo. O contrato de leituras usa `Body.Result`
+como array, distinto do objeto usado por outros conjuntos de dados.
+
+Ainda faltam: backfill completo desde aquisição, potências reais, semântica
+Excel/API e DST, correções históricas reais, inventário/run PIF, persistência
+energética PG e recorrência E-REDES garantida. Nenhum desses pontos é provado por
 fixtures ou CI verde. As views existentes preservam histórico, mas a ingestão
 terá de sinalizar explicitamente downgrades real→estimado/missing.
 
@@ -169,7 +179,8 @@ precisa de medição com dados reais. Está sujeito à quota partilhada e tarif�
 do plano. Não há custo
 zero garantido sem consultar o consumo total da conta. O cache cifrado tem poucos
 KiB por run; 90 cópias ocupam muito menos de 1 MiB. Os dados ficam no OneDrive e
-o conteúdo igual é reutilizado. Os horários diários estão ativos; a exploração
+o conteúdo igual é reutilizado. Os horários diários estão instalados, com
+execução natural ainda por comprovar; a exploração
 de 15 minutos permanece desativada pelo incidente de autenticação.
 
 Ver as falhas na página Actions e ativar notificações de workflows falhados nas

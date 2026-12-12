@@ -23,14 +23,16 @@ def exploration_window(value, now):
     return deadline.tzinfo is not None and now < deadline <= now + timedelta(hours=24)
 
 
-def inputs(family, exploration):
+def inputs(family, exploration, interactive=False):
+    if interactive and (exploration or family == "smoke"):
+        raise ValueError("interactive_requires_manual_collection")
     if family == "smoke" and not exploration:
         return {"eredes_remote_smoke": True, "eredes_unattended": True}
     if family not in {"load_profile", "daily"} or exploration and family != "load_profile":
         raise ValueError("unsupported_collection_family")
     return {"eredes_remote_load_profile": family == "load_profile",
             "eredes_remote_daily": family == "daily", "eredes_automatic_login": True,
-            "eredes_unattended": True, "eredes_period": "current" if exploration else "rolling"}
+            "eredes_unattended": not interactive, "eredes_period": "current" if exploration else "rolling"}
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -61,8 +63,11 @@ def main():
             or os.environ.get("GITHUB_EVENT_NAME") not in {"schedule", "workflow_dispatch"}):
         raise ValueError("unapproved_schedule_context")
     exploration = os.environ.get("EREDES_DISPATCH_MODE") == "explore"
+    interactive = os.environ.get("EREDES_DISPATCH_INTERACTIVE") == "true"
+    if interactive and (exploration or os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"):
+        raise ValueError("interactive_requires_manual_dispatch")
     family = os.environ.get("EREDES_DISPATCH_FAMILY", "load_profile")
-    plan = inputs(family, exploration)
+    plan = inputs(family, exploration, interactive)
     if exploration:
         active = exploration_window(os.environ.get("EREDES_EXPLORATION_UNTIL", ""),
                                     datetime.now(timezone.utc))
@@ -84,6 +89,10 @@ def main():
     with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as summary:
         summary.write("[Abrir a recolha E-REDES]({})\n\n".format(url)
                       + "Este job confirma o lançamento; o resultado da extração está nesse run.\n")
+        if interactive:
+            summary.write("\nPara login/CAPTCHA, abre a entrada móvel no resumo do run filho. "
+                          "O endereço privado existe apenas enquanto o navegador está ativo. "
+                          "Se o run já terminou com sucesso, não precisas de autenticar.\n")
 
 
 if __name__ == "__main__":

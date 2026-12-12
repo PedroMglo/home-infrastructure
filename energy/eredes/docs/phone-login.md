@@ -1,6 +1,7 @@
 # Login pelo telemóvel no navegador cloud
 
-Estado: coletor exploratório em dev, sem cron ativo. O run
+Estado em 12/12/2026: coletor em dev, controladores agendados instalados em main;
+a execução natural do cron ainda não está comprovada. O run
 [48915824590](https://github.com/PedroMglo/home-infrastructure/actions/runs/48915824590)
 fez um login normal automático, exportou o Excel e JSON de novembro e confirmou
 a entrega e integridade no OneDrive, sem intervenção humana. Outros ensaios
@@ -50,6 +51,26 @@ publicação é HTTPS privada no Tailscale Serve, com Basic Auth adicional e
 validação de Origin para WebSocket. Não é uma ligação do runner à rede doméstica.
 
 ## Ensaio
+
+Para iniciar pelo telemóvel, abrir o [workflow E-REDES](https://github.com/PedroMglo/home-infrastructure/actions/workflows/eredes-schedule.yml),
+escolher **Run workflow**, família `daily` ou `load_profile` e marcar
+**ajuda_no_telemovel**. O resumo liga ao job do coletor e ao endereço privado
+temporário. Os agendamentos continuam sem espera humana.
+
+Com Tailscale ativo, abrir a raiz do endereço anunciado, entrar com `eredes` e
+a password exclusiva do navegador e tocar em **Abrir navegador**. A janela
+vertical e os controlos de acesso foram testados com um cliente móvel sintético.
+O titular completa apenas login/CAPTCHA/MFA. A automação escolhe instalação,
+períodos e exportações. Depois de um novo login aceite, tenta retomar a navegação
+até duas vezes, descartando a associação ao período anterior. Este mecanismo
+passou a fixture cloud [49020711353](https://github.com/PedroMglo/home-infrastructure/actions/runs/49020711353);
+a recuperação real após expiração continua em validação.
+
+O endereço só existe durante o job: «DNS não encontrado» depois do encerramento
+não demonstra uma falha da configuração do telefone. Fechar o separador não
+interrompe a extração cloud. O navegador cloud fecha ao concluir ou atingir o
+limite; o upload prossegue sem ele. A janela humana total é limitada a vinte
+minutos e não é prolongada indefinidamente por novos logins.
 
 O input `eredes_remote_smoke=true` executa primeiro um teste sintético no runner,
 sem Secrets, sem aderir à tailnet e sem contactar E-REDES: Chromium visível,
