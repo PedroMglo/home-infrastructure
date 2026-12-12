@@ -47,6 +47,16 @@ exploratórias e o workflow desativa-se na primeira execução. O diário perman
 
 ## Recuperação
 
+No telemóvel, abre [o workflow de recolha](https://github.com/PedroMglo/home-infrastructure/actions/workflows/eredes-schedule.yml),
+escolhe **Run workflow**, seleciona `daily` para leituras/potências ou
+`load_profile` para diagramas e marca **ajuda_no_telemovel**. No resumo segue o
+link do run filho e a sua entrada móvel. Só tens de completar login/CAPTCHA/MFA;
+a seleção da instalação, dos períodos e a exportação são automáticas.
+O endereço Tailscale é temporário e desaparece quando o navegador termina.
+Consulta primeiro o resultado do run: se terminou com sucesso, não precisas de
+entrar. Este modo é exclusivamente manual; o cron continua sem navegador remoto
+e a exploração não o pode ativar.
+
 Em 12/12 às 18:10 UTC, a API ainda não apresentava qualquer run natural do
 diário, apesar do workflow ativo e de dispatches manuais bem-sucedidos.
 `eredes-cron-canary.yml` verifica exclusivamente a entrega de um evento schedule:

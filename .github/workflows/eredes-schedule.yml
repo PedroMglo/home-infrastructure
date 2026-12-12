@@ -7,10 +7,14 @@ on:
   workflow_dispatch:
     inputs:
       family:
-        description: 'daily is exploratory; smoke verifies cloud dispatch without E-REDES or Secrets'
+        description: 'load_profile: diagramas; daily: leituras/potências; smoke: teste sem dados'
         type: choice
         options: [load_profile, daily, smoke]
         default: load_profile
+      ajuda_no_telemovel:
+        description: 'Disponibilizar navegador para login/CAPTCHA. As exportações continuam automáticas.'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -33,5 +37,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EREDES_DISPATCH_MODE: daily
+          EREDES_DISPATCH_INTERACTIVE: ${{ inputs.ajuda_no_telemovel || false }}
           EREDES_DISPATCH_FAMILY: ${{ inputs.family || (github.event.schedule == '17 6 * * *' && 'daily' || 'load_profile') }}
         run: python3 .github/eredes_dispatch.py
