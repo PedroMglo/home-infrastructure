@@ -167,8 +167,15 @@ de dados em direto e linhas que ainda só podem ficar em raw. A projeção
 direto, inclusive quando chegam depois da importação da média. A média original
 continua auditável. Só se promovem médias T310/T315 com unidade confirmada e
 intervalo completo dentro de uma paragem com limites conhecidos. Eventos T300,
-potência e energia P110 permanecem em raw até à validação dos respetivos
-contratos canónicos. A cobertura `empty` nunca cria um zero ou um estado seco.
+potência e energia P110 ficam na camada raw, com a resolução e a origem
+preservadas. A cobertura `empty` nunca cria um zero ou um estado seco.
+
+O âmbito da P110 está concluído com a recolha em direto e a recuperação
+automática de potência a cinco minutos e de energia horária em Wh inteiros.
+A comparação com uma exportação da app confirmou a potência e expôs a precisão
+sub-Wh que a interface local perde na energia. Os zeros recebidos ficam
+preservados. A retenção máxima efetiva continua por determinar e é uma
+limitação aceite deste âmbito. Os ficheiros da app são referência de validação.
 
 ### Contadores de energia antes e depois de uma paragem
 
@@ -189,6 +196,13 @@ inválidos entre as leituras válidas. A diferença continua a ser uma comparaç
 dos extremos. Um reinício sem descida observável continua possível. A vista destina-se a inspecionar cada
 paragem. Os seus intervalos podem sobrepor-se, pelo que a análise horária e
 diária continua a usar as séries em direto e as regras de agregação próprias.
+
+Na P410M, o replay por intervalo depende de uma leitura histórica local
+bidirecional aprovada. Os atributos Matter periódicos representam a medição
+mais recente e os saldos acima usam apenas leituras observadas. O teste
+planeado confronta uma janela fechada em DEV com uma referência privada já
+exportada pela app, sem incorporar essa exportação no modelo IoT.
+[Pedido da capacidade local na PIF](https://github.com/PedroMglo/PIF/issues/38)
 
 ```sql
 SELECT candidate_window, start_is_estimated, metric_code, source_code,
