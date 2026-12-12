@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       family:
-        description: 'daily is exploratory until readings/power acceptance passes'
+        description: 'daily is exploratory; smoke verifies cloud dispatch without E-REDES or Secrets'
         type: choice
-        options: [load_profile, daily]
+        options: [load_profile, daily, smoke]
         default: load_profile
 
 permissions:

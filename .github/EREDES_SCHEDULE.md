@@ -11,6 +11,8 @@ predefinido. Não fazer merge integral de `dev`.
 - `eredes-schedule.yml`: diariamente às 05:17 UTC, diagrama do mês atual e
   anterior para sobreposição de 30 dias; às 06:17 UTC, runner experimental
   independente de leituras/potências. Também permite dispatch manual.
+  A opção manual `smoke` testa o encadeamento entre workflows sem contactar
+  E-REDES ou disponibilizar credenciais ao navegador.
 - `eredes-explore.yml`: sondagem do mês atual às :07/:22/:37/:52, apenas dentro
   de uma janela UTC explicitamente configurada com duração restante até 24 h.
   Sem janela, com prazo ultrapassado ou com incidente aberto, desativa-se.

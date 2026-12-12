@@ -13,6 +13,12 @@ spec.loader.exec_module(schedule)
 
 
 class ScheduleBoundaries(unittest.TestCase):
+    def test_controller_smoke_cannot_select_a_real_source_collector(self):
+        self.assertEqual(schedule.inputs("smoke", False),
+                         {"eredes_remote_smoke": True, "eredes_unattended": True})
+        with self.assertRaises(ValueError):
+            schedule.inputs("smoke", True)
+
     def test_missing_expired_naive_and_unbounded_deadlines_never_start_exploration(self):
         now = datetime(2026, 12, 12, 6, tzinfo=timezone.utc)
         for value in ("", "invalid", now.isoformat(), "2026-12-12T12:00:00",
