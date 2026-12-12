@@ -170,5 +170,45 @@
       "interpretation": "Different bytes alone do not prove an energy correction. Semantic comparison is pending PIF."
     }
   },
-  "pif_handoff_issue": "https://github.com/PedroMglo/PIF/issues/28#issuecomment-7641706666"
+  "pif_handoff_issue": "https://github.com/PedroMglo/PIF/issues/28#issuecomment-7641706666",
+  "november_unattended_cloud": {
+    "run_id": 48915824590,
+    "job_id": 150442503068,
+    "url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/48915824590",
+    "commit": "73b0835",
+    "fresh_context": true,
+    "portal_session_imported": false,
+    "automatic_form_attempts": 1,
+    "credential_submissions": 1,
+    "signin_http_status": 200,
+    "signin_result": "signin_accepted",
+    "profile_response_confirmed": true,
+    "extraction_status": "originals_captured",
+    "calendar_month_options": 1,
+    "human_assistance": false,
+    "originals": [
+      {
+        "format": "json",
+        "sha256": "8bf4f2f1423b161cdbb69b312f5438ca33f343d5b9e028b3d622c51d71a7593b",
+        "bytes": 372502,
+        "remote_integrity_verified": true,
+        "repeat_was_noop": true
+      },
+      {
+        "format": "xlsx",
+        "sha256": "c920f980bf2d730700a35c03fd72ab188b03932b8622c4cc4c6870afe55fa521",
+        "bytes": 802677,
+        "remote_integrity_verified": true,
+        "repeat_was_noop": true
+      }
+    ],
+    "post_expiry_repeat": "PENDING",
+    "captcha_unattended_recovery": "NOT_SUPPORTED_HUMAN_REQUIRED"
+  },
+  "tls_certificate_reuse": {
+    "source_run_id": 48912546297,
+    "test_run_id": 48914358150,
+    "same_certificate_preserved": true,
+    "https_certificate_validation_passed": true
+  }
 }

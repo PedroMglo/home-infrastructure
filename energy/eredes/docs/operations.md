@@ -219,3 +219,31 @@ só contém fases fixas, sem identificadores, URLs da origem, tokens ou valores.
 Autonomia após expiração, backfill desde 26/10, outros tipos e semântica PIF
 continuam pendentes. Não ativar cron a fingir que uma sessão temporária resolve
 as verificações de segurança da origem.
+
+
+Prova sem intervenção 48915824590 (73b0835): contexto novo, só certificado TLS
+restaurado; uma submissão normal automática, signin 200 e perfil confirmado.
+O seletor normalizado encontrou uma opção de novembro. JSON e XLSX foram
+capturados e enviados para OneDrive, com readback SHA e repetição sem duplicados.
+Nenhum CAPTCHA foi resolvido automaticamente. Uma execução bem-sucedida não
+prova que a origem nunca exigirá intervenção, nem prova renovação após expiração.
+
+A extensão em preparação permite `eredes_period=current`, `YYYY-MM` ou `rolling`.
+Rolling pede os meses necessários para cobrir 30 dias, do mais recente para o
+mais antigo; guarda cada Excel/JSON original. Não pede o mês parcial anterior à
+posse (26/10/2026): outubro exige a exportação oficial por datas. Mudanças de ano
+que não sejam navegáveis pelos controlos reconhecidos param para revisão, sem
+selecionar silenciosamente um mês de outro ano.
+
+O contrato `eredes.landing/2` declara `reference_period_semantics` como
+`source_requested_calendar_month`: o mês atual pode terminar no futuro porque é
+a janela pedida pelo próprio portal. Isso não declara medições futuras nem mês
+completo; a cobertura real continua `PENDING_PIF`. Só este caso estreito permite
+fim futuro e nunca para snapshots de metadados. O manifesto de coleção regista
+meses pedidos, exportações em falta e referências verificadas em
+`manifests/runs/YYYY/MM/<run>-<attempt>-<family>.json`.
+
+Os metadados de contrato/instalação/contador são preservados passivamente na
+resposta original `get-contract-details`, sem chamadas adicionais e sem valores
+pessoais nos logs. Nenhuma interpretação de kW/kWh/kVA, flags ou timestamps foi
+introduzida no coletor. PIF continua a precisar do handoff da issue #28.

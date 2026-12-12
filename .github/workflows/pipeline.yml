@@ -41,6 +41,11 @@ on:
         required: false
         default: false
         type: boolean
+      eredes_period:
+        description: 'Load profile: YYYY-MM, current, or rolling (current and previous month for 30-day overlap)'
+        required: false
+        default: '2026-11'
+        type: string
       eredes_automatic_login:
         description: 'One normal headed-browser form submission; human handles any CAPTCHA/MFA, no retry'
         required: false
@@ -258,6 +263,7 @@ jobs:
     with:
       family: load_profile
       automatic_login: ${{ inputs.eredes_automatic_login }}
+      period: ${{ inputs.eredes_period }}
     secrets:
       TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
       TS_AUDIENCE: ${{ secrets.TS_AUDIENCE }}

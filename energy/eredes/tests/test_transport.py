@@ -1,10 +1,13 @@
 import configparser
+import calendar
+from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
 import secrets
 import tempfile
 import unittest
+from zoneinfo import ZoneInfo
 
 from energy.eredes.auth_cache import crypt
 from energy.eredes.transport import TransportError, publish, validate_config
@@ -35,6 +38,25 @@ def metadata(content, **overrides):
 
 
 class LandingScenarios(unittest.TestCase):
+    def test_current_month_is_explicitly_a_requested_window_not_complete_measurements(self):
+        today = datetime.now(ZoneInfo("Europe/Lisbon")).date()
+        start = today.replace(day=1)
+        end = today.replace(day=calendar.monthrange(today.year, today.month)[1])
+        content = b'{"synthetic":1}'
+        description = metadata(content, reference_period={"from": start.isoformat(), "through": end.isoformat()},
+                               reference_period_semantics="source_requested_calendar_month")
+        landing = MemoryLanding()
+        published = publish(landing, content, description)
+        manifest = json.loads(landing.files[published["manifest_path"]])
+        self.assertEqual(manifest["landing_contract_version"], "eredes.landing/2")
+        self.assertEqual(manifest["reference_period_semantics"], "source_requested_calendar_month")
+        self.assertEqual(manifest["semantic_validation"], "PENDING_PIF")
+        for invalid in ({**description, "file_type": "metadata"},
+                        {**description, "reference_period": {"from": start.isoformat(),
+                                                           "through": f"{today.year + 1}-12-31"}}):
+            with self.assertRaises(TransportError):
+                publish(MemoryLanding(), content, invalid)
+
     def test_repeat_is_noop_and_content_duplicate_reuses_binary(self):
         landing, content = MemoryLanding(), b'{"synthetic":1}'
         first = publish(landing, content, metadata(content))

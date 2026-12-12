@@ -1,40 +1,78 @@
-"""Exploratory November export through normal portal controls, no ingestion.
+"""Archive requested calendar months through normal portal controls, no ingestion.
 
-Capture originals only for the already observed request-3 November contract.
+Validate request boundaries against the observed request-3 calendar contract.
 Unknown periods, schemas and UI states fail closed, without private diagnostics.
 """
 
-from datetime import datetime, timezone
+import calendar
+from datetime import date, datetime, timedelta, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import time
+from zoneinfo import ZoneInfo
 
 from energy.eredes.auth_probe import BASE
 from energy.eredes.session_reuse import inventory
 
 EDM = BASE + "/ms/reading/data-usage/edm/get"
-PERIOD = {"from": "2026-11-01", "through": "2026-11-30"}
+METADATA = BASE + "/ms/masterdata/contract/get-contract-details"
+START = date(2026, 10, 26)
+MONTH_LABELS = ("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez")
+
+
+def month_period(month):
+    start = date.fromisoformat(month + "-01")
+    end = start.replace(day=calendar.monthrange(start.year, start.month)[1])
+    return start, end
+
+
+def requested_months(mode, today=None):
+    today = today or datetime.now(ZoneInfo("Europe/Lisbon")).date()
+    current = today.replace(day=1)
+    if mode == "rolling":
+        first = max(START, today - timedelta(days=30)).replace(day=1)
+        candidates = [current]
+        while candidates[-1] > first:
+            candidates.append((candidates[-1] - timedelta(days=1)).replace(day=1))
+    elif mode == "current":
+        candidates = [current]
+    elif re.fullmatch(r"\d{4}-\d{2}", mode):
+        candidates = [date.fromisoformat(mode + "-01")]
+    else:
+        raise ValueError("unknown_month_selection")
+    if any(month < START or month > current for month in candidates):
+        raise ValueError("partial_ownership_month_requires_official_date_range_export")
+    return [month.strftime("%Y-%m") for month in candidates]
+
+
+def observed_month(request, month):
+    start, end = month_period(month)
+    return (isinstance(request, dict) and request.get("request_type") == "3"
+            and request.get("start_date") == start.isoformat() + " 00:15:00"
+            and request.get("end_date") == (end + timedelta(days=1)).isoformat() + " 00:00:00")
 
 
 def observed_november(request):
-    return (isinstance(request, dict) and request.get("request_type") == "3"
-            and request.get("start_date") == "2026-11-01 00:15:00"
-            and request.get("end_date") == "2026-12-01 00:00:00")
+    return observed_month(request, "2026-11")
 
 
-def collect(page, root, *, state_changed=None):
+def collect_month(page, root, month, *, state_changed=None):
     root.mkdir(mode=0o700, exist_ok=False)
+    start, end = month_period(month)
+    period = {"from": start.isoformat(), "through": end.isoformat()}
     records = []
-    report = {"export_status": "not_started", "source_json_count": 0, "excel_count": 0}
+    report = {"export_status": "not_started", "source_json_count": 0, "excel_count": 0,
+              "metadata_json_count": 0, "month": month}
     stage = "history_navigation"
 
     def stop(status):
         report.update(export_status=status, stage=stage, ui=inventory(page))
         return report
 
-    def save(content, original, source, contract):
+    def save(content, original, source, contract, *, kind="load_profile"):
         if not content or len(content) > 64 * 1024 * 1024:
             raise ValueError("original_size_limit")
         suffix = Path(original).suffix.lower()
@@ -42,14 +80,34 @@ def collect(page, root, *, state_changed=None):
             raise ValueError("unapproved_original_format")
         local = f"original-{len(records):03d}{suffix}"
         (root / local).write_bytes(content)
-        metadata = {"source": source, "file_type": "load_profile",
-                    "extracted_at": datetime.now(timezone.utc).isoformat(),
-                    "reference_period": PERIOD, "sha256": hashlib.sha256(content).hexdigest(),
+        extracted = datetime.now(timezone.utc)
+        snapshot_day = extracted.astimezone(ZoneInfo("Europe/Lisbon")).date().isoformat()
+        metadata = {"source": source, "file_type": kind,
+                    "extracted_at": extracted.isoformat(),
+                    "reference_period": period if kind == "load_profile" else
+                        {"from": snapshot_day, "through": snapshot_day},
+                    "sha256": hashlib.sha256(content).hexdigest(),
                     "original_name": original, "contract_version": contract}
+        if kind == "load_profile":
+            metadata["reference_period_semantics"] = "source_requested_calendar_month"
         records.append({"local_file": local, "metadata": metadata})
         (root / "queue.json").write_text(json.dumps(records))
 
     def response_received(response):
+        if response.url == METADATA and response.status == 200:
+            try:
+                raw = response.body()
+                envelope = json.loads(raw).get("Body", {})
+                result = envelope.get("Result")
+                if (envelope.get("Success") is True and isinstance(result, dict)
+                        and isinstance(result.get("pointOfDelivery"), dict)
+                        and isinstance(result.get("contractData"), dict)):
+                    save(raw, "contract-metadata.json", METADATA,
+                         "eredes.portal.contract-metadata/observed-2026-12-12", kind="metadata")
+                    report["metadata_json_count"] += 1
+            except Exception:
+                report["metadata_status"] = "capture_failed_private_details_suppressed"
+            return
         if response.url != EDM:
             return
         report["last_edm_http_status"] = response.status
@@ -65,7 +123,7 @@ def collect(page, root, *, state_changed=None):
                 if request.get("request_type") in {"1", "2", "3", "4", "5", "6", "7", "8"}:
                     public["request_type"] = request["request_type"]
                 report["last_edm_request_period"] = public
-            if not observed_november(request) or response.status != 200:
+            if not observed_month(request, month) or response.status != 200:
                 return
             raw = response.body()
             data = json.loads(raw)
@@ -75,7 +133,7 @@ def collect(page, root, *, state_changed=None):
                     or not isinstance(body["Result"].get("utilitiesDevices"), list)):
                 report["export_status"] = "source_envelope_not_accepted"
                 return
-            save(raw, "edm-response.json", EDM, "eredes.portal.edm.request-3/observed-2026-12-11")
+            save(raw, "edm-response.json", EDM, "eredes.portal.edm.calendar-month/1")
             report["source_json_count"] += 1
         except Exception:
             report["export_status"] = "source_capture_failed_private_details_suppressed"
@@ -96,11 +154,13 @@ def collect(page, root, *, state_changed=None):
     page.on("download", downloaded)
     try:
         report["stage"] = "history_navigation"
-        history = page.locator('a[href="/consumptions/history"]:visible')
-        if history.count() == 1:
-            history.click()
-        else:
-            page.goto(BASE + "/consumptions/history", wait_until="domcontentloaded", timeout=45000)
+        existing = page.locator("app-consumptions-filters:visible").count() == 1
+        if not existing:
+            history = page.locator('a[href="/consumptions/history"]:visible')
+            if history.count() == 1:
+                history.click()
+            else:
+                page.goto(BASE + "/consumptions/history", wait_until="domcontentloaded", timeout=45000)
         stage = "site_loading"
         deadline = time.monotonic() + 60
         while time.monotonic() < deadline:
@@ -130,32 +190,36 @@ def collect(page, root, *, state_changed=None):
         report["stage"] = "calendar"
         stage = "calendar"
         calendar.wait_for(state="visible", timeout=45000)
-        page.wait_for_timeout(3000)
-        calendar.click()
-        page.wait_for_timeout(500)
-        # Exact text normalizes the source template's surrounding whitespace;
-        # the previous anchored regex did not match the observed "nov" cell.
-        november = [node for node in page.get_by_text("nov", exact=True).all()
-                    if node.is_visible()]
-        report["november_month_options"] = len(november)
-        if len(november) != 1:
-            return stop("month_control_requires_review")
-        november[0].click()
-        report["stage"] = "november_response"
-        stage = "november_response"
+        if not existing:
+            deadline = time.monotonic() + 60
+            while time.monotonic() < deadline and "last_edm_http_status" not in report:
+                page.wait_for_timeout(500)
+            page.wait_for_timeout(500)
+        if not report["source_json_count"]:
+            calendar.click()
+            page.wait_for_timeout(500)
+            year = [node for node in page.get_by_text(str(start.year), exact=True).all() if node.is_visible()]
+            if len(year) != 1:
+                return stop("calendar_year_navigation_requires_review")
+            options = [node for node in page.get_by_text(MONTH_LABELS[start.month - 1], exact=True).all()
+                       if node.is_visible()]
+            report["month_options"] = len(options)
+            if len(options) != 1:
+                return stop("month_control_requires_review")
+            options[0].click()
+        report["stage"] = "month_response"
+        stage = "month_response"
         deadline = time.monotonic() + 60
         while time.monotonic() < deadline and not report["source_json_count"]:
             page.wait_for_timeout(500)
         if not report["source_json_count"]:
-            return stop("november_source_response_not_confirmed")
+            return stop("requested_source_response_not_confirmed")
         export = page.get_by_role("button", name=re.compile(r"^Exportar excel$", re.IGNORECASE))
         report["stage"] = "export_control"
         stage = "export_control"
         export.click(timeout=15000)
         page.wait_for_timeout(1000)
         if not report["excel_count"]:
-            if state_changed:
-                state_changed("manual_export_assistance_required")
             confirm = page.get_by_role("button", name="Exportar", exact=True)
             if confirm.count() == 1 and confirm.is_visible():
                 confirm.click()
@@ -169,6 +233,8 @@ def collect(page, root, *, state_changed=None):
         return report
     finally:
         if not report["excel_count"]:
+            if state_changed:
+                state_changed("manual_export_assistance_required")
             # Only an unresolved export keeps the browser open for assistance.
             # The phone is a display; disconnecting it never cancels this job.
             print(json.dumps({"status": "manual_export_assistance_required", "maximum_wait_seconds": 180,
@@ -181,3 +247,31 @@ def collect(page, root, *, state_changed=None):
         page.remove_listener("response", response_received)
         page.remove_listener("download", downloaded)
 
+
+
+def collect(page, root, *, state_changed=None):
+    root.mkdir(mode=0o700, exist_ok=False)
+    months = requested_months(os.environ.get("EREDES_PERIOD", "2026-11"))
+    queue = []
+    reports = []
+    for month in months:
+        if state_changed:
+            state_changed("extracting")
+        directory = root / month
+        report = collect_month(page, directory, month, state_changed=state_changed)
+        reports.append(report)
+        path = directory / "queue.json"
+        if path.exists():
+            for record in json.loads(path.read_text()):
+                queue.append({**record, "local_file": month + "/" + record["local_file"]})
+            (root / "queue.json").write_text(json.dumps(queue))
+    summary = {"months": reports, "requested_months": months,
+               "extracted_at": datetime.now(timezone.utc).isoformat(),
+               "source_json_count": sum(r["source_json_count"] for r in reports),
+               "excel_count": sum(r["excel_count"] for r in reports),
+               "metadata_json_count": sum(r["metadata_json_count"] for r in reports),
+               "all_requested_exports_captured": all(r["excel_count"] > 0 for r in reports),
+               "missing_exports": [r["month"] for r in reports if not r["excel_count"]],
+               "measurement_coverage_validation": "PENDING_PIF"}
+    (root / "report.json").write_text(json.dumps(summary))
+    return summary

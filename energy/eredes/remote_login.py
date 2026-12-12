@@ -195,7 +195,7 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None, a
         with log.open("wb") as errors:
             processes.append(subprocess.Popen(args, stdout=subprocess.DEVNULL,
                              stderr=errors, start_new_session=True, env=service_environment()))
-    report = {"test": "human_cloud_browser_login", "family": family,
+    report = {"test": "cloud_browser_login", "family": family,
               "fresh_context": True, "credential_submissions": 0,
               "status": "manual_login_timeout", "profile_response_confirmed": False}
     try:
@@ -369,8 +369,8 @@ def main():
         report = {"status": "remote_login_failed_private_details_suppressed", "failure_stage": stage}
     print(json.dumps(report), flush=True)
     accepted = report["status"] in {"authenticated", "gateway_smoke_passed"}
-    if report.get("family") == "load_profile" and report.get("test") == "human_cloud_browser_login":
-        accepted = accepted and report.get("extraction", {}).get("excel_count", 0) > 0
+    if report.get("family") == "load_profile" and report.get("test") == "cloud_browser_login":
+        accepted = accepted and report.get("extraction", {}).get("all_requested_exports_captured") is True
     raise SystemExit(0 if accepted else 1)
 
 

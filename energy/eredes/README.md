@@ -75,3 +75,20 @@ privados; este repositório guarda apenas código e conclusões sanitizadas.
 
 [Login pelo telemóvel e jobs independentes](docs/phone-login.md). A renovação
 OneDrive após expiração natural passou no run 48899455376.
+
+
+Execução exploratória atual (repo privado, runner alojado, branch dev):
+
+```sh
+gh workflow run pipeline.yml --repo PedroMglo/home-infrastructure --ref dev \
+  -f eredes_remote_load_profile=true -f eredes_automatic_login=true \
+  -f eredes_period=rolling
+```
+
+`current` pede só o mês atual; `YYYY-MM` escolhe um mês completo desde novembro
+2026; `rolling` cobre a janela de 30 dias por meses originais. A execução
+48915824590 provou login e exportação completos sem intervenção para novembro.
+O alargamento rolling/metadados e repetição após expiração estão em validação.
+Se surgir CAPTCHA/MFA, só o proprietário o completa no navegador privado. O
+navegador cloud fecha após as exportações; fechar o noVNC no telemóvel não cancela
+o runner. Ainda não há cron ativo nem ingestão PIF autorizada.

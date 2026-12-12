@@ -6,6 +6,10 @@ on:
       family:
         required: true
         type: string
+      period:
+        required: false
+        default: "2026-11"
+        type: string
       automatic_login:
         required: false
         default: false
@@ -55,10 +59,13 @@ jobs:
           PASSWORD_PRESENT: ${{ secrets.EREDES_REMOTE_PASSWORD != '' }}
           EREDES_REMOTE_PASSWORD: ${{ secrets.EREDES_REMOTE_PASSWORD }}
           FAMILY: ${{ inputs.family }}
+          PERIOD: ${{ inputs.period }}
         run: |
           python3 - <<'PY'
           import os
           from energy.eredes.remote_login import SetupError, validate_remote_password
+          from energy.eredes.portal_exports import requested_months
+          requested_months(os.environ['PERIOD'])
           if os.environ['FAMILY'] not in {'load_profile', 'daily'}:
               raise SystemExit('Unknown E-REDES job family')
           if any(os.environ[name] != 'true' for name in ('CLIENT_PRESENT', 'AUDIENCE_PRESENT', 'PASSWORD_PRESENT')):
@@ -151,6 +158,7 @@ jobs:
           EREDES_FAMILY: ${{ inputs.family }}
           EREDES_REMOTE_SMOKE: ${{ inputs.smoke }}
           EREDES_AUTOMATIC_LOGIN: ${{ inputs.automatic_login }}
+          EREDES_PERIOD: ${{ inputs.period }}
         run: '"$RUNNER_TEMP/eredes-browser/bin/python" -m energy.eredes.remote_login'
       - name: Restore OneDrive credentials after the browser has closed
         id: restore_onedrive
@@ -164,6 +172,7 @@ jobs:
       - name: Publish only captured originals and verify integrity and repeatability
         if: always() && steps.restore_onedrive.outcome == 'success'
         env:
+          EREDES_FAMILY: ${{ inputs.family }}
           EREDES_CLIENT_ID: ${{ vars.EREDES_CLIENT_ID }}
         run: python3 -m energy.eredes.publish_queue
       - name: Seal the rotated OneDrive credential
