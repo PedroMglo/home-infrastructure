@@ -24,6 +24,8 @@ def exploration_window(value, now):
 
 
 def inputs(family, exploration):
+    if family == "smoke" and not exploration:
+        return {"eredes_remote_smoke": True, "eredes_unattended": True}
     if family not in {"load_profile", "daily"} or exploration and family != "load_profile":
         raise ValueError("unsupported_collection_family")
     return {"eredes_remote_load_profile": family == "load_profile",
