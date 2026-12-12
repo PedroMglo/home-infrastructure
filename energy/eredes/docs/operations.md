@@ -321,8 +321,12 @@ necessária. Primeiro testar fixture offline sem Secrets, com rede abortada.
 O lote diário padrão conclui com leituras JSON e Excel; captura também metadados
 quando o portal os disponibiliza. Esse subconjunto já passou em ensaios reais,
 com readback/replay. A versão atual termina antes da navegação experimental de
-potências. A alteração dessa condição foi testada localmente, sem repetir o
-login real só para obter outro recibo.
+potências. A execução final [49028589728](https://github.com/PedroMglo/home-infrastructure/actions/runs/49028589728)
+passou com três originais após uma validação humana: JSON de leituras 3505 bytes,
+Excel 8415 bytes e metadados 5225 bytes. Seleção da instalação e exportações
+automáticas, SHA/readback e segunda publicação sem escrita. O navegador fechou
+antes do upload. Não houve um segundo login aceite nesse ensaio; não prova
+recuperação após nova expiração.
 
 Uma experiência de potência exige dispatch manual de `pipeline.yml` em dev com
 `eredes_remote_daily=true` e `eredes_power_probe=true`; não é ativada pelo cron ou

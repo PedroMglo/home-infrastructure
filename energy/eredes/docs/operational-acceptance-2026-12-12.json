@@ -35,21 +35,42 @@
       "run": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49026953893",
       "result": "PASS_SYNTHETIC_ONLY",
       "actual_recovery_after_expiry": "NOT_DEMONSTRATED"
-    }
+    },
+    "final_supported_daily": {
+      "run": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49028589728",
+      "result": "SUCCESS",
+      "signin_http_status": 200,
+      "profile_confirmed": true,
+      "automatic_normal_form_submissions": 1,
+      "human_security_pauses": 1,
+      "human_security_wait_seconds": 454.1,
+      "readings_json_bytes": 3505,
+      "readings_xlsx_bytes": 8415,
+      "metadata_bytes": 5225,
+      "originals_verified": 3,
+      "repeat_publish_without_writes": "PASS",
+      "missing_requested_exports": [],
+      "power_probe_requested": false,
+      "browser_closed_before_upload": true,
+      "manual_site_period_or_export_selection": false,
+      "actual_renewed_login_after_expiry": "NOT_DEMONSTRATED"
+    },
+    "diagnostic_cron_canary": "DISABLED_AFTER_NATURAL_PARENT_PROOF"
   },
   "archive": {
-    "canonical_manifests": 21,
+    "canonical_manifests": 24,
     "known_source_contracts": 7,
     "canonical_equivalent_legacy_aliases": 1,
     "unknown_original_contracts": 0,
     "families": {
       "load_profile": 12,
-      "readings": 4,
-      "metadata": 5
+      "readings": 6,
+      "metadata": 6
     },
     "sha256_verified_upload_and_replay": "PASS",
     "logical_deduplication": "PENDING_ENERGY_NORMALIZATION",
-    "actual_energy_correction_recovery": "NOT_DEMONSTRATED"
+    "actual_energy_correction_recovery": "NOT_DEMONSTRATED",
+    "post_final_schema_validation": 24
   },
   "onedrive_oauth": {
     "application_scope": "Files.ReadWrite.AppFolder offline_access",
@@ -100,5 +121,6 @@
     "official_processor_sandbox": "PASS",
     "canonical_manifest_schema_validation": 21,
     "cloud_gateway_mobile_security_calendar_cross_page_fixtures": "PASS"
-  }
+  },
+  "observed_at": "2026-12-12T21:45:08.030550+00:00"
 }

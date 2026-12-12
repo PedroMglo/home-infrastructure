@@ -12,11 +12,13 @@ quando a E-REDES os exigir.
   em cloud, incluindo execuções sem intervenção. Leituras Excel/JSON também
   foram capturadas após validação humana.
 - Upload, download com SHA-256 e repetição sem escrita passaram. O inventário
-  completo tem 21 originais/manifestações canónicas, um alias com equivalência
+  completo tem 24 originais/manifestações canónicas, um alias com equivalência
   comprovada e sete contratos de fonte conhecidos. Ver
-  [inventário sanitizado](pif/evidence/manifest-inventory-2026-12-12.json).
+  [inventário sanitizado](pif/evidence/manifest-inventory-after-daily-49028589728.json).
 - O lote `daily` pede leituras Excel/JSON e captura metadados disponibilizados
-  nessa navegação. **Potência mensal é uma experiência manual opt-in**, não
+  nessa navegação. O [lote final 49028589728](https://github.com/PedroMglo/home-infrastructure/actions/runs/49028589728)
+  passou com três originais, readback SHA e repetição sem escrita, após CAPTCHA
+  pessoal; seleção e exportações automáticas. **Potência mensal é uma experiência manual opt-in**, não
   requisito do lote diário nem contrato aprovado para ingestão PIF.
 - A PIF 0.15.2 está operacional. O owner provisionou as duas refs, o processor
   `casa.eredes.original_contract@0.2.0`, a pipeline `energy.eredes.originals@1`
