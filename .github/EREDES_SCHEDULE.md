@@ -47,6 +47,16 @@ exploratórias e o workflow desativa-se na primeira execução. O diário perman
 
 ## Recuperação
 
+Em 12/12 às 18:10 UTC, a API ainda não apresentava qualquer run natural do
+diário, apesar do workflow ativo e de dispatches manuais bem-sucedidos.
+`eredes-cron-canary.yml` verifica exclusivamente a entrega de um evento schedule:
+usa uma VM até dois minutos, sem checkout, credenciais energéticas, navegador,
+OneDrive ou PIF. Na primeira execução natural desativa **apenas a própria
+sonda**, preservando o diário e a exploração. Um dispatch manual não a desativa
+nem constitui prova de cron. A sonda não reativa a exploração nem tenta logins.
+Uma prova positiva confirma o scheduler do repositório, não a execução futura
+das famílias diárias; estas continuam a exigir os seus próprios recibos.
+
 Consultar o run indicado na issue. Se exigir validação humana, executar o mesmo
 coletor em `dev`, com `eredes_automatic_login=true` e `eredes_unattended=false`.
 Completar pessoalmente o desafio através do navegador Tailscale. Esse navegador

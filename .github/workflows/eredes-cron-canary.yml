@@ -1,0 +1,47 @@
+name: E-REDES one-shot cron verification
+
+on:
+  schedule:
+    - cron: '11,26,41,56 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: eredes-one-shot-cron-verification
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'PedroMglo/home-infrastructure' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Disable only this canary after the first scheduled event
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh api --method PUT
+          -H 'X-GitHub-Api-Version: 2026-03-10'
+          repos/PedroMglo/home-infrastructure/actions/workflows/eredes-cron-canary.yml/disable
+      - name: Record the actual event without contacting the energy services
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime, timezone
+          import json, os
+          event = os.environ['EVENT_NAME']
+          proof = {'event': event,
+                   'observed_at': datetime.now(timezone.utc).isoformat(),
+                   'natural_schedule_observed': event == 'schedule',
+                   'run_id': os.environ['GITHUB_RUN_ID'],
+                   'source_credentials_used': False,
+                   'eredes_or_onedrive_accessed': False}
+          print(json.dumps(proof))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('```json\n' + json.dumps(proof, indent=2) + '\n```\n')
+          PY
