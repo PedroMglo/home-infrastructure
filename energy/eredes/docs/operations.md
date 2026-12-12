@@ -186,7 +186,9 @@ primeiro evento natural comprovado mas extração desse lote bloqueada por CAPTC
 de 15 minutos permanece desativada pelo incidente de autenticação.
 
 Ver as falhas na página Actions e ativar notificações de workflows falhados nas
-preferências GitHub. O job emite códigos fixos sem NIF/CPE/moradas/tokens. Atualizar
+preferências GitHub. A issue privada atribuída ao proprietário contém o link
+permanente de recuperação móvel; uma nova falha acrescenta um comentário para
+voltar a notificar, evitando repetir a notificação do mesmo último run. O job emite códigos fixos sem NIF/CPE/moradas/tokens. Atualizar
 rclone revendo a release e o SHA oficial; validar em dev antes de promover. Não
 atualizar dependências por `latest`, expor PostgreSQL ou alterar Tapo para recuperar.
 

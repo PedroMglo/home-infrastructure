@@ -357,17 +357,24 @@ jobs:
           title = 'E-REDES: falha na recolha cloud'
           family = 'load_profile' if os.environ.get('PROFILE') == 'true' else 'daily'
           run = 'https://github.com/' + repo + '/actions/runs/' + os.environ['GITHUB_RUN_ID']
+          recovery = 'https://github.com/' + repo + '/actions/workflows/eredes-schedule.yml'
           body = ('A última recolha `' + family + '` falhou: ' + run + '\n\n'
               'Consultar os códigos fixos do job; esta notificação não atribui a falha a credenciais inválidas. '
-              'Se houver CAPTCHA/MFA, executar manualmente o mesmo coletor em dev, com login normal e '
-              'eredes_unattended=false, e completar pessoalmente o desafio no navegador privado. '
+              'Se houver CAPTCHA/MFA, abrir [a recolha no telemóvel](' + recovery + '), escolher Run workflow, '
+              'família `' + family + '` e marcar `ajuda_no_telemovel`. No resumo abrir o run do coletor e '
+              'a ligação privada. Completar apenas login/segurança; instalação, períodos e exportações são automáticos. '
               'Os originais já entregues no OneDrive são preservados. Não enviar credenciais por issue/chat.\n\n'
               'A exploração de 15 minutos é interrompida após falha não acompanhada. '
               'Resolver a causa antes de a reativar; o agendamento diário é independente.')
           issues = api('GET', 'issues?state=open&per_page=100')
           matches = [issue for issue in issues if issue.get('title') == title and not issue.get('pull_request')]
           if matches:
+              already_notified = run in matches[0].get('body', '')
               issue = api('PATCH', 'issues/' + str(matches[0]['number']), {'body': body})
+              if not already_notified:
+                  api('POST', 'issues/' + str(issue['number']) + '/comments', {
+                      'body': 'Nova falha na recolha `' + family + '`: ' + run + '\n\n'
+                              'Se o job pedir validação humana, seguir a recuperação pelo telemóvel no início desta issue.'})
           else:
               issue = api('POST', 'issues', {'title': title, 'body': body, 'assignees': ['PedroMglo']})
           print('Private E-REDES incident: ' + issue['html_url'])
