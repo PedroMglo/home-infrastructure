@@ -95,5 +95,18 @@
       "claim": "does not prove source session expiry or general impossibility of authorized session reuse"
     },
     "source_post_expiry_autonomy": "NOT_ESTABLISHED"
+  },
+  "november_same_browser_attempt": {
+    "run_id": 48911361855,
+    "job_id": 150427468860,
+    "authenticated": true,
+    "profile_response_confirmed": true,
+    "credential_submissions_by_owner": 2,
+    "extraction_status": "site_selection_requires_owner",
+    "source_json_count": 0,
+    "excel_count": 0,
+    "onedrive_original_upload": "no_export_queue",
+    "workflow_conclusion": "success",
+    "limitation": "The original proof reported auth success independently of export failure; the next revision requires an Excel capture to pass the load-profile step."
   }
 }

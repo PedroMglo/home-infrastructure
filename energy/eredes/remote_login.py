@@ -1,8 +1,8 @@
 """Bounded human login in a headed cloud browser through private Tailscale Serve.
 
-No E-REDES credentials, cookies, screenshots or energy files are logged/exported.
-Only the owner operates the portal form and security challenge. This is an
-authentication proof, not yet an energy extraction job.
+No credentials, screenshots or energy values are logged. Only encrypted
+credentials enter private artifacts; original exports go to OneDrive separately.
+Only the owner operates the login form and security challenge.
 """
 
 import base64
@@ -137,8 +137,12 @@ def publish_handoff():
                      "Aguarda alguns segundos pelo arranque do navegador. Utilizador: `eredes`. "
                      "Password: a guardada em `EREDES_REMOTE_PASSWORD`. "
                      "Confirma pessoalmente o formulário E-REDES e qualquer CAPTCHA/MFA. "
-                     "Este ensaio aguarda até 10 minutos e fecha ao confirmar a sessão. "
-                     "Ainda não extrai dados.\n")
+                     "Aguarda até 10 minutos pelo login. O runner de consumos tenta depois "
+                     "exportar novembro e fecha ao concluir. Só se for necessária ajuda, "
+                     "aguarda até mais 3 minutos para selecionares a instalação, novembro "
+                     "de 2026 e Exportar excel > Exportação diagrama atual > Exportar. "
+                     "Podes fechar a página do telemóvel depois dos passos necessários; "
+                     "isso não interrompe a execução cloud.\n")
 
 
 def validate_remote_password(password):
@@ -325,7 +329,10 @@ def main():
     except Exception:
         report = {"status": "remote_login_failed_private_details_suppressed", "failure_stage": stage}
     print(json.dumps(report), flush=True)
-    raise SystemExit(0 if report["status"] in {"authenticated", "gateway_smoke_passed"} else 1)
+    accepted = report["status"] in {"authenticated", "gateway_smoke_passed"}
+    if report.get("family") == "load_profile" and report.get("test") == "human_cloud_browser_login":
+        accepted = accepted and report.get("extraction", {}).get("excel_count", 0) > 0
+    raise SystemExit(0 if accepted else 1)
 
 
 if __name__ == "__main__":

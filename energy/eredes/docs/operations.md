@@ -172,3 +172,13 @@ são limites pedidos pela interface, sem inferir UTC ou semântica dos intervalo
 Preserva resposta JSON e Excel original no OneDrive, com manifesto/SHA/readback e
 republicação idempotente. Casos desconhecidos param com diagnóstico estático.
 É ainda um ensaio exploratório: backfill completo, semântica e PIF pendentes.
+
+
+No ensaio 48911361855 houve novamente autenticação real, mas nenhum original:
+passados 5 s, a lista de instalações ainda não tinha um controlo selecionável.
+O job ficou verde pela prova de autenticação, o que não significou extração.
+A revisão seguinte aguarda o carregamento por condição (até 60 s), diagnostica
+apenas contagens/etiquetas estáticas e exige Excel capturado para passar o passo.
+Só quando a exportação precisa de intervenção mantém o navegador até mais 3 min;
+ao obter o Excel fecha imediatamente. Fechar a página no telemóvel apenas
+termina a visualização noVNC; o runner e o upload continuam na cloud.
