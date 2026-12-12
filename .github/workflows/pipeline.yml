@@ -42,7 +42,7 @@ on:
         default: false
         type: boolean
       eredes_period:
-        description: 'Load profile: YYYY-MM, current, or rolling (current and previous month for 30-day overlap)'
+        description: 'Profile: YYYY-MM/current/rolling (30 days; closed 90 days on month start) or reconcile'
         required: false
         default: '2026-11'
         type: string

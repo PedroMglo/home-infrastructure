@@ -349,6 +349,8 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                     from energy.eredes.browser_ui import smoke as ui_smoke
                     ui_smoke(page)
                     normal_form_smoke(page)
+                    from energy.eredes.portal_exports import calendar_smoke
+                    calendar_smoke(page)
                     return {"status": "headed_browser_smoke_passed" if unattended else "gateway_smoke_passed",
                             "headed_chromium": True, "private_gateway_started": not unattended,
                             "basic_auth_verified": not unattended, "websocket_verified": not unattended,
@@ -356,6 +358,7 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                             "eredes_accessed": False, "secrets_used": False,
                             "portal_dialog_stacking_fixture_passed": True,
                             "delayed_normal_form_fixture_passed": True,
+                            "year_boundary_calendar_fixture_passed": True,
                             "visible_security_gate_respected": True}
                 deadline = time.monotonic() + (90 if unattended else 900)
                 page.goto(BASE + "/login/residential", wait_until="domcontentloaded", timeout=45000)
@@ -405,7 +408,8 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                         print(json.dumps({"status": "authenticated_starting_normal_portal_export"}), flush=True)
                         phase("extracting")
                         report["extraction"] = collect(page, root / "exports", state_changed=phase,
-                                                       maintain_layout=maintain_layout)
+                            maintain_layout=maintain_layout,
+                            **({"allow_manual": not unattended} if family == "load_profile" else {}))
                         break
                 report["source_cookie_present_at_close"] = any(
                     cookie.get("name") == "aat" for cookie in context.cookies([BASE]))

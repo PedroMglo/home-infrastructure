@@ -1,8 +1,9 @@
 # E-REDES → OneDrive → PIF
 
-Estado: investigação de autenticação e exportação real em curso. **Não existe ainda
-um coletor autónomo em produção.** Não instalar um JWT temporário num agendamento
-como se isso resolvesse autenticação permanente.
+Estado: extração real cloud e transporte OneDrive demonstrados; agendamentos
+integrados em main pela PR #5. **A autonomia continua condicionada aos desafios
+do portal.** Cada execução faz login normal, sem instalar um JWT temporário
+como se fosse uma credencial permanente. Ingestão e semântica PIF pendentes.
 
 Este componente pertence ao projeto da casa `home-infrastructure`, consumidor
 PIF `casa-inteligente`. O proprietário pediu um coletor cloud de originais
@@ -94,13 +95,19 @@ gh workflow run pipeline.yml --repo PedroMglo/home-infrastructure --ref dev \
 ```
 
 `current` pede só o mês atual; `YYYY-MM` escolhe um mês completo desde novembro
-2026; `rolling` cobre a janela de 30 dias por meses originais. A execução
+2026; `rolling` cobre a janela de 30 dias por meses originais. No primeiro dia
+do mês, reconcilia os meses fechados que intersectam os 90 dias anteriores,
+sem exigir um Excel do mês acabado de começar. `reconcile` permite essa mesma
+reconciliação manualmente. O mês parcial de aquisição continua explícito como
+backfill por intervalo oficial pendente; nunca é pedido outubro inteiro.
+A execução
 48915824590 provou login e exportação completos sem intervenção para novembro.
 O alargamento rolling/metadados passou no run 48923018414; a repetição após
 expiração efetivamente validada continua pendente.
 Se surgir CAPTCHA/MFA, só o proprietário o completa no navegador privado. O
 navegador cloud fecha após as exportações; fechar o noVNC no telemóvel não cancela
-o runner. Ainda não há cron ativo nem ingestão PIF autorizada.
+o runner. O cron diário está ativo; a exploração de 15 minutos desativou-se
+perante o incidente aberto #4. Ainda não há ingestão PIF autorizada.
 
 Para execução sem acompanhamento, acrescentar `-f eredes_unattended=true` ao
 dispatch automático. O Chromium continua normal e headed, mas sem gateway,
@@ -115,8 +122,8 @@ também passou com formulário atrasado e bloqueio perante um desafio visível.
 Não confundir timeout de UI com CAPTCHA; a recorrência continua condicionada
 pelos desafios que o portal pode exigir.
 Os lançadores de cron estão preparados em
-[.github/EREDES_SCHEDULE.md](../../.github/EREDES_SCHEDULE.md), pendentes de promoção
-revista a main, sem merge integral de dev.
+[.github/EREDES_SCHEDULE.md](../../.github/EREDES_SCHEDULE.md), integrados em main
+pela [PR #5](https://github.com/PedroMglo/home-infrastructure/pull/5).
 
 Segundo coletor, implementado mas ainda sem aceitação real: `eredes_remote_daily=true`
 em vez de `eredes_remote_load_profile=true`. Recolhe o JSON e Excel das leituras

@@ -622,5 +622,30 @@
     "incident_url": "https://github.com/PedroMglo/home-infrastructure/issues/4",
     "readings_and_power_extraction": "NOT_ESTABLISHED",
     "action": "Stopped after one ordinary credential submission; no manual challenge requested and no credential retry."
+  },
+  "last_updated_at": "2026-12-12T04:23:16.993374+00:00",
+  "cloud_scheduling": {
+    "pull_request": "https://github.com/PedroMglo/home-infrastructure/pull/5",
+    "merge_commit": "ed72c3f626fc96bffa080714d19ea04e973849df",
+    "merged_at": "2026-12-12T04:11:30Z",
+    "user_explicitly_authorized": true,
+    "main_validation_run_id": 48929328887,
+    "main_validation_status": "success",
+    "daily_times_utc": [
+      "05:17 load_profile",
+      "06:17 daily experimental"
+    ],
+    "controller_run_id": 48929427920,
+    "controller_status": "success",
+    "child_run_id": 48929438727,
+    "child_status": "success",
+    "child_mode": "synthetic_no_source_or_secrets",
+    "exploration_guard_run_id": 48929431493,
+    "exploration_guard_status": "success",
+    "exploration_state": "disabled_manually",
+    "exploration_stop_reason": "open_incident",
+    "open_incident": "https://github.com/PedroMglo/home-infrastructure/issues/4",
+    "deadline_utc": "2026-12-12T10:12:36+00:00",
+    "host_production_checkout_changed": false
   }
 }

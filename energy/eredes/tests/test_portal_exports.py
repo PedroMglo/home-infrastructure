@@ -24,3 +24,10 @@ class ObservedExportContractTests(unittest.TestCase):
             self.assertFalse(observed_november({**request, field: value}))
         for unknown in (None, {}, []):
             self.assertFalse(observed_november(unknown))
+
+    def test_monthly_reconciliation_uses_closed_months_without_requesting_pre_ownership(self):
+        self.assertEqual(requested_months("rolling", date(2027, 1, 1)), ["2026-12", "2026-11"])
+        self.assertEqual(requested_months("rolling", date(2027, 3, 1)), ["2027-02", "2027-01", "2026-12"])
+        self.assertEqual(requested_months("reconcile", date(2026, 12, 12)), ["2026-11"])
+        with self.assertRaises(ValueError):
+            requested_months("reconcile", date(2026, 11, 1))

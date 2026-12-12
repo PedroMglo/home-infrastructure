@@ -32,7 +32,20 @@ def month_period(month):
 def requested_months(mode, today=None):
     today = today or datetime.now(ZoneInfo("Europe/Lisbon")).date()
     current = today.replace(day=1)
-    if mode == "rolling":
+    reconcile = mode == "reconcile" or mode == "rolling" and today.day == 1
+    if reconcile:
+        # Revisit closed months on the first day; do not require a workbook
+        # for a new month whose measurements may not have been published yet.
+        first = max(START, today - timedelta(days=90)).replace(day=1)
+        month = (current - timedelta(days=1)).replace(day=1)
+        candidates = []
+        while month >= first:
+            if month >= START:  # October needs a partial official range export.
+                candidates.append(month)
+            month = (month - timedelta(days=1)).replace(day=1)
+        if not candidates:
+            raise ValueError("no_completed_full_ownership_month")
+    elif mode == "rolling":
         first = max(START, today - timedelta(days=30)).replace(day=1)
         candidates = [current]
         while candidates[-1] > first:
@@ -48,6 +61,50 @@ def requested_months(mode, today=None):
     return [month.strftime("%Y-%m") for month in candidates]
 
 
+def navigate_calendar_year(page, year, tick):
+    """Use the portal's reviewed Ant month-header controls, bounded and scoped.
+
+    Public source: prefixCls=ant-picker-header; superPrevious/superNext change
+    value by one year. Never click an unreviewed control or assign widget state.
+    """
+    for step in range(6):
+        panel = page.locator(".ant-picker-month-panel:visible")
+        if panel.count() != 1:
+            return False
+        header = panel.locator(".ant-picker-header-view")
+        if header.count() != 1:
+            return False
+        value = header.inner_text().strip()
+        if not re.fullmatch(r"\d{4}", value):
+            return False
+        if int(value) == year:
+            return True
+        if step == 5:
+            return False
+        direction = "prev" if int(value) > year else "next"
+        button = panel.locator(".ant-picker-header-super-" + direction + "-btn:visible")
+        if button.count() != 1 or not button.is_enabled():
+            return False
+        button.click(timeout=5000)
+        tick()
+    return False
+
+
+def calendar_smoke(page):
+    """Offline year boundary, not a future request to the energy provider."""
+    page.set_content('''<span>2026</span><div class="ant-picker-month-panel"><div class="ant-picker-header">
+      <button class="ant-picker-header-super-prev-btn" onclick="document.querySelector('#year').textContent=2026;
+        document.body.dataset.clicks=Number(document.body.dataset.clicks||0)+1">Previous year fixture</button>
+      <span class="ant-picker-header-view" id="year">2027</span></div></div>''')
+    assert navigate_calendar_year(page, 2026, lambda: page.wait_for_timeout(20))
+    assert page.locator("body").get_attribute("data-clicks") == "1"
+    assert navigate_calendar_year(page, 2026, lambda: page.wait_for_timeout(20))
+    assert page.locator("body").get_attribute("data-clicks") == "1"
+    # Unknown controls fail closed, with no widget-state assignments.
+    page.set_content('<div class="ant-picker-month-panel"><div class="ant-picker-header-view">2027</div></div>')
+    assert not navigate_calendar_year(page, 2026, lambda: None)
+
+
 def observed_month(request, month):
     start, end = month_period(month)
     return (isinstance(request, dict) and request.get("request_type") == "3"
@@ -59,7 +116,7 @@ def observed_november(request):
     return observed_month(request, "2026-11")
 
 
-def collect_month(page, root, month, *, state_changed=None, maintain_layout=None):
+def collect_month(page, root, month, *, state_changed=None, maintain_layout=None, allow_manual=True):
     root.mkdir(mode=0o700, exist_ok=False)
     start, end = month_period(month)
     period = {"from": start.isoformat(), "through": end.isoformat()}
@@ -204,7 +261,12 @@ def collect_month(page, root, month, *, state_changed=None, maintain_layout=None
             calendar.click()
             tick()
             year = [node for node in page.get_by_text(str(start.year), exact=True).all() if node.is_visible()]
-            if len(year) != 1:
+            known_panel = page.locator(".ant-picker-month-panel:visible").count() == 1
+            if known_panel:
+                correct_year = navigate_calendar_year(page, start.year, tick)
+            else:
+                correct_year = len(year) == 1 and start.year == datetime.now(ZoneInfo("Europe/Lisbon")).year
+            if not correct_year:
                 return stop("calendar_year_navigation_requires_review")
             options = [node for node in page.get_by_text(MONTH_LABELS[start.month - 1], exact=True).all()
                        if node.is_visible()]
@@ -237,7 +299,7 @@ def collect_month(page, root, month, *, state_changed=None, maintain_layout=None
         report.update(export_status="export_ui_failed_private_details_suppressed", stage=stage, ui=inventory(page))
         return report
     finally:
-        if not report["excel_count"]:
+        if not report["excel_count"] and allow_manual:
             if state_changed:
                 state_changed("manual_export_assistance_required")
             # Only an unresolved export keeps the browser open for assistance.
@@ -254,16 +316,20 @@ def collect_month(page, root, month, *, state_changed=None, maintain_layout=None
 
 
 
-def collect(page, root, *, state_changed=None, maintain_layout=None):
+def collect(page, root, *, state_changed=None, maintain_layout=None, allow_manual=True):
     root.mkdir(mode=0o700, exist_ok=False)
-    months = requested_months(os.environ.get("EREDES_PERIOD", "2026-11"))
+    mode = os.environ.get("EREDES_PERIOD", "2026-11")
+    today = datetime.now(ZoneInfo("Europe/Lisbon")).date()
+    months = requested_months(mode, today)
+    reconciliation = mode == "reconcile" or mode == "rolling" and today.day == 1
     queue = []
     reports = []
     for month in months:
         if state_changed:
             state_changed("extracting")
         directory = root / month
-        report = collect_month(page, directory, month, state_changed=state_changed, maintain_layout=maintain_layout)
+        report = collect_month(page, directory, month, state_changed=state_changed,
+                               maintain_layout=maintain_layout, allow_manual=allow_manual)
         reports.append(report)
         path = directory / "queue.json"
         if path.exists():
@@ -271,6 +337,9 @@ def collect(page, root, *, state_changed=None, maintain_layout=None):
                 queue.append({**record, "local_file": month + "/" + record["local_file"]})
             (root / "queue.json").write_text(json.dumps(queue))
     summary = {"months": reports, "requested_months": months,
+               "collection_policy": "closed_calendar_months_90_days" if reconciliation else mode,
+               "ownership_start": START.isoformat(),
+               "partial_ownership_month_backfill": "REQUIRES_OFFICIAL_RANGE_EXPORT",
                "extracted_at": datetime.now(timezone.utc).isoformat(),
                "source_json_count": sum(r["source_json_count"] for r in reports),
                "excel_count": sum(r["excel_count"] for r in reports),

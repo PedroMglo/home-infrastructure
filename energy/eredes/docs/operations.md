@@ -1,15 +1,34 @@
 # Operação e recuperação
 
-## Agendamento em preparação
+## Agendamento integrado
 
-Os lançadores revistos estão em `.github/EREDES_SCHEDULE.md`. Só os ficheiros de
-controlo GitHub serão propostos a main; a aplicação/rede de produção permanece
-na release existente. A PR não faz merge integral de dev. O checkout auxiliar
+Os lançadores revistos estão em `.github/EREDES_SCHEDULE.md`, integrados pela
+[PR #5](https://github.com/PedroMglo/home-infrastructure/pull/5). O diário está
+ativo: diagramas às 05:17 UTC e leituras/potências experimentais às 06:17 UTC.
+A exploração de 15 minutos foi desativada pelo incidente aberto de autenticação;
+não afirmar que está a extrair nessa frequência. O teste cloud do lançador,
+48929427920 → 48929438727, passou sem contactar a fonte ou depender do PC.
+O teste 48929431493 confirmou a desativação por incidente com GITHUB_TOKEN.
+Só os quatro ficheiros de controlo GitHub foram promovidos; a aplicação/rede
+de produção permanece na release existente. Não houve merge integral de dev.
+O checkout auxiliar
 `/home/pmglo/home-infrastructure-eredes-schedule` pertence a esta tarefa da casa,
 é fonte T1 no armazenamento interno, partilha objetos Git e não recebe ambientes,
 credenciais ou dados. Retenção até revisão/integração da PR; remoção só após
 autorização concreta. Rollback: não integrar ou reverter apenas esses ficheiros
 de agendamento, sem alterar a release local ou os originais OneDrive.
+
+No primeiro dia do mês, a política `rolling` reconcilia meses fechados dos 90
+dias anteriores; nos outros dias cobre 30 dias, incluindo o mês atual. `reconcile`
+permite repetir a reconciliação manualmente. O mês parcial da aquisição requer
+exportação oficial por intervalo e não é obtido pedindo dados anteriores à
+aquisição. O limite histórico declarado nos metadados atuais é posterior à data
+de aquisição; isso é uma limitação da cobertura disponível, não consumo zero.
+O navegador usa os botões normais de ano do calendário Ant com limites de passos;
+a passagem de ano tem fixture offline, não uma extração futura simulada.
+O job sem acompanhamento tem teto de 20 minutos para lotes históricos; a espera
+de autenticação é limitada a 90 segundos e não há espera por assistência manual
+nesse modo. Não há retries de passwords ou respostas automáticas a desafios.
 
 ## Destino e fronteiras
 
