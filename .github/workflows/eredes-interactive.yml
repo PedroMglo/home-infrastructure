@@ -22,6 +22,10 @@ on:
         required: false
         default: false
         type: boolean
+      power_probe:
+        required: false
+        default: false
+        type: boolean
     secrets:
       TS_OAUTH_CLIENT_ID:
         required: false
@@ -180,6 +184,7 @@ jobs:
           EREDES_AUTOMATIC_LOGIN: ${{ inputs.automatic_login }}
           EREDES_UNATTENDED: ${{ inputs.unattended }}
           EREDES_PERIOD: ${{ inputs.period }}
+          EREDES_POWER_PROBE: ${{ inputs.power_probe }}
         run: '"$RUNNER_TEMP/eredes-browser/bin/python" -m energy.eredes.remote_login'
       - name: Save synthetic phone layout evidence
         if: always() && inputs.smoke

@@ -87,12 +87,21 @@ def requested_period(request, today=None):
     return {"from": start.isoformat(), "through": end.isoformat()}
 
 
-def collect(page, root, *, state_changed=None, maintain_layout=None):
+def required_exports(report, include_power=False):
+    required = {"readings_json": report.get("readings_json_count", 0) > 0,
+                "readings_excel": report.get("excel_count", 0) > 0}
+    if include_power:
+        required["monthly_power_json"] = report.get("monthly_power_json_count", 0) > 0
+    return required
+
+
+def collect(page, root, *, state_changed=None, maintain_layout=None, include_power=False):
     root.mkdir(mode=0o700, exist_ok=False)
     records = []
     report = {"source_json_count": 0, "excel_count": 0, "metadata_json_count": 0,
               "readings_json_count": 0, "monthly_power_json_count": 0,
-              "out_of_scope_requests_blocked": 0}
+              "out_of_scope_requests_blocked": 0,
+              "monthly_power_probe_requested": include_power}
     stage = "readings_navigation"
     readings_period = None
 
@@ -135,6 +144,10 @@ def collect(page, root, *, state_changed=None, maintain_layout=None):
         # An out-of-scope ordinary data request is stopped before transmission.
         try:
             request = route.request.post_data_json
+            if isinstance(request, dict) and request.get("request_type") == "5" and not include_power:
+                report["out_of_scope_requests_blocked"] += 1
+                route.abort()
+                return
             if isinstance(request, dict) and request.get("request_type") in {"1", "5"}:
                 requested_period(request)
         except Exception:
@@ -219,6 +232,8 @@ def collect(page, root, *, state_changed=None, maintain_layout=None):
                     set_stage("readings_export")
                     page.get_by_role("button", name=re.compile(r"^Exportar excel$", re.IGNORECASE)).click(timeout=15000)
                     wait_for(lambda: report["excel_count"] > 0, 30)
+                if not include_power:
+                    break
                 set_stage("power_navigation")
                 link = page.locator('a[href="/consumptions/history"]:visible')
                 if link.count() == 1:
@@ -267,9 +282,7 @@ def collect(page, root, *, state_changed=None, maintain_layout=None):
         page.unroute(EDM, guard)
         page.remove_listener("response", responded)
         page.remove_listener("download", downloaded)
-    required = {"readings_json": report["readings_json_count"] > 0,
-                "readings_excel": report["excel_count"] > 0,
-                "monthly_power_json": report["monthly_power_json_count"] > 0}
+    required = required_exports(report, include_power)
     report.update(stage=stage, extracted_at=datetime.now(timezone.utc).isoformat(),
                   all_requested_exports_captured=all(required.values()),
                   missing_exports=[key for key, present in required.items() if not present],

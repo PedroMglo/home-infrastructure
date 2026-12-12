@@ -322,7 +322,7 @@ def post_login_security_smoke(page):
 
 
 def run(root, password, name, family, *, smoke=False, portal_credentials=None,
-        automatic_login=False, unattended=False):
+        automatic_login=False, unattended=False, include_power=False):
     from playwright.sync_api import sync_playwright
 
     if not unattended:
@@ -459,6 +459,8 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                     try:
                         data = response.json()
                         body = data.get("Body") if isinstance(data, dict) else None
+                        if generation != session_generation():
+                            return
                         if isinstance(body, dict) and body.get("Success") is True and body.get("Result"):
                             if not report.get("profile_response_confirmed", False):
                                 report["confirmed_profile_generation"] = report.get("confirmed_profile_generation", 0) + 1
@@ -495,9 +497,16 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                         content_type="application/json", body='{"Body":{"Success":true,"Result":{"synthetic":true}}}'))
                     other = context.new_page()
                     other.goto(profile_url)
-                    assert report["profile_response_confirmed"]
-                    assert not report["source_session_reauthentication_required"]
-                    assert report["confirmed_profile_generation"] == baseline + 1
+                    for _ in range(20):
+                        if report["profile_response_confirmed"]:
+                            break
+                        other.wait_for_timeout(100)
+                    if not report["profile_response_confirmed"]:
+                        raise SetupError("synthetic_cross_page_profile_not_confirmed")
+                    if report["source_session_reauthentication_required"]:
+                        raise SetupError("synthetic_cross_page_profile_still_required")
+                    if report["confirmed_profile_generation"] != baseline + 1:
+                        raise SetupError("synthetic_cross_page_profile_generation_incorrect")
                     other.close()
                     context.unroute(profile_url)
                     context.unroute("**/*")
@@ -598,7 +607,7 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                             deadline = min(interaction_hard_deadline, time.monotonic() + 900)
                         report["extraction"] = collect(page, root / "exports", state_changed=phase,
                             maintain_layout=maintain_layout,
-                            **({"allow_manual": False} if family == "load_profile" else {}))
+                            **({"allow_manual": False} if family == "load_profile" else {"include_power": include_power}))
                         break
                 report["source_cookie_present_at_close"] = any(
                     cookie.get("name") == "aat" for cookie in context.cookies([BASE]))
@@ -643,6 +652,9 @@ def main():
         smoke = os.environ.get("EREDES_REMOTE_SMOKE") == "true"
         automatic_login = os.environ.pop("EREDES_AUTOMATIC_LOGIN", "") == "true"
         unattended = os.environ.pop("EREDES_UNATTENDED", "") == "true"
+        include_power = os.environ.pop("EREDES_POWER_PROBE", "") == "true"
+        if include_power and family != "daily":
+            raise SetupError("power_probe_requires_daily_family")
         if unattended and not automatic_login and not smoke:
             raise ValueError("unattended_requires_one_normal_login")
         portal_credentials = tuple(os.environ.pop(key, "") for key in ("EREDES_USERNAME", "EREDES_PASSWORD"))
@@ -664,7 +676,7 @@ def main():
         report = run(Path(os.environ["RUNNER_TEMP"]) / "eredes-remote",
                      password, name, family, smoke=smoke,
                      portal_credentials=None if smoke else portal_credentials,
-                     automatic_login=automatic_login and not smoke, unattended=unattended)
+                     automatic_login=automatic_login and not smoke, unattended=unattended, include_power=include_power)
     except KeyboardInterrupt:
         report = {"status": "remote_login_cancelled"}
     except SetupError as error:

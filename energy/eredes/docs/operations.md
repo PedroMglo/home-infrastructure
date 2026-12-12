@@ -4,7 +4,7 @@
 
 Os lançadores revistos estão em `.github/EREDES_SCHEDULE.md`, integrados pela
 [PR #5](https://github.com/PedroMglo/home-infrastructure/pull/5). O diário está
-configurado: diagramas às 05:17 UTC e leituras/potências experimentais às 06:17 UTC.
+configurado: diagramas às 05:17 UTC e leituras/metadados às 06:17 UTC.
 Em 12/12/2026, a API Actions ainda não mostrava qualquer execução natural
 `event=schedule`, incluindo a canary sem credenciais da PR #6. A configuração
 instalada e os lançamentos manuais não demonstram funcionamento do cron.
@@ -311,3 +311,18 @@ Conserva a janela, o iframe e os handlers; muda apenas a apresentação para a
 pilha CDK clássica. Não lê respostas, puzzles ou tokens, não clica nem assinala
 CAPTCHA e não altera deteção do browser. A validação real humana continua a ser
 necessária. Primeiro testar fixture offline sem Secrets, com rede abortada.
+
+## Lote diário e experiência de potências
+
+O lote diário padrão conclui com leituras JSON e Excel; captura também metadados
+quando o portal os disponibiliza. Esse subconjunto já passou em ensaios reais,
+com readback/replay. A versão atual termina antes da navegação experimental de
+potências. A alteração dessa condição foi testada localmente, sem repetir o
+login real só para obter outro recibo.
+
+Uma experiência de potência exige dispatch manual de `pipeline.yml` em dev com
+`eredes_remote_daily=true` e `eredes_power_probe=true`; não é ativada pelo cron ou
+pelo lançador móvel padrão. Está pendente de contrato real e não é admitida pelo
+processor PIF 0.2.0. Se produzir um novo original, a descoberta PIF deverá parar
+para revisão do contrato, sem omitir esse ficheiro. Não fazer esta experiência
+em paralelo com onboarding/ingestão sem coordenação do owner PIF.

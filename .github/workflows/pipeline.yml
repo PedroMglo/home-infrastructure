@@ -32,7 +32,12 @@ on:
         default: false
         type: boolean
       eredes_remote_daily:
-        description: 'Independent readings Excel/JSON and monthly-power JSON originals to OneDrive'
+        description: 'Independent readings Excel/JSON and available metadata originals to OneDrive'
+        required: false
+        default: false
+        type: boolean
+      eredes_power_probe:
+        description: 'Experimental monthly power; requires daily. Contract not yet admitted by PIF.'
         required: false
         default: false
         type: boolean
@@ -86,6 +91,7 @@ jobs:
         env:
           EREDES_PROFILE_SELECTED: ${{ inputs.eredes_remote_load_profile }}
           EREDES_DAILY_SELECTED: ${{ inputs.eredes_remote_daily }}
+          EREDES_POWER_PROBE: ${{ inputs.eredes_power_probe }}
         run: |
           python3 - <<'PY'
           import os
@@ -94,6 +100,8 @@ jobs:
           import ci
           if os.environ.get('EREDES_PROFILE_SELECTED') == 'true' and os.environ.get('EREDES_DAILY_SELECTED') == 'true':
               raise SystemExit('Dispatch profile and daily in separate runs to serialize the rotated OneDrive credential')
+          if os.environ.get('EREDES_POWER_PROBE') == 'true' and os.environ.get('EREDES_DAILY_SELECTED') != 'true':
+              raise SystemExit('Monthly power probe requires the daily family')
           data = home.validate()
           production = data['deployment'] == 'production'
           metadata = ci.release_metadata(Path.cwd()) if production else {}
@@ -298,6 +306,7 @@ jobs:
       id-token: write
     with:
       family: daily
+      power_probe: ${{ inputs.eredes_power_probe }}
       automatic_login: ${{ inputs.eredes_automatic_login }}
       unattended: ${{ inputs.eredes_unattended }}
     secrets:

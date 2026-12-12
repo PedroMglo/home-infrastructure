@@ -4,10 +4,16 @@ from datetime import date
 import unittest
 from unittest.mock import patch
 
-from energy.eredes.portal_daily_exports import requested_period, supported_result, wait_condition
+from energy.eredes.portal_daily_exports import required_exports, requested_period, supported_result, wait_condition
 
 
 class DailySourceBoundaries(unittest.TestCase):
+    def test_confirmed_readings_can_complete_without_the_unvalidated_power_probe(self):
+        captured = {"readings_json_count": 1, "excel_count": 1, "monthly_power_json_count": 0}
+        self.assertTrue(all(required_exports(captured).values()))
+        self.assertFalse(all(required_exports(captured, include_power=True).values()))
+        self.assertFalse(all(required_exports({**captured, "excel_count": 0}).values()))
+
     def test_owner_security_pause_does_not_consume_the_ui_loading_timeout(self):
         elapsed, calls = [0], [0]
         def tick():
