@@ -55,7 +55,9 @@ jobs:
           if any(os.environ[name] != 'true' for name in ('CLIENT_PRESENT', 'AUDIENCE_PRESENT', 'PASSWORD_PRESENT')):
               raise SystemExit('Configure the three private remote-login Secrets first')
           try:
-              validate_remote_password(os.environ['EREDES_REMOTE_PASSWORD'])
+              raw = os.environ['EREDES_REMOTE_PASSWORD']
+              normalized = validate_remote_password(raw)
+              print('Remote password format validated; trailing line ending normalized=' + str(raw != normalized).lower())
           except SetupError as error:
               raise SystemExit(str(error)) from None
           PY

@@ -142,14 +142,26 @@ def publish_handoff():
 
 
 def validate_remote_password(password):
-    if len(password) < 20 or len(password) > 128 or any(not 33 <= ord(c) <= 126 for c in password):
-        raise SetupError("remote_password_must_be_20_to_128_printable_ascii_characters")
+    # Secret files/textareas can append line endings. HTTP Basic passwords
+    # cannot contain CR/LF; remove only those trailing transport delimiters.
+    password = password.rstrip("\r\n")
+    if len(password) < 20:
+        raise SetupError("remote_password_too_short_minimum_20")
+    if len(password) > 128:
+        raise SetupError("remote_password_too_long_maximum_128")
+    if any(ord(c) < 32 or ord(c) == 127 for c in password):
+        raise SetupError("remote_password_contains_control_character")
+    if any(c.isspace() for c in password):
+        raise SetupError("remote_password_contains_whitespace")
+    if any(ord(c) > 126 for c in password):
+        raise SetupError("remote_password_contains_non_ascii_character")
+    return password
 
 
 def run(root, password, name, family, *, smoke=False, portal_credentials=None):
     from playwright.sync_api import sync_playwright
 
-    validate_remote_password(password)
+    password = validate_remote_password(password)
     name = hostname(name)
     root.mkdir(mode=0o700, parents=True, exist_ok=False)
     config = root / "nginx.conf"
@@ -281,7 +293,7 @@ def main():
             name, password = "eredes-smoke.tail-test.ts.net", secrets.token_urlsafe(32)
         else:
             stage = "remote_password_format"
-            validate_remote_password(password)
+            password = validate_remote_password(password)
             stage = "tailscale_status"
             status = json.loads(command(["tailscale", "status", "--json"]))
             name = hostname(status["Self"]["DNSName"])

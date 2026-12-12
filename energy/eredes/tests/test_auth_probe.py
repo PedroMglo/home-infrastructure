@@ -17,6 +17,8 @@ class ProbePrivacyTests(unittest.TestCase):
             validate_remote_password(private_value)
         self.assertNotIn(private_value, str(error.exception))
         validate_remote_password("SYNTHETIC-32-CHARACTER-ASCII-ENTRY")
+        self.assertEqual(validate_remote_password("SYNTHETIC-32-CHARACTER-ASCII-ENTRY\r\n"),
+                         "SYNTHETIC-32-CHARACTER-ASCII-ENTRY")
 
     def test_gateway_services_do_not_receive_portal_or_cloud_credentials(self):
         with patch.dict(os.environ, {"EREDES_PASSWORD": "SYNTHETIC_SECRET",
