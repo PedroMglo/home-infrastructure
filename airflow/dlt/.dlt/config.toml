@@ -1,0 +1,10 @@
+# Configuração pública; credenciais apenas via ambiente/backend de secrets.
+dataset_name = "casa_inteligente_raw"
+restore_from_destination = true
+
+[runtime]
+dlthub_telemetry = false
+log_level = "INFO"
+
+[load]
+workers = 1

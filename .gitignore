@@ -11,3 +11,8 @@ __pycache__/
 **/target/
 **/logs/
 **/dbt_packages/
+**/.dlt/secrets.toml
+**/.dlt/pipelines/
+**/.dlt/.last_run_context
+**/.dlt/.sources
+**/load_packages/

@@ -1,7 +1,8 @@
 # Casa Inteligente — integração Airflow
 
 Branch órfã `airflow`, independente das branches da aplicação. Apenas esqueleto;
-sem DAGs, scripts executáveis, modelos ou integrações de negócio nesta fase.
+sem modelos ou integrações de negócio. O DAG manual
+`casa_inteligente_deployment_smoke` testa apenas o runtime e deployment.
 
 O repositório privado PedroMglo/Airflow-Management fixa o commit desta branch no
 catálogo central e usa o GitDagBundle oficial com `subdir: airflow`. O bundle
@@ -21,3 +22,8 @@ Para promover: publicar commit nesta branch, validar no gestor e atualizar o SHA
 no catálogo por revisão. Rollback: reverter o catálogo para o SHA anterior,
 conservando a imagem/runtime compatível. Não reescrever histórico nem modificar
 as branches existentes. Extração/ingestão futura segue a PIF autorizada.
+
+A stack oficial é Airflow (orquestração), dlt OSS (ingestão futura na camada raw),
+dbt (transformações futuras) e PostgreSQL. Ver dlt/README.md para descoberta de
+configuração, persistência de estado, isolamento e recuperação. O smoke é manual,
+sem schedule e sem carga de dados; a sua task chama scripts/runtime_smoke.py.
