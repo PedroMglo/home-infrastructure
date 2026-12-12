@@ -44,14 +44,20 @@ jobs:
           CLIENT_PRESENT: ${{ secrets.TS_OAUTH_CLIENT_ID != '' }}
           AUDIENCE_PRESENT: ${{ secrets.TS_AUDIENCE != '' }}
           PASSWORD_PRESENT: ${{ secrets.EREDES_REMOTE_PASSWORD != '' }}
+          EREDES_REMOTE_PASSWORD: ${{ secrets.EREDES_REMOTE_PASSWORD }}
           FAMILY: ${{ inputs.family }}
         run: |
           python3 - <<'PY'
           import os
+          from energy.eredes.remote_login import SetupError, validate_remote_password
           if os.environ['FAMILY'] not in {'load_profile', 'daily'}:
               raise SystemExit('Unknown E-REDES job family')
           if any(os.environ[name] != 'true' for name in ('CLIENT_PRESENT', 'AUDIENCE_PRESENT', 'PASSWORD_PRESENT')):
               raise SystemExit('Configure the three private remote-login Secrets first')
+          try:
+              validate_remote_password(os.environ['EREDES_REMOTE_PASSWORD'])
+          except SetupError as error:
+              raise SystemExit(str(error)) from None
           PY
       - name: Install official distribution desktop tools and locked browser before credentials
         run: |

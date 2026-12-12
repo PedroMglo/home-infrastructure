@@ -7,10 +7,17 @@ import unittest
 from unittest.mock import patch
 
 from energy.eredes.auth_probe import is_signin_url, signin_result, timing
-from energy.eredes.remote_login import service_environment
+from energy.eredes.remote_login import SetupError, service_environment, validate_remote_password
 
 
 class ProbePrivacyTests(unittest.TestCase):
+    def test_password_format_error_never_echoes_the_value(self):
+        private_value = "SYNTHETIC_very_private\npassword"
+        with self.assertRaises(SetupError) as error:
+            validate_remote_password(private_value)
+        self.assertNotIn(private_value, str(error.exception))
+        validate_remote_password("SYNTHETIC-32-CHARACTER-ASCII-ENTRY")
+
     def test_gateway_services_do_not_receive_portal_or_cloud_credentials(self):
         with patch.dict(os.environ, {"EREDES_PASSWORD": "SYNTHETIC_SECRET",
                                      "EREDES_REMOTE_PASSWORD": "SYNTHETIC_SECRET",

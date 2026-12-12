@@ -15,7 +15,8 @@ Fedora nem adicionar rotas, exit nodes, Funnel ou acesso ao PostgreSQL.
    regras. A identidade federada seguinte só deve poder criar nós com essa tag.
 2. Em [Trust credentials](https://console.tailscale.com/admin/settings/trust-credentials),
    criar credencial **OpenID Connect**, issuer **GitHub Actions**, subject exato
-   `repo:PedroMglo/home-infrastructure:ref:refs/heads/dev`, scope **Auth Keys → Write**
+   `repo:PedroMglo@252005422/home-infrastructure@1445421795:ref:refs/heads/dev`,
+   scope **Keys → Auth Keys → Write**
    e apenas `tag:eredes-runner`. Não autorizar outros repositórios, branches,
    tags, rotas ou administração da rede. Copiar Client ID e Audience apresentados.
 3. Nos [Secrets Actions do repositório](https://github.com/PedroMglo/home-infrastructure/settings/secrets/actions),
@@ -24,6 +25,15 @@ Fedora nem adicionar rotas, exit nodes, Funnel ou acesso ao PostgreSQL.
    permanente. A password é exclusiva para acesso ao navegador, com pelo menos
    20 caracteres ASCII visíveis, guardada no gestor de passwords. Não reutilizar
    a password E-REDES nem enviar valores pelo chat.
+
+O Subject acima foi confirmado pela API do repositório e pelo erro de validação
+da Tailscale em 12/12/2026. Este repositório usa o formato OIDC com IDs imutáveis;
+o formato antigo só com nomes não coincide. Verificar a configuração atual com
+`gh api repos/PedroMglo/home-infrastructure/actions/oidc/customization/sub`.
+Usar `sub_claim_prefix` seguido de `:ref:refs/heads/dev`, sem wildcards e sem
+desativar a proteção de IDs imutáveis no GitHub. **OAuth Keys** é uma permissão
+diferente; não é necessária para este cliente. O scope final é `auth_keys`,
+restrito à tag exclusiva do runner.
 
 Se a política atual bloquear acesso do telemóvel ao novo nó, preparar uma regra
 limitada ao utilizador do titular → `tag:eredes-runner` TCP 443 e rever antes de

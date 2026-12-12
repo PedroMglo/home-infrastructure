@@ -27,14 +27,14 @@ class SetupError(Exception):
 def hostname(value):
     value = value.rstrip(".")
     if not re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+\.ts\.net", value):
-        raise ValueError("unexpected_tailnet_hostname")
+        raise SetupError("unexpected_tailnet_hostname")
     return value
 
 
 def gateway_config(root, name):
     name = hostname(name)
     if not re.fullmatch(r"/[A-Za-z0-9/_-]+", str(root)):
-        raise ValueError("unsafe_gateway_root")
+        raise SetupError("unsafe_gateway_root")
     return '''worker_processes 1;
 pid ROOT/nginx.pid;
 error_log /dev/null;
@@ -126,11 +126,15 @@ def service_environment():
             and key not in {"GH_TOKEN", "GITHUB_TOKEN", "ACTIONS_RUNTIME_TOKEN"}}
 
 
+def validate_remote_password(password):
+    if len(password) < 20 or len(password) > 128 or any(not 33 <= ord(c) <= 126 for c in password):
+        raise SetupError("remote_password_must_be_20_to_128_printable_ascii_characters")
+
+
 def run(root, password, name, family, *, smoke=False, portal_credentials=None):
     from playwright.sync_api import sync_playwright
 
-    if len(password) < 20 or len(password) > 128 or any(not 33 <= ord(c) <= 126 for c in password):
-        raise ValueError("remote_password_must_be_20_to_128_printable_ascii_characters")
+    validate_remote_password(password)
     name = hostname(name)
     root.mkdir(mode=0o700, parents=True, exist_ok=False)
     config = root / "nginx.conf"
@@ -252,6 +256,7 @@ def main():
     def cancelled(signum, frame):
         raise KeyboardInterrupt()
     signal.signal(signal.SIGTERM, cancelled)
+    stage = "context"
     try:
         if (os.environ.get("GITHUB_REPOSITORY") != "PedroMglo/home-infrastructure"
                 or os.environ.get("GITHUB_REF_NAME") != "dev"
@@ -267,8 +272,12 @@ def main():
             import secrets
             name, password = "eredes-smoke.tail-test.ts.net", secrets.token_urlsafe(32)
         else:
+            stage = "remote_password_format"
+            validate_remote_password(password)
+            stage = "tailscale_status"
             status = json.loads(command(["tailscale", "status", "--json"]))
             name = hostname(status["Self"]["DNSName"])
+        stage = "private_gateway"
         report = run(Path(os.environ["RUNNER_TEMP"]) / "eredes-remote",
                      password, name, family, smoke=smoke,
                      portal_credentials=None if smoke else portal_credentials)
@@ -277,7 +286,7 @@ def main():
     except SetupError as error:
         report = {"status": str(error)}
     except Exception:
-        report = {"status": "remote_login_failed_private_details_suppressed"}
+        report = {"status": "remote_login_failed_private_details_suppressed", "failure_stage": stage}
     print(json.dumps(report), flush=True)
     raise SystemExit(0 if report["status"] in {"authenticated", "gateway_smoke_passed"} else 1)
 
