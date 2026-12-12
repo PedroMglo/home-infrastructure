@@ -66,6 +66,9 @@ http {
         add_header Content-Security-Policy "frame-ancestors 'none'" always;
         add_header Cache-Control "no-store" always;
         location = / {
+            rewrite ^ /mobile.html last;
+        }
+        location = /mobile.html {
             alias ROOT/mobile.html;
             default_type text/html;
         }
@@ -113,13 +116,20 @@ def check_gateway(password, name):
             error.close()
             return code
     auth = "Basic " + base64.b64encode(("eredes:" + password).encode()).decode()
-    if (request({}) != 401 or request({"Authorization": "Basic aW52YWxpZDppbnZhbGlk"}) != 401
-            or request({}, "/") != 401 or request({"Authorization": auth}, "/") != 200
-            or request({"Authorization": auth}) != 200
-            or request({}, "/status.json") != 401
-            or request({"Authorization": auth}, "/status.json") != 200
-            or request({"Authorization": auth, "Upgrade": "websocket",
-                        "Connection": "upgrade", "Origin": "https://untrusted.invalid"}) != 403):
+    checks = {
+        "anonymous_vnc": request({}),
+        "wrong_password": request({"Authorization": "Basic aW52YWxpZDppbnZhbGlk"}),
+        "anonymous_entry": request({}, "/"),
+        "authenticated_entry": request({"Authorization": auth}, "/"),
+        "authenticated_vnc": request({"Authorization": auth}),
+        "anonymous_status": request({}, "/status.json"),
+        "authenticated_status": request({"Authorization": auth}, "/status.json"),
+        "untrusted_websocket": request({"Authorization": auth, "Upgrade": "websocket",
+                                        "Connection": "upgrade", "Origin": "https://untrusted.invalid"})}
+    if checks != {"anonymous_vnc": 401, "wrong_password": 401, "anonymous_entry": 401,
+                  "authenticated_entry": 200, "authenticated_vnc": 200, "anonymous_status": 401,
+                  "authenticated_status": 200, "untrusted_websocket": 403}:
+        print(json.dumps({"status": "private_gateway_checks_failed", "http_status": checks}), flush=True)
         raise SetupError("private_gateway_authentication_check_failed")
     if request({"Authorization": auth, "Upgrade": "websocket", "Connection": "upgrade",
                 "Origin": "https://" + name, "Sec-WebSocket-Version": "13",
