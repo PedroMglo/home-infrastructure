@@ -201,6 +201,13 @@ As falhas de reconciliação repetem só essa etapa. Uma falha em qualquer fase
 fica no diário depois de atingir o limite. Janelas estimadas ou apenas
 parcialmente cobertas por um ensaio anterior ficam para revisão.
 
+`14_recorder_reviewed_windows.sql` permite ao operador registar um intervalo
+interior comprovado após um encerramento abrupto. A revisão identifica ambas as
+sessões do Recorder, mantém a evidência e só é usada quando continua contida na
+janela original. Inserir a revisão antes de admitir a janela no diário. O role
+PIF continua a ler apenas a view e não pode escrever revisões. Os limites fora
+da janela confirmada continuam incertos.
+
 A configuração privada contém `sources` como mapa de ref aprovada para lista
 de métricas, `limits` com os cinco budgets Tapo, `max_attempts`, `poll_seconds`
 e `jobs_per_tick`. `first_window` é opcional e define o checkpoint apenas ao
