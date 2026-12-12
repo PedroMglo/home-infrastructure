@@ -8,7 +8,7 @@
     "sdk": "0.3.11",
     "commit": "ea16fa997dca4dbfed67bf64780f2c991f624df9",
     "pr": "https://github.com/PedroMglo/PIF/pull/32",
-    "production_receipt_last_delivered_core": "0.13.3"
+    "production_receipt_last_delivered_core": "0.15.0"
   },
   "processor": {
     "release": "casa.eredes.original_contract@0.1.0",
@@ -89,5 +89,15 @@
     "active_connection": false,
     "refresh_owner": "PIF sole operational writer; separate collector config",
     "download_host_approval": "PENDING_OWNER_REVIEW_OF_EXACT_HOST"
+  },
+  "production_receipt_observation": {
+    "observed_at": "2026-12-12T14:53:49.252534+00:00",
+    "core": "0.15.0",
+    "sdk": "0.3.11",
+    "control_schema": 9,
+    "receipt_sha256": "be11a0676bf3fde7aa7e953ca9efa8b9148c08a5422b02efc15bf7ccb5424bc9",
+    "promoted_by_this_consumer": false,
+    "eredes_refs_or_profiles_proven": false,
+    "compatibility_adjustments_still_pending": "0.15.1 JSONB/auxiliary manifests/exact legacy aliases"
   }
 }

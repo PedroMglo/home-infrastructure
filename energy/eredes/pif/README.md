@@ -9,7 +9,8 @@ parsers, conectores, registry ou normalização do framework.
 **Estado: preparado para revisão, sem ingestão ou alterações PostgreSQL.**
 O contrato foi validado offline contra a candidata PIF 0.15.1, commit
 `ea16fa997dca4dbfed67bf64780f2c991f624df9`, SDK0.3.11, PR32. A última evidência de
-produção entregue pelo owner continua em core0.13.3. CI/merge e um wheel local
+produção foi reobservada em core0.15.0/SDK0.3.11/schema9, promovida por outra
+sessão. Essa release ainda não inclui os ajustes E-REDES da 0.15.1. CI/merge e um wheel local
 não provam promoção, identidades ou conexões ativas.
 
 ## Artefactos
