@@ -250,15 +250,18 @@ def wait_for_owner_security(page, *, deadline, report, phase, layout):
     def blocked():
         return (page.get_by_role("heading", name="Validação de Segurança").is_visible()
                 or report.get("source_session_reauthentication_required", False)
+                or report.get("profile_reconfirmation_required", False)
                 or report.get("status") == "authenticated" and page.url.startswith(BASE + "/login/"))
     if not blocked():
         return 0
     started = time.monotonic()
     generation = report.get("accepted_login_generation", 0)
     report["interactive_security_pauses"] = report.get("interactive_security_pauses", 0) + 1
-    phase("manual_security_challenge_required")
+    confirming = report.get("profile_reconfirmation_required", False)
+    phase("confirming_session" if confirming else "manual_security_challenge_required")
     while blocked():
-        if report.get("accepted_login_generation", 0) > generation:
+        if (report.get("accepted_login_generation", 0) > generation
+                and report.get("profile_response_confirmed", False)):
             break
         if time.monotonic() >= deadline:
             report["interactive_security_wait_expired"] = True
@@ -283,9 +286,16 @@ def post_login_security_smoke(page):
     # a different page's still-visible challenge has been completed.
     page.set_content('<h1>Validação de Segurança</h1>')
     renewed = {"status": "authenticated", "accepted_login_generation": 1}
+    steps = []
+    def renew_then_confirm():
+        steps.append(1)
+        renewed.update(accepted_login_generation=2,
+                       profile_response_confirmed=len(steps) >= 3,
+                       profile_reconfirmation_required=len(steps) < 3)
     wait_for_owner_security(page, deadline=time.monotonic() + 3, report=renewed,
                             phase=lambda value: None,
-                            layout=lambda: renewed.update(accepted_login_generation=2))
+                            layout=renew_then_confirm)
+    assert len(steps) == 3  # An accepted signin alone must not release recovery.
     assert page.get_by_role("heading", name="Validação de Segurança").is_visible()
     page.set_content('<h1>Validação de Segurança</h1>')
     try:
@@ -374,13 +384,19 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                                               viewport=({"width": 1280, "height": 800} if unattended
                                                         else {"width": 460, "height": 840}))
                 page = context.new_page()
+                api_request_generations = {}
                 def requested(request):
+                    if request.url.startswith(BASE + "/ms/"):
+                        api_request_generations[request] = report.get("accepted_login_generation", 0)
                     if request.method == "POST" and is_signin_url(request.url):
                         report["credential_submissions"] += 1
                 def responded(response):
+                    generation = api_request_generations.pop(response.request, None)
+                    current_response = generation == report.get("accepted_login_generation", 0)
                     if (report.get("status") == "authenticated"
-                            and response.url.startswith(BASE + "/ms/") and response.status == 401):
+                            and current_response and response.status == 401):
                         report["source_session_reauthentication_required"] = True
+                        report["profile_response_confirmed"] = False
                         phase("manual_login_required")
                     if response.url.startswith(BASE + "/ms/") and response.status == 403 and "recaptcha" in response.headers:
                         report["security_challenge_required"] = True
@@ -398,6 +414,8 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                         if report["signin_result"] == "signin_accepted":
                             report["accepted_login_generation"] = report.get("accepted_login_generation", 0) + 1
                             report["source_session_reauthentication_required"] = False
+                            report["profile_response_confirmed"] = False
+                            report["profile_reconfirmation_required"] = True
                         phase(report["signin_result"])
                     if response.url == BASE + "/session":
                         report["session_hint_http_status"] = response.status
@@ -417,6 +435,8 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                         counters[key] = counters.get(key, 0) + 1
                     if response.url != BASE + "/ms/auth/user/get":
                         return
+                    if not current_response:
+                        return  # A previous login's delayed profile cannot confirm this one.
                     report["profile_http_status"] = response.status
                     if response.status != 200:
                         return
@@ -425,6 +445,7 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                         body = data.get("Body") if isinstance(data, dict) else None
                         if isinstance(body, dict) and body.get("Success") is True and body.get("Result"):
                             report["profile_response_confirmed"] = True
+                            report["profile_reconfirmation_required"] = False
                             report["source_session_reauthentication_required"] = False
                     except Exception:
                         pass  # Never propagate a private response body/call log.
@@ -480,7 +501,8 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                     def check_renewed_login():
                         nonlocal active_login_generation, deadline
                         generation = report.get("accepted_login_generation", 0)
-                        if active_login_generation is not None and generation > active_login_generation:
+                        if (active_login_generation is not None and generation > active_login_generation
+                                and report.get("profile_response_confirmed", False)):
                             from energy.eredes.browser_ui import PortalLoginRenewed
                             active_login_generation = generation
                             if not unattended:

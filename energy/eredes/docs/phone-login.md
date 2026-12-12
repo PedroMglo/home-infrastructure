@@ -10,6 +10,14 @@ cloud. Um sucesso não garante que o próximo login dispense intervenção.
 O arquivo experimental de sessão não demonstra renovação ou autonomia após
 expiração.
 
+O JWT observado declarou 5460 segundos (91 minutos), sem validação criptográfica
+ou prova de duração efetiva da sessão. O indicador `/session token=true`
+persistiu depois desse prazo e não é prova de autenticação. Este número não
+define de quanto em quanto tempo o titular terá de entrar: o coletor normal
+tenta uma autenticação nova por lote, com uma única submissão automática.
+Só pede ajuda perante CAPTCHA/MFA. A frequência desses desafios ainda não é
+previsível; não há garantia de uma intervenção por dia ou a cada 91 minutos.
+
 ## Preparação única
 
 Reutilizar a conta/rede Tailscale já usada no telemóvel. Não instalar nada no
