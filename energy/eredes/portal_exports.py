@@ -23,6 +23,16 @@ START = date(2026, 10, 26)
 MONTH_LABELS = ("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez")
 
 
+def wait_condition(predicate, tick, seconds=60):
+    """UI timeouts exclude a bounded owner-security pause returned by tick."""
+    deadline = time.monotonic() + seconds
+    while time.monotonic() < deadline:
+        deadline += tick() or 0
+        if predicate():
+            return True
+    return bool(predicate())
+
+
 def month_period(month):
     start = date.fromisoformat(month + "-01")
     end = start.replace(day=calendar.monthrange(start.year, start.month)[1])
@@ -128,7 +138,10 @@ def collect_month(page, root, month, *, state_changed=None, maintain_layout=None
     def tick(milliseconds=500):
         page.wait_for_timeout(milliseconds)
         if maintain_layout:
+            started = time.monotonic()
             maintain_layout()
+            return time.monotonic() - started
+        return 0
 
     def stop(status):
         report.update(export_status=status, stage=stage, ui=inventory(page))
@@ -226,11 +239,13 @@ def collect_month(page, root, month, *, state_changed=None, maintain_layout=None
         stage = "site_loading"
         deadline = time.monotonic() + 60
         while time.monotonic() < deadline:
+            if page.get_by_text("Validação de Segurança", exact=True).is_visible():
+                deadline += tick()
+                continue
             if (page.locator("app-premises tbody tr:visible,app-premises dsm34-card:visible,"
-                             "app-consumptions-filters:visible").count()
-                    or page.get_by_text("Validação de Segurança", exact=True).is_visible()):
+                             "app-consumptions-filters:visible").count()):
                 break
-            tick()
+            deadline += tick()
         reject = page.locator("#onetrust-reject-all-handler")
         if reject.is_visible():
             reject.click()
@@ -251,11 +266,12 @@ def collect_month(page, root, month, *, state_changed=None, maintain_layout=None
         calendar = page.locator("app-consumptions-filters dsm34-datepicker:visible")
         report["stage"] = "calendar"
         stage = "calendar"
-        calendar.wait_for(state="visible", timeout=45000)
+        if not wait_condition(lambda: calendar.is_visible(), tick, 45):
+            return stop("calendar_not_ready")
         if not existing:
             deadline = time.monotonic() + 60
             while time.monotonic() < deadline and "last_edm_http_status" not in report:
-                tick()
+                deadline += tick()
             tick()
         if not report["source_json_count"]:
             calendar.click()
@@ -278,21 +294,23 @@ def collect_month(page, root, month, *, state_changed=None, maintain_layout=None
         stage = "month_response"
         deadline = time.monotonic() + 60
         while time.monotonic() < deadline and not report["source_json_count"]:
-            tick()
+            deadline += tick()
         if not report["source_json_count"]:
             return stop("requested_source_response_not_confirmed")
         export = page.get_by_role("button", name=re.compile(r"^Exportar excel$", re.IGNORECASE))
         report["stage"] = "export_control"
         stage = "export_control"
+        tick(0)
         export.click(timeout=15000)
         tick(1000)
         if not report["excel_count"]:
             confirm = page.get_by_role("button", name="Exportar", exact=True)
             if confirm.count() == 1 and confirm.is_visible():
+                tick(0)
                 confirm.click()
         deadline = time.monotonic() + 30
         while time.monotonic() < deadline and not report["excel_count"]:
-            tick()
+            deadline += tick()
         report["export_status"] = "originals_captured" if report["excel_count"] else "excel_download_not_confirmed"
         return report
     except Exception:

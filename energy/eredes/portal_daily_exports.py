@@ -13,7 +13,7 @@ import time
 from zoneinfo import ZoneInfo
 
 from energy.eredes.auth_probe import BASE
-from energy.eredes.portal_exports import EDM, METADATA, MONTH_LABELS, START, navigate_calendar_year, requested_months
+from energy.eredes.portal_exports import EDM, METADATA, MONTH_LABELS, START, navigate_calendar_year, requested_months, wait_condition
 from energy.eredes.session_reuse import inventory
 from energy.eredes.transport import POWER_WINDOW_SEMANTICS, power_window_end
 
@@ -36,15 +36,16 @@ def select_single_site(page, ready_selector, wait):
     counts = {"rows": rows.count(), "cards": cards.count()}
     if ready.count() > 0:
         return counts
-    if counts["rows"] == 1:
-        rows.click()
-    elif counts["cards"] == 1:
-        cards.click()
-    else:
-        raise ValueError("daily_site_selection_ambiguous")
-    if not wait(lambda: ready.count() > 0):
-        raise ValueError("daily_site_selection_not_confirmed")
-    return counts
+    for _ in range(2):
+        if rows.count() == 1:
+            rows.click()
+        elif cards.count() == 1:
+            cards.click()
+        else:
+            raise ValueError("daily_site_selection_ambiguous")
+        if wait(lambda: ready.count() > 0):
+            return counts
+    raise ValueError("daily_site_selection_not_confirmed")
 
 
 def smoke_site_navigation(page):
@@ -102,15 +103,13 @@ def collect(page, root, *, state_changed=None, maintain_layout=None):
     def tick(milliseconds=500):
         page.wait_for_timeout(milliseconds)
         if maintain_layout:
+            started = time.monotonic()
             maintain_layout()
+            return time.monotonic() - started
+        return 0
 
     def wait_for(predicate, seconds=60):
-        deadline = time.monotonic() + seconds
-        while time.monotonic() < deadline:
-            if predicate():
-                return True
-            tick()
-        return False
+        return wait_condition(predicate, tick, seconds)
 
     def save(content, original, source, kind, period, contract):
         if not content or len(content) > 64 * 1024 * 1024 or len(records) >= 12:
@@ -230,7 +229,8 @@ def collect(page, root, *, state_changed=None, maintain_layout=None):
         month = requested_months("reconcile")[-1]
         selected_month = date.fromisoformat(month + "-01")
         calendar = page.locator("app-monthly-power-filters dsm34-datepicker:visible")
-        calendar.wait_for(state="visible", timeout=45000)
+        if not wait_for(lambda: calendar.is_visible(), 45):
+            raise ValueError("power_calendar_not_ready")
         wait_for(lambda: calendar.locator("input:visible").count() != 1
                  or calendar.locator("input:visible").is_enabled(), 15)
         calendar.click()

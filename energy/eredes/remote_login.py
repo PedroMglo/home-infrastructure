@@ -241,6 +241,51 @@ def normal_form_smoke(page):
     assert report.get("automatic_form_attempts", 0) == 0
 
 
+def wait_for_owner_security(page, *, deadline, report, phase, layout):
+    """Pause for the owner, including security gates raised after login.
+
+    Only the portal heading/session state is observed. Provider controls,
+    challenge contents and verification results are never manipulated.
+    """
+    def blocked():
+        return (page.get_by_role("heading", name="Validação de Segurança").is_visible()
+                or report.get("source_session_reauthentication_required", False)
+                or report.get("status") == "authenticated" and page.url.startswith(BASE + "/login/"))
+    if not blocked():
+        return 0
+    started = time.monotonic()
+    report["interactive_security_pauses"] = report.get("interactive_security_pauses", 0) + 1
+    phase("manual_security_challenge_required")
+    while blocked():
+        if time.monotonic() >= deadline:
+            report["interactive_security_wait_expired"] = True
+            raise SetupError("manual_security_challenge_timeout")
+        layout()
+        page.wait_for_timeout(250)
+    elapsed = time.monotonic() - started
+    report["interactive_security_wait_seconds"] = round(report.get("interactive_security_wait_seconds", 0) + elapsed, 1)
+    return elapsed
+
+
+def post_login_security_smoke(page):
+    """Local heading fixture only: simulate the owner finishing, no provider."""
+    page.set_content('<h1 id="fixture-gate">Validação de Segurança</h1>')
+    page.evaluate("setTimeout(() => document.querySelector('#fixture-gate').remove(), 150)")
+    report, phases = {"status": "authenticated"}, []
+    assert wait_for_owner_security(page, deadline=time.monotonic() + 3, report=report,
+                                   phase=phases.append, layout=lambda: None) > 0
+    assert phases == ["manual_security_challenge_required"]
+    assert report["interactive_security_pauses"] == 1
+    page.set_content('<h1>Validação de Segurança</h1>')
+    try:
+        wait_for_owner_security(page, deadline=time.monotonic() - 1, report=report,
+                                phase=phases.append, layout=lambda: None)
+    except SetupError:
+        assert report["interactive_security_wait_expired"]
+    else:
+        raise AssertionError("owner_security_deadline_not_enforced")
+
+
 def run(root, password, name, family, *, smoke=False, portal_credentials=None,
         automatic_login=False, unattended=False):
     from playwright.sync_api import sync_playwright
@@ -249,7 +294,11 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
         password = validate_remote_password(password)
         name = hostname(name)
     root.mkdir(mode=0o700, parents=True, exist_ok=False)
+    last_automation_phase = "manual_login_required"
     def phase(value):
+        nonlocal last_automation_phase
+        if not value.startswith(("manual_", "signin_")):
+            last_automation_phase = value
         pending = root / "status.pending"
         pending.write_text(json.dumps({"phase": value}))
         pending.chmod(0o600)
@@ -318,6 +367,10 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                     if request.method == "POST" and is_signin_url(request.url):
                         report["credential_submissions"] += 1
                 def responded(response):
+                    if (report.get("status") == "authenticated"
+                            and response.url.startswith(BASE + "/ms/") and response.status == 401):
+                        report["source_session_reauthentication_required"] = True
+                        phase("manual_login_required")
                     if response.url.startswith(BASE + "/ms/") and response.status == 403 and "recaptcha" in response.headers:
                         report["security_challenge_required"] = True
                         phase("manual_security_challenge_required")
@@ -358,6 +411,7 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                         body = data.get("Body") if isinstance(data, dict) else None
                         if isinstance(body, dict) and body.get("Success") is True and body.get("Result"):
                             report["profile_response_confirmed"] = True
+                            report["source_session_reauthentication_required"] = False
                     except Exception:
                         pass  # Never propagate a private response body/call log.
                 page.on("request", requested)
@@ -372,6 +426,7 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                     from energy.eredes.browser_ui import smoke as ui_smoke
                     ui_smoke(page)
                     normal_form_smoke(page)
+                    post_login_security_smoke(page)
                     from energy.eredes.portal_exports import calendar_smoke
                     calendar_smoke(page)
                     from energy.eredes.portal_daily_exports import smoke_site_navigation
@@ -388,6 +443,7 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                             "year_boundary_calendar_fixture_passed": True,
                             "independent_history_site_selection_fixture_passed": True,
                             "mobile_entry_layout_and_touch_fixture_passed": True,
+                            "post_login_human_security_pause_fixture_passed": True,
                             "visible_security_gate_respected": True}
                 deadline = time.monotonic() + (90 if unattended else 900)
                 page.goto(BASE + "/login/residential", wait_until="domcontentloaded", timeout=45000)
@@ -408,11 +464,18 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                             raise SetupError("manual_security_challenge_required")
                         return
                     from energy.eredes.browser_ui import maintain_portal_layout
-                    adjusted = maintain_portal_layout(page)
-                    if adjusted:
-                        report["portal_dialog_presentations_adjusted"] = report.get("portal_dialog_presentations_adjusted", 0) + adjusted
-                        print(json.dumps({"status": "portal_dialog_presentation_adjusted",
-                                          "dialogs": adjusted, "human_challenge_still_required": True}), flush=True)
+                    def layout():
+                        adjusted = maintain_portal_layout(page)
+                        if adjusted:
+                            report["portal_dialog_presentations_adjusted"] = report.get("portal_dialog_presentations_adjusted", 0) + adjusted
+                            print(json.dumps({"status": "portal_dialog_presentation_adjusted",
+                                              "dialogs": adjusted, "human_challenge_still_required": True}), flush=True)
+                    layout()
+                    resume = last_automation_phase
+                    paused = wait_for_owner_security(page, deadline=deadline, report=report,
+                                                     phase=phase, layout=layout)
+                    if paused:
+                        phase(resume)
                 while time.monotonic() < deadline and (form_ready or not unattended):
                     page.wait_for_timeout(1000)
                     if unattended and (report.get("security_challenge_required") or
@@ -438,7 +501,7 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                         phase("extracting")
                         report["extraction"] = collect(page, root / "exports", state_changed=phase,
                             maintain_layout=maintain_layout,
-                            **({"allow_manual": not unattended} if family == "load_profile" else {}))
+                            **({"allow_manual": False} if family == "load_profile" else {}))
                         break
                 report["source_cookie_present_at_close"] = any(
                     cookie.get("name") == "aat" for cookie in context.cookies([BASE]))

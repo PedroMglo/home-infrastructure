@@ -2,11 +2,25 @@
 
 from datetime import date
 import unittest
+from unittest.mock import patch
 
-from energy.eredes.portal_daily_exports import requested_period, supported_result
+from energy.eredes.portal_daily_exports import requested_period, supported_result, wait_condition
 
 
 class DailySourceBoundaries(unittest.TestCase):
+    def test_owner_security_pause_does_not_consume_the_ui_loading_timeout(self):
+        elapsed, calls = [0], [0]
+        def tick():
+            calls[0] += 1
+            if calls[0] == 1:
+                elapsed[0] = 100
+                return 100
+            elapsed[0] += 2
+            return 0
+        with patch("energy.eredes.portal_exports.time.monotonic", side_effect=lambda: elapsed[0]):
+            self.assertTrue(wait_condition(lambda: elapsed[0] >= 102, tick, 5))
+        self.assertEqual(calls[0], 2)
+
     def test_readings_array_is_distinct_from_monthly_power_envelope(self):
         # Shape from the public portal adapters, not invented energy values.
         self.assertTrue(supported_result("readings", [{"Readings": {}}]))
