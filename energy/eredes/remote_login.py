@@ -255,7 +255,7 @@ def wait_for_owner_security(page, *, deadline, report, phase, layout):
     if not blocked():
         return 0
     started = time.monotonic()
-    generation = report.get("accepted_login_generation", 0)
+    generation = report.get("confirmed_profile_generation", 0)
     announced = None
     counted = set()
     while blocked():
@@ -272,7 +272,7 @@ def wait_for_owner_security(page, *, deadline, report, phase, layout):
         if counter not in counted:
             report[counter] = report.get(counter, 0) + 1
             counted.add(counter)
-        if (report.get("accepted_login_generation", 0) > generation
+        if (report.get("confirmed_profile_generation", 0) > generation
                 and report.get("profile_response_confirmed", False)):
             break
         if time.monotonic() >= deadline:
@@ -298,11 +298,12 @@ def post_login_security_smoke(page):
     # An accepted new login is a navigation recovery signal, never proof that
     # a different page's still-visible challenge has been completed.
     page.set_content('<h1>Validação de Segurança</h1>')
-    renewed = {"status": "authenticated", "accepted_login_generation": 1}
+    renewed = {"status": "authenticated", "confirmed_profile_generation": 1}
     steps = []
     def renew_then_confirm():
         steps.append(1)
         renewed.update(accepted_login_generation=2,
+                       confirmed_profile_generation=2 if len(steps) >= 3 else 1,
                        profile_response_confirmed=len(steps) >= 3,
                        profile_reconfirmation_required=len(steps) < 3)
     wait_for_owner_security(page, deadline=time.monotonic() + 3, report=renewed,
@@ -398,14 +399,16 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                                                         else {"width": 460, "height": 840}))
                 page = context.new_page()
                 api_request_generations = {}
+                def session_generation():
+                    return (report.get("accepted_login_generation", 0), report.get("confirmed_profile_generation", 0))
                 def requested(request):
                     if request.url.startswith(BASE + "/ms/"):
-                        api_request_generations[request] = report.get("accepted_login_generation", 0)
+                        api_request_generations[request] = session_generation()
                     if request.method == "POST" and is_signin_url(request.url):
                         report["credential_submissions"] += 1
                 def responded(response):
                     generation = api_request_generations.pop(response.request, None)
-                    current_response = generation == report.get("accepted_login_generation", 0)
+                    current_response = generation == session_generation()
                     if (report.get("status") == "authenticated"
                             and current_response and response.status == 401):
                         report["source_session_reauthentication_required"] = True
@@ -457,13 +460,15 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                         data = response.json()
                         body = data.get("Body") if isinstance(data, dict) else None
                         if isinstance(body, dict) and body.get("Success") is True and body.get("Result"):
+                            if not report.get("profile_response_confirmed", False):
+                                report["confirmed_profile_generation"] = report.get("confirmed_profile_generation", 0) + 1
                             report["profile_response_confirmed"] = True
                             report["profile_reconfirmation_required"] = False
                             report["source_session_reauthentication_required"] = False
                     except Exception:
                         pass  # Never propagate a private response body/call log.
-                page.on("request", requested)
-                page.on("response", responded)
+                context.on("request", requested)
+                context.on("response", responded)
                 if smoke:
                     # Existing geometric fixtures deliberately use a desktop
                     # canvas. Phone rendering is checked in an isolated client.
@@ -479,6 +484,25 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                     calendar_smoke(page)
                     from energy.eredes.portal_daily_exports import smoke_site_navigation
                     smoke_site_navigation(page)
+                    # The owner may finish login in a second portal page. All
+                    # traffic here is intercepted; no E-REDES/provider access.
+                    previous = dict(report)
+                    report.update(profile_response_confirmed=False, source_session_reauthentication_required=True)
+                    baseline = report.get("confirmed_profile_generation", 0)
+                    profile_url = BASE + "/ms/auth/user/get"
+                    context.route("**/*", lambda route: route.abort())
+                    context.route(profile_url, lambda route: route.fulfill(
+                        content_type="application/json", body='{"Body":{"Success":true,"Result":{"synthetic":true}}}'))
+                    other = context.new_page()
+                    other.goto(profile_url)
+                    assert report["profile_response_confirmed"]
+                    assert not report["source_session_reauthentication_required"]
+                    assert report["confirmed_profile_generation"] == baseline + 1
+                    other.close()
+                    context.unroute(profile_url)
+                    context.unroute("**/*")
+                    report.clear()
+                    report.update(previous)
                     from energy.eredes.remote_mobile import mobile_entry_smoke
                     mobile_entry_smoke(playwright, service_environment(), root / "mobile-smoke.png")
                     return {"status": "headed_browser_smoke_passed" if unattended else "gateway_smoke_passed",
@@ -493,6 +517,7 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                             "mobile_entry_layout_and_touch_fixture_passed": True,
                             "post_login_human_security_pause_fixture_passed": True,
                             "accepted_login_ui_recovery_signal_fixture_passed": True,
+                            "cross_page_authenticated_profile_fixture_passed": True,
                             "visible_security_gate_respected": True}
                 deadline = time.monotonic() + (90 if unattended else 900)
                 interaction_hard_deadline = time.monotonic() + (90 if unattended else 1200)
@@ -513,13 +538,14 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                     nonlocal active_login_generation
                     def check_renewed_login():
                         nonlocal active_login_generation, deadline
-                        generation = report.get("accepted_login_generation", 0)
+                        generation = report.get("confirmed_profile_generation", 0)
                         if (active_login_generation is not None and generation > active_login_generation
                                 and report.get("profile_response_confirmed", False)):
                             from energy.eredes.browser_ui import PortalLoginRenewed
                             active_login_generation = generation
                             if not unattended:
                                 deadline = min(interaction_hard_deadline, time.monotonic() + 900)
+                            page.bring_to_front()
                             phase("resuming_after_login")
                             raise PortalLoginRenewed()
                     check_renewed_login()
@@ -536,13 +562,13 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                                               "dialogs": adjusted, "human_challenge_still_required": True}), flush=True)
                     layout()
                     resume = last_automation_phase
-                    generation = report.get("accepted_login_generation", 0)
+                    generation = report.get("confirmed_profile_generation", 0)
                     paused = wait_for_owner_security(page, deadline=deadline, report=report,
                                                      phase=phase, layout=layout)
                     if paused:
                         phase(resume)
                         if (report.get("status") == "authenticated"
-                                and report.get("accepted_login_generation", 0) > generation):
+                                and report.get("confirmed_profile_generation", 0) > generation):
                             check_renewed_login()
                 while time.monotonic() < deadline and (form_ready or not unattended):
                     page.wait_for_timeout(1000)
@@ -567,7 +593,7 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None,
                             from energy.eredes.portal_daily_exports import collect
                         print(json.dumps({"status": "authenticated_starting_normal_portal_export"}), flush=True)
                         phase("extracting")
-                        active_login_generation = report.get("accepted_login_generation", 0)
+                        active_login_generation = report.get("confirmed_profile_generation", 0)
                         if not unattended:
                             deadline = min(interaction_hard_deadline, time.monotonic() + 900)
                         report["extraction"] = collect(page, root / "exports", state_changed=phase,

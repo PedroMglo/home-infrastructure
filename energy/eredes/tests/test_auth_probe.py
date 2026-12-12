@@ -14,12 +14,13 @@ class ProbePrivacyTests(unittest.TestCase):
     def test_expired_session_requests_login_then_waits_for_profile_not_another_captcha(self):
         page = Mock(url="https://balcaodigital.e-redes.pt/login")
         page.get_by_role.return_value.is_visible.return_value = False
-        report = {"status": "authenticated", "accepted_login_generation": 1,
+        report = {"status": "authenticated", "confirmed_profile_generation": 1,
                   "source_session_reauthentication_required": True}
         phases, steps = [], []
         def finish_login():
             steps.append(1)
             report.update(accepted_login_generation=2, source_session_reauthentication_required=False,
+                          confirmed_profile_generation=2 if len(steps) == 2 else 1,
                           profile_reconfirmation_required=len(steps) == 1,
                           profile_response_confirmed=len(steps) == 2)
             if len(steps) == 2:
@@ -32,11 +33,12 @@ class ProbePrivacyTests(unittest.TestCase):
     def test_renewed_login_waits_for_a_fresh_profile_before_ui_recovery(self):
         page = Mock()
         page.get_by_role.return_value.is_visible.return_value = True
-        report, phases = {"status": "authenticated", "accepted_login_generation": 1}, []
+        report, phases = {"status": "authenticated", "confirmed_profile_generation": 1}, []
         steps = []
         def renew_then_confirm():
             steps.append(1)
-            report.update(accepted_login_generation=2, profile_response_confirmed=len(steps) == 2)
+            report.update(accepted_login_generation=2, profile_response_confirmed=len(steps) == 2,
+                          confirmed_profile_generation=2 if len(steps) == 2 else 1)
         with patch("energy.eredes.remote_login.time.monotonic", side_effect=[0, 0, 1, 2]):
             elapsed = wait_for_owner_security(page, deadline=5, report=report,
                 phase=phases.append, layout=renew_then_confirm)
