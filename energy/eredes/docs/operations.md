@@ -156,7 +156,8 @@ passwords ou interagir com CAPTCHA/MFA. A restauração exige proveniência do
 repositório/workflow/branch/família, ZIP limitado a um ficheiro e integridade GPG.
 Apenas etiquetas estáticas revistas e atributos de controlos são diagnosticados;
 sem DOM bruto, valores pessoais ou respostas privadas nos logs. Certificados
-continuam arquivados para recuperação; a reutilização TLS ainda não está ativa.
+continuam arquivados para recuperação; a reutilização TLS foi validada no ensaio
+48914358150, sem importar cookies para o coletor normal.
 
 
 O ensaio 48910309471 restaurou o cookie com integridade e proveniência corretas,

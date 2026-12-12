@@ -27,12 +27,12 @@ on:
         default: false
         type: boolean
       eredes_remote_load_profile:
-        description: 'Human phone login, then normal November Excel/JSON export and OneDrive upload'
+        description: 'Normal portal login, load-profile Excel/JSON and metadata originals to OneDrive'
         required: false
         default: false
         type: boolean
       eredes_remote_daily:
-        description: 'Private phone login proof for the independent daily-data runner; no extraction yet'
+        description: 'Independent readings Excel/JSON and monthly-power JSON originals to OneDrive'
         required: false
         default: false
         type: boolean
@@ -78,12 +78,17 @@ jobs:
           persist-credentials: false
       - name: Validate deployment contract
         id: contract
+        env:
+          EREDES_PROFILE_SELECTED: ${{ inputs.eredes_remote_load_profile }}
+          EREDES_DAILY_SELECTED: ${{ inputs.eredes_remote_daily }}
         run: |
           python3 - <<'PY'
           import os
           from pathlib import Path
           import home
           import ci
+          if os.environ.get('EREDES_PROFILE_SELECTED') == 'true' and os.environ.get('EREDES_DAILY_SELECTED') == 'true':
+              raise SystemExit('Dispatch profile and daily in separate runs to serialize the rotated OneDrive credential')
           data = home.validate()
           production = data['deployment'] == 'production'
           metadata = ci.release_metadata(Path.cwd()) if production else {}
@@ -284,6 +289,7 @@ jobs:
       id-token: write
     with:
       family: daily
+      automatic_login: ${{ inputs.eredes_automatic_login }}
     secrets:
       TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
       TS_AUDIENCE: ${{ secrets.TS_AUDIENCE }}
@@ -291,6 +297,7 @@ jobs:
       EREDES_USERNAME: ${{ secrets.EREDES_USERNAME }}
       EREDES_PASSWORD: ${{ secrets.EREDES_PASSWORD }}
       EREDES_CACHE_KEY: ${{ secrets.EREDES_CACHE_KEY }}
+      EREDES_RCLONE_CONFIG: ${{ secrets.EREDES_RCLONE_CONFIG }}
 
   promote:
     name: Prepare reviewed production promotion

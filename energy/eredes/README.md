@@ -17,6 +17,14 @@ de acesso. O grant antigo do app partilhado rclone não é usado nos runners.
 
 ## Provas reais obtidas
 
+O [run 48923018414](https://github.com/PedroMglo/home-infrastructure/actions/runs/48923018414)
+fez um login normal automático num Chromium cloud novo, sem importar sessão
+E-REDES, e arquivou cinco originais: Excel e JSON de novembro, Excel e JSON do
+mês atual e JSON de metadados. Sem intervenção humana nesse ensaio. Todos
+passaram readback SHA-256 e segunda publicação sem escrita. A janela pedida para
+dezembro inclui o mês inteiro; isso não afirma existência de medições futuras
+nem cobertura completa. Outros ensaios receberam CAPTCHA e precisam do titular.
+
 Login E-REDES manual legítimo; diagrama de novembro de 2026 observado; pedido
 `POST /ms/reading/data-usage/edm/get` HTTP 200; exportação XLSX original com
 802677 bytes, SHA-256
@@ -56,9 +64,9 @@ navegador. O sumário também precisa de revisão humana antes de publicação.
 
 ## Dependências que ainda precisam de prova
 
-1. Login não interativo legítimo e nova execução depois da expiração real.
-2. Extração cloud de todos os conjuntos e backfill desde 26/10/2026.
-3. Login E-REDES humano no navegador cloud pelo telemóvel (gateway sintético passou).
+1. Recorrência sustentável depois da expiração efetiva e recuperação humana de CAPTCHA.
+2. Leituras/potências reais e backfill desde 26/10/2026; rolling e metadados já passaram.
+3. Eficácia da correção de apresentação quando surgir um desafio real oculto.
 4. Correções históricas reais, contratos Excel/API e semântica temporal/qualidade.
 5. Handoff/inventário scoped PIF e conexões aprovadas: [pedido #28](https://github.com/PedroMglo/PIF/issues/28).
 
@@ -88,7 +96,16 @@ gh workflow run pipeline.yml --repo PedroMglo/home-infrastructure --ref dev \
 `current` pede só o mês atual; `YYYY-MM` escolhe um mês completo desde novembro
 2026; `rolling` cobre a janela de 30 dias por meses originais. A execução
 48915824590 provou login e exportação completos sem intervenção para novembro.
-O alargamento rolling/metadados e repetição após expiração estão em validação.
+O alargamento rolling/metadados passou no run 48923018414; a repetição após
+expiração efetivamente validada continua pendente.
 Se surgir CAPTCHA/MFA, só o proprietário o completa no navegador privado. O
 navegador cloud fecha após as exportações; fechar o noVNC no telemóvel não cancela
 o runner. Ainda não há cron ativo nem ingestão PIF autorizada.
+
+Segundo coletor, implementado mas ainda sem aceitação real: `eredes_remote_daily=true`
+em vez de `eredes_remote_load_profile=true`. Recolhe o JSON e Excel das leituras
+e JSON da potência máxima mensal pelos controlos normais do portal. Pedidos com
+datas anteriores à aquisição ou futuras são bloqueados, sem reescrever pedidos.
+Os dois coletores usam VMs independentes, em dispatches separados para serializar
+a configuração OAuth rotativa do OneDrive. O passo só passa com os originais
+obrigatórios capturados; a ingestão/qualidade semântica continua na PIF.

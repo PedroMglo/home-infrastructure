@@ -1,11 +1,14 @@
 """Credential replay stays bound to its source, family and portal origin."""
 
 import copy
+import os
+from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 from energy.eredes.auth_cache import REPO
 from energy.eredes.auth_probe import BASE
-from energy.eredes.interactive_archive import validate_envelope
+from energy.eredes.interactive_archive import restore, validate_envelope
 
 
 class InteractiveCredentialTests(unittest.TestCase):
@@ -31,6 +34,22 @@ class InteractiveCredentialTests(unittest.TestCase):
             with self.assertRaises(ValueError) as error:
                 validate_envelope(envelope, "load_profile", 123)
             self.assertNotIn("SYNTHETIC", str(error.exception))
+
+    def test_only_absent_tls_cache_allows_normal_bootstrap_not_a_corrupt_archive(self):
+        env = {"GITHUB_REF_NAME": "dev", "GITHUB_RUN_ID": "123"}
+        with patch.dict(os.environ, env), patch("energy.eredes.interactive_archive.trusted_context"), \
+                patch("energy.eredes.interactive_archive.api", return_value={"artifacts": []}):
+            self.assertFalse(restore(Path("/unused"), "daily", tls_only=True, allow_missing=True)["tls_cache_restored"])
+            with self.assertRaises(ValueError):
+                restore(Path("/unused"), "daily", allow_missing=True)
+        candidate = {"name": "eredes-interactive-credentials-daily-v1", "id": 5,
+                     "workflow_run": {"head_branch": "dev", "id": 122}, "size_in_bytes": 0}
+        run = {"status": "completed", "head_branch": "dev", "event": "workflow_dispatch",
+               "repository": {"full_name": REPO}, "path": ".github/workflows/pipeline.yml"}
+        with patch.dict(os.environ, env), patch("energy.eredes.interactive_archive.trusted_context"), \
+                patch("energy.eredes.interactive_archive.api", side_effect=[{"artifacts": [candidate]}, run]):
+            with self.assertRaisesRegex(ValueError, "interactive_archive_size_limit"):
+                restore(Path("/unused"), "daily", tls_only=True, allow_missing=True)
 
 
 if __name__ == "__main__":

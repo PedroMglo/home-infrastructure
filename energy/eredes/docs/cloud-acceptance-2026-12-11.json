@@ -254,5 +254,155 @@
     "same_cookie": true,
     "clock_or_token_modified": false,
     "finding": "/session token=true persists past the JWT exp claim; this endpoint hint is not authenticated-profile proof or a validated session-expiry mechanism."
+  },
+  "portal_dialog_offline_fixture": {
+    "run_id": 48922391204,
+    "job_id": 150464619057,
+    "url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/48922391204",
+    "commit": "da515d9",
+    "status": "gateway_smoke_passed",
+    "portal_dialog_stacking_fixture_passed": true,
+    "eredes_accessed": false,
+    "secrets_used": false,
+    "provider_requests_aborted": true,
+    "provider_iframe_source_and_parent_preserved": true,
+    "real_human_challenge_validation": "PENDING"
+  },
+  "rolling_unattended_cloud": {
+    "run_id": 48923018414,
+    "job_id": 150466669422,
+    "url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/48923018414",
+    "commit": "da515d9",
+    "portal_session_imported": false,
+    "human_assistance": false,
+    "reports": [
+      {
+        "test": "cloud_browser_login",
+        "family": "load_profile",
+        "fresh_context": true,
+        "credential_submissions": 1,
+        "status": "authenticated",
+        "profile_response_confirmed": true,
+        "challenge_transport_http_status_counts": {
+          "200": 65
+        },
+        "automatic_form_attempts": 1,
+        "signin_http_status": 200,
+        "signin_result": "signin_accepted",
+        "profile_http_status": 200,
+        "unverified_jwt_lifetime_seconds": 5460,
+        "unverified_jwt_expires_at": "2026-12-12T04:36:22+00:00",
+        "portal_credential_captured": true,
+        "extraction": {
+          "months": [
+            {
+              "export_status": "originals_captured",
+              "source_json_count": 1,
+              "excel_count": 1,
+              "metadata_json_count": 1,
+              "month": "2026-12",
+              "stage": "export_control",
+              "selectable_site_rows": 0,
+              "selectable_site_cards": 1,
+              "site_widget_count": 1,
+              "loading_indicator_count": 0,
+              "last_edm_http_status": 200,
+              "last_edm_request_period": {
+                "start_date": "2026-12-01 00:15:00",
+                "end_date": "2027-01-01 00:00:00",
+                "request_type": "3"
+              }
+            },
+            {
+              "export_status": "originals_captured",
+              "source_json_count": 1,
+              "excel_count": 1,
+              "metadata_json_count": 0,
+              "month": "2026-11",
+              "stage": "export_control",
+              "selectable_site_rows": 0,
+              "selectable_site_cards": 0,
+              "site_widget_count": 0,
+              "loading_indicator_count": 0,
+              "month_options": 1,
+              "last_edm_http_status": 200,
+              "last_edm_request_period": {
+                "start_date": "2026-11-01 00:15:00",
+                "end_date": "2026-12-01 00:00:00",
+                "request_type": "3"
+              }
+            }
+          ],
+          "requested_months": [
+            "2026-12",
+            "2026-11"
+          ],
+          "extracted_at": "2026-12-12T03:07:09.693177+00:00",
+          "source_json_count": 2,
+          "excel_count": 2,
+          "metadata_json_count": 1,
+          "all_requested_exports_captured": true,
+          "missing_exports": [],
+          "measurement_coverage_validation": "PENDING_PIF"
+        }
+      },
+      {
+        "original_upload": "verified",
+        "originals": [
+          {
+            "status": "verified",
+            "sha256": "81d71d60887a594bc6b0a7b76187d8ade94fad7e3511a135d7af8d0b8a1fa6c7",
+            "bytes": 5241,
+            "new_binary": true,
+            "new_manifest": true,
+            "remote_path": "metadata/2026/12/81d71d60887a594bc6b0a7b76187d8ade94fad7e3511a135d7af8d0b8a1fa6c7.json",
+            "manifest_path": "manifests/2026/12/fbd8eac6450d6602d6f869e3ab791251625a56645d2e64989b1b0fb69d9f25f3.json",
+            "repeat_was_noop": true
+          },
+          {
+            "status": "verified",
+            "sha256": "20da96c2e776ad72e31e2aa30a85315a42291e851d275c676cb21c2fd7a10b20",
+            "bytes": 129509,
+            "new_binary": true,
+            "new_manifest": true,
+            "remote_path": "load_profile/2026/12/20da96c2e776ad72e31e2aa30a85315a42291e851d275c676cb21c2fd7a10b20.json",
+            "manifest_path": "manifests/2026/12/5445830015cecb8bb18a2616919a1c0ec50b96c39e1d39725a2b5877a21c0b96.json",
+            "repeat_was_noop": true
+          },
+          {
+            "status": "verified",
+            "sha256": "235c7c023088c11d9005c124c930a83579cc3ab28f5c85d47c90103af34a73c6",
+            "bytes": 269353,
+            "new_binary": true,
+            "new_manifest": true,
+            "remote_path": "load_profile/2026/12/235c7c023088c11d9005c124c930a83579cc3ab28f5c85d47c90103af34a73c6.xlsx",
+            "manifest_path": "manifests/2026/12/98fb4137dfcac3f992560209a5362cee71aa9cd146547fede0c415333fc51268.json",
+            "repeat_was_noop": true
+          },
+          {
+            "status": "verified",
+            "sha256": "4e648dd4795dcfe219afd5444eec8901bad6fe854761f14d29c194c543655fb3",
+            "bytes": 372502,
+            "new_binary": true,
+            "new_manifest": true,
+            "remote_path": "load_profile/2026/12/4e648dd4795dcfe219afd5444eec8901bad6fe854761f14d29c194c543655fb3.json",
+            "manifest_path": "manifests/2026/12/bdfe9ab4430042f1aa7c4dc675ce65454a77e8039c3ab1f1bb7d0f8dfbcd495e.json",
+            "repeat_was_noop": true
+          },
+          {
+            "status": "verified",
+            "sha256": "3b6c7cbde494b0ae06e8c28c66bee713fa2652f6f20487977c1693d2c754ffcf",
+            "bytes": 802677,
+            "new_binary": true,
+            "new_manifest": true,
+            "remote_path": "load_profile/2026/12/3b6c7cbde494b0ae06e8c28c66bee713fa2652f6f20487977c1693d2c754ffcf.xlsx",
+            "manifest_path": "manifests/2026/12/b4dcca8528865f5268835c0838f8635c52ef575c421fa103b1382487521445b4.json",
+            "repeat_was_noop": true
+          }
+        ]
+      }
+    ],
+    "source_interval_semantics": "NOT_VALIDATED",
+    "real_human_challenge_validation": "NOT_EXERCISED_IN_THIS_RUN"
   }
 }

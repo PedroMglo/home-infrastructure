@@ -1,11 +1,13 @@
 # Login pelo telemóvel no navegador cloud
 
-Estado: protótipo em dev. O login cloud automático recebeu desafio 403; este
-ensaio permite ao titular operar pessoalmente o formulário e CAPTCHA no mesmo
-Chromium do runner. Não é um CAPTCHA solver nem um login na app móvel E-REDES.
-Ainda não extrai dados nem agenda recolhas. Uma credencial de sessão obtida
-legitimamente pode ser preservada em arquivo cifrado experimental; isso não
-demonstra renovação ou autonomia pós-expiração dessa sessão.
+Estado: coletor exploratório em dev, sem cron ativo. O run
+[48915824590](https://github.com/PedroMglo/home-infrastructure/actions/runs/48915824590)
+fez um login normal automático, exportou o Excel e JSON de novembro e confirmou
+a entrega e integridade no OneDrive, sem intervenção humana. Outros ensaios
+receberam CAPTCHA: nesses casos, o titular opera pessoalmente o mesmo Chromium
+cloud. Um sucesso não garante que o próximo login dispense intervenção.
+O arquivo experimental de sessão não demonstra renovação ou autonomia após
+expiração.
 
 ## Preparação única
 
@@ -58,36 +60,60 @@ Não prova acesso pelo telefone nem login real.
 Depois escolher **um** dos inputs manuais:
 
 - `eredes_remote_load_profile=true`: runner destinado ao diagrama de carga.
-- `eredes_remote_daily=true`: runner independente destinado aos outros dados.
+- `eredes_remote_daily=true`: runner independente de leituras Excel/JSON e
+  potência máxima mensal JSON, implementado e ainda a aguardar aceitação real.
 
 ```sh
 gh workflow run pipeline.yml --repo PedroMglo/home-infrastructure --ref dev \
-  -f eredes_remote_load_profile=true
+  -f eredes_remote_load_profile=true -f eredes_automatic_login=true \
+  -f eredes_period=rolling
 ```
 
 Abrir o resumo do job no GitHub e, com Tailscale ativo no telefone, seguir o link
 do navegador. Utilizador HTTP: `eredes`; password: `EREDES_REMOTE_PASSWORD`.
-Os Secrets E-REDES já existentes podem preencher o formulário normal; no
-telemóvel, premir Confirmar e completar pessoalmente qualquer CAPTCHA/MFA.
-Os serviços de acesso remoto não recebem esses Secrets no seu ambiente. O ensaio aguarda até dez minutos,
-confirma uma resposta autenticada de perfil e fecha o navegador. Não cria
-screenshots/HARs/artifacts de dados energéticos. Só imprime estados fixos e metadados
-de duração JWT não verificados. O nó efémero é removido no final do job.
+Com `eredes_automatic_login=true`, os Secrets E-REDES preenchem o formulário
+normal e permitem uma única submissão automática. Só abrir o navegador se for
+necessária ajuda: completar pessoalmente qualquer CAPTCHA/MFA, sem reenviar
+credenciais repetidamente. Sem esse input, o titular submete o formulário.
+Os serviços de acesso remoto não recebem esses Secrets no seu ambiente.
+O ensaio aguarda até quinze minutos pela autenticação. O runner de diagrama
+prossegue para exportar os meses pedidos e fecha o navegador assim que os
+originais forem capturados. O upload continua depois de o navegador fechar;
+uma desconexão noVNC nessa altura é esperada. Fechar apenas o separador do
+telemóvel não interrompe o runner. Não cria screenshots/HARs/artifacts GitHub
+de dados energéticos. O nó efémero é removido no final do job.
+
+Se o separador do telefone fechar ao seguir o link, colar o endereço diretamente
+num separador privado do Chrome funcionou no ensaio do proprietário. A causa
+desse comportamento do telefone não foi estabelecida.
+
+O proprietário observou um desafio visual atrás do diálogo E-REDES, inclusive
+com rato físico. Uma compatibilidade de apresentação remove o modo popover
+apenas do diálogo do portal que contém a caixa de verificação, preservando o
+iframe e os handlers do fornecedor. Não responde ao desafio. A fixture offline
+passou no run [48922391204](https://github.com/PedroMglo/home-infrastructure/actions/runs/48922391204);
+a eficácia no desafio real ainda precisa de confirmação humana.
 
 A identidade Tailscale permanece em memória; um diretório temporário 0700 serve
 o armazenamento TLS necessário ao HTTPS. `tailscale cert` é executado antes de
 anunciar prontidão. Chave TLS e eventual cookie `aat` autorizado são cifrados
 com `EREDES_CACHE_KEY` num passo posterior ao navegador. Só `credentials.gpg`
-entra no artifact privado por sete dias, sem dados energéticos ou passwords.
-Restauro de certificados/sessão e limites de emissão ACME ainda precisam de
-validação antes de ativar cron. Arquivo não torna um token temporário permanente.
+entra no artifact privado por noventa dias, sem dados energéticos ou passwords.
+Na primeira execução de uma família, ou sem cache elegível, é permitida emissão
+normal do certificado pela Tailscale. Um arquivo elegível mas inválido falha
+fechado; não é confundido com ausência de cache.
+O restauro TLS foi confirmado com o mesmo certificado em dois runners e HTTPS
+validado no cliente; o coletor normal restaura apenas TLS, sem importar cookies
+do portal. O ensaio separado de reutilização de `aat` recebeu um desafio e não
+confirmou o perfil. Arquivo não torna um token temporário permanente.
 
 ## Próxima fase, depois da prova
 
-As duas famílias têm jobs/VMs separados. Ainda falta implementar a extração em
-cada sessão, persistência cifrada permitida, retoma com intervenção apenas quando
-necessária, aviso útil e medição de expiração durante os runs. Não afirmar
-autonomia ou duração da sessão com base no teste de gateway.
+As duas famílias têm jobs/VMs separados. Rolling e metadados passaram no run
+48923018414. Falta validar leituras/potências e o backfill parcial de outubro,
+agendamento, avisos e recuperação após desafios. A duração efetiva da sessão e
+a recorrência após expiração não estão demonstradas. Não interpretar
+`/session` com `token=true` ou um signin HTTP 200 como perfil autenticado.
 
 Para a exploração, testar atualização do diagrama com sondagens limitadas de
 15 minutos; intervalo de medição não implica atualização nessa frequência.

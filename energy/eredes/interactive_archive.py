@@ -47,7 +47,7 @@ def validate_envelope(envelope, family, run_id):
     return envelope
 
 
-def restore(root, family, *, tls_only=False):
+def restore(root, family, *, tls_only=False, allow_missing=False):
     """Restore only a bounded cipher from an approved completed manual run."""
     trusted_context()
     if os.environ.get("GITHUB_REF_NAME") != "dev" or family not in {"load_profile", "daily"}:
@@ -112,6 +112,8 @@ def restore(root, family, *, tls_only=False):
         target.write_text(json.dumps(envelope["portal"]))
         target.chmod(0o600)
         return {"portal_credential_restored": True, "credential_run_id": run_id}
+    if tls_only and allow_missing:
+        return {"tls_cache_restored": False, "status": "no_trusted_tls_cache_normal_certificate_issuance_required"}
     raise ValueError("no_trusted_interactive_credentials")
 
 
@@ -120,6 +122,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=("seal", "restore"), default="seal", nargs="?")
     parser.add_argument("--tls-only", action="store_true")
+    parser.add_argument("--allow-missing", action="store_true")
     args = parser.parse_args()
     try:
         trusted_context()
@@ -130,7 +133,9 @@ def main():
             raise ValueError("unknown_family")
         root = Path(os.environ["RUNNER_TEMP"])
         if args.operation == "restore":
-            print(json.dumps(restore(root, family, tls_only=args.tls_only)))
+            if args.allow_missing and not args.tls_only:
+                raise ValueError("missing_cache_allowed_only_for_tls")
+            print(json.dumps(restore(root, family, tls_only=args.tls_only, allow_missing=args.allow_missing)))
             return
         certificate = private_read(root / "eredes-tailscale/tls.crt")
         key = private_read(root / "eredes-tailscale/tls.key")

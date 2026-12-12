@@ -1,0 +1,31 @@
+"""Stop accidental pre-ownership/future requests before sending them."""
+
+from datetime import date
+import unittest
+
+from energy.eredes.portal_daily_exports import requested_period
+
+
+class DailySourceBoundaries(unittest.TestCase):
+    def test_calendar_dates_are_not_converted_from_an_unverified_z_suffix(self):
+        request = {"request_type": "1", "start_date": "2026-11-03 00:00:00",
+                   "end_date": "2026-12-12 23:59:59"}
+        self.assertEqual(requested_period(request, date(2026, 12, 12)),
+                         {"from": "2026-11-03", "through": "2026-12-12"})
+        with self.assertRaises(ValueError):
+            requested_period({**request, "start_date": "2026-11-03T00:00:00Z"}, date(2026, 12, 12))
+
+    def test_pre_ownership_future_reversed_and_unknown_requests_fail_closed(self):
+        request = {"request_type": "5", "start_date": "2026-11-03 00:00:00",
+                   "end_date": "2026-11-30 23:59:59"}
+        for overrides in ({"start_date": "2026-10-25 00:00:00"},
+                          {"end_date": "2026-12-13 23:59:59"},
+                          {"end_date": "2026-11-02 23:59:59"},
+                          {"request_type": "8"}):
+            with self.assertRaises(ValueError):
+                requested_period({**request, **overrides}, date(2026, 12, 12))
+        self.assertEqual(requested_period(request, date(2026, 12, 12))["through"], "2026-11-30")
+
+
+if __name__ == "__main__":
+    unittest.main()

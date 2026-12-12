@@ -87,7 +87,7 @@ jobs:
             --require-hashes -r energy/eredes/requirements-auth.lock
           "$RUNNER_TEMP/eredes-browser/bin/python" -m playwright install --with-deps --no-shell chromium
       - name: Install official rclone binary with pinned version and SHA-256
-        if: ${{ !inputs.smoke && inputs.family == 'load_profile' }}
+        if: ${{ !inputs.smoke }}
         env:
           RCLONE_VERSION: '1.75.2'
           RCLONE_SHA256: '349ac8fba6ff65d6247043f1750cdcb518ec5d500ef91463a10d37c0ccdf3702'
@@ -135,12 +135,12 @@ jobs:
         # is rejected by this CLI. No kernel TUN or proxy exists in this job.
         run: sudo tailscale set --accept-routes=false --accept-dns=false
       - name: Restore the previously issued TLS certificate without restoring a portal session
-        if: ${{ !inputs.smoke && inputs.family == 'load_profile' }}
+        if: ${{ !inputs.smoke }}
         env:
           GH_TOKEN: ${{ github.token }}
           EREDES_CACHE_KEY: ${{ secrets.EREDES_CACHE_KEY }}
           EREDES_FAMILY: ${{ inputs.family }}
-        run: python3 -m energy.eredes.interactive_archive restore --tls-only
+        run: python3 -m energy.eredes.interactive_archive restore --tls-only --allow-missing
       - name: Publish the private phone link before awaiting authentication
         if: ${{ !inputs.smoke }}
         run: |
@@ -162,7 +162,7 @@ jobs:
         run: '"$RUNNER_TEMP/eredes-browser/bin/python" -m energy.eredes.remote_login'
       - name: Restore OneDrive credentials after the browser has closed
         id: restore_onedrive
-        if: always() && !inputs.smoke && inputs.family == 'load_profile'
+        if: always() && !inputs.smoke
         env:
           GH_TOKEN: ${{ github.token }}
           EREDES_RCLONE_CONFIG: ${{ secrets.EREDES_RCLONE_CONFIG }}
@@ -203,5 +203,5 @@ jobs:
         with:
           name: eredes-interactive-credentials-${{ inputs.family }}-v1
           path: ${{ runner.temp }}/eredes-credential-archive/credentials.gpg
-          retention-days: 7
+          retention-days: 90
           if-no-files-found: error

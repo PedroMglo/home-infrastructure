@@ -317,10 +317,12 @@ def run(root, password, name, family, *, smoke=False, portal_credentials=None, a
                         report["portal_credential_captured"] = bool(cookies)
                         if family == "load_profile":
                             from energy.eredes.portal_exports import collect
-                            print(json.dumps({"status": "authenticated_starting_normal_portal_export"}), flush=True)
-                            phase("extracting")
-                            report["extraction"] = collect(page, root / "exports", state_changed=phase,
-                                                           maintain_layout=maintain_layout)
+                        else:
+                            from energy.eredes.portal_daily_exports import collect
+                        print(json.dumps({"status": "authenticated_starting_normal_portal_export"}), flush=True)
+                        phase("extracting")
+                        report["extraction"] = collect(page, root / "exports", state_changed=phase,
+                                                       maintain_layout=maintain_layout)
                         break
             finally:
                 browser.close()
@@ -386,7 +388,7 @@ def main():
         report = {"status": "remote_login_failed_private_details_suppressed", "failure_stage": stage}
     print(json.dumps(report), flush=True)
     accepted = report["status"] in {"authenticated", "gateway_smoke_passed"}
-    if report.get("family") == "load_profile" and report.get("test") == "cloud_browser_login":
+    if report.get("test") == "cloud_browser_login":
         accepted = accepted and report.get("extraction", {}).get("all_requested_exports_captured") is True
     raise SystemExit(0 if accepted else 1)
 
