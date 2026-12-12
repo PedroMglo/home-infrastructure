@@ -5,9 +5,11 @@
 Os lançadores revistos estão em `.github/EREDES_SCHEDULE.md`, integrados pela
 [PR #5](https://github.com/PedroMglo/home-infrastructure/pull/5). O diário está
 configurado: diagramas às 05:17 UTC e leituras/metadados às 06:17 UTC.
-Em 12/12/2026, a API Actions ainda não mostrava qualquer execução natural
-`event=schedule`, incluindo a canary sem credenciais da PR #6. A configuração
-instalada e os lançamentos manuais não demonstram funcionamento do cron.
+Até à observação inicial de 12/12/2026, não havia execuções naturais. Depois,
+o parent 49024363081 foi confirmado com `event=schedule`, criado às 20:47:27 UTC.
+Lançou o filho 49024374478, que parou num signin HTTP 403 com CAPTCHA após uma
+submissão, sem originais. A entrega do evento está comprovada; a extração
+agendada bem-sucedida e a regularidade dos horários continuam por demonstrar.
 A exploração de 15 minutos foi desativada pelo incidente aberto de autenticação;
 não afirmar que está a extrair nessa frequência. O teste cloud do lançador,
 48929427920 → 48929438727, passou sem contactar a fonte ou depender do PC.
@@ -180,7 +182,7 @@ do plano. Não há custo
 zero garantido sem consultar o consumo total da conta. O cache cifrado tem poucos
 KiB por run; 90 cópias ocupam muito menos de 1 MiB. Os dados ficam no OneDrive e
 o conteúdo igual é reutilizado. Os horários diários estão instalados, com
-execução natural ainda por comprovar; a exploração
+primeiro evento natural comprovado mas extração desse lote bloqueada por CAPTCHA; a exploração
 de 15 minutos permanece desativada pelo incidente de autenticação.
 
 Ver as falhas na página Actions e ativar notificações de workflows falhados nas

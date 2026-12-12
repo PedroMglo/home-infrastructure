@@ -79,11 +79,12 @@ def requested_period(request, today=None):
             raise ValueError("unreviewed_daily_timestamp")
         values.append(date.fromisoformat(value[:10]))
     start, end = values
-    maximum = 60 if request["request_type"] == "1" else 366
     future_power = request["request_type"] == "5" and end == power_window_end(start)
     if (not START <= start <= end or start > today or (end > today and not future_power)
-            or (end - start).days > maximum):
+            or request["request_type"] == "5" and (end - start).days > 366):
         raise ValueError("daily_request_outside_authorized_period")
+    # Cumulative readings may request all owned history. A fixed 60-day span
+    # would stop working as the installation ages; capture byte limits still apply.
     return {"from": start.isoformat(), "through": end.isoformat()}
 
 

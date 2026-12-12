@@ -8,6 +8,13 @@ from energy.eredes.portal_daily_exports import required_exports, requested_perio
 
 
 class DailySourceBoundaries(unittest.TestCase):
+    def test_readings_history_does_not_stop_when_ownership_exceeds_sixty_days(self):
+        request = {"request_type": "1", "start_date": "2026-11-03 00:00:00",
+                   "end_date": "2027-02-03 23:59:59"}
+        self.assertEqual(requested_period(request, date(2027, 2, 3))["from"], "2026-11-03")
+        with self.assertRaises(ValueError):
+            requested_period({**request, "start_date": "2026-10-25 00:00:00"}, date(2027, 2, 3))
+
     def test_confirmed_readings_can_complete_without_the_unvalidated_power_probe(self):
         captured = {"readings_json_count": 1, "excel_count": 1, "monthly_power_json_count": 0}
         self.assertTrue(all(required_exports(captured).values()))

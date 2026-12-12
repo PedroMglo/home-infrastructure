@@ -68,10 +68,11 @@ sua credencial de refresh; não restaurar o bootstrap antigo por cima dela.
 
 ## Agendamentos e períodos
 
-Controladores em main: diagramas às 05:17 UTC e `daily` às 06:17 UTC. A API GitHub
-ainda não mostrou qualquer execução natural `event=schedule`: instalação e
-dispatch manual bem-sucedidos não demonstram funcionamento do cron. A canary
-sem dados/credenciais verifica essa entrega. A exploração de 15 minutos está
+Controladores em main: diagramas às 05:17 UTC e `daily` às 06:17 UTC. A primeira
+execução natural `event=schedule` foi confirmada no [lançador 49024363081](https://github.com/PedroMglo/home-infrastructure/actions/runs/49024363081).
+O filho 49024374478 tentou um login normal, recebeu HTTP 403 com CAPTCHA e
+parou sem exportar. Isto comprova o disparo cloud, mas a extração agendada
+ainda não passou. A exploração de 15 minutos está
 desativada pelo incidente de autenticação; não se afirma frescor nessa cadência.
 
 `rolling` pede meses que cobrem 30 dias; no primeiro dia do mês reconcilia meses
