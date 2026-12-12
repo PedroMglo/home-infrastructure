@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 
 from energy.eredes.auth_probe import BASE
 from energy.eredes.browser_ui import PortalLoginRenewed
-from energy.eredes.portal_exports import EDM, METADATA, MONTH_LABELS, START, navigate_calendar_year, requested_months, wait_condition
+from energy.eredes.portal_exports import EDM, METADATA, START, select_calendar_month, requested_months, wait_condition
 from energy.eredes.session_reuse import inventory
 from energy.eredes.transport import POWER_WINDOW_SEMANTICS, power_window_end
 
@@ -245,14 +245,8 @@ def collect(page, root, *, state_changed=None, maintain_layout=None):
                          or calendar.locator("input:visible").is_enabled(), 15)
                 calendar.click()
                 tick()
-                if not navigate_calendar_year(page, selected_month.year, tick):
-                    raise ValueError("power_calendar_year_requires_review")
-                panel = page.locator(".ant-picker-month-panel:visible")
-                choice = panel.get_by_text(MONTH_LABELS[selected_month.month - 1], exact=True)
-                if choice.count() != 1:
-                    raise ValueError("power_calendar_month_requires_review")
+                select_calendar_month(page, selected_month, tick)
                 report["power_filter_month"] = month
-                choice.click()
                 set_stage("power_response")
                 wait_for(lambda: report["monthly_power_json_count"] > 0)
                 break
@@ -263,7 +257,11 @@ def collect(page, root, *, state_changed=None, maintain_layout=None):
                 readings_period = None
                 if attempt == 2:
                     raise
-    except Exception:
+    except Exception as exc:
+        reviewed = {"calendar_year_navigation_requires_review", "calendar_month_control_requires_review",
+                    "power_calendar_not_ready", "daily_site_loading_timeout", "daily_site_selection_ambiguous",
+                    "daily_site_selection_not_confirmed"}
+        report["ui_failure_code"] = str(exc) if isinstance(exc, ValueError) and str(exc) in reviewed else "unclassified_ui_failure"
         report.update(ui_failed_private_details_suppressed=True, ui=inventory(page))
     finally:
         page.unroute(EDM, guard)

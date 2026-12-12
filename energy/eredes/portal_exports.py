@@ -101,6 +101,22 @@ def navigate_calendar_year(page, year, tick):
     return False
 
 
+def select_calendar_month(page, selected, tick):
+    """Use the reviewed Ant controls or the observed current-year DSM picker."""
+    if page.locator(".ant-picker-month-panel:visible").count() == 1:
+        correct_year = navigate_calendar_year(page, selected.year, tick)
+    else:
+        year = [node for node in page.get_by_text(str(selected.year), exact=True).all() if node.is_visible()]
+        correct_year = len(year) == 1 and selected.year == datetime.now(ZoneInfo("Europe/Lisbon")).year
+    if not correct_year:
+        raise ValueError("calendar_year_navigation_requires_review")
+    options = [node for node in page.get_by_text(MONTH_LABELS[selected.month - 1], exact=True).all()
+               if node.is_visible()]
+    if len(options) != 1:
+        raise ValueError("calendar_month_control_requires_review")
+    options[0].click()
+
+
 def calendar_smoke(page):
     """Offline year boundary, not a future request to the energy provider."""
     page.set_content('''<span>2026</span><div class="ant-picker-month-panel"><div class="ant-picker-header">
@@ -114,6 +130,19 @@ def calendar_smoke(page):
     # Unknown controls fail closed, with no widget-state assignments.
     page.set_content('<div class="ant-picker-month-panel"><div class="ant-picker-header-view">2027</div></div>')
     assert not navigate_calendar_year(page, 2026, lambda: None)
+    # The live DSM power picker does not expose an Ant month panel. The
+    # current-year header and unique visible month still permit ordinary clicks.
+    year = datetime.now(ZoneInfo("Europe/Lisbon")).year
+    page.set_content(f'<header>{year}</header><button onclick="document.body.dataset.month=11">nov</button>')
+    select_calendar_month(page, date(year, 11, 1), lambda: None)
+    assert page.locator("body").get_attribute("data-month") == "11"
+    page.set_content(f'<header>{year - 1}</header><button>nov</button>')
+    try:
+        select_calendar_month(page, date(year - 1, 11, 1), lambda: None)
+    except ValueError as exc:
+        assert str(exc) == "calendar_year_navigation_requires_review"
+    else:
+        raise AssertionError("unknown DSM year navigation must remain closed")
 
 
 def observed_month(request, month):
