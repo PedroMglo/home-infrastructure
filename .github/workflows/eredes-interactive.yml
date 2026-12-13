@@ -42,6 +42,9 @@ on:
       EREDES_RCLONE_CONFIG:
         required: false
 
+env:
+  EREDES_COLLECTOR_BRANCH: ${{ vars.EREDES_COLLECTOR_BRANCH || 'dev' }}
+
 permissions:
   contents: read
   actions: read
@@ -49,7 +52,10 @@ permissions:
 
 jobs:
   browser:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev'
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.repository == 'PedroMglo/home-infrastructure' &&
+      contains(fromJSON('["dev","airflow"]'), vars.EREDES_COLLECTOR_BRANCH || 'dev') &&
+      github.ref == format('refs/heads/{0}', vars.EREDES_COLLECTOR_BRANCH || 'dev')
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ inputs.unattended && 20 || 30 }}
     concurrency:

@@ -29,7 +29,9 @@ flowchart LR
 A recolha cloud E-REDES é uma exceção expressa do proprietário à orquestração
 única. Mantém autenticação normal/assistência móvel, scheduling e entrega OneDrive,
 independentes deste PC. O Airflow só ingere os originais. A cópia canónica conserva
-os gates `dev/main`; não foi ativado qualquer workflow cloud na branch `airflow`.
+os defaults `main`/`dev`; a [transição cloud](../../energy/eredes/docs/cloud-branch-transition.md)
+prepara gates selecionáveis e isolamento das credenciais. Não foi ativado qualquer
+workflow cloud na branch `airflow`.
 Não desenvolver potência mensal, landing3, novos endpoints ou semântica energética.
 
 O runtime v2 acrescenta apenas `tapo==0.13.0` ao lock anterior: zero alterações

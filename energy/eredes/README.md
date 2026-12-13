@@ -9,9 +9,11 @@ quando a E-REDES os exigir.
 
 O coletor e o seu scheduling permanecem no GitHub Actions/runner cloud, por
 instrução expressa do proprietário. A branch `airflow` conserva o código público
-existente; workflows mantêm gates `dev/main` e não se executam nesta branch.
-As fontes cloud operacionais não foram modificadas. A sucessão futura de `main`
-exige uma transição própria dos gates e trust OIDC, com autorização.
+existente; os defaults continuam `main` para os controladores e `dev` para o
+coletor, impedindo execução nesta branch sem seleção administrativa explícita.
+As fontes cloud operacionais não foram modificadas. A transição dos gates e da
+recuperação de credenciais foi preparada e testada localmente; a ativação e o
+trust OIDC continuam separados. Ver [transição cloud e rollback](docs/cloud-branch-transition.md).
 
 A PIF está descontinuada. O código de handoff PIF não foi incorporado. A nova
 arquitetura de ingestão está em `airflow/`: dlt arquiva os originais, revisões,

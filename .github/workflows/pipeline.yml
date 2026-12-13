@@ -7,10 +7,6 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
-      promote_version:
-        description: 'Only on dev: prepare a production PR for MAJOR.MINOR.PATCH (leave empty to validate)'
-        required: false
-        type: string
       eredes_verify_onedrive:
         description: 'Verify the private E-REDES original in OneDrive on a hosted runner; no E-REDES login'
         required: false
@@ -37,7 +33,7 @@ on:
         default: false
         type: boolean
       eredes_power_probe:
-        description: 'Experimental monthly power; requires daily. Contract not yet admitted by PIF.'
+        description: 'Experimental monthly power; requires daily. Outside the seven admitted archive contracts; no downstream ingestion.'
         required: false
         default: false
         type: boolean
@@ -66,6 +62,9 @@ on:
         required: false
         default: false
         type: boolean
+
+env:
+  EREDES_COLLECTOR_BRANCH: ${{ vars.EREDES_COLLECTOR_BRANCH || 'dev' }}
 
 permissions:
   contents: read
@@ -122,7 +121,7 @@ jobs:
           python3 -m venv /tmp/home-ci
           /tmp/home-ci/bin/pip --disable-pip-version-check install ruff==0.15.16
       - name: Lint public application sources
-        run: /tmp/home-ci/bin/ruff check home.py lab.py ci.py deploy.py
+        run: /tmp/home-ci/bin/ruff check home.py lab.py ci.py deploy.py .github/eredes_dispatch.py
       - name: Regression suite and release provenance
         env:
           PRODUCTION: ${{ steps.contract.outputs.production }}
@@ -138,7 +137,10 @@ jobs:
   eredes-onedrive:
     name: E-REDES OneDrive cloud acceptance
     needs: validate
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev' && inputs.eredes_verify_onedrive
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.repository == 'PedroMglo/home-infrastructure' &&
+      contains(fromJSON('["dev","airflow"]'), vars.EREDES_COLLECTOR_BRANCH || 'dev') &&
+      github.ref == format('refs/heads/{0}', vars.EREDES_COLLECTOR_BRANCH || 'dev') && inputs.eredes_verify_onedrive
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -208,7 +210,10 @@ jobs:
   eredes-session-reuse:
     name: E-REDES authorized session reuse
     needs: validate
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev' && inputs.eredes_reuse_session
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.repository == 'PedroMglo/home-infrastructure' &&
+      contains(fromJSON('["dev","airflow"]'), vars.EREDES_COLLECTOR_BRANCH || 'dev') &&
+      github.ref == format('refs/heads/{0}', vars.EREDES_COLLECTOR_BRANCH || 'dev') && inputs.eredes_reuse_session
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
@@ -238,7 +243,10 @@ jobs:
   eredes-login:
     name: E-REDES fresh cloud login experiment
     needs: validate
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev' && inputs.eredes_auth_probe
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.repository == 'PedroMglo/home-infrastructure' &&
+      contains(fromJSON('["dev","airflow"]'), vars.EREDES_COLLECTOR_BRANCH || 'dev') &&
+      github.ref == format('refs/heads/{0}', vars.EREDES_COLLECTOR_BRANCH || 'dev') && inputs.eredes_auth_probe
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -261,7 +269,10 @@ jobs:
 
   eredes-remote-smoke:
     needs: validate
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev' && inputs.eredes_remote_smoke
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.repository == 'PedroMglo/home-infrastructure' &&
+      contains(fromJSON('["dev","airflow"]'), vars.EREDES_COLLECTOR_BRANCH || 'dev') &&
+      github.ref == format('refs/heads/{0}', vars.EREDES_COLLECTOR_BRANCH || 'dev') && inputs.eredes_remote_smoke
     uses: ./.github/workflows/eredes-interactive.yml
     permissions:
       contents: read
@@ -275,7 +286,10 @@ jobs:
   eredes-load-profile:
     name: E-REDES load profile independent runner
     needs: validate
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev' && inputs.eredes_remote_load_profile
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.repository == 'PedroMglo/home-infrastructure' &&
+      contains(fromJSON('["dev","airflow"]'), vars.EREDES_COLLECTOR_BRANCH || 'dev') &&
+      github.ref == format('refs/heads/{0}', vars.EREDES_COLLECTOR_BRANCH || 'dev') && inputs.eredes_remote_load_profile
     uses: ./.github/workflows/eredes-interactive.yml
     permissions:
       contents: read
@@ -298,7 +312,10 @@ jobs:
   eredes-daily:
     name: E-REDES daily data independent runner
     needs: validate
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev' && inputs.eredes_remote_daily
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.repository == 'PedroMglo/home-infrastructure' &&
+      contains(fromJSON('["dev","airflow"]'), vars.EREDES_COLLECTOR_BRANCH || 'dev') &&
+      github.ref == format('refs/heads/{0}', vars.EREDES_COLLECTOR_BRANCH || 'dev') && inputs.eredes_remote_daily
     uses: ./.github/workflows/eredes-interactive.yml
     permissions:
       contents: read
@@ -322,7 +339,9 @@ jobs:
     name: Report E-REDES failure without private data
     needs: [validate, eredes-load-profile, eredes-daily]
     if: >-
-      always() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev' &&
+      always() && github.event_name == 'workflow_dispatch' && github.repository == 'PedroMglo/home-infrastructure' &&
+      contains(fromJSON('["dev","airflow"]'), vars.EREDES_COLLECTOR_BRANCH || 'dev') &&
+      github.ref == format('refs/heads/{0}', vars.EREDES_COLLECTOR_BRANCH || 'dev') &&
       (inputs.eredes_remote_load_profile || inputs.eredes_remote_daily) &&
       (needs.validate.result == 'failure' || needs.eredes-load-profile.result == 'failure' || needs.eredes-daily.result == 'failure')
     runs-on: ubuntu-24.04
@@ -350,7 +369,7 @@ jobs:
                   raise RuntimeError('github_incident_api_failed_private_details_suppressed')
               return json.loads(result.stdout) if result.stdout.strip() else None
           if os.environ.get('UNATTENDED') == 'true':
-              # This workflow may not have been promoted to main yet.
+              # The controller workflow may not exist on the default branch yet.
               result = subprocess.run(['gh', 'api', '--method', 'PUT', 'repos/' + repo +
                   '/actions/workflows/eredes-explore.yml/disable'], capture_output=True, timeout=30)
               print('Bounded exploration stop requested; workflow available=' + str(result.returncode == 0).lower())

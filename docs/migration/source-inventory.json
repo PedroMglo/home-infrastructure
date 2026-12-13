@@ -28,7 +28,7 @@
           "git_blob": "404e3cb091e3631e37b808130181bf27595aa7ac",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -48,7 +48,7 @@
           "git_blob": "a477a24697a7f87a62ca1a1bee0d15d3f7fdd56d",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -60,20 +60,21 @@
           "path": ".github/workflows/eredes-cron-canary.yml",
           "git_blob": "b1f7bb1158ce44984d53d648afcd3a1f8b5cd908",
           "mode": "100644",
-          "status": "legacy_workflow_replacement_pending",
-          "reason": "Do not copy legacy cron, dispatch or partial Container promotion; source CI consolidated, data execution must use Airflow.",
+          "status": "historical_diagnostic_archived",
+          "reason": "One-shot cron diagnostic preserved byte-for-byte outside active workflows; future validation observes native controller schedule events, without another periodic probe.",
           "casa_issues": [
             20,
             21,
             30
-          ]
+          ],
+          "destination": "docs/migration/archive/eredes-cron-canary.yml"
         },
         {
           "path": ".github/workflows/eredes-explore.yml",
           "git_blob": "473940cd301d7fba902466896a704fbd025924c0",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -86,7 +87,7 @@
           "git_blob": "4a3a49f3517f126f3df18633e7f08ec9ddc85bee",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -99,7 +100,7 @@
           "git_blob": "3b50e276e7d46923b5045effa486c2cee63e84e5",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -257,10 +258,10 @@
       ],
       "counts": {
         "adapted_for_complete_project": 5,
-        "retained_unchanged": 18,
         "cloud_source_preserved_candidate": 5,
-        "legacy_workflow_replacement_pending": 1,
-        "retained_historical_document": 1
+        "historical_diagnostic_archived": 1,
+        "retained_historical_document": 1,
+        "retained_unchanged": 18
       }
     },
     {
@@ -287,7 +288,7 @@
           "git_blob": "404e3cb091e3631e37b808130181bf27595aa7ac",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -307,7 +308,7 @@
           "git_blob": "a477a24697a7f87a62ca1a1bee0d15d3f7fdd56d",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -320,7 +321,7 @@
           "git_blob": "473940cd301d7fba902466896a704fbd025924c0",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -333,7 +334,7 @@
           "git_blob": "71c070c0985102fb6c5eebb2c9625456f47ae40f",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -346,7 +347,7 @@
           "git_blob": "4a3a49f3517f126f3df18633e7f08ec9ddc85bee",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -359,7 +360,7 @@
           "git_blob": "e3cea347429d81bb923c6263a252f28c8e986c83",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -435,7 +436,7 @@
           "git_blob": "4d868fba8ec1ad94758cd5382d99898e35c9d131",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -449,7 +450,7 @@
           "git_blob": "be4fa1c2850eb4064f501d5a9286c14c74449080",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -463,7 +464,7 @@
           "git_blob": "b443d31e4ecc874df4f458b12e071e37dae280c3",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -477,7 +478,7 @@
           "git_blob": "ee145a4c5cfcfc29f60d89247f30cba09a7f9df2",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -491,7 +492,7 @@
           "git_blob": "912dd9d2a036816ddfefced1b93d0d8307a0775c",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -505,7 +506,7 @@
           "git_blob": "533d9f4676bbdb04252238aceaa7bc57cbc4a288",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -519,7 +520,7 @@
           "git_blob": "9ccd5527869efa534a2ecb4d5b5dbf9188a137e4",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -533,7 +534,7 @@
           "git_blob": "b66420c9254815c628d2c99f0e3ddf98ebdb9aa6",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -547,7 +548,7 @@
           "git_blob": "40dc277416a21e61c8ffcb6582a6801dba023604",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -561,7 +562,7 @@
           "git_blob": "19d3095bb541236dd942d9fcc5602338d3cbfd7f",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -575,7 +576,7 @@
           "git_blob": "27d3a9b14280a77942c504e504988c9811f9fa6e",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -589,7 +590,7 @@
           "git_blob": "3c40679d247d3608de285b323df374dba0e1a086",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -603,7 +604,7 @@
           "git_blob": "fa885e4af4047317e037d5550b286f09852c2b98",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -617,7 +618,7 @@
           "git_blob": "920b2c1d67e150cda90fefc2c783377682a600b0",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -631,7 +632,7 @@
           "git_blob": "6daa40aac8a728ba10738114dd7f9fa7684c3f4e",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -645,7 +646,7 @@
           "git_blob": "ef8c4b6edfc5fb7a7ea8d5a288c4dd169d33a115",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -945,7 +946,7 @@
           "git_blob": "663af9aa595a2656e3dd51ba1c2f57c6f4d1671e",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -959,7 +960,7 @@
           "git_blob": "8fe71ea4f473bbc4abd2686d0d77bdb16f6aaafb",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -973,7 +974,7 @@
           "git_blob": "b691746c2c429ca218ae6e04d51fe2d4cfece871",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -987,7 +988,7 @@
           "git_blob": "a3d1fe7363cab45d67dc826b7fcb3a6c23b4e488",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -1001,7 +1002,7 @@
           "git_blob": "ff7bd78d165a35d286ee369552fea8ef5fa25f29",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -1015,7 +1016,7 @@
           "git_blob": "131786f82757fab1a4b3b742fcdf9371623beb42",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -1029,7 +1030,7 @@
           "git_blob": "4aef2d19d5d113fd67092aaca2ab0a868893f5cf",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -1043,7 +1044,7 @@
           "git_blob": "b8473d3d3189f2c320ff230d334f61bb8ef3b886",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -1057,7 +1058,7 @@
           "git_blob": "1823d5ffd9cb913b58736b51ee045794848c1b5a",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -1071,7 +1072,7 @@
           "git_blob": "f900a3cd3e48272538885ab0cbbd5c91dfba3b97",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -1085,7 +1086,7 @@
           "git_blob": "41da60d5aea4710c748955ef1da4917d5f079bf6",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -1099,7 +1100,7 @@
           "git_blob": "40df41d827d34dbde15f59737f780db52c43b55c",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -1126,7 +1127,7 @@
           "git_blob": "2ff019c8f98570fd1f071aa52c156e0ab9d8a777",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -1140,7 +1141,7 @@
           "git_blob": "aebf3814f8ef5d4f37bae90151b8c6533ef82ec2",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -1167,7 +1168,7 @@
           "git_blob": "a00064fc09c5a9943508002ba17d2804f2f9afab",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -1181,7 +1182,7 @@
           "git_blob": "7e8744b652570ecf23ab89f942e43bd294ef218c",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -1195,7 +1196,7 @@
           "git_blob": "9279dd98191f070cb22d2c17294000b86223f26d",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -1846,11 +1847,11 @@
       ],
       "counts": {
         "adapted_for_complete_project": 4,
-        "retained_unchanged": 20,
         "cloud_source_preserved_candidate": 39,
-        "retained_historical_document": 3,
         "data_migration_pending": 55,
-        "retained_reference_configuration": 1
+        "retained_historical_document": 3,
+        "retained_reference_configuration": 1,
+        "retained_unchanged": 20
       }
     },
     {
@@ -1884,7 +1885,7 @@
           "git_blob": "3b50e276e7d46923b5045effa486c2cee63e84e5",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -2042,8 +2043,8 @@
       ],
       "counts": {
         "adapted_for_complete_project": 6,
-        "retained_unchanged": 18,
-        "cloud_source_preserved_candidate": 1
+        "cloud_source_preserved_candidate": 1,
+        "retained_unchanged": 18
       }
     },
     {
@@ -2070,7 +2071,7 @@
           "git_blob": "404e3cb091e3631e37b808130181bf27595aa7ac",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -2090,7 +2091,7 @@
           "git_blob": "a477a24697a7f87a62ca1a1bee0d15d3f7fdd56d",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -2102,20 +2103,21 @@
           "path": ".github/workflows/eredes-cron-canary.yml",
           "git_blob": "b1f7bb1158ce44984d53d648afcd3a1f8b5cd908",
           "mode": "100644",
-          "status": "legacy_workflow_replacement_pending",
-          "reason": "Do not copy legacy cron, dispatch or partial Container promotion; source CI consolidated, data execution must use Airflow.",
+          "status": "historical_diagnostic_archived",
+          "reason": "One-shot cron diagnostic preserved byte-for-byte outside active workflows; future validation observes native controller schedule events, without another periodic probe.",
           "casa_issues": [
             20,
             21,
             30
-          ]
+          ],
+          "destination": "docs/migration/archive/eredes-cron-canary.yml"
         },
         {
           "path": ".github/workflows/eredes-explore.yml",
           "git_blob": "473940cd301d7fba902466896a704fbd025924c0",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -2128,7 +2130,7 @@
           "git_blob": "4a3a49f3517f126f3df18633e7f08ec9ddc85bee",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -2141,7 +2143,7 @@
           "git_blob": "3b50e276e7d46923b5045effa486c2cee63e84e5",
           "mode": "100644",
           "status": "cloud_source_preserved_candidate",
-          "reason": "Owner exception: retain GitHub cloud collection; operational dev/main gates unchanged, no airflow run. Production parity/cutover pending.",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
           "casa_issues": [
             20,
             21,
@@ -2299,9 +2301,9 @@
       ],
       "counts": {
         "adapted_for_complete_project": 6,
-        "retained_unchanged": 18,
         "cloud_source_preserved_candidate": 5,
-        "legacy_workflow_replacement_pending": 1
+        "historical_diagnostic_archived": 1,
+        "retained_unchanged": 18
       }
     }
   ],
@@ -2365,7 +2367,19 @@
       "production_parity": "pending",
       "evidence": "airflow/docs/migration-completion.md"
     },
-    "eredes_cloud_exception": "Existing GitHub Actions collector preserved; no Airflow collector DAG; only downstream migrated. PIF consumer code excluded."
+    "eredes_cloud_exception": "Existing GitHub Actions collector preserved; no Airflow collector DAG; only downstream migrated. PIF consumer code excluded.",
+    "eredes_cloud_transition": {
+      "defaults": {
+        "controller": "main",
+        "collector": "dev"
+      },
+      "candidate_prepared": true,
+      "activated": false,
+      "credential_caches_cross_branch": false,
+      "first_airflow_oauth_bootstrap": "explicit manual reset required",
+      "evidence": "energy/eredes/docs/cloud-branch-transition.md",
+      "production_parity": "pending"
+    }
   },
   "cloud_collector_preserved": true
 }

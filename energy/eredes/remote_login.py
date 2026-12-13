@@ -642,9 +642,9 @@ def main():
     signal.signal(signal.SIGTERM, cancelled)
     stage = "context"
     try:
-        if (os.environ.get("GITHUB_REPOSITORY") != "PedroMglo/home-infrastructure"
-                or os.environ.get("GITHUB_REF_NAME") != "dev"
-                or os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"):
+        from energy.eredes.auth_cache import trusted_context
+        trusted_context()
+        if os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch":
             raise ValueError("untrusted_context")
         family = os.environ.get("EREDES_FAMILY")
         if family not in {"load_profile", "daily"}:

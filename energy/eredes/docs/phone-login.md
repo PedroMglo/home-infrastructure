@@ -1,5 +1,10 @@
 # Login pelo telemóvel no navegador cloud
 
+Migração preparada em `airflow`: os exemplos `dev` e o subject OIDC abaixo são
+da identidade existente, não autorizações da nova branch. Consultar a
+[transição cloud](cloud-branch-transition.md) antes de mudar variáveis, trust
+ou credenciais. A nova branch não lê o arquivo de sessão/TLS de `dev`.
+
 Estado em 12/12/2026: coletor em dev, controladores agendados instalados em main;
 a execução natural do cron ainda não está comprovada. O run
 [48915824590](https://github.com/PedroMglo/home-infrastructure/actions/runs/48915824590)

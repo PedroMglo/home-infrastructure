@@ -96,8 +96,6 @@ def main():
     os.umask(0o077)
     try:
         trusted_context()
-        if os.environ.get("GITHUB_REF_NAME") != "dev":
-            raise ValueError("unapproved_branch")
         path = Path(os.environ["RUNNER_TEMP"]) / "eredes-interactive-restore/portal-session.json"
         report = probe(path)
     except Exception:

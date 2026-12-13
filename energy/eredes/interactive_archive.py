@@ -28,9 +28,9 @@ def private_read(path):
     return result.stdout.decode("ascii")
 
 
-def validate_envelope(envelope, family, run_id):
-    if (envelope.get("contract") != "eredes.interactive-credentials/1"
-            or envelope.get("repository") != REPO or envelope.get("branch") != "dev"
+def validate_envelope(envelope, family, run_id, *, branch="dev"):
+    if (branch not in {"dev", "airflow"} or envelope.get("contract") != "eredes.interactive-credentials/1"
+            or envelope.get("repository") != REPO or envelope.get("branch") != branch
             or envelope.get("family") != family or envelope.get("run_id") != str(run_id)):
         raise ValueError("untrusted_interactive_envelope")
     portal = envelope.get("portal")
@@ -49,18 +49,18 @@ def validate_envelope(envelope, family, run_id):
 
 def restore(root, family, *, tls_only=False, allow_missing=False):
     """Restore only a bounded cipher from an approved completed manual run."""
-    trusted_context()
-    if os.environ.get("GITHUB_REF_NAME") != "dev" or family not in {"load_profile", "daily"}:
+    branch = trusted_context()
+    if family not in {"load_profile", "daily"}:
         raise ValueError("unapproved_interactive_context")
     artifact = f"eredes-interactive-credentials-{family}-v1"
     listing = api(f"actions/artifacts?name={artifact}&per_page=100")
     candidates = [a for a in listing["artifacts"] if a.get("name") == artifact
-                  and not a.get("expired") and a.get("workflow_run", {}).get("head_branch") == "dev"
+                  and not a.get("expired") and a.get("workflow_run", {}).get("head_branch") == branch
                   and str(a.get("workflow_run", {}).get("id")) != os.environ["GITHUB_RUN_ID"]]
     for candidate in sorted(candidates, key=lambda a: a["id"], reverse=True):
         run_id = int(candidate["workflow_run"]["id"])
         run = api(f"actions/runs/{run_id}")
-        if (run.get("status") != "completed" or run.get("head_branch") != "dev"
+        if (run.get("status") != "completed" or run.get("head_branch") != branch
                 or run.get("event") != "workflow_dispatch"
                 or run.get("repository", {}).get("full_name") != REPO
                 or run.get("path") != ".github/workflows/pipeline.yml"):
@@ -80,7 +80,7 @@ def restore(root, family, *, tls_only=False, allow_missing=False):
         directory = root / "eredes-interactive-restore"
         directory.mkdir(mode=0o700, exist_ok=False)
         envelope = validate_envelope(json.loads(crypt(encrypted, directory,
-                            os.environ.get("EREDES_CACHE_KEY", ""), decrypt=True)), family, run_id)
+                            os.environ.get("EREDES_CACHE_KEY", ""), decrypt=True)), family, run_id, branch=branch)
         if tls_only:
             state = subprocess.run(["tailscale", "status", "--json"], capture_output=True, timeout=10,
                                    check=True, env=service_environment())
@@ -125,9 +125,7 @@ def main():
     parser.add_argument("--allow-missing", action="store_true")
     args = parser.parse_args()
     try:
-        trusted_context()
-        if os.environ.get("GITHUB_REF_NAME") != "dev":
-            raise ValueError("unapproved_branch")
+        branch = trusted_context()
         family = os.environ.get("EREDES_FAMILY")
         if family not in {"load_profile", "daily"}:
             raise ValueError("unknown_family")
@@ -157,7 +155,7 @@ def main():
                    {"balcaodigital.e-redes.pt", "e-redes.pt"} for c in portal["cookies"]):
                 raise ValueError("unexpected_portal_cookie")
         envelope = {"contract": "eredes.interactive-credentials/1", "repository": os.environ["GITHUB_REPOSITORY"],
-                    "branch": "dev", "run_id": os.environ["GITHUB_RUN_ID"], "family": family,
+                    "branch": branch, "run_id": os.environ["GITHUB_RUN_ID"], "family": family,
                     "tls": {"dns_name": name, "certificate": certificate, "private_key": key},
                     "portal": portal}
         output = root / "eredes-credential-archive"

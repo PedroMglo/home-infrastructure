@@ -51,10 +51,13 @@ def crypt(data, directory, key, *, decrypt=False):
 
 
 def trusted_context():
-    if (os.environ.get("GITHUB_REPOSITORY") != REPO
-            or os.environ.get("GITHUB_REF_NAME") not in {"dev", "main"}
+    branch = os.environ.get("EREDES_COLLECTOR_BRANCH") or "dev"
+    if (branch not in {"dev", "airflow"} or os.environ.get("GITHUB_REPOSITORY") != REPO
+            or os.environ.get("GITHUB_REF") != "refs/heads/" + branch
+            or os.environ.get("GITHUB_REF_NAME") != branch
             or os.environ.get("GITHUB_EVENT_NAME") not in {"workflow_dispatch", "schedule"}):
         raise TransportError("untrusted_cloud_context")
+    return branch
 
 
 def api(path):
@@ -65,8 +68,7 @@ def api(path):
 
 
 def restore(directory):
-    trusted_context()
-    branch = os.environ["GITHUB_REF_NAME"]
+    branch = trusted_context()
     current = int(os.environ["GITHUB_RUN_ID"])
     listing = api(f"actions/artifacts?name={ARTIFACT}&per_page=100")
     candidates = [a for a in listing["artifacts"]
@@ -92,6 +94,8 @@ def restore(directory):
         # silently adopt a less recent bootstrap credential.
         if candidates:
             raise TransportError("no_trusted_credential_cache")
+        if branch == "airflow" and not reset:
+            raise TransportError("branch_bootstrap_requires_manual_reset")
         raw = os.environ.get("EREDES_RCLONE_CONFIG", "").encode()
         if not raw or len(raw) > LIMIT:
             raise TransportError("bootstrap_credential_missing")

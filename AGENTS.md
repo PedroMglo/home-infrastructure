@@ -46,6 +46,10 @@ utilizador, com proposta concreta preparada. Continuar as partes independentes
 sem alterar o trabalho concorrente da plataforma.
 
 O coletor cloud existente é preservado em energy/eredes/ e .github/; não pertence
-ao GitDagBundle. Os workflows mantêm gates dev/main e não correm na branch airflow.
+ao GitDagBundle. Os workflows têm defaults main (controlador) / dev (coletor).
+Na branch airflow continuam bloqueados por defeito. A transição preparada usa
+as variáveis nativas EREDES_CONTROLLER_BRANCH e EREDES_COLLECTOR_BRANCH; não as
+alterar nem mudar default branch, trust OIDC ou credenciais durante testes locais.
+Consultar energy/eredes/docs/cloud-branch-transition.md antes de qualquer ativação.
 Não reativar os jobs antigos de promoção/release HA Container. A fonte operacional
 cloud continua nas branches atuais até uma transição separada e autorizada.
