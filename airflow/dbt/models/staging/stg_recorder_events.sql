@@ -1,11 +1,7 @@
 {{ config(tags=['recorder']) }}
-with ordered as (
-    select *, row_number() over (
-        partition by source_generation, state_id
-        order by load_id::numeric desc, payload_sha256 desc
-    ) as revision_rank
-    from {{ ref('stg_recorder_revisions') }}
-)
-select source_generation, state_id, entity_id, observed_at, event_key,
-       revision_key, payload_sha256, payload, load_id
-from ordered where revision_rank = 1
+select r.source_generation, r.state_id, r.entity_id, r.observed_at, r.event_key,
+       r.revision_key, r.payload_sha256, r.payload, r.load_id
+from {{ ref('stg_recorder_revisions') }} r
+join {{ source('recorder', 'recorder_state_current') }} c
+  on c.source_generation=r.source_generation and c.state_id=r.state_id
+ and c.payload_sha256=r.payload_sha256

@@ -21,6 +21,11 @@ sources:
   - name: recorder_statistics
     description: Revisões dos agregados horários e curtos já existentes no Recorder;
       resolução nativa preservada.
+  - name: recorder_state_current
+    description: Referência à revisão mais recentemente observada por geração/state_id,
+      atualizada pelo merge nativo dlt a partir da mesma extração do histórico.
+  - name: recorder_statistics_current
+    description: Referência à revisão mais recentemente observada por geração/tipo/id.
 models:
 - name: stg_recorder_revisions
   description: Todas as revisões preservadas; granularidade geração/evento/hash, incluindo

@@ -52,6 +52,22 @@ def run(state, reconcile=False):
                          reconcile=reconcile)
 
 
+def current_payload(statistic=False):
+    with psycopg2.connect(dbname=fixture["database"], host=fixture["socket"], user=fixture["loader_role"], password=fixture["password"]) as conn:
+        with conn.cursor() as c:
+            if statistic:
+                c.execute(f"""SELECT r.payload FROM {dataset}.recorder_statistics r
+                    JOIN {dataset}.recorder_statistics_current c USING(source_generation,kind,id,payload_sha256)
+                    WHERE c.source_generation='fixture_v1' AND c.kind='statistics' AND c.id=1""")
+            else:
+                c.execute(f"""SELECT r.payload FROM {dataset}.recorder_states r
+                    JOIN {dataset}.recorder_state_current c USING(source_generation,state_id,payload_sha256)
+                    WHERE c.source_generation='fixture_v1' AND c.state_id=1""")
+            rows = c.fetchall()
+            assert len(rows) == 1, 'Current projection must reference exactly one immutable revision'
+            return rows[0][0]
+
+
 admin("""CREATE TABLE IF NOT EXISTS iot_raw.fixture_statistics(
 kind text NOT NULL,id bigint NOT NULL,statistic_id text NOT NULL,event_at timestamptz NOT NULL,
 payload jsonb NOT NULL, PRIMARY KEY(kind,id));
@@ -80,6 +96,11 @@ with tempfile.TemporaryDirectory(prefix="casa-recorder-state-") as state:
     assert count() == (5, 4), "Source revision overwrote raw history"
     run(state, reconcile=True)
     assert count() == (5, 4), "Reconciliation duplicated immutable revisions"
+    assert current_payload().get('last_reported') == 1
+    admin("""UPDATE iot_raw.fixture_states SET payload='{"estado":"0","atributos":"{}"}' WHERE state_id=1;""")
+    run(state, reconcile=True)
+    assert count() == (5, 4), "Reversion duplicated a previously retained payload"
+    assert 'last_reported' not in current_payload(), "Current revision ignored a return to the original hash"
     # Only a fresh disposable working directory: destination data/checkpoints stay intact.
     with tempfile.TemporaryDirectory(prefix="casa-recorder-restored-") as restored:
         run(restored)
@@ -91,6 +112,15 @@ with tempfile.TemporaryDirectory(prefix="casa-recorder-state-") as state:
         with conn.cursor() as c:
             c.execute(f"SELECT count(*) FROM {dataset}.recorder_statistics")
             assert c.fetchone()[0] == 3, "Recorder aggregate correction lost its prior revision"
+    assert current_payload(statistic=True)['observation']['mean'] == 22
+    admin("""UPDATE iot_raw.fixture_statistics SET payload='{"observation":{"mean":20}}'
+    WHERE kind='statistics' AND id=1;""")
+    run(state)
+    assert current_payload(statistic=True)['observation']['mean'] == 20, "Aggregate reversion ignored"
+    with psycopg2.connect(dbname=fixture["database"], host=fixture["socket"], user=fixture["loader_role"], password=fixture["password"]) as conn:
+        with conn.cursor() as c:
+            c.execute(f"SELECT count(*) FROM {dataset}.recorder_statistics")
+            assert c.fetchone()[0] == 3, "Aggregate reversion duplicated immutable history"
     admin("DELETE FROM iot_raw.fixture_states WHERE state_id=4;")
     try:
         run(state)
@@ -116,4 +146,4 @@ with tempfile.TemporaryDirectory(prefix="casa-recorder-state-") as state:
 source.dispose()
 print(json.dumps({"status": "PASS", "raw_revisions": 5, "source_events": 4,
                   "checks": ["full_load", "incremental", "replay", "late_id_reconciliation",
-                             "immutable_revision", "reconcile_replay", "state_recovery", "watermark_regression", "aggregate_revisions", "negative_permissions"]}))
+                             "immutable_revision", "reconcile_replay", "state_reversion", "state_recovery", "watermark_regression", "aggregate_revisions", "aggregate_reversion", "negative_permissions"]}))

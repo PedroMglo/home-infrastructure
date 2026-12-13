@@ -7,6 +7,8 @@ from resource_gate import assert_resources_ready
 
 RAW_RECORDER = Asset(uri="postgres://postgres:5432/casa_tapo/casa_migration_raw/recorder_states")
 RAW_STATISTICS = Asset(uri="postgres://postgres:5432/casa_tapo/casa_migration_raw/recorder_statistics")
+CURRENT_RECORDER = Asset(uri="postgres://postgres:5432/casa_tapo/casa_migration_raw/recorder_state_current")
+CURRENT_STATISTICS = Asset(uri="postgres://postgres:5432/casa_tapo/casa_migration_raw/recorder_statistics_current")
 SOURCE_STATES = Asset(uri="postgres://postgres:5432/casa_tapo/iot_raw/recorder_states")
 SOURCE_STATISTICS = Asset(uri="postgres://postgres:5432/casa_tapo/iot_raw/recorder_statistics")
 
@@ -59,7 +61,7 @@ Schedule/catchup changes require an approved cutover release; no parallel poller
 
         with TaskGroup("ingestion"):
             @task(pool="casa_inteligente_dlt", inlets=[SOURCE_STATES, SOURCE_STATISTICS],
-                  outlets=[RAW_RECORDER, RAW_STATISTICS])
+                  outlets=[RAW_RECORDER, RAW_STATISTICS, CURRENT_RECORDER, CURRENT_STATISTICS])
             def load_recorder(prepared, reconcile):
                 import json
                 import os

@@ -36,7 +36,7 @@ def recorder_source(credentials, *, generation, reconcile=False):
         )
 
         def identify(row):
-            # Keep immutable source revisions; SQL/dbt chooses the current revision.
+            # Immutable distinct revisions and a native merge projection share this read.
             payload = row["payload"]
             identifier = row.get("state_id", row.get("id"))
             if not isinstance(payload, dict) or type(identifier) is not int or identifier <= 0:
@@ -61,7 +61,31 @@ def recorder_source(credentials, *, generation, reconcile=False):
             primary_key=["source_generation", "kind", "id", "payload_sha256"],
         )
         statistics.add_map(identify)
-        statistics.apply_hints(columns={"payload": {"data_type": "json"}})
-        return rows, statistics
+        statistics.apply_hints(columns={"payload": {"data_type": "json"},
+                                        "source_generation": {"data_type": "text", "nullable": False},
+                                        "payload_sha256": {"data_type": "text", "nullable": False}})
+
+        # A source can return to an earlier payload hash. Insert-only history/load IDs
+        # cannot represent that change: retain the latest observed reference separately.
+        # These are data projections, not checkpoints; dlt owns merge/state/recovery.
+        current_columns = {"source_generation": {"data_type": "text", "nullable": False},
+                           "payload_sha256": {"data_type": "text", "nullable": False}}
+
+        @dlt.transformer(data_from=rows, name="recorder_state_current",
+                         primary_key=["source_generation", "state_id"], write_disposition="merge",
+                         columns={**current_columns, "state_id": {"data_type": "bigint", "nullable": False}})
+        def state_current(item):
+            for row in item if isinstance(item, list) else [item]:
+                yield {key: row[key] for key in ("source_generation", "state_id", "payload_sha256")}
+
+        @dlt.transformer(data_from=statistics, name="recorder_statistics_current",
+                         primary_key=["source_generation", "kind", "id"], write_disposition="merge",
+                         columns={**current_columns, "kind": {"data_type": "text", "nullable": False},
+                                  "id": {"data_type": "bigint", "nullable": False}})
+        def statistics_current(item):
+            for row in item if isinstance(item, list) else [item]:
+                yield {key: row[key] for key in ("source_generation", "kind", "id", "payload_sha256")}
+
+        return rows, statistics, state_current, statistics_current
 
     return source()

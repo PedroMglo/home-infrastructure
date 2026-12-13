@@ -86,3 +86,9 @@ Pool pending e das policies. O TaskRunner nativo chama o callback do construtor
 antes de executar o corpo da task. O teste de configuração pública e do handler
 rejeita aprovações ausentes nos seis DAGs; não substitui o ensaio real de queued
 tasks, expiração/revogação e worker autorizado. Ver execution-gate-validation-2026-12-13.json.
+
+## Revisões e projeção Recorder
+
+Ver [recorder-projection.md](recorder-projection.md): bootstrap das referências
+atuais por reconciliação, recuperação e rollback. A projeção de observações
+permanece desativada por defeito e fora dos selectors dos DAGs existentes.

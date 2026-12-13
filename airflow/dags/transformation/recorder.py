@@ -7,6 +7,8 @@ from resource_gate import assert_resources_ready
 
 RAW_RECORDER = Asset(uri="postgres://postgres:5432/casa_tapo/casa_migration_raw/recorder_states")
 RAW_STATISTICS = Asset(uri="postgres://postgres:5432/casa_tapo/casa_migration_raw/recorder_statistics")
+CURRENT_RECORDER = Asset(uri="postgres://postgres:5432/casa_tapo/casa_migration_raw/recorder_state_current")
+CURRENT_STATISTICS = Asset(uri="postgres://postgres:5432/casa_tapo/casa_migration_raw/recorder_statistics_current")
 RECORDER_INVENTORY = Asset(
     uri="postgres://postgres:5432/casa_tapo/casa_migration_marts/recorder_archive_inventory"
 )
@@ -35,7 +37,7 @@ def build_models_dag(legacy=False):
     )
     def recorder_models():
         with TaskGroup("transformation"):
-            @task(inlets=[RAW_LEGACY] if legacy else [RAW_RECORDER, RAW_STATISTICS],
+            @task(inlets=[RAW_LEGACY] if legacy else [RAW_RECORDER, RAW_STATISTICS, CURRENT_RECORDER, CURRENT_STATISTICS],
                   outlets=[LEGACY_OBSERVATIONS] if legacy else [RECORDER_INVENTORY])
             def build_models():
                 import json

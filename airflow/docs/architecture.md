@@ -55,3 +55,11 @@ Os artefactos de validação anteriores à integração permanecem como evidênc
 histórica; os seus IDs de projeto/branch descrevem as revisões em que correram.
 A validação desta consolidação é registada separadamente. Storage: fontes e
 worktree internos T1; fixtures/outputs T2 da tarefa, retidos para revisão.
+
+## Candidato de observações Recorder
+
+As referências raw atuais usam transformers/merge oficiais dlt, preservando o
+histórico insert-only mesmo quando um valor regressa a uma revisão anterior.
+Três views dbt candidatas fazem associação temporal, conversão e diagnósticos,
+desativadas por defeito. O arquivo histórico continua separado. Ver
+[recorder-projection.md](recorder-projection.md) para evidência e limites antes da ativação.

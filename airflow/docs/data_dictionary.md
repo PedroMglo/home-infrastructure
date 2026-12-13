@@ -44,6 +44,8 @@ Recorder:
 | --- | --- |
 | raw.recorder_states | geração + state_id + hash do payload, sem apagar revisões |
 | raw.recorder_statistics | geração + tipo + id + hash; horários e curtos distintos |
+| raw.recorder_state_current | geração + state_id → hash mais recentemente observado; merge dlt |
+| raw.recorder_statistics_current | geração + tipo + id → hash mais recentemente observado; merge dlt |
 | stg_recorder_events | evento atual por geração + state_id |
 | stg_recorder_statistics | agregado atual por geração + tipo + id |
 | int_recorder_events | evento atual com estado original e atributos JSON |
@@ -80,3 +82,7 @@ As vinte views legacy_iot_* e três modelos int_legacy_* preservam as consultas
 existentes do snapshot, sem afirmar continuidade live, cobertura adicional ou
 novas funcionalidades. A view de saúde baseada em checkpoints não é portada.
 Ver legacy-iot-migration.md para granularidade, limitações, qualidade e operação.
+
+As observações Recorder candidatas (geração/state_id/binding) e os diagnósticos
+(evento/binding/motivo) estão desativados por defeito. As referências atuais
+preservam o retorno a um hash anterior. Ver [recorder-projection.md](recorder-projection.md).

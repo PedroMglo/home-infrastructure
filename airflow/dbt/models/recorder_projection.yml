@@ -1,0 +1,59 @@
+version: 2
+models:
+- name: int_recorder_observation_candidates
+  description: Uma associação candidata por evento Recorder e binding temporal; diagnósticos
+    explícitos para ausência/ambiguidade. Não valida a identidade física da fonte.
+- name: recorder_observations
+  description: Uma observação tipada por geração/state_id/binding. Estado desconhecido/indisponível/inválido
+    mantém valores NULL; zero/false válidos são preservados. Candidato desativado
+    por defeito.
+  columns:
+  - name: observation_key
+    data_tests:
+    - not_null
+    - unique
+  - name: quality
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - valid
+          - unknown
+          - unavailable
+          - invalid
+- name: recorder_observation_errors
+  description: Um diagnóstico por evento/binding/motivo, com códigos fixos sem copiar
+    payloads. Não é uma fila, ledger ou checkpoint.
+  columns:
+  - name: error_key
+    data_tests:
+    - not_null
+    - unique
+unit_tests:
+- name: recorder_projection_existing_semantics
+  model: int_recorder_observation_candidates
+  description: '36 inputs sintéticos: unidades, limites, precisão, enum, null/false/zero,
+    período semiaberto, autoridade e ambiguidade.'
+  config:
+    enabled: '{{ var(''enable_recorder_projection'', false) }}'
+    tags:
+    - recorder_projection
+  given:
+  - input: ref('int_recorder_events')
+    format: sql
+    fixture: projection_events
+  - input: ref('stg_legacy_iot_source_addresses')
+    format: sql
+    fixture: projection_addresses
+  - input: ref('stg_legacy_iot_channel_sources')
+    format: sql
+    fixture: projection_bindings
+  - input: ref('stg_legacy_iot_channels')
+    format: sql
+    fixture: projection_channels
+  - input: ref('stg_legacy_iot_metric_types')
+    format: sql
+    fixture: projection_metrics
+  expect:
+    format: sql
+    fixture: projection_expected
