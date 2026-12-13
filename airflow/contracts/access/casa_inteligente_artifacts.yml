@@ -12,5 +12,5 @@ request:
   project_id: casa-inteligente
   required_by:
   - casa-inteligente.energy.conformance
-  justification: Synthetic-only platform conformance using the existing controlled
-    Airflow execution environment.
+  justification: Guardar de forma persistente e isolada por projeto os artefactos
+    ou o estado incremental dos testes sintéticos de conformidade.

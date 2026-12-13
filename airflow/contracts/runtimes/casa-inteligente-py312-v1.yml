@@ -8,5 +8,5 @@ request:
   project_id: casa-inteligente
   required_by:
   - casa-inteligente.energy.conformance
-  justification: Synthetic-only platform conformance using the existing controlled
-    Airflow execution environment.
+  justification: Executar a referência sintética de conformidade num ambiente Docker
+    imutável, com dependências fixadas e auditadas.

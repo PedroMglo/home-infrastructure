@@ -2,7 +2,8 @@ contract_version: 1
 connection:
   conn_id: casa_inteligente_test_raw
   conn_type: postgres
-  description: 'Synthetic conformance only: raw PostgreSQL access.'
+  description: 'Acesso PostgreSQL exclusivo dos testes sintéticos de conformidade:
+    carregamento dlt na camada raw.'
   host: postgres
   port: 5432
   schema: casa_inteligente_conformance
@@ -20,5 +21,5 @@ request:
   project_id: casa-inteligente
   required_by:
   - casa-inteligente.energy.conformance
-  justification: Validate the synthetic dlt/dbt conformance pipeline using isolated
-    test credentials.
+  justification: Validar a pipeline sintética dlt/dbt utilizando a base de dados de
+    conformidade e credenciais de teste isoladas.

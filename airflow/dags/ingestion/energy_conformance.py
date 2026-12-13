@@ -37,8 +37,8 @@ def conformance():
             import uuid
             from pathlib import Path
 
-            from airflow.exceptions import AirflowSkipException
             from airflow.sdk import Variable, get_current_context
+            from airflow.sdk.exceptions import AirflowSkipException
 
             context=get_current_context()
             if context['params']['execute_conformance'] is not True:
