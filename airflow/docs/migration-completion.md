@@ -74,7 +74,8 @@ nem montar secrets para contornar a restrição Postgres atual do manager (#21).
 | Aplicação / unidade de dados / coletor cloud | 28 / 43 / 39 testes passaram |
 | Parsing Airflow 3.4.1 e gate nativo | Dez DAGs; recursos sem aprovação rejeitados |
 | Guards de corpos de task | Opt-out/ambiente/falha dbt/artefactos por tentativa; testes com mocks, não scheduler real |
-| Contrato vigente do manager | 43 verificações PASS; 16 contratos de pedidos válidos, sem aprovação |
+| Segurança E-REDES | Proposta 003 testada em nova DB/roles sintéticas: dlt raw, dbt read/model; sete acessos indevidos recusados, sem superusers |
+| Contrato vigente do manager | 43 verificações PASS; 16 contratos do consumidor válidos, publicados pelo CLI nativo; exceção administrativa existente também descoberta, sem aprovação daqui |
 | Recorder | Fonte vazia cria quatro relações sem linhas falsas; incremental, replay, ID atrasado, revisão/reversão, restore, regressão e permissões negativas |
 | Precisão Recorder | Valor com 30 casas decimais preservado na carga PostgreSQL real da fixture |
 | Originais E-REDES | Três binários/quatro capturas; SHA bytea, replay, revisões, restore, manifesto original preservado |
@@ -135,3 +136,16 @@ Para reproduzir o lock mantendo os pins, exportar o lock anterior de `feb09df`
 para `.state/migration-completion/baseline.lock` e executar o comando registado no
 cabeçalho do lock. Validar o base image ID, o rclone oficial e hashes em
 `scripts/runtime-tools.json` antes do build. Nunca instalar ferramentas globais.
+
+## Publicação e pedidos
+
+Código candidato [`fa5a03d`](https://github.com/PedroMglo/home-infrastructure/commit/fa5a03d992630d7f75443b52abe998e26cd4db14),
+[CI PASS](https://github.com/PedroMglo/home-infrastructure/actions/runs/49078831823).
+O CLI oficial criou/reutilizou 16 pedidos do consumidor e descobriu a exceção
+administrativa existente do manager. Pedidos novos/atualizados: manager #44–56;
+Connections de teste/Recorder reutilizadas em #6/#7/#19, exceção administrativa #31.
+O [runtime v2 #56](https://github.com/PedroMglo/Airflow-Management/issues/56)
+é só um pedido; aprovação/provisionamento/deployment não foram realizados daqui.
+A milestone e os 30 issues Casa #8–37 refletem esta evidência e conservam os
+critérios de produção abertos. O teste de segurança adicional e este recibo não
+alteram os contratos nem o código de produção daquele SHA.
