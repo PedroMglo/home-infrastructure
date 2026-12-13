@@ -1,5 +1,5 @@
 name: casa_inteligente
-version: '0.1.0'
+version: '1.0.0'
 config-version: 2
 profile: casa_inteligente
 model-paths: [models]
@@ -7,4 +7,19 @@ macro-paths: [macros]
 snapshot-paths: [snapshots]
 seed-paths: [seeds]
 test-paths: [tests]
+analysis-paths: [analyses]
 clean-targets: [target, dbt_packages]
+models:
+  casa_inteligente:
+    +persist_docs: {relation: true, columns: true}
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: incremental
+      +unique_key: reading_id
+      +incremental_strategy: delete+insert
+    marts:
+      +schema: marts
+      +materialized: table

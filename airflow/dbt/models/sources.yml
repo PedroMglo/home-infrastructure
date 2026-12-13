@@ -1,0 +1,24 @@
+version: 2
+sources:
+- name: synthetic_energy
+  database: casa_inteligente_conformance
+  schema: raw
+  description: Deterministic synthetic conformance input; no real household data.
+  tables:
+  - name: energy_readings
+    description: One synthetic observation per reading_id; revision is the ingestion
+      cursor.
+    config:
+      freshness:
+        warn_after:
+          count: 1
+          period: day
+        error_after:
+          count: 2
+          period: day
+      loaded_at_field: to_timestamp(_dlt_load_id::double precision)
+    columns:
+    - name: reading_id
+      data_tests:
+      - unique
+      - not_null

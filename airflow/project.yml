@@ -1,0 +1,25 @@
+contract_version: '1.0'
+project_id: casa-inteligente
+name: Casa Inteligente — synthetic conformance reference
+description: Deterministic synthetic energy readings validating the platform; no operational
+  home data.
+ownership:
+  owner: PedroMglo
+  repository: PedroMglo/home-infrastructure
+components:
+- airflow
+- dlt
+- dbt
+- openlineage
+environment: conformance
+criticality: low
+resources:
+  runtime: casa-inteligente-py312-v1
+  connections:
+  - casa_inteligente_test_raw
+  - casa_inteligente_test_dbt
+  pools:
+  - casa_inteligente_dlt
+  - casa_inteligente_tasks
+  state_mib: 512
+  artifact_retention_days: 30

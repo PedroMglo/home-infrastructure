@@ -1,0 +1,24 @@
+contract_version: 1
+connection:
+  conn_id: casa_inteligente_test_raw
+  conn_type: postgres
+  description: 'Synthetic conformance only: raw PostgreSQL access.'
+  host: postgres
+  port: 5432
+  schema: casa_inteligente_conformance
+  login: casa_inteligente_test_raw
+  password: null
+  extra:
+    sslmode: verify-full
+    sslrootcert: /run/project-secrets/ca.crt
+    sslcert: /run/project-secrets/raw.crt
+    sslkey: /run/project-secrets/raw.key
+    connect_timeout: 5
+credentials:
+  secret_ref: casa_inteligente_conformance_raw
+request:
+  project_id: casa-inteligente
+  required_by:
+  - casa-inteligente.energy.conformance
+  justification: Validate the synthetic dlt/dbt conformance pipeline using isolated
+    test credentials.

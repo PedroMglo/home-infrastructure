@@ -1,0 +1,104 @@
+version: 2
+models:
+- name: stg_energy_readings
+  description: One row per reading_id, typed staging view over synthetic raw readings.
+  columns:
+  - name: reading_id
+    description: Stable synthetic reading identity.
+    data_tests:
+    - unique
+    - not_null
+    data_type: bigint
+  - name: sensor_id
+    description: Synthetic household meter identifier.
+    data_tests:
+    - not_null
+    data_type: text
+  - name: observed_at
+    description: UTC event timestamp, independent from ingestion revision.
+    data_type: timestamp with time zone
+  - name: revision
+    description: Monotonic ingestion revision, not an event-time watermark.
+    data_type: bigint
+  - name: energy_kwh
+    description: Synthetic non-negative interval energy in kWh.
+    data_type: numeric
+  config:
+    contract:
+      enforced: true
+- name: int_energy_intervals
+  description: One row per reading_id; incremental delete+insert keyed on reading_id
+    supports historical corrections.
+  columns:
+  - name: reading_id
+    data_tests:
+    - unique
+    - not_null
+    data_type: bigint
+    description: Synthetic reading_id; see data dictionary.
+  - name: sensor_id
+    description: Synthetic sensor_id; see data dictionary.
+    data_type: text
+  - name: observed_at
+    description: Synthetic observed_at; see data dictionary.
+    data_type: timestamp with time zone
+  - name: revision
+    description: Synthetic revision; see data dictionary.
+    data_type: bigint
+  - name: energy_kwh
+    description: Synthetic energy_kwh; see data dictionary.
+    data_type: numeric
+  - name: observed_date
+    data_tests:
+    - not_null
+    data_type: date
+    description: Synthetic observed_date; see data dictionary.
+  config:
+    contract:
+      enforced: true
+- name: energy_daily
+  description: One row per sensor_id and UTC observed_date; synthetic energy totals
+    reconciled to raw.
+  columns:
+  - name: sensor_id
+    data_tests:
+    - not_null
+    data_type: text
+    description: Synthetic sensor_id; see data dictionary.
+  - name: observed_date
+    data_tests:
+    - not_null
+    data_type: date
+    description: Synthetic observed_date; see data dictionary.
+  - name: reading_count
+    data_tests:
+    - not_null
+    data_type: bigint
+    description: Synthetic reading_count; see data dictionary.
+  - name: energy_kwh
+    data_tests:
+    - not_null
+    data_type: numeric
+    description: Synthetic energy_kwh; see data dictionary.
+  config:
+    contract:
+      enforced: true
+unit_tests:
+- name: utc_day_boundary
+  model: int_energy_intervals
+  description: The UTC date must not follow the source offset date.
+  overrides:
+    macros:
+      is_incremental: false
+  given:
+  - input: ref('stg_energy_readings')
+    rows:
+    - reading_id: 1
+      sensor_id: synthetic_meter_1
+      observed_at: '2026-01-02T00:05:00+02:00'
+      revision: 1
+      energy_kwh: 0.1
+  expect:
+    rows:
+    - reading_id: 1
+      observed_date: '2026-01-01'

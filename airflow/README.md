@@ -1,29 +1,33 @@
-# Casa Inteligente — integração Airflow
+# Casa Inteligente — Platform Contract v1
 
-Branch órfã `airflow`, independente das branches da aplicação. Apenas esqueleto;
-sem modelos ou integrações de negócio. O DAG manual
-`casa_inteligente_deployment_smoke` testa apenas o runtime e deployment.
+Este é um projeto de **conformidade sintética**, independente das branches
+operacionais. Não lê dispositivos, credenciais domésticas ou dados reais. Não
+possui dependência da PIF. Project ID/bundle: casa-inteligente.
 
-O repositório privado PedroMglo/Airflow-Management fixa o commit desta branch no
-catálogo central e usa o GitDagBundle oficial com `subdir: airflow`. O bundle
-inteiro chega ao DAG processor e aos workers; não usar apenas `airflow/dags`.
-DAGs futuros vivem em dags/ e podem localizar scripts/ e dbt/ relativamente ao
-seu próprio `__file__` (raiz = `Path(__file__).resolve().parents[1]`).
+DAG manual `casa-inteligente.energy.conformance`, pausado e opt-in por defeito:
+prepare → ingestion(dlt) → transformation(dbt) → validation(dbt/freshness/docs)
+→ publish(Asset). Para correr, passar execute_conformance=true. Não há schedule
+nem consumidores reais do Asset de teste. Batch/scenario são parâmetros de testes,
+não configurações de produção. Ver docs/runbook.md.
 
-O runtime dbt isolado está em `/opt/airflow/runtimes/casa-inteligente/bin/dbt`.
-Os perfis e credenciais são fornecidos pelo gestor, fora deste Git. Artefactos
-(dbts target/logs) devem ir para diretórios de execução graváveis, fora do bundle.
-`requirements.txt` declara apenas dependências adicionais do projeto; alterações
-exigem novo lock/imagem pelo gestor antes de promover o commit.
+O manager aprova SHA, runtime e hash de requirements.lock. GitDagBundle entrega
+a raiz airflow/ completa; os recursos são resolvidos a partir do __file__ da
+versão executada. Runtimes, estado e artefactos são fornecidos pela Variable
+administrativa casa_inteligente_runtime, sem paths específicos do anfitrião.
+O manifesto pede recursos; não concede permissões. Credenciais são nativas e
+privadas, fora de Git/XCom/logs. DAGs só orquestram; ingestão em dlt/, SQL em dbt/.
 
-Validação: estrutura, ausência de imports inválidos, obtenção do bundle por SHA,
-acesso dos workers e `dbt parse` do projeto vazio. Nenhuma transformação é executada.
-Para promover: publicar commit nesta branch, validar no gestor e atualizar o SHA
-no catálogo por revisão. Rollback: reverter o catálogo para o SHA anterior,
-conservando a imagem/runtime compatível. Não reescrever histórico nem modificar
-as branches existentes. Extração/ingestão futura segue a PIF autorizada.
+requirements.txt/requirements.lock são a única resolução do venv consumidor dlt.
+O runtime dbt/adapter/OpenLineage-dbt é separado e fixado pelo manager. Não
+instalar dependências em tasks. .airflowignore usa glob e exclui código não-DAG.
 
-A stack oficial é Airflow (orquestração), dlt OSS (ingestão futura na camada raw),
-dbt (transformações futuras) e PostgreSQL. Ver dlt/README.md para descoberta de
-configuração, persistência de estado, isolamento e recuperação. O smoke é manual,
-sem schedule e sem carga de dados; a sua task chama scripts/runtime_smoke.py.
+As tabelas ficam apenas em casa_inteligente_conformance: raw/raw_staging (dlt),
+staging/intermediate/marts (dbt). O pool dlt tem um slot. Estado incremental é
+oficial do dlt, por projeto/ambiente e identidade estável; backfill/retry não
+apagam checkpoints. Artefactos dbt ficam por run/comando, fora do bundle.
+
+O canal de alertas foi adiado pelo owner (ALERT-CHANNEL-001); não assumir entrega.
+Lineage usa provider/cliente oficiais e dbt-ol; a adaptação dlt emite apenas os
+datasets sintéticos conhecidos e a tabela física realmente carregada.
+
+Connections: cada pedido completo em connections/<conn_id>.yml. Apenas /approve administrativo no issue, Secrets Backend e teste de ligação desbloqueiam a execução. A tag connections:pending é informativa; o bloqueio efetivo é o Pool nativo com zero slots.
