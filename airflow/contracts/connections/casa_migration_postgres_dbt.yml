@@ -11,8 +11,10 @@ connection:
   password: null
   extra:
     sslmode: verify-full
-    sslrootcert: /run/project-secrets/postgres-ca.crt
+    sslrootcert: /run/project-secrets/ca.crt
     connect_timeout: 5
+    sslcert: /run/project-secrets/casa_migration_postgres_dbt.crt
+    sslkey: /run/project-secrets/casa_migration_postgres_dbt.key
 request:
   project_id: casa-migration
   required_by:
@@ -20,4 +22,4 @@ request:
   justification: Read migration raw data and build project-owned staging/intermediate/marts
     only; no operational or metadata writes.
 credentials:
-  secret_ref: null
+  secret_ref: casa_migration_postgres_dbt

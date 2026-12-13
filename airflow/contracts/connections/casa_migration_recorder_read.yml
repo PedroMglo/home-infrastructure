@@ -11,8 +11,10 @@ connection:
   password: null
   extra:
     sslmode: verify-full
-    sslrootcert: /run/project-secrets/postgres-ca.crt
+    sslrootcert: /run/project-secrets/ca.crt
     connect_timeout: 5
+    sslcert: /run/project-secrets/casa_migration_recorder_read.crt
+    sslkey: /run/project-secrets/casa_migration_recorder_read.key
 request:
   project_id: casa-migration
   required_by:
@@ -21,4 +23,4 @@ request:
   justification: Read only the existing authorized iot_raw.recorder_states projection
     in casa_tapo; no device control, base-table access or PIF identity.
 credentials:
-  secret_ref: null
+  secret_ref: casa_migration_recorder_read

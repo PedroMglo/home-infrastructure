@@ -51,19 +51,19 @@
         "kind": "connection",
         "id": "casa_migration_postgres_dbt",
         "path": "airflow/contracts/connections/casa_migration_postgres_dbt.yml",
-        "sha256": "729d154d87291fd724c8b6718bb69180510e47e5bc2cdb850c5b04499c17214f"
+        "sha256": "4c0b6da3009f9cf9210a939b91e805069f5006df8455d0fb87e32b0ca11ebc27"
       },
       {
         "kind": "connection",
         "id": "casa_migration_postgres_raw",
         "path": "airflow/contracts/connections/casa_migration_postgres_raw.yml",
-        "sha256": "d183ddc43bc3e85e475f0bf9255d3a45a671f0e2a2eb3533dd375c58b76af4f2"
+        "sha256": "8f57c23d6e96df835578d9b5a1acccfccf98e00f517e0668c206886b641050ac"
       },
       {
         "kind": "connection",
         "id": "casa_migration_recorder_read",
         "path": "airflow/contracts/connections/casa_migration_recorder_read.yml",
-        "sha256": "890d01f898154a8827de457cdc6c6edbd09018b8c02dd6f875121d0f5af9b5b3"
+        "sha256": "70712780288a5315686f0a4b6a1d7131ad5ee731d2ff442f5aa4ec68392fa686"
       },
       {
         "kind": "runtime",
