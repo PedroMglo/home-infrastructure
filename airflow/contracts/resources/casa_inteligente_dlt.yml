@@ -1,0 +1,15 @@
+contract_version: 1
+resource:
+  id: casa_inteligente_dlt
+  cpu: null
+  memory_mb: null
+  gpu_count: null
+  pool: casa_inteligente_dlt
+  pool_slots: 1
+  max_concurrent_tasks: 1
+request:
+  project_id: casa-inteligente
+  required_by:
+  - casa-inteligente.energy.conformance
+  justification: Synthetic-only platform conformance using the existing controlled
+    Airflow execution environment.

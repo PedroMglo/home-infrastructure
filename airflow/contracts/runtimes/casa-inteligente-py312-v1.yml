@@ -1,0 +1,12 @@
+contract_version: 1
+runtime:
+  id: casa-inteligente-py312-v1
+  type: docker
+  image: sha256:584a16df1f39f334e99e58db7b2924f79ba09f71ad87fe3ad00bc3a63dbe2fd0
+  dependencies_file: airflow/requirements.lock
+request:
+  project_id: casa-inteligente
+  required_by:
+  - casa-inteligente.energy.conformance
+  justification: Synthetic-only platform conformance using the existing controlled
+    Airflow execution environment.

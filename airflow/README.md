@@ -30,4 +30,6 @@ O canal de alertas foi adiado pelo owner (ALERT-CHANNEL-001); não assumir entre
 Lineage usa provider/cliente oficiais e dbt-ol; a adaptação dlt emite apenas os
 datasets sintéticos conhecidos e a tabela física realmente carregada.
 
-Connections: cada pedido completo em connections/<conn_id>.yml. Apenas /approve administrativo no issue, Secrets Backend e teste de ligação desbloqueiam a execução. A tag connections:pending é informativa; o bloqueio efetivo é o Pool nativo com zero slots.
+Connections: cada pedido completo em contracts/connections/<conn_id>.yml. Apenas /approve administrativo no issue, Secrets Backend e teste de ligação desbloqueiam a execução. A tag connections:pending é informativa; o bloqueio efetivo é o Pool nativo com zero slots.
+
+Deployment: o manifesto permanente projects/casa-inteligente.json no manager fixa repository, branch, commit_sha, bundle_path, environment e enabled. Alterações por PR; GitDagBundle é gerado, nunca editado manualmente. Os cinco contratos de recursos usam um único lifecycle administrativo.

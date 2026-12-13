@@ -1,0 +1,16 @@
+contract_version: 1
+access:
+  id: casa_inteligente_artifacts
+  type: volume
+  host: null
+  port: null
+  protocol: null
+  volume: airflow-management_casa-artifacts
+  mount_path: /opt/airflow/artifacts/casa-inteligente
+  mode: rw
+request:
+  project_id: casa-inteligente
+  required_by:
+  - casa-inteligente.energy.conformance
+  justification: Synthetic-only platform conformance using the existing controlled
+    Airflow execution environment.

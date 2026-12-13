@@ -2,6 +2,7 @@
 from datetime import UTC, datetime, timedelta
 
 from airflow.sdk import Asset, Param, TaskGroup, dag, task
+from resource_gate import assert_resources_ready
 
 ENERGY_DAILY = Asset(uri='postgres://postgres:5432/casa_inteligente_conformance/marts/energy_daily')
 RAW_ENERGY = Asset(uri='postgres://postgres:5432/casa_inteligente_conformance/raw/energy_readings')
@@ -17,7 +18,7 @@ DBT_PROFILES = '{{ var.json.casa_inteligente_runtime.dbt_profiles }}'
      start_date=datetime(2026,1,1,tzinfo=UTC),catchup=False,
      is_paused_upon_creation=True,max_active_runs=1,max_active_tasks=2,
      dagrun_timeout=timedelta(minutes=15),render_template_as_native_obj=True,
-     default_args={'owner':'casa-inteligente','retries':1,'retry_delay':timedelta(seconds=10),
+     default_args={'pre_execute':assert_resources_ready,'owner':'casa-inteligente','retries':1,'retry_delay':timedelta(seconds=10),
                    'execution_timeout':timedelta(minutes=3),'pool':'casa_inteligente_tasks'},
      description='Deterministic synthetic energy reference: dlt raw, dbt layers, quality, Asset.',
      doc_md="""Manual platform-conformance fixture only. Trigger with execute_conformance=true.

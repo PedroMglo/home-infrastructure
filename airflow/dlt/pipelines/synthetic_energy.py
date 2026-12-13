@@ -35,6 +35,9 @@ def main():
     args=parser.parse_args()
     logging.basicConfig(level=logging.INFO)
     args.artifacts.mkdir(parents=True,exist_ok=True)
+    from dlt.common import json as dlt_json
+    if dlt_json.__name__!='dlt.common.json._simplejson' or 'orjson' in sys.modules:
+        raise RuntimeError('Conformance security exception requires the official simplejson backend')
     resource=energy_resource(args.batch,args.scenario)
     pipeline=dlt.pipeline(pipeline_name=args.pipeline_name,destination='postgres',dataset_name='raw')
     client=OpenLineageClient()
