@@ -3,6 +3,7 @@
 from datetime import UTC, datetime, timedelta
 
 from airflow.sdk import Asset, Param, TaskGroup, dag, task
+from resource_gate import assert_resources_ready
 
 RAW_RECORDER = Asset(uri="postgres://postgres:5432/casa_tapo/casa_migration_raw/recorder_states")
 RAW_STATISTICS = Asset(uri="postgres://postgres:5432/casa_tapo/casa_migration_raw/recorder_statistics")
@@ -18,7 +19,7 @@ def recorder_dag(reconcile=False):
         start_date=datetime(2026, 12, 13, tzinfo=UTC), catchup=False,
         is_paused_upon_creation=True, max_active_runs=1, max_active_tasks=1,
         dagrun_timeout=timedelta(minutes=30),
-        default_args={"owner": "PedroMglo", "retries": 2,
+        default_args={"pre_execute": assert_resources_ready, "owner": "PedroMglo", "retries": 2,
                       "retry_delay": timedelta(minutes=1),
                       "execution_timeout": timedelta(minutes=10), "pool": "casa_inteligente_tasks"},
         description="Read existing authorized Recorder projections; dlt owns native state and merge.",

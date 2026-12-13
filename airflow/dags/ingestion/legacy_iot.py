@@ -3,6 +3,7 @@
 from datetime import UTC, datetime, timedelta
 
 from airflow.sdk import Asset, Param, TaskGroup, dag, task
+from resource_gate import assert_resources_ready
 
 LEGACY_EXPORT = Asset(uri='postgres://postgres:5432/casa_tapo/iot_raw/migration_legacy_iot')
 RAW_LEGACY = Asset(uri='postgres://postgres:5432/casa_tapo/casa_migration_raw/legacy_iot_archive')
@@ -13,7 +14,7 @@ RAW_LEGACY = Asset(uri='postgres://postgres:5432/casa_tapo/casa_migration_raw/le
     start_date=datetime(2026, 12, 13, tzinfo=UTC), catchup=False,
     is_paused_upon_creation=True, max_active_runs=1, max_active_tasks=1,
     dagrun_timeout=timedelta(minutes=20),
-    default_args={'owner': 'PedroMglo', 'retries': 2, 'retry_delay': timedelta(minutes=1),
+    default_args={'pre_execute': assert_resources_ready, 'owner': 'PedroMglo', 'retries': 2, 'retry_delay': timedelta(minutes=1),
                   'execution_timeout': timedelta(minutes=10), 'pool': 'casa_inteligente_tasks'},
     description='Preserve an approved frozen IoT baseline with native dlt insert-only loading.',
     doc_md='''Manual/opt-in. Requires an approved export view, dedicated read-only

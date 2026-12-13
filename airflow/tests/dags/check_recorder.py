@@ -2,6 +2,8 @@
 
 from pathlib import Path
 from airflow.dag_processing.dagbag import DagBag
+from airflow.sdk.exceptions import AirflowFailException
+from resource_gate import assert_resources_ready
 
 root = Path(__file__).resolve().parents[2]
 bag = DagBag(dag_folder=str(root / 'dags'), safe_mode=False)
@@ -25,4 +27,14 @@ for name in migration - {'casa-inteligente.iot.build_models', 'casa-inteligente.
     assert bag.dags[name].get_task('ingestion.load_recorder').pool == 'casa_inteligente_resources_pending'
 assert bag.dags[reference].params['execute_conformance'] is False
 assert all(any(tag.endswith(':pending') for tag in dag.tags) for dag in bag.dags.values())
+for dag in bag.dags.values():
+    # Public DAG configuration registers the callback for native TaskRunner.
+    # Calling BaseOperator.pre_execute directly would not invoke constructor hooks.
+    assert dag.default_args.get('pre_execute') is assert_resources_ready
+    try:
+        dag.default_args['pre_execute']({'dag': dag})
+    except AirflowFailException:
+        pass
+    else:
+        raise AssertionError('Native resource guard accepted missing approvals: ' + dag.dag_id)
 print('PASS: 6 DAGs parsed; conformance preserved, native resource policy routes every task to pending')

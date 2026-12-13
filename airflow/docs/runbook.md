@@ -78,3 +78,11 @@ Dependências da plataforma usam os contratos obrigatórios e o fluxo nativo do
 manager. Só o manager gera issues canónicos a partir do commit publicado.
 Qualquer issue de outro tipo no manager passa primeiro pelo proprietário.
 Não substituir o fluxo por issues narrativos nem por aprovações do agente.
+
+## Gate antes da execução
+
+Todos os DAGs usam o callback pre_execute já fornecido pelo manager, além da
+Pool pending e das policies. O TaskRunner nativo chama o callback do construtor
+antes de executar o corpo da task. O teste de configuração pública e do handler
+rejeita aprovações ausentes nos seis DAGs; não substitui o ensaio real de queued
+tasks, expiração/revogação e worker autorizado. Ver execution-gate-validation-2026-12-13.json.
