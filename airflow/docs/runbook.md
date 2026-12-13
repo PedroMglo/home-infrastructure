@@ -4,6 +4,12 @@ A branch de deployment é `airflow`; projeto `casa-inteligente`. main/dev e a VM
 operacional não são alterados por esta integração. O manager gere contratos,
 autorizações, runtimes, Connections, Pools e promoção por SHA imutável.
 
+O arquivo histórico tem um procedimento próprio em
+[legacy-iot-migration.md](legacy-iot-migration.md): export SQL revisto, geração
+congelada explícita, carga dlt e build dbt com census/imutabilidade. São onze
+contratos de recursos; não aplicar as propostas SQL por um DAG ou para contornar
+a aprovação. O suporte geral de outros providers é acompanhado no manager #21.
+
 ## Validações
 
 - Hooks existentes: Gitleaks, compilação, Ruff, testes unitários e proteção contra

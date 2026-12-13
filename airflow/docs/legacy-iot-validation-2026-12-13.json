@@ -1,0 +1,459 @@
+{
+  "date": "2026-12-13",
+  "scope": "Historical IoT migration candidate tested with deterministic synthetic data; no production loads, grants or deployment",
+  "base_commit": "26569e36c615d345f28da561fd9139f19763ff58",
+  "legacy_oracle_commit": "d3839d0e4df3f7f56886d393c89bb02f0973969b",
+  "fixture": {
+    "network": "none",
+    "postgres": "18.4",
+    "data": "synthetic only",
+    "retention": "T2 private outputs retained for evidence review; no production state copied"
+  },
+  "dlt": {
+    "status": "PASS",
+    "initial_rows": 191,
+    "initial_census_rows": 23,
+    "final_rows": 195,
+    "final_census_rows": 23,
+    "replays": 2,
+    "native_destination_state_restore": true,
+    "native_schema_contracts": true,
+    "payload_reserialized_in_python": false
+  },
+  "dbt": {
+    "status": "PASS",
+    "models": 47,
+    "typed_enforced_contracts": 23,
+    "unique_data_tests": 53,
+    "relational_constraints_checked": 30,
+    "positive_runs": {
+      "initial": {
+        "models": 47,
+        "data_tests": 53,
+        "run_results_sha256": "196811ffad94fff570acec5fb4783eb49ddf9efafa65baf6de42caab3522f7d6"
+      },
+      "late": {
+        "models": 47,
+        "data_tests": 53,
+        "run_results_sha256": "bc3d2c7dda81dc0dd39b70a4f062edc1e8f58ed7f5d931ca592043a1c28d48fc"
+      },
+      "contracted-final": {
+        "models": 47,
+        "data_tests": 53,
+        "run_results_sha256": "2e6ed429e742d1d63f7026f07eba6ab89732609c0c269fa87f56d4ecd6e226c3"
+      },
+      "precision-final": {
+        "models": 47,
+        "data_tests": 53,
+        "run_results_sha256": "634822468396ff51fc8977ab04696b051dbdad37bf79d814f43d2f2ba019f19f"
+      }
+    },
+    "expected_negative_runs": {
+      "changed-freeze": {
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "failed_test": "legacy_iot_freeze_is_immutable",
+        "skipped_results": 99,
+        "run_results_sha256": "7d3ab3486f475841b89fcaf51f4da2d1d255e3a255de9c3a95e8fadda675357a"
+      },
+      "incomplete": {
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "failed_test": "legacy_iot_census",
+        "skipped_results": 96,
+        "run_results_sha256": "c400b6db4b23235f6e324bc551a5e11458d352d28ee78cbbe0ae79f9a577d7e1"
+      }
+    },
+    "numeric_scale_30_preserved": true,
+    "native_postgres_indexes": true
+  },
+  "parity": {
+    "status": "PASS",
+    "tables": 23,
+    "views": 23,
+    "exact_multiset_differences": 0,
+    "objects": [
+      {
+        "source": "iot.channel_capabilities",
+        "model": "casa_migration_staging.stg_legacy_iot_channel_capabilities",
+        "rows": 0,
+        "differences": 0
+      },
+      {
+        "source": "iot.channel_sources",
+        "model": "casa_migration_staging.stg_legacy_iot_channel_sources",
+        "rows": 20,
+        "differences": 0
+      },
+      {
+        "source": "iot.channels",
+        "model": "casa_migration_staging.stg_legacy_iot_channels",
+        "rows": 16,
+        "differences": 0
+      },
+      {
+        "source": "iot.device_config_history",
+        "model": "casa_migration_staging.stg_legacy_iot_device_config_history",
+        "rows": 3,
+        "differences": 0
+      },
+      {
+        "source": "iot.device_identifiers",
+        "model": "casa_migration_staging.stg_legacy_iot_device_identifiers",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "source": "iot.device_location_history",
+        "model": "casa_migration_staging.stg_legacy_iot_device_location_history",
+        "rows": 2,
+        "differences": 0
+      },
+      {
+        "source": "iot.device_models",
+        "model": "casa_migration_staging.stg_legacy_iot_device_models",
+        "rows": 4,
+        "differences": 0
+      },
+      {
+        "source": "iot.device_properties",
+        "model": "casa_migration_staging.stg_legacy_iot_device_properties",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "source": "iot.devices",
+        "model": "casa_migration_staging.stg_legacy_iot_devices",
+        "rows": 10,
+        "differences": 0
+      },
+      {
+        "source": "iot.locations",
+        "model": "casa_migration_staging.stg_legacy_iot_locations",
+        "rows": 3,
+        "differences": 0
+      },
+      {
+        "source": "iot.metric_types",
+        "model": "casa_migration_staging.stg_legacy_iot_metric_types",
+        "rows": 25,
+        "differences": 0
+      },
+      {
+        "source": "iot.observation_aggregates",
+        "model": "casa_migration_staging.stg_legacy_iot_observation_aggregates",
+        "rows": 2,
+        "differences": 0
+      },
+      {
+        "source": "iot.observations",
+        "model": "casa_migration_staging.stg_legacy_iot_observations",
+        "rows": 35,
+        "differences": 0
+      },
+      {
+        "source": "iot.source_addresses",
+        "model": "casa_migration_staging.stg_legacy_iot_source_addresses",
+        "rows": 20,
+        "differences": 0
+      },
+      {
+        "source": "iot_raw.ingestion_runs",
+        "model": "casa_migration_staging.stg_legacy_iot_raw_ingestion_runs",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "source": "iot_raw.record_revisions",
+        "model": "casa_migration_staging.stg_legacy_iot_raw_record_revisions",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "source": "iot_raw.recorder_restart_reviews",
+        "model": "casa_migration_staging.stg_legacy_iot_raw_recorder_restart_reviews",
+        "rows": 0,
+        "differences": 0
+      },
+      {
+        "source": "iot_raw.records",
+        "model": "casa_migration_staging.stg_legacy_iot_raw_records",
+        "rows": 37,
+        "differences": 0
+      },
+      {
+        "source": "iot_raw.sources",
+        "model": "casa_migration_staging.stg_legacy_iot_raw_sources",
+        "rows": 4,
+        "differences": 0
+      },
+      {
+        "source": "iot_raw.tapo_connectivity_outages",
+        "model": "casa_migration_staging.stg_legacy_iot_raw_tapo_connectivity_outages",
+        "rows": 0,
+        "differences": 0
+      },
+      {
+        "source": "iot_raw.tapo_history_receipts",
+        "model": "casa_migration_staging.stg_legacy_iot_raw_tapo_history_receipts",
+        "rows": 7,
+        "differences": 0
+      },
+      {
+        "source": "iot_raw.transformation_errors",
+        "model": "casa_migration_staging.stg_legacy_iot_raw_transformation_errors",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "source": "recorder_live.recorder_runs",
+        "model": "casa_migration_staging.stg_legacy_recorder_live_recorder_runs",
+        "rows": 2,
+        "differences": 0
+      },
+      {
+        "source": "iot_analytics.v_canonical_observations",
+        "model": "casa_migration_marts.legacy_iot_canonical_observations",
+        "rows": 32,
+        "differences": 0
+      },
+      {
+        "source": "iot_analytics.v_device_current_state",
+        "model": "casa_migration_marts.legacy_iot_device_current_state",
+        "rows": 16,
+        "differences": 0
+      },
+      {
+        "source": "iot_analytics.v_room_environment",
+        "model": "casa_migration_marts.legacy_iot_room_environment",
+        "rows": 3,
+        "differences": 0
+      },
+      {
+        "source": "iot_analytics.v_environment_segments",
+        "model": "casa_migration_marts.legacy_iot_environment_segments",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "source": "iot_analytics.v_environment_hour_segments",
+        "model": "casa_migration_marts.legacy_iot_environment_hour_segments",
+        "rows": 2,
+        "differences": 0
+      },
+      {
+        "source": "iot_analytics.v_room_hourly_environment",
+        "model": "casa_migration_marts.legacy_iot_room_hourly_environment",
+        "rows": 2,
+        "differences": 0
+      },
+      {
+        "source": "iot_analytics.v_room_daily_environment",
+        "model": "casa_migration_marts.legacy_iot_room_daily_environment",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "source": "iot_analytics.v_energy_counter_deltas",
+        "model": "casa_migration_marts.legacy_iot_energy_counter_deltas",
+        "rows": 19,
+        "differences": 0
+      },
+      {
+        "source": "iot_analytics.v_energy_consumption_hourly",
+        "model": "casa_migration_marts.legacy_iot_energy_consumption_hourly",
+        "rows": 8,
+        "differences": 0
+      },
+      {
+        "source": "iot_analytics.v_energy_consumption_daily",
+        "model": "casa_migration_marts.legacy_iot_energy_consumption_daily",
+        "rows": 6,
+        "differences": 0
+      },
+      {
+        "source": "iot_analytics.v_device_availability",
+        "model": "casa_migration_marts.legacy_iot_device_availability",
+        "rows": 10,
+        "differences": 0
+      },
+      {
+        "source": "iot_analytics.v_water_leak_events",
+        "model": "casa_migration_marts.legacy_iot_water_leak_events",
+        "rows": 0,
+        "differences": 0
+      },
+      {
+        "source": "iot_analytics.v_dehumidifier_sessions",
+        "model": "casa_migration_marts.legacy_iot_dehumidifier_sessions",
+        "rows": 0,
+        "differences": 0
+      },
+      {
+        "source": "iot_analytics.v_environment_pairs",
+        "model": "casa_migration_marts.legacy_iot_environment_pairs",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "source": "iot_analytics.v_room_dew_point",
+        "model": "casa_migration_marts.legacy_iot_room_dew_point",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "source": "iot_analytics.v_room_absolute_humidity",
+        "model": "casa_migration_marts.legacy_iot_room_absolute_humidity",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "source": "iot_raw.recorder_restart_windows",
+        "model": "casa_migration_intermediate.int_legacy_recorder_restart_windows",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "source": "iot_analytics.v_observation_aggregates",
+        "model": "casa_migration_marts.legacy_iot_observation_aggregates",
+        "rows": 2,
+        "differences": 0
+      },
+      {
+        "source": "iot_raw.tapo_history_reconciliation",
+        "model": "casa_migration_intermediate.int_legacy_tapo_history_reconciliation",
+        "rows": 7,
+        "differences": 0
+      },
+      {
+        "source": "iot_analytics.v_tapo_history_gap_means",
+        "model": "casa_migration_marts.legacy_iot_tapo_history_gap_means",
+        "rows": 0,
+        "differences": 0
+      },
+      {
+        "source": "iot_analytics.v_energy_outage_balances",
+        "model": "casa_migration_marts.legacy_iot_energy_outage_balances",
+        "rows": 7,
+        "differences": 0
+      },
+      {
+        "source": "iot_raw.tapo_connectivity_windows",
+        "model": "casa_migration_intermediate.int_legacy_tapo_connectivity_windows",
+        "rows": 0,
+        "differences": 0
+      },
+      {
+        "source": "iot_analytics.v_p410m_hourly_history",
+        "model": "casa_migration_marts.legacy_iot_p410m_hourly_history",
+        "rows": 2,
+        "differences": 0
+      }
+    ],
+    "historical_health_view_not_ported": "Native Airflow/dlt health replaces legacy checkpoint-driven health; no parallel operational state."
+  },
+  "security": {
+    "status": "PASS",
+    "negative_writes": 3,
+    "normal_roles_not_superuser": true,
+    "future_columns_not_exported": true,
+    "loader_no_database_create": true,
+    "source_negative_permissions": true,
+    "fixture_password_absent_from_task_test_logs": true
+  },
+  "airflow": {
+    "dags_parsed": 6,
+    "native_manager_policies": true,
+    "all_tasks_pending_without_approvals": true,
+    "task_body_guard_tests": 4,
+    "task_body_tests_mode": "mocks; not real Airflow DAG execution",
+    "production_runs": 0,
+    "per_attempt_dbt_artifacts": true
+  },
+  "project_contract": {
+    "status": "PASS",
+    "checks": 40,
+    "validator_sha256": "c7f3ec0e95073ba707e42b32d11033e4e71cc499016895875753bba45f83d732"
+  },
+  "contracts": {
+    "valid": 11,
+    "approved": false,
+    "items": [
+      {
+        "kind": "connection",
+        "id": "casa_inteligente_legacy_iot_read",
+        "request_sha256": "a60d810014114e79cf1300bff849a1ac1a74c5c82c96bbef0bb85b438c936edb"
+      },
+      {
+        "kind": "connection",
+        "id": "casa_inteligente_postgres_dbt",
+        "request_sha256": "7bf621a87432de36ef619faa2d84b0bd6ae41ea0d8e06faa421addc7be29809c"
+      },
+      {
+        "kind": "connection",
+        "id": "casa_inteligente_postgres_raw",
+        "request_sha256": "42af2ff077a2566b422c7c73e0accf2432bd3ed9f467838144dfee56729e0323"
+      },
+      {
+        "kind": "connection",
+        "id": "casa_inteligente_recorder_read",
+        "request_sha256": "8eecf33fa2545dfe091573a49e6cb171abcb841e4549f66d857970fe7147f017"
+      },
+      {
+        "kind": "connection",
+        "id": "casa_inteligente_test_dbt",
+        "request_sha256": "fdc8aad763611f73c68f2078d722cddaa450aed2afe2cfc3039bb7f801b1979c"
+      },
+      {
+        "kind": "connection",
+        "id": "casa_inteligente_test_raw",
+        "request_sha256": "85e0af24e10c2d0081006334282e5b77db101545cc7068429f7fb73132358087"
+      },
+      {
+        "kind": "runtime",
+        "id": "casa-inteligente-py312-v1",
+        "request_sha256": "e55a4554e141f69aef0bcaef84eff30a7f4b43cfbb991f544df1b990145fb50d"
+      },
+      {
+        "kind": "resource",
+        "id": "casa_inteligente_dlt",
+        "request_sha256": "2514f12d26eaa0a0a8915f90c73043912f213282f506d6f4cc8b6e38149f0b27"
+      },
+      {
+        "kind": "resource",
+        "id": "casa_inteligente_worker",
+        "request_sha256": "a2e687aa8ba428d1ac63e9af6d4d3a9a8d998d722fb996c40b4d3c7109fdbcda"
+      },
+      {
+        "kind": "access",
+        "id": "casa_inteligente_artifacts",
+        "request_sha256": "4a2646e6325eadd68d1dc0734dac26b8260dae51214e67462727236a8840d300"
+      },
+      {
+        "kind": "access",
+        "id": "casa_inteligente_state",
+        "request_sha256": "0a687ce3dc51ecdb328e510698347829d279c6b72043e9b85de8def22dfe0876"
+      }
+    ]
+  },
+  "unit_tests": {
+    "operational": 28,
+    "data": 13,
+    "status": "PASS"
+  },
+  "manager_capability_issue": {
+    "url": "https://github.com/PedroMglo/Airflow-Management/issues/21",
+    "creation_approved_by_owner": true,
+    "scope": "General official-provider Connection support; no fixed PostgreSQL provisioner; no resource authorization"
+  },
+  "pending": [
+    "Signed publication and native discovery of updated resource requests",
+    "Manager resource approval/provisioning and immutable runtime/deployment",
+    "Frozen production export, source inventory and independent recovery proof",
+    "Real historical and live source parity, identity validation and non-PostgreSQL integrations",
+    "Connected lineage, actual alerts, performance/DR tests and cutover",
+    "Concrete authorized legacy cleanup and future main succession"
+  ],
+  "production_data_or_services_modified": false,
+  "host_persistent_changes": false
+}

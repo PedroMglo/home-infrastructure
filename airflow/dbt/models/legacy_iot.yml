@@ -1,0 +1,1232 @@
+version: 2
+sources:
+- name: legacy_iot
+  description: Arquivo imutável do histórico IoT existente, exportado por uma view
+    de leitura dedicada. Metadados de runs são apenas evidência histórica, nunca estado
+    operacional da nova plataforma.
+  schema: '{{ env_var(''CASA_MIGRATION_RAW_SCHEMA'', ''casa_migration_raw'') }}'
+  tables:
+  - name: legacy_iot_archive
+    description: Uma revisão por geração/coleção/tipo/chave/hash. Payload JSON textual
+      preserva precisão SQL e intervalos; census por coleção prova completude.
+models:
+- name: stg_legacy_iot_archive
+  description: Última revisão observada por coleção/tipo/chave numa geração de arquivo
+    aprovada. O teste de freeze rejeita revisões conflitantes; o census rejeita extrações
+    incompletas.
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - collection
+      - record_kind
+- name: stg_legacy_iot_channel_capabilities
+  description: Uma linha original de iot.channel_capabilities, numa geração congelada
+    explícita. IDs, tipos, precisão e períodos originais preservados. Sem leitura
+    da origem em runtime dbt.
+  columns:
+  - name: id
+    description: Coluna original iot.channel_capabilities.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: channel_source_id
+    description: Coluna original iot.channel_capabilities.channel_source_id; tipo
+      bigint.
+    data_type: bigint
+    quote: true
+  - name: valid_during
+    description: Coluna original iot.channel_capabilities.valid_during; tipo tstzrange.
+    data_type: tstzrange
+    quote: true
+  - name: minimum
+    description: Coluna original iot.channel_capabilities.minimum; tipo numeric.
+    data_type: numeric
+    quote: true
+  - name: maximum
+    description: Coluna original iot.channel_capabilities.maximum; tipo numeric.
+    data_type: numeric
+    quote: true
+  - name: details
+    description: Coluna original iot.channel_capabilities.details; tipo jsonb.
+    data_type: jsonb
+    quote: true
+  - name: source_record_id
+    description: Coluna original iot.channel_capabilities.source_record_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    - columns:
+      - source_record_id
+    - columns:
+      - channel_source_id
+    - columns:
+      - valid_during
+      type: gist
+    contract:
+      enforced: true
+- name: stg_legacy_iot_channel_sources
+  description: Uma linha original de iot.channel_sources, numa geração congelada explícita.
+    IDs, tipos, precisão e períodos originais preservados. Sem leitura da origem em
+    runtime dbt.
+  columns:
+  - name: id
+    description: Coluna original iot.channel_sources.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: channel_id
+    description: Coluna original iot.channel_sources.channel_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: address_id
+    description: Coluna original iot.channel_sources.address_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: source_code
+    description: Coluna original iot.channel_sources.source_code; tipo text.
+    data_type: text
+    quote: true
+  - name: valid_during
+    description: Coluna original iot.channel_sources.valid_during; tipo tstzrange.
+    data_type: tstzrange
+    quote: true
+  - name: raw_unit
+    description: Coluna original iot.channel_sources.raw_unit; tipo text.
+    data_type: text
+    quote: true
+  - name: factor
+    description: Coluna original iot.channel_sources.factor; tipo numeric.
+    data_type: numeric
+    quote: true
+  - name: conversion
+    description: Coluna original iot.channel_sources.conversion; tipo text.
+    data_type: text
+    quote: true
+  - name: canonical
+    description: Coluna original iot.channel_sources.canonical; tipo boolean.
+    data_type: boolean
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    - columns:
+      - channel_id
+    - columns:
+      - source_code
+    - columns:
+      - valid_during
+      type: gist
+    contract:
+      enforced: true
+- name: stg_legacy_iot_channels
+  description: Uma linha original de iot.channels, numa geração congelada explícita.
+    IDs, tipos, precisão e períodos originais preservados. Sem leitura da origem em
+    runtime dbt.
+  columns:
+  - name: id
+    description: Coluna original iot.channels.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: device_id
+    description: Coluna original iot.channels.device_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: metric_code
+    description: Coluna original iot.channels.metric_code; tipo text.
+    data_type: text
+    quote: true
+  - name: label
+    description: Coluna original iot.channels.label; tipo text.
+    data_type: text
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    - columns:
+      - device_id
+    contract:
+      enforced: true
+- name: stg_legacy_iot_device_config_history
+  description: Uma linha original de iot.device_config_history, numa geração congelada
+    explícita. IDs, tipos, precisão e períodos originais preservados. Sem leitura
+    da origem em runtime dbt.
+  columns:
+  - name: id
+    description: Coluna original iot.device_config_history.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: property_id
+    description: Coluna original iot.device_config_history.property_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: value
+    description: Coluna original iot.device_config_history.value; tipo jsonb.
+    data_type: jsonb
+    quote: true
+  - name: valid_during
+    description: Coluna original iot.device_config_history.valid_during; tipo tstzrange.
+    data_type: tstzrange
+    quote: true
+  - name: source_record_id
+    description: Coluna original iot.device_config_history.source_record_id; tipo
+      bigint.
+    data_type: bigint
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    - columns:
+      - source_record_id
+    - columns:
+      - valid_during
+      type: gist
+    contract:
+      enforced: true
+- name: stg_legacy_iot_device_identifiers
+  description: Uma linha original de iot.device_identifiers, numa geração congelada
+    explícita. IDs, tipos, precisão e períodos originais preservados. Sem leitura
+    da origem em runtime dbt.
+  columns:
+  - name: device_id
+    description: Coluna original iot.device_identifiers.device_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: authority
+    description: Coluna original iot.device_identifiers.authority; tipo text.
+    data_tests:
+    - not_null
+    data_type: text
+    constraints:
+    - type: not_null
+    quote: true
+  - name: kind
+    description: Coluna original iot.device_identifiers.kind; tipo text.
+    data_tests:
+    - not_null
+    data_type: text
+    constraints:
+    - type: not_null
+    quote: true
+  - name: identifier
+    description: Coluna original iot.device_identifiers.identifier; tipo text.
+    data_tests:
+    - not_null
+    data_type: text
+    constraints:
+    - type: not_null
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - authority
+      - kind
+      - identifier
+      unique: true
+    - columns:
+      - device_id
+    contract:
+      enforced: true
+- name: stg_legacy_iot_device_location_history
+  description: Uma linha original de iot.device_location_history, numa geração congelada
+    explícita. IDs, tipos, precisão e períodos originais preservados. Sem leitura
+    da origem em runtime dbt.
+  columns:
+  - name: id
+    description: Coluna original iot.device_location_history.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: device_id
+    description: Coluna original iot.device_location_history.device_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: location_id
+    description: Coluna original iot.device_location_history.location_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: valid_during
+    description: Coluna original iot.device_location_history.valid_during; tipo tstzrange.
+    data_type: tstzrange
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    - columns:
+      - device_id
+    - columns:
+      - valid_during
+      type: gist
+    contract:
+      enforced: true
+- name: stg_legacy_iot_device_models
+  description: Uma linha original de iot.device_models, numa geração congelada explícita.
+    IDs, tipos, precisão e períodos originais preservados. Sem leitura da origem em
+    runtime dbt.
+  columns:
+  - name: id
+    description: Coluna original iot.device_models.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: manufacturer
+    description: Coluna original iot.device_models.manufacturer; tipo text.
+    data_type: text
+    quote: true
+  - name: model
+    description: Coluna original iot.device_models.model; tipo text.
+    data_type: text
+    quote: true
+  - name: category
+    description: Coluna original iot.device_models.category; tipo text.
+    data_type: text
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    contract:
+      enforced: true
+- name: stg_legacy_iot_device_properties
+  description: Uma linha original de iot.device_properties, numa geração congelada
+    explícita. IDs, tipos, precisão e períodos originais preservados. Sem leitura
+    da origem em runtime dbt.
+  columns:
+  - name: id
+    description: Coluna original iot.device_properties.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: device_id
+    description: Coluna original iot.device_properties.device_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: code
+    description: Coluna original iot.device_properties.code; tipo text.
+    data_type: text
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    - columns:
+      - device_id
+    contract:
+      enforced: true
+- name: stg_legacy_iot_devices
+  description: Uma linha original de iot.devices, numa geração congelada explícita.
+    IDs, tipos, precisão e períodos originais preservados. Sem leitura da origem em
+    runtime dbt.
+  columns:
+  - name: id
+    description: Coluna original iot.devices.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: inventory_key
+    description: Coluna original iot.devices.inventory_key; tipo text.
+    data_type: text
+    quote: true
+  - name: model_id
+    description: Coluna original iot.devices.model_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: name
+    description: Coluna original iot.devices.name; tipo text.
+    data_type: text
+    quote: true
+  - name: parent_id
+    description: Coluna original iot.devices.parent_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: hardware_version
+    description: Coluna original iot.devices.hardware_version; tipo text.
+    data_type: text
+    quote: true
+  - name: usage_role
+    description: Coluna original iot.devices.usage_role; tipo text.
+    data_type: text
+    quote: true
+  - name: installed_at
+    description: Coluna original iot.devices.installed_at; tipo timestamp with time
+      zone.
+    data_type: timestamp with time zone
+    quote: true
+  - name: retired_at
+    description: Coluna original iot.devices.retired_at; tipo timestamp with time
+      zone.
+    data_type: timestamp with time zone
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    contract:
+      enforced: true
+- name: stg_legacy_iot_locations
+  description: Uma linha original de iot.locations, numa geração congelada explícita.
+    IDs, tipos, precisão e períodos originais preservados. Sem leitura da origem em
+    runtime dbt.
+  columns:
+  - name: id
+    description: Coluna original iot.locations.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: parent_id
+    description: Coluna original iot.locations.parent_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: name
+    description: Coluna original iot.locations.name; tipo text.
+    data_type: text
+    quote: true
+  - name: kind
+    description: Coluna original iot.locations.kind; tipo text.
+    data_type: text
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    contract:
+      enforced: true
+- name: stg_legacy_iot_metric_types
+  description: Uma linha original de iot.metric_types, numa geração congelada explícita.
+    IDs, tipos, precisão e períodos originais preservados. Sem leitura da origem em
+    runtime dbt.
+  columns:
+  - name: code
+    description: Coluna original iot.metric_types.code; tipo text.
+    data_tests:
+    - not_null
+    - unique
+    data_type: text
+    constraints:
+    - type: not_null
+    quote: true
+  - name: description
+    description: Coluna original iot.metric_types.description; tipo text.
+    data_type: text
+    quote: true
+  - name: value_kind
+    description: Coluna original iot.metric_types.value_kind; tipo text.
+    data_type: text
+    quote: true
+  - name: unit
+    description: Coluna original iot.metric_types.unit; tipo text.
+    data_type: text
+    quote: true
+  - name: aggregation
+    description: Coluna original iot.metric_types.aggregation; tipo text.
+    data_type: text
+    quote: true
+  - name: minimum
+    description: Coluna original iot.metric_types.minimum; tipo numeric.
+    data_type: numeric
+    quote: true
+  - name: maximum
+    description: Coluna original iot.metric_types.maximum; tipo numeric.
+    data_type: numeric
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - code
+      unique: true
+    contract:
+      enforced: true
+- name: stg_legacy_iot_observation_aggregates
+  description: Uma linha original de iot.observation_aggregates, numa geração congelada
+    explícita. IDs, tipos, precisão e períodos originais preservados. Sem leitura
+    da origem em runtime dbt.
+  columns:
+  - name: id
+    description: Coluna original iot.observation_aggregates.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: channel_id
+    description: Coluna original iot.observation_aggregates.channel_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: channel_source_id
+    description: Coluna original iot.observation_aggregates.channel_source_id; tipo
+      bigint.
+    data_type: bigint
+    quote: true
+  - name: source_code
+    description: Coluna original iot.observation_aggregates.source_code; tipo text.
+    data_type: text
+    quote: true
+  - name: source_record_id
+    description: Coluna original iot.observation_aggregates.source_record_id; tipo
+      bigint.
+    data_type: bigint
+    quote: true
+  - name: statistic
+    description: Coluna original iot.observation_aggregates.statistic; tipo text.
+    data_type: text
+    quote: true
+  - name: period_start
+    description: Coluna original iot.observation_aggregates.period_start; tipo timestamp
+      with time zone.
+    data_type: timestamp with time zone
+    quote: true
+  - name: period_end
+    description: Coluna original iot.observation_aggregates.period_end; tipo timestamp
+      with time zone.
+    data_type: timestamp with time zone
+    quote: true
+  - name: value_numeric
+    description: Coluna original iot.observation_aggregates.value_numeric; tipo numeric.
+    data_type: numeric
+    quote: true
+  - name: quality
+    description: Coluna original iot.observation_aggregates.quality; tipo text.
+    data_type: text
+    quote: true
+  - name: ingested_at
+    description: Coluna original iot.observation_aggregates.ingested_at; tipo timestamp
+      with time zone.
+    data_type: timestamp with time zone
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    - columns:
+      - source_record_id
+    - columns:
+      - channel_source_id
+    - columns:
+      - channel_id
+    - columns:
+      - source_code
+    contract:
+      enforced: true
+- name: stg_legacy_iot_observations
+  description: Uma linha original de iot.observations, numa geração congelada explícita.
+    IDs, tipos, precisão e períodos originais preservados. Sem leitura da origem em
+    runtime dbt.
+  columns:
+  - name: id
+    description: Coluna original iot.observations.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: channel_id
+    description: Coluna original iot.observations.channel_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: channel_source_id
+    description: Coluna original iot.observations.channel_source_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: source_code
+    description: Coluna original iot.observations.source_code; tipo text.
+    data_type: text
+    quote: true
+  - name: metric_code
+    description: Coluna original iot.observations.metric_code; tipo text.
+    data_type: text
+    quote: true
+  - name: value_kind
+    description: Coluna original iot.observations.value_kind; tipo text.
+    data_type: text
+    quote: true
+  - name: aggregation
+    description: Coluna original iot.observations.aggregation; tipo text.
+    data_type: text
+    quote: true
+  - name: source_record_id
+    description: Coluna original iot.observations.source_record_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: observed_at
+    description: Coluna original iot.observations.observed_at; tipo timestamp with
+      time zone.
+    data_type: timestamp with time zone
+    quote: true
+  - name: measured_at
+    description: Coluna original iot.observations.measured_at; tipo timestamp with
+      time zone.
+    data_type: timestamp with time zone
+    quote: true
+  - name: source_event_at
+    description: Coluna original iot.observations.source_event_at; tipo timestamp
+      with time zone.
+    data_type: timestamp with time zone
+    quote: true
+  - name: ingested_at
+    description: Coluna original iot.observations.ingested_at; tipo timestamp with
+      time zone.
+    data_type: timestamp with time zone
+    quote: true
+  - name: time_basis
+    description: Coluna original iot.observations.time_basis; tipo text.
+    data_type: text
+    quote: true
+  - name: value_numeric
+    description: Coluna original iot.observations.value_numeric; tipo numeric.
+    data_type: numeric
+    quote: true
+  - name: value_boolean
+    description: Coluna original iot.observations.value_boolean; tipo boolean.
+    data_type: boolean
+    quote: true
+  - name: value_text
+    description: Coluna original iot.observations.value_text; tipo text.
+    data_type: text
+    quote: true
+  - name: quality
+    description: Coluna original iot.observations.quality; tipo text.
+    data_type: text
+    quote: true
+  - name: period_start
+    description: Coluna original iot.observations.period_start; tipo timestamp with
+      time zone.
+    data_type: timestamp with time zone
+    quote: true
+  - name: period_end
+    description: Coluna original iot.observations.period_end; tipo timestamp with
+      time zone.
+    data_type: timestamp with time zone
+    quote: true
+  - name: source_clock
+    description: Coluna original iot.observations.source_clock; tipo jsonb.
+    data_type: jsonb
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    - columns:
+      - source_record_id
+    - columns:
+      - channel_source_id
+    - columns:
+      - channel_id
+    - columns:
+      - observed_at
+    - columns:
+      - source_code
+    contract:
+      enforced: true
+- name: stg_legacy_iot_source_addresses
+  description: Uma linha original de iot.source_addresses, numa geração congelada
+    explícita. IDs, tipos, precisão e períodos originais preservados. Sem leitura
+    da origem em runtime dbt.
+  columns:
+  - name: id
+    description: Coluna original iot.source_addresses.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: source_code
+    description: Coluna original iot.source_addresses.source_code; tipo text.
+    data_type: text
+    quote: true
+  - name: technical_key
+    description: Coluna original iot.source_addresses.technical_key; tipo text.
+    data_type: text
+    quote: true
+  - name: ha_entity_id
+    description: Coluna original iot.source_addresses.ha_entity_id; tipo text.
+    data_type: text
+    quote: true
+  - name: ha_unique_id
+    description: Coluna original iot.source_addresses.ha_unique_id; tipo text.
+    data_type: text
+    quote: true
+  - name: matter_fabric
+    description: Coluna original iot.source_addresses.matter_fabric; tipo text.
+    data_type: text
+    quote: true
+  - name: matter_node
+    description: Coluna original iot.source_addresses.matter_node; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: matter_endpoint
+    description: Coluna original iot.source_addresses.matter_endpoint; tipo integer.
+    data_type: integer
+    quote: true
+  - name: matter_cluster
+    description: Coluna original iot.source_addresses.matter_cluster; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: matter_attribute
+    description: Coluna original iot.source_addresses.matter_attribute; tipo bigint.
+    data_type: bigint
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    - columns:
+      - source_code
+    contract:
+      enforced: true
+- name: stg_legacy_iot_raw_ingestion_runs
+  description: Uma linha original de iot_raw.ingestion_runs, numa geração congelada
+    explícita. IDs, tipos, precisão e períodos originais preservados. Sem leitura
+    da origem em runtime dbt.
+  columns:
+  - name: id
+    description: Coluna original iot_raw.ingestion_runs.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: source_code
+    description: Coluna original iot_raw.ingestion_runs.source_code; tipo text.
+    data_type: text
+    quote: true
+  - name: operation
+    description: Coluna original iot_raw.ingestion_runs.operation; tipo text.
+    data_type: text
+    quote: true
+  - name: started_at
+    description: Coluna original iot_raw.ingestion_runs.started_at; tipo timestamp
+      with time zone.
+    data_type: timestamp with time zone
+    quote: true
+  - name: finished_at
+    description: Coluna original iot_raw.ingestion_runs.finished_at; tipo timestamp
+      with time zone.
+    data_type: timestamp with time zone
+    quote: true
+  - name: status
+    description: Coluna original iot_raw.ingestion_runs.status; tipo text.
+    data_type: text
+    quote: true
+  - name: inserted
+    description: Coluna original iot_raw.ingestion_runs.inserted; tipo integer.
+    data_type: integer
+    quote: true
+  - name: detail
+    description: Coluna original iot_raw.ingestion_runs.detail; tipo text.
+    data_type: text
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    - columns:
+      - source_code
+    contract:
+      enforced: true
+- name: stg_legacy_iot_raw_record_revisions
+  description: Uma linha original de iot_raw.record_revisions, numa geração congelada
+    explícita. IDs, tipos, precisão e períodos originais preservados. Sem leitura
+    da origem em runtime dbt.
+  columns:
+  - name: record_id
+    description: Coluna original iot_raw.record_revisions.record_id; tipo bigint.
+    data_tests:
+    - not_null
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: provenance
+    description: Coluna original iot_raw.record_revisions.provenance; tipo text.
+    data_tests:
+    - not_null
+    data_type: text
+    constraints:
+    - type: not_null
+    quote: true
+  - name: original_payload
+    description: Coluna original iot_raw.record_revisions.original_payload; tipo jsonb.
+    data_type: jsonb
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - record_id
+      - provenance
+      unique: true
+    contract:
+      enforced: true
+- name: stg_legacy_iot_raw_recorder_restart_reviews
+  description: Uma linha original de iot_raw.recorder_restart_reviews, numa geração
+    congelada explícita. IDs, tipos, precisão e períodos originais preservados. Sem
+    leitura da origem em runtime dbt.
+  columns:
+  - name: prior_run_id
+    description: Coluna original iot_raw.recorder_restart_reviews.prior_run_id; tipo
+      bigint.
+    data_tests:
+    - not_null
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: resumed_run_id
+    description: Coluna original iot_raw.recorder_restart_reviews.resumed_run_id;
+      tipo bigint.
+    data_tests:
+    - not_null
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: confirmed_window
+    description: Coluna original iot_raw.recorder_restart_reviews.confirmed_window;
+      tipo tstzrange.
+    data_type: tstzrange
+    quote: true
+  - name: review_reason
+    description: Coluna original iot_raw.recorder_restart_reviews.review_reason; tipo
+      text.
+    data_type: text
+    quote: true
+  - name: reviewed_at
+    description: Coluna original iot_raw.recorder_restart_reviews.reviewed_at; tipo
+      timestamp with time zone.
+    data_type: timestamp with time zone
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - prior_run_id
+      - resumed_run_id
+      unique: true
+    contract:
+      enforced: true
+- name: stg_legacy_iot_raw_records
+  description: Uma linha original de iot_raw.records, numa geração congelada explícita.
+    IDs, tipos, precisão e períodos originais preservados. Sem leitura da origem em
+    runtime dbt.
+  columns:
+  - name: id
+    description: Coluna original iot_raw.records.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: source_code
+    description: Coluna original iot_raw.records.source_code; tipo text.
+    data_type: text
+    quote: true
+  - name: kind
+    description: Coluna original iot_raw.records.kind; tipo text.
+    data_type: text
+    quote: true
+  - name: event_key
+    description: Coluna original iot_raw.records.event_key; tipo text.
+    data_type: text
+    quote: true
+  - name: event_at
+    description: Coluna original iot_raw.records.event_at; tipo timestamp with time
+      zone.
+    data_type: timestamp with time zone
+    quote: true
+  - name: source_event_at
+    description: Coluna original iot_raw.records.source_event_at; tipo timestamp with
+      time zone.
+    data_type: timestamp with time zone
+    quote: true
+  - name: ingested_at
+    description: Coluna original iot_raw.records.ingested_at; tipo timestamp with
+      time zone.
+    data_type: timestamp with time zone
+    quote: true
+  - name: run_id
+    description: Coluna original iot_raw.records.run_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: payload
+    description: Coluna original iot_raw.records.payload; tipo jsonb.
+    data_type: jsonb
+    quote: true
+  - name: provenance
+    description: Coluna original iot_raw.records.provenance; tipo jsonb.
+    data_type: jsonb
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    - columns:
+      - event_at
+    - columns:
+      - source_code
+    contract:
+      enforced: true
+- name: stg_legacy_iot_raw_sources
+  description: Uma linha original de iot_raw.sources, numa geração congelada explícita.
+    IDs, tipos, precisão e períodos originais preservados. Sem leitura da origem em
+    runtime dbt.
+  columns:
+  - name: code
+    description: Coluna original iot_raw.sources.code; tipo text.
+    data_tests:
+    - not_null
+    - unique
+    data_type: text
+    constraints:
+    - type: not_null
+    quote: true
+  - name: protocol
+    description: Coluna original iot_raw.sources.protocol; tipo text.
+    data_type: text
+    quote: true
+  - name: description
+    description: Coluna original iot_raw.sources.description; tipo text.
+    data_type: text
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - code
+      unique: true
+    contract:
+      enforced: true
+- name: stg_legacy_iot_raw_tapo_connectivity_outages
+  description: Uma linha original de iot_raw.tapo_connectivity_outages, numa geração
+    congelada explícita. IDs, tipos, precisão e períodos originais preservados. Sem
+    leitura da origem em runtime dbt.
+  columns:
+  - name: window_id
+    description: Coluna original iot_raw.tapo_connectivity_outages.window_id; tipo
+      bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: device_id
+    description: Coluna original iot_raw.tapo_connectivity_outages.device_id; tipo
+      bigint.
+    data_type: bigint
+    quote: true
+  - name: recorder_run_id
+    description: Coluna original iot_raw.tapo_connectivity_outages.recorder_run_id;
+      tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: unavailable_observation_id
+    description: Coluna original iot_raw.tapo_connectivity_outages.unavailable_observation_id;
+      tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: resumed_observation_id
+    description: Coluna original iot_raw.tapo_connectivity_outages.resumed_observation_id;
+      tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: period_start
+    description: Coluna original iot_raw.tapo_connectivity_outages.period_start; tipo
+      timestamp with time zone.
+    data_type: timestamp with time zone
+    quote: true
+  - name: period_end
+    description: Coluna original iot_raw.tapo_connectivity_outages.period_end; tipo
+      timestamp with time zone.
+    data_type: timestamp with time zone
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - window_id
+      unique: true
+    - columns:
+      - device_id
+    contract:
+      enforced: true
+- name: stg_legacy_iot_raw_tapo_history_receipts
+  description: Uma linha original de iot_raw.tapo_history_receipts, numa geração congelada
+    explícita. IDs, tipos, precisão e períodos originais preservados. Sem leitura
+    da origem em runtime dbt.
+  columns:
+  - name: id
+    description: Coluna original iot_raw.tapo_history_receipts.id; tipo text.
+    data_tests:
+    - not_null
+    - unique
+    data_type: text
+    constraints:
+    - type: not_null
+    quote: true
+  - name: record
+    description: Coluna original iot_raw.tapo_history_receipts.record; tipo jsonb.
+    data_type: jsonb
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    contract:
+      enforced: true
+- name: stg_legacy_iot_raw_transformation_errors
+  description: Uma linha original de iot_raw.transformation_errors, numa geração congelada
+    explícita. IDs, tipos, precisão e períodos originais preservados. Sem leitura
+    da origem em runtime dbt.
+  columns:
+  - name: record_id
+    description: Coluna original iot_raw.transformation_errors.record_id; tipo bigint.
+    data_tests:
+    - not_null
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: technical_key
+    description: Coluna original iot_raw.transformation_errors.technical_key; tipo
+      text.
+    data_tests:
+    - not_null
+    data_type: text
+    constraints:
+    - type: not_null
+    quote: true
+  - name: reason
+    description: Coluna original iot_raw.transformation_errors.reason; tipo text.
+    data_type: text
+    quote: true
+  - name: detected_at
+    description: Coluna original iot_raw.transformation_errors.detected_at; tipo timestamp
+      with time zone.
+    data_type: timestamp with time zone
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - record_id
+      - technical_key
+      unique: true
+    contract:
+      enforced: true
+- name: stg_legacy_recorder_live_recorder_runs
+  description: Uma linha original de recorder_live.recorder_runs, numa geração congelada
+    explícita. IDs, tipos, precisão e períodos originais preservados. Sem leitura
+    da origem em runtime dbt.
+  columns:
+  - name: run_id
+    description: Coluna original recorder_live.recorder_runs.run_id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: start
+    description: Coluna original recorder_live.recorder_runs.start; tipo timestamp
+      with time zone.
+    data_type: timestamp with time zone
+    quote: true
+  - name: end
+    description: Coluna original recorder_live.recorder_runs.end; tipo timestamp with
+      time zone.
+    data_type: timestamp with time zone
+    quote: true
+  - name: closed_incorrect
+    description: Coluna original recorder_live.recorder_runs.closed_incorrect; tipo
+      boolean.
+    data_type: boolean
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - run_id
+      unique: true
+    contract:
+      enforced: true
+- name: legacy_iot_canonical_observations
+  description: Paridade SQL de iot_analytics.v_canonical_observations no histórico
+    congelado; granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/04_analytics.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: legacy_iot_device_current_state
+  description: Paridade SQL de iot_analytics.v_device_current_state no histórico congelado;
+    granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/04_analytics.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: legacy_iot_room_environment
+  description: Paridade SQL de iot_analytics.v_room_environment no histórico congelado;
+    granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/04_analytics.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: legacy_iot_environment_segments
+  description: Paridade SQL de iot_analytics.v_environment_segments no histórico congelado;
+    granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/04_analytics.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: legacy_iot_environment_hour_segments
+  description: Paridade SQL de iot_analytics.v_environment_hour_segments no histórico
+    congelado; granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/04_analytics.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: legacy_iot_room_hourly_environment
+  description: Paridade SQL de iot_analytics.v_room_hourly_environment no histórico
+    congelado; granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/04_analytics.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: legacy_iot_room_daily_environment
+  description: Paridade SQL de iot_analytics.v_room_daily_environment no histórico
+    congelado; granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/04_analytics.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: legacy_iot_energy_counter_deltas
+  description: Paridade SQL de iot_analytics.v_energy_counter_deltas no histórico
+    congelado; granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/04_analytics.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: legacy_iot_energy_consumption_hourly
+  description: Paridade SQL de iot_analytics.v_energy_consumption_hourly no histórico
+    congelado; granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/04_analytics.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: legacy_iot_energy_consumption_daily
+  description: Paridade SQL de iot_analytics.v_energy_consumption_daily no histórico
+    congelado; granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/04_analytics.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: legacy_iot_device_availability
+  description: Paridade SQL de iot_analytics.v_device_availability no histórico congelado;
+    granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/04_analytics.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: legacy_iot_water_leak_events
+  description: Paridade SQL de iot_analytics.v_water_leak_events no histórico congelado;
+    granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/04_analytics.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: legacy_iot_dehumidifier_sessions
+  description: Paridade SQL de iot_analytics.v_dehumidifier_sessions no histórico
+    congelado; granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/04_analytics.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: legacy_iot_environment_pairs
+  description: Paridade SQL de iot_analytics.v_environment_pairs no histórico congelado;
+    granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/04_analytics.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: legacy_iot_room_dew_point
+  description: Paridade SQL de iot_analytics.v_room_dew_point no histórico congelado;
+    granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/04_analytics.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: legacy_iot_room_absolute_humidity
+  description: Paridade SQL de iot_analytics.v_room_absolute_humidity no histórico
+    congelado; granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/04_analytics.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: int_legacy_recorder_restart_windows
+  description: Paridade SQL de iot_raw.recorder_restart_windows no histórico congelado;
+    granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/14_recorder_reviewed_windows.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: legacy_iot_observation_aggregates
+  description: Paridade SQL de iot_analytics.v_observation_aggregates no histórico
+    congelado; granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/10_observation_aggregates.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: int_legacy_tapo_history_reconciliation
+  description: Paridade SQL de iot_raw.tapo_history_reconciliation no histórico congelado;
+    granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/16_tapo_connectivity_windows.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: legacy_iot_tapo_history_gap_means
+  description: Paridade SQL de iot_analytics.v_tapo_history_gap_means no histórico
+    congelado; granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/12_tapo_history_reconciliation.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: legacy_iot_energy_outage_balances
+  description: Paridade SQL de iot_analytics.v_energy_outage_balances no histórico
+    congelado; granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/15_energy_outage_balances.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: int_legacy_tapo_connectivity_windows
+  description: Paridade SQL de iot_raw.tapo_connectivity_windows no histórico congelado;
+    granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/16_tapo_connectivity_windows.sql.
+    Não representa continuidade live nem prova cobertura adicional.
+- name: legacy_iot_p410m_hourly_history
+  description: Paridade SQL de iot_analytics.v_p410m_hourly_history no histórico congelado;
+    granularidade e limitações originais. Fonte d3839d0e4df3f7f56886d393c89bb02f0973969b/iot/17_p410m_hourly_history.sql.
+    Não representa continuidade live nem prova cobertura adicional.

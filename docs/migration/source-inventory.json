@@ -2292,5 +2292,18 @@
   "legacy_schedulers_copied": false,
   "pif_consumers_copied": false,
   "production_data_or_services_modified": false,
-  "promotion_to_main": "Pending explicit review, functional/security parity, recovery and authorized cutover"
+  "promotion_to_main": "Pending explicit review, functional/security parity, recovery and authorized cutover",
+  "migration_candidate_progress": {
+    "historical_iot": {
+      "models": 47,
+      "typed_relations": 23,
+      "analytic_and_reconciliation_views": 23,
+      "synthetic_parity_differences": 0,
+      "mapping": "airflow/tests/integration/legacy_iot_map.json",
+      "evidence": "airflow/docs/legacy-iot-validation-2026-12-13.json",
+      "production_parity": "pending"
+    },
+    "provider_compatibility": "https://github.com/PedroMglo/Airflow-Management/issues/21",
+    "note": "Original per-file pending classifications remain valid until real parity and cutover; candidate code does not close production acceptance."
+  }
 }

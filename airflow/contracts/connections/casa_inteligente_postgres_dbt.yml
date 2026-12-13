@@ -19,7 +19,9 @@ request:
   project_id: casa-inteligente
   required_by:
   - casa-inteligente.iot.build_models
-  justification: Read migration raw data and build project-owned staging/intermediate/marts
-    only; no operational or metadata writes.
+  - casa-inteligente.iot.build_legacy_models
+  justification: Ler os dados raw autorizados e gerir exclusivamente os modelos e
+    testes dbt da migração nos schemas de transformação designados, preservando precisão,
+    histórico e qualidade. Sem escrita na origem ou nos metadados da plataforma.
 credentials:
   secret_ref: casa_inteligente_postgres_dbt

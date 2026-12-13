@@ -37,7 +37,7 @@ Schedule/catchup changes require an approved cutover release; no parallel poller
                 from pathlib import Path
                 import uuid
 
-                from airflow.exceptions import AirflowSkipException
+                from airflow.sdk.exceptions import AirflowSkipException
                 from airflow.sdk import Variable, get_current_context
 
                 context = get_current_context()

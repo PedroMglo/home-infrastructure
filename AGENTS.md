@@ -25,7 +25,8 @@ Airflow. O inventário docs/migration/source-inventory.json distingue fontes
 integradas, funcionalidades ainda em migração e artefactos locais preservados.
 
 Owner de fontes, testes e state: Casa Inteligente. Worktree interno T1,
-retido até revisão de integração/rollback; está locked no Git. Fixtures
+retido até revisão de integração/rollback. Os worktrees anteriores de migração e
+integração conservam os seus locks Git; não os remover por esta consolidação. Fixtures
 descartáveis de testes são T2, exclusivamente sintéticas. Nenhum artefacto
 externo, build volumoso ou eliminação de recursos existentes foi autorizado.
 

@@ -21,6 +21,7 @@ resources:
   - casa_inteligente_recorder_read
   - casa_inteligente_postgres_raw
   - casa_inteligente_postgres_dbt
+  - casa_inteligente_legacy_iot_read
   pools:
   - casa_inteligente_dlt
   - casa_inteligente_tasks

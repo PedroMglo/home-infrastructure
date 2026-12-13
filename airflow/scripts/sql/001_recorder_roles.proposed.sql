@@ -18,7 +18,8 @@ REVOKE ALL ON SCHEMA casa_migration_raw,casa_migration_raw_staging,
 GRANT USAGE ON SCHEMA casa_migration_raw TO casa_migration_dbt;
 -- After initial approved dlt load, the administrator grants SELECT only on:
 -- casa_migration_raw.recorder_states, casa_migration_raw.recorder_statistics,
--- casa_migration_raw.originals, casa_migration_raw.captures (when present).
+-- casa_migration_raw.originals, casa_migration_raw.captures,
+-- casa_migration_raw.legacy_iot_archive (when present and approved).
 -- Do not grant dbt access to dlt state metadata or raw-staging.
 -- Consumers retain their existing rights until tested cutover, then receive
 -- SELECT on approved marts only; do not grant rights to PUBLIC or a superuser.

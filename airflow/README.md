@@ -5,7 +5,7 @@ Integra a referência sintética existente e a migração preparada na antiga br
 `airflow-migration`, preservada no histórico como segundo pai da integração.
 
 Identidade única: `casa-inteligente`. O manifesto conserva o ambiente conformance;
-os três DAGs de migração são manuais/pausados/opt-in e exigem runtime production.
+os cinco DAGs de migração são manuais/pausados/opt-in e exigem runtime production.
 Não executam cargas reais com o runtime de conformidade. A promoção de ambiente,
 Connections, runtime e deployment continua sujeita aos contratos do manager.
 
@@ -17,3 +17,9 @@ sem novas funcionalidades. Ver docs/migration-boundary.md e docs/runbook.md.
 
 Não há deployment, grants ou aprovação implícitos nesta integração de código.
 A branch continua independente de main/dev e não altera PostgreSQL/VM/PIF.
+
+O histórico IoT tem um candidato de arquivo dlt e 47 modelos dbt, com paridade
+sintética de 23 tabelas e 23 views. Ver [migração histórica](docs/legacy-iot-migration.md)
+e a respetiva evidência. São onze contratos; a nova Connection de leitura usa
+o contrato PostgreSQL vigente. Suporte geral a outros providers é trabalho
+aprovado no [manager #21](https://github.com/PedroMglo/Airflow-Management/issues/21).

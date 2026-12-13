@@ -11,6 +11,8 @@ request:
   - casa-inteligente.iot.ingest_recorder
   - casa-inteligente.iot.reconcile_recorder
   - casa-inteligente.iot.build_models
+  - casa-inteligente.iot.archive_legacy
+  - casa-inteligente.iot.build_legacy_models
   justification: Executar a referência sintética de conformidade num ambiente Docker
     imutável, com dependências fixadas e auditadas. Suportar também os fluxos de migração
     do existente, sujeitos às mesmas aprovações e sem ativação automática.

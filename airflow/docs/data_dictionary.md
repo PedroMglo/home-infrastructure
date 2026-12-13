@@ -60,3 +60,23 @@ A identidade administrativa passa a casa-inteligente; os dados de migração
 continuam isolados em schemas casa_migration_*. O profile único é casa_inteligente.
 Conformidade e migração são selecionadas por tags e nunca partilham a base/dados
 reais. As descrições anteriores de hashes, granularidade e revisões são mantidas.
+
+## Histórico IoT congelado
+
+raw.legacy_iot_archive tem grão geração/coleção/tipo/chave/hash. `payload_text`
+conserva o JSON PostgreSQL sem conversão numérica em Python; `record_kind=census`
+declara a contagem de cada coleção, incluindo as vazias. Revisões nunca substituem
+bytes anteriores. `stg_legacy_iot_archive` seleciona uma geração explícita e a
+qualidade rejeita alterações sob o mesmo freeze ou coleções incompletas.
+
+As 23 relações tipadas preservam o catálogo, IDs, identidades, localização e
+configuração temporais, bindings/capacidades, observações e médias, raw/revisões,
+receções Tapo e sessões/revisões de interrupções. Metadados de runs são evidência
+histórica, nunca o estado operacional da nova plataforma. Contratos enforced,
+tipos e colunas estão em models/legacy_iot.yml; o mapa fonte→modelo está em
+tests/integration/legacy_iot_map.json.
+
+As vinte views legacy_iot_* e três modelos int_legacy_* preservam as consultas
+existentes do snapshot, sem afirmar continuidade live, cobertura adicional ou
+novas funcionalidades. A view de saúde baseada em checkpoints não é portada.
+Ver legacy-iot-migration.md para granularidade, limitações, qualidade e operação.

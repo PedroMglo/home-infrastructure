@@ -15,6 +15,7 @@ request:
   - casa-inteligente.iot.ingest_recorder
   - casa-inteligente.iot.reconcile_recorder
   - casa-inteligente.iot.build_models
+  - casa-inteligente.iot.archive_legacy
   justification: Guardar de forma persistente e isolada por projeto os artefactos
     ou o estado incremental dos testes sintéticos de conformidade. Suportar também
     os fluxos de migração do existente, sujeitos às mesmas aprovações e sem ativação

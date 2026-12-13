@@ -15,8 +15,8 @@ O manifesto conserva o ambiente conformance e a criticidade low até promoção
 explícita. O DAG `casa-inteligente.energy.conformance` continua sintético,
 manual e opt-in. Seleciona apenas os modelos/testes com tag conformance.
 
-Os três DAGs `casa-inteligente.iot.{ingest_recorder,reconcile_recorder,
-build_models}` permanecem manuais, pausados e opt-in. Exigem environment
+Os cinco DAGs `casa-inteligente.iot.{ingest_recorder,reconcile_recorder,
+build_models,archive_legacy,build_legacy_models}` permanecem manuais, pausados e opt-in. Exigem environment
 production na configuração central do runtime. Esta verificação protege
 contra erro operacional; autorização de acesso/deployment pertence ao manager.
 A promoção futura deve atualizar ambiente/criticidade/configuração por revisão.
@@ -41,7 +41,7 @@ As facts/marts IoT de negócio ainda não foram substituídas por este increment
 
 ## Recursos e limites
 
-Dez contratos: cinco Connections (duas de teste e três propostas de migração),
+Onze contratos: seis Connections (duas de teste e quatro propostas de migração),
 um runtime, dois recursos/pools e dois acessos a volumes existentes. A rede dos
 endpoints PostgreSQL é derivada das Connections pelo manager, sem pedido de rede
 duplicado. Nenhum contrato aprova recursos ou guarda valores de secrets.
