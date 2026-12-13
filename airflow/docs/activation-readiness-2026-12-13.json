@@ -234,5 +234,29 @@
   "manager_modified": false,
   "host_changed": false,
   "deployment_performed": false,
-  "source_repo_visibility": "private"
+  "source_repo_visibility": "private",
+  "published_code_commit": "874bf2469d1d85b3c16cc09069e0579f312fa260",
+  "deployment_proposal": {
+    "file": "airflow/docs/deployment-contract-v1.proposed.json",
+    "contract_version": 1,
+    "json_schema_validation": "PASS",
+    "applied": false
+  },
+  "code_ci": [
+    {
+      "conclusion": "failure",
+      "databaseId": 49108083450,
+      "name": "Validate complete Casa source",
+      "status": "completed",
+      "url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49108083450"
+    }
+  ],
+  "remote_consumer_ci": {
+    "status": "NOT_STARTED_ACCOUNT_LIMIT",
+    "run_id": 49108083450,
+    "url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49108083450",
+    "job_steps": 0,
+    "repository_visibility": "private",
+    "local_tests_passed": 116
+  }
 }

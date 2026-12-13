@@ -62,6 +62,20 @@ Nenhuma destas observações é aprovação de produção. Não foram lidos dado
 alterados serviços/host, instalados packages globais ou reativada a PIF. O coletor
 E-REDES mantém o GitHub Actions cloud existente; não depende do PC/Airflow.
 
-A proposta de manifesto de deployment será fornecida no formato nativo de oito
-campos após publicação do SHA do código. É uma proposta ao owner da plataforma,
-sem aplicação, edição do manager ou novo issue fora dos contratos autorizados.
+A [proposta de manifesto](deployment-contract-v1.proposed.json) usa o formato nativo
+de oito campos e aponta ao código publicado `874bf2469d1d85b3c16cc09069e0579f312fa260`.
+Passou o JSON Schema oficial do Deployment Contract v1. É uma proposta ao owner
+da plataforma, sem aplicação, edição do manager ou novo issue fora dos contratos
+autorizados. Mantém conformance e não amplia permissões. Os gates acima impedem
+a ativação enquanto bindings/auditoria/provisionamento não estiverem resolvidos.
+Não substituir a referência funcional antes de validar esse rollout.
+
+## CI do código publicado
+
+Os 116 testes locais, lint, scanner de secrets e hooks passaram. A
+[CI do SHA 874bf24](https://github.com/PedroMglo/home-infrastructure/actions/runs/49108083450)
+não iniciou nenhum step: o GitHub recusou o job por bloqueio de faturação/limite.
+A Casa continua privada; a alteração temporária de visibilidade do manager não
+altera a visibilidade nem a quota aplicável a este repositório. Não foi alterada
+a privacidade, faturação ou localização do runner para contornar o bloqueio.
+A validação remota continua pendente; os resultados locais não a substituem.
