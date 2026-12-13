@@ -28,7 +28,7 @@ failed quality/freshness prevents publication. Alert channel is deferred by owne
      tags=['project:casa-inteligente','domain:energy','type:conformance','criticality:low'],
      params={'execute_conformance':Param(False,type='boolean'),
              'batch':Param(1,type='integer',minimum=1,maximum=3),
-             'scenario':Param('normal',enum=['normal','late','duplicate','schema_evolve','schema_freeze','extract_fail','quality_fail'])})
+             'scenario':Param('normal',enum=['normal','late','duplicate','schema_evolve','schema_freeze','extract_fail','quality_fail','quality_recover'])})
 def conformance():
     with TaskGroup('prepare'):
         @task
