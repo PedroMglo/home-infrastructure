@@ -25,6 +25,11 @@ def readings(batch=1, scenario='normal'):
     if scenario=='quality_fail':
         rows.append({'reading_id':13,'sensor_id':'synthetic_meter_1',
                      'observed_at':'2026-01-01T01:05:00+00:00','revision':130,'energy_kwh':-1.0})
+    if scenario=='quality_recover':
+        # A new source revision repairs the deliberately invalid test record;
+        # code rollback must never roll back this destination checkpoint.
+        rows.append({'reading_id':13,'sensor_id':'synthetic_meter_1',
+                     'observed_at':'2026-01-01T01:05:00+00:00','revision':131,'energy_kwh':1.3})
     return rows
 
 
