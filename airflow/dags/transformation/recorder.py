@@ -43,6 +43,8 @@ def recorder_models():
             if context["params"]["execute_migration"] is not True:
                 raise AirflowSkipException("Migration execution is opt-in until cutover")
             runtime = Variable.get("casa_migration_runtime", deserialize_json=True)
+            if runtime["environment"] != "production":
+                raise ValueError("Recorder models require the authorized production environment")
             connection = Connection.get("casa_migration_postgres_dbt")
             root = Path(__file__).resolve().parents[2]
             run_key = str(uuid.uuid5(uuid.NAMESPACE_URL, context["dag"].dag_id + context["run_id"]))

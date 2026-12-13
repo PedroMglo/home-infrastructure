@@ -44,6 +44,8 @@ Schedule/catchup changes require an approved cutover release; no parallel poller
                 if context["params"]["execute_migration"] is not True:
                     raise AirflowSkipException("Migration execution is opt-in until cutover")
                 runtime = Variable.get("casa_migration_runtime", deserialize_json=True)
+                if runtime["environment"] != "production":
+                    raise ValueError("Live Recorder requires the authorized production environment")
                 if runtime["raw_schema"] != "casa_migration_raw":
                     raise ValueError("Recorder Asset identity requires the approved raw schema")
                 root = Path(__file__).resolve().parents[2]

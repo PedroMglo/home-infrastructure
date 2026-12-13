@@ -58,3 +58,8 @@ o registo do projeto continuam no manager; os pedidos não se autoautorizam.
 Preservar artefactos dbt por run. Falha de load/dbt propaga estado de erro e
 impede publicação de Assets. Lineage, alertas reais, identidade HA, paridade e
 promoção deste incremento ainda não foram demonstrados end-to-end.
+
+O manifesto pede o ambiente production para os futuros acessos aos dados reais,
+com schemas isolados e criticidade high. É intenção de onboarding, sem aprovação
+nem ativação. Testes usam exclusivamente o fixture sintético separado; não se
+reutilizam credenciais de conformidade nem se copiam dados reais para testes.

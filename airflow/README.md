@@ -1,7 +1,7 @@
 # Casa Inteligente — migração
 
 Branch órfã **airflow-migration**; a branch airflow existente continua reservada
-à referência sintética da plataforma. Esta branch é desenvolvimento, ainda sem
+à referência sintética da plataforma. Esta branch prepara a migração de produção em schemas isolados, ainda sem
 admissão no Airflow-Management ou schedules.
 
 Primeiro incremento: contrato v1, estrutura isolada, admissão dos sete contratos

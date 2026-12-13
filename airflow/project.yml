@@ -1,8 +1,8 @@
 contract_version: '1.0'
 project_id: casa-migration
 name: Casa Inteligente — migração dos dados
-description: Desenvolvimento isolado da migração E-REDES e IoT; sem ativação ou acesso
-  aos serviços operacionais.
+description: Migração da arquitetura de dados existente para schemas isolados; DAGs
+  pausados e opt-in até onboarding e cutover aprovados.
 ownership:
   owner: PedroMglo
   repository: PedroMglo/home-infrastructure
@@ -10,8 +10,8 @@ components:
 - airflow
 - dlt
 - dbt
-environment: development
-criticality: low
+environment: production
+criticality: high
 resources:
   runtime: casa-migration-py312-v1
   connections:
