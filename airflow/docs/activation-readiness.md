@@ -14,8 +14,13 @@ Não foram mudados default branch, variáveis, trust, Secrets ou fontes operacio
 A sonda antiga está arquivada byte a byte fora dos workflows ativos.
 
 Passaram **126 testes locais**, lint, `actionlint` dos cinco workflows e scanner
-do histórico/hooks. A [CI deste código](https://github.com/PedroMglo/home-infrastructure/actions/runs/49116884599)
-foi bloqueada por faturação/limite antes de executar qualquer step. O PR #84
+do histórico/hooks. Após a publicação temporária do repositório pelo proprietário,
+a [CI deste código, tentativa 2](https://github.com/PedroMglo/home-infrastructure/actions/runs/49116884599/attempts/2)
+passou no GitHub, tal como a
+[CI de abbfd21, tentativa 2](https://github.com/PedroMglo/home-infrastructure/actions/runs/49117136138/attempts/2).
+Ambas executaram 126 testes, lint, compilação e scanner do histórico com sucesso;
+ver [recibo remoto](../../docs/migration/public-ci-validation-2026-12-13.json).
+O bloqueio anterior de faturação/limite ficou resolvido para estas execuções. O PR #84
 continua aberto; o deployment observado mantém `23d4475` e runtime v1/conformance.
 Ver [procedimento e rollback cloud](../../energy/eredes/docs/cloud-branch-transition.md)
 e [recibo](../../docs/migration/cloud-branch-transition-validation.json).
@@ -88,12 +93,15 @@ autorizados. Mantém conformance e não amplia permissões. Os gates acima imped
 a ativação enquanto bindings/auditoria/provisionamento não estiverem resolvidos.
 Não substituir a referência funcional antes de validar esse rollout.
 
-## CI do código publicado
+## Histórico da CI e recuperação
 
 Os 116 testes locais, lint, scanner de secrets e hooks passaram. A
 [CI do SHA 874bf24](https://github.com/PedroMglo/home-infrastructure/actions/runs/49108083450)
 não iniciou nenhum step: o GitHub recusou o job por bloqueio de faturação/limite.
-A Casa continua privada; a alteração temporária de visibilidade do manager não
-altera a visibilidade nem a quota aplicável a este repositório. Não foi alterada
-a privacidade, faturação ou localização do runner para contornar o bloqueio.
-A validação remota continua pendente; os resultados locais não a substituem.
+Na primeira observação a Casa continuava privada, independentemente da
+visibilidade do manager. Posteriormente o proprietário tornou a Casa pública
+temporariamente e autorizou a continuação. As duas repetições acima passaram em
+runners standard GitHub, sem modificar privacidade/faturação nesta sessão ou
+usar um runner privilegiado. O recibo anterior preserva o insucesso inicial;
+o novo recibo distingue a tentativa 2 e os seus steps/testes reais. A CI de fontes
+passou; admissão/runtime, deployment e paridade de produção continuam separados.
