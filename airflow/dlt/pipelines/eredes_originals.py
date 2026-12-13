@@ -5,6 +5,9 @@ from pathlib import Path
 
 def load_reviewed_originals(items, *, credentials, dataset_name, state_dir):
     """No refresh/reset; callers must provide manager-authorized private resources."""
+    from casa_migration_json import require_simplejson
+
+    require_simplejson()
     import dlt
     from casa_migration_eredes import originals_source
 

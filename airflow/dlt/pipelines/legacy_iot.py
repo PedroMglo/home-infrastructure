@@ -6,6 +6,9 @@ import re
 
 def load_legacy_iot(*, source_credentials, destination_credentials, freeze_id,
                     dataset_name, state_dir):
+    from casa_migration_json import require_simplejson
+
+    require_simplejson()
     import dlt
 
     from casa_migration.contracts.legacy_iot import generation

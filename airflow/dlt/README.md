@@ -49,3 +49,24 @@ propaga erro através de raise_on_failed_jobs; Airflow será dono dos retries.
 
 Não há cursor temporal nesta primeira fonte de arquivo: a identidade imutável
 garante repetição. Descoberta incremental OneDrive é entrega futura independente.
+
+## Backend JSON obrigatório na migração
+
+Antes de chamar qualquer uma das seis bibliotecas/CLIs de migração, definir
+`DLT_USE_JSON=simplejson` num processo dedicado. Os DAGs já passam esta variável.
+Chamadas diretas falham antes de importar dlt ou aceder às fontes quando a
+configuração falta, é diferente, ou `orjson` já foi importado no processo.
+
+```sh
+DLT_USE_JSON=simplejson python airflow/tests/integration/check_json_backend.py
+```
+
+Usar o Python do runtime aprovado. O mesmo prefixo aplica-se aos ensaios de
+integração Recorder, catálogo, Matter/Tapo e arquivo E-REDES. O teste acima só
+faz roundtrip sintético de JSON; não acede a dados nem valida privilégios.
+
+Esta proteção usa a configuração oficial do dlt. A distribuição `orjson` ainda
+é uma dependência obrigatória de dlt 1.33.0; não foi removida do lock, substituída
+por um shim ou ocultada do auditor. A mitigação não aprova a utilização em
+produção nem transfere a exceção do runtime v1 para v2. Ver
+[estado de ativação](../docs/activation-readiness.md).

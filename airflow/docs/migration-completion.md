@@ -149,3 +149,11 @@ O [runtime v2 #56](https://github.com/PedroMglo/Airflow-Management/issues/56)
 A milestone e os 30 issues Casa #8–37 refletem esta evidência e conservam os
 critérios de produção abertos. O teste de segurança adicional e este recibo não
 alteram os contratos nem o código de produção daquele SHA.
+
+## Revisão posterior às aprovações
+
+Ver [ativação e gates efetivos](activation-readiness.md). A integração dos PRs
+não substitui a seleção do bundle/runtime, o provisionamento, a auditoria da
+imagem ou os testes reais. O código de migração exige agora explicitamente o
+backend oficial simplejson antes de qualquer carga; a auditoria de dependências
+continua independente dessa mitigação.

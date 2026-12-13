@@ -5,6 +5,9 @@ import re
 
 
 def load_history(receipts, *, credentials, generation, dataset_name, state_dir):
+    from casa_migration_json import require_simplejson
+
+    require_simplejson()
     import dlt
     from casa_migration_tapo_receipts import receipts_source
 

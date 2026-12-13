@@ -6,6 +6,9 @@ import re
 
 def load_recorder(*, source_credentials, destination_credentials, generation,
                   dataset_name, state_dir, reconcile=False):
+    from casa_migration_json import require_simplejson
+
+    require_simplejson()
     import dlt
     from casa_migration_recorder import recorder_source
 

@@ -6,6 +6,9 @@ import re
 
 def load_catalog(*, source_credentials, destination_credentials, source_generation,
                  capture_id, dataset_name, state_dir):
+    from casa_migration_json import require_simplejson
+
+    require_simplejson()
     import dlt
     from casa_migration_catalog import catalog_source
 

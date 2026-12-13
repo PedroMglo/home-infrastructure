@@ -1,0 +1,238 @@
+{
+  "observed_at": "2026-12-13T12:11:49.433891+00:00",
+  "source_baseline": "5565c22f1d8ef3ba31635a4d8d2df50c766f6193",
+  "manager_main": {
+    "protected": true,
+    "sha": "06e2319847ed5393d36be41e136accdf6d2d436d"
+  },
+  "active_project": {
+    "id": "casa-inteligente",
+    "repository_slug": "PedroMglo/home-infrastructure",
+    "components": [
+      "airflow",
+      "dlt",
+      "dbt",
+      "openlineage"
+    ],
+    "environment": "conformance",
+    "allowed_connections": [
+      "casa_inteligente_test_dbt",
+      "casa_inteligente_test_raw"
+    ],
+    "allowed_pools": [
+      "casa_inteligente_dlt",
+      "casa_inteligente_tasks"
+    ],
+    "runtime_id": "casa-inteligente-py312-v1",
+    "max_state_mib": 512,
+    "max_artifact_retention_days": 30,
+    "requirements_lock_sha256": "c4d85196b0f912a7e7a148616e918f95d94f4549e153b30b053cff0c6661d486",
+    "commit": "23d4475e4f26db40749e95ad3b33c1c18ed72326"
+  },
+  "consumer_contract": {
+    "static_checks": 43,
+    "status": "PASS",
+    "native_admission_failures": [
+      {
+        "requirement": "AUTH-01",
+        "status": "FAIL",
+        "reason": "authorized connections"
+      },
+      {
+        "requirement": "AUTH-01",
+        "status": "FAIL",
+        "reason": "approved runtime binding"
+      },
+      {
+        "requirement": "DEPS-01",
+        "status": "FAIL",
+        "reason": "approved dependency lock hash"
+      }
+    ]
+  },
+  "requested_resources": 16,
+  "matching_verified_resources": 2,
+  "resources": [
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_eredes_dbt",
+      "requested_hash": "96d297d83e3d6b80dd75109a50cc1a74895d5625460da54334fedfaa8ee9e793",
+      "observed_status": "ABSENT_FROM_ACTIVE_CATALOG",
+      "hash_matches": false,
+      "ready_for_requested_contract": false
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_eredes_raw",
+      "requested_hash": "15fcb6e642857ec704daa87419bc79808808f8cab3405e1aeee2e910d7407809",
+      "observed_status": "ABSENT_FROM_ACTIVE_CATALOG",
+      "hash_matches": false,
+      "ready_for_requested_contract": false
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_legacy_iot_read",
+      "requested_hash": "f58db3f424147fc6f2e28eee25c745a6bbb616bf174c0d64ac491569619df3be",
+      "observed_status": "ABSENT_FROM_ACTIVE_CATALOG",
+      "hash_matches": false,
+      "ready_for_requested_contract": false
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_postgres_dbt",
+      "requested_hash": "79d06e3cb0c015311a7c4fbed9b653ebd542fc4a9f14cf1137fb23a8b21f79be",
+      "observed_status": "ABSENT_FROM_ACTIVE_CATALOG",
+      "hash_matches": false,
+      "ready_for_requested_contract": false
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_postgres_raw",
+      "requested_hash": "e2bf6b0bdb499c037b2f44dec83ae830d7aeb6b851a5b52822a9dd7d2552c4bb",
+      "observed_status": "ABSENT_FROM_ACTIVE_CATALOG",
+      "hash_matches": false,
+      "ready_for_requested_contract": false
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_recorder_read",
+      "requested_hash": "8eecf33fa2545dfe091573a49e6cb171abcb841e4549f66d857970fe7147f017",
+      "observed_status": "ABSENT_FROM_ACTIVE_CATALOG",
+      "hash_matches": false,
+      "ready_for_requested_contract": false
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_test_dbt",
+      "requested_hash": "fdc8aad763611f73c68f2078d722cddaa450aed2afe2cfc3039bb7f801b1979c",
+      "observed_status": "VERIFIED",
+      "hash_matches": true,
+      "ready_for_requested_contract": true
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_test_raw",
+      "requested_hash": "85e0af24e10c2d0081006334282e5b77db101545cc7068429f7fb73132358087",
+      "observed_status": "VERIFIED",
+      "hash_matches": true,
+      "ready_for_requested_contract": true
+    },
+    {
+      "kind": "runtime",
+      "id": "casa-inteligente-py312-v2",
+      "requested_hash": "8c804782e66fa508c31643420b817cbeb9200a0074647c99d869d940e77ca1a8",
+      "observed_status": "ABSENT_FROM_ACTIVE_CATALOG",
+      "hash_matches": false,
+      "ready_for_requested_contract": false
+    },
+    {
+      "kind": "resource",
+      "id": "casa_inteligente_dlt",
+      "requested_hash": "826ef3be13d0c697af7b8557894c2cf50aa82ee9fe3e2a0be98f2606dfcd7282",
+      "observed_status": "VERIFIED",
+      "hash_matches": false,
+      "ready_for_requested_contract": false
+    },
+    {
+      "kind": "resource",
+      "id": "casa_inteligente_worker",
+      "requested_hash": "8b3d37ce7f11c21b62f0469a76b7008f275cc04ecef949b5134b7924a0181e21",
+      "observed_status": "VERIFIED",
+      "hash_matches": false,
+      "ready_for_requested_contract": false
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_artifacts",
+      "requested_hash": "a3a9f0cf0675b6bb615d1794755138db67cb2416c25225d48737d7b1b3e11957",
+      "observed_status": "VERIFIED",
+      "hash_matches": false,
+      "ready_for_requested_contract": false
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_graph",
+      "requested_hash": "b98bd906770f182610e4c10bd812fef8d1f18c5a935765865b1ca42eb6c84cb9",
+      "observed_status": "ABSENT_FROM_ACTIVE_CATALOG",
+      "hash_matches": false,
+      "ready_for_requested_contract": false
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_microsoft_login",
+      "requested_hash": "880e464c48b56dfd5d479089800bef312f88a50b7c241cb103e63f0d3e4aee2e",
+      "observed_status": "ABSENT_FROM_ACTIVE_CATALOG",
+      "hash_matches": false,
+      "ready_for_requested_contract": false
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_onedrive_auth",
+      "requested_hash": "39b6689a531ac622358d4161900a3d818d19122456d96422553c6ef305d6be98",
+      "observed_status": "ABSENT_FROM_ACTIVE_CATALOG",
+      "hash_matches": false,
+      "ready_for_requested_contract": false
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_state",
+      "requested_hash": "4a29f311658b0180366308cdfbbb6fdb2a06fe1324d086be0b91e32806c5ee0d",
+      "observed_status": "VERIFIED",
+      "hash_matches": false,
+      "ready_for_requested_contract": false
+    }
+  ],
+  "authorization_snapshot": {
+    "merged_prs": 13,
+    "remaining_open_pr": 84,
+    "remaining_open_pr_url": "https://github.com/PedroMglo/Airflow-Management/pull/84",
+    "approval_is_not_provisioning": true
+  },
+  "security": {
+    "dlt": "1.33.0",
+    "orjson": "3.13.0",
+    "dependency_required_by_dlt": true,
+    "fixed_upstream_release_found": false,
+    "advisory_ids": [
+      "PYSEC-2026-4403",
+      "PYSEC-2026-4404",
+      "PYSEC-2026-4405",
+      "PYSEC-2026-4406"
+    ],
+    "existing_exception_scope": "Old runtime v1; synthetic conformance only; does not authorize v2/production",
+    "consumer_change": "Require official DLT_USE_JSON=simplejson and reject an already imported orjson before all six migration loaders",
+    "native_json_acceptance": {
+      "status": "PASS",
+      "dlt_version": "1.33.0",
+      "configured_backend": "simplejson",
+      "orjson_imported": false,
+      "large_integer_preserved": true,
+      "scope": "synthetic JSON roundtrip only; no runtime audit exemption"
+    },
+    "production_unblocked": false,
+    "references": [
+      "https://osv.dev/vulnerability/PYSEC-2026-4403",
+      "https://www.openwall.com/lists/oss-security/2026/12/11/1",
+      "https://dlthub.com/docs/reference/performance"
+    ]
+  },
+  "tests": {
+    "application": 28,
+    "data_unit": 49,
+    "cloud_collector": 39,
+    "unit_total": 116,
+    "json_guard_new_cases": 6,
+    "native_json_roundtrip": "PASS"
+  },
+  "evidence_sha256": {
+    "source-ci.log": "b6ed4de0978c7083d505a72432fff7adf2fa0ddced6df60892408ab068ae1c27",
+    "json-backend.json": "90a0aa68da2a387244702d98f05a875ca2f4b2bd9ab8c5d6bd39cc3f1dcafcca",
+    "project-structure-checks.json": "8ca2822f37842c000474a849df42f89edb5cae300f1853777cf9ebd3e48ffecc",
+    "project-admission-checks.json": "1593044f9abdcf862002d339d3900fd7a10af9189835bd5befb6848888b54827"
+  },
+  "production_data_accessed": false,
+  "manager_modified": false,
+  "host_changed": false,
+  "deployment_performed": false,
+  "source_repo_visibility": "private"
+}

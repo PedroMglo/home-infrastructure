@@ -5,6 +5,9 @@ import re
 
 
 def load_matter(document, *, credentials, generation, expected_nodes, dataset_name, state_dir):
+    from casa_migration_json import require_simplejson
+
+    require_simplejson()
     import dlt
     from casa_migration_matter import matter_source
 
