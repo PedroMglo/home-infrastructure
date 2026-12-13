@@ -1,6 +1,14 @@
 __pycache__/
 *.py[cod]
 .venv/
+.venv*/
+.ruff_cache/
+.research/
+.storage/
+secrets.yaml
+*.har
+*.xlsx
+*.xls
 .env
 .env.*
 !.env.example

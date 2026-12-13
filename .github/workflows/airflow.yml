@@ -1,21 +1,28 @@
-name: Validate Airflow source branch
+name: Validate complete Casa source
 on:
   push:
-    branches: [airflow]
+    branches: [airflow, main]
   pull_request:
-    branches: [airflow]
+    branches: [airflow, main]
 permissions:
   contents: read
 jobs:
   source:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
           fetch-depth: 0
-      - run: python3 -m compileall -q airflow
-      - run: python3 -m unittest discover -s airflow/tests/unit -v
+      - run: python3 -m compileall -q home.py lab.py ci.py deploy.py tests tools airflow
+      - name: Lint public sources
+        run: |
+          python3 -m venv "$RUNNER_TEMP/casa-ci"
+          "$RUNNER_TEMP/casa-ci/bin/pip" --disable-pip-version-check install ruff==0.15.16
+          "$RUNNER_TEMP/casa-ci/bin/ruff" check home.py lab.py ci.py deploy.py tests tools airflow
+      - name: Validate application and data unit suites
+        run: python3 ci.py
       - name: Scan complete source history with pinned Gitleaks
         shell: bash
         run: |

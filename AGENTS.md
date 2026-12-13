@@ -1,6 +1,12 @@
-# Casa — migração de dados
+# Casa — projeto completo e migração de dados
 
 A branch órfã airflow é a origem canónica de deployment, independente de main/dev.
+O proprietário autorizou consolidar nesta branch os componentes públicos do
+projeto completo, preparando a futura sucessão de main. Manter aplicação,
+blueprints, ferramentas operacionais, documentação e testes fora do bundle de
+dados. Testes acompanham as fontes também numa futura main; a antiga restrição
+de os manter exclusivamente em dev não se aplica a esta consolidação.
+Não promover/renomear branches nem mudar a branch por defeito nesta etapa.
 Novo código de dados pertence a airflow/. Não alterar serviços, branches ou
 dados operacionais para testar. Preservar a referência sintética, desativada por defeito em produção.
 O Airflow-Management em construção é o owner
@@ -12,6 +18,11 @@ Preservar dados históricos e serviços Home Assistant/Recorder/Matter.
 Mudanças persistentes do host pertencem a sysworkspace, com fontes e commit.
 Segredos, perfis, dados privados e outputs ficam fora de Git.
 Hooks e assinatura YubiKey permanecem ativos.
+O código HA Container preservado é histórico e não gere a VM atual. Não reativar
+serviços legacy nem aplicar o home.json histórico durante os testes. Não copiar
+workflows antigos de scheduling/dispatch: os processos de dados migram para
+Airflow. O inventário docs/migration/source-inventory.json distingue fontes
+integradas, funcionalidades ainda em migração e artefactos locais preservados.
 
 Owner de fontes, testes e state: Casa Inteligente. Worktree interno T1,
 retido até revisão de integração/rollback; está locked no Git. Fixtures

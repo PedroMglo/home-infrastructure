@@ -1,0 +1,98 @@
+blueprint:
+  name: Desumidificador pela humidade da casa
+  description: >-
+    Usa a divisão mais húmida para ligar. Desliga quando todas as divisões
+    selecionadas estão no limite de paragem ou abaixo. Se faltar uma leitura,
+    impede o arranque e desliga depois de cumprido o tempo mínimo ligado.
+  domain: automation
+  input:
+    humidity_sensors:
+      name: Sensores de humidade das divisões
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - domain: sensor
+              device_class: humidity
+    dehumidifier_switch:
+      name: Interruptor do desumidificador
+      selector:
+        entity:
+          filter:
+            - domain: switch
+    humidity_on:
+      name: Humidade relativa para ligar
+      default: 65
+      selector:
+        number:
+          min: 30
+          max: 90
+          unit_of_measurement: "%"
+    humidity_off:
+      name: Humidade relativa para desligar
+      default: 58
+      selector:
+        number:
+          min: 30
+          max: 90
+          unit_of_measurement: "%"
+    minimum_minutes:
+      name: Tempo mínimo ligado ou desligado
+      default: 15
+      selector:
+        number:
+          min: 5
+          max: 120
+          unit_of_measurement: min
+
+triggers:
+  - trigger: time_pattern
+    minutes: "/1"
+
+variables:
+  humidity_sensors: !input humidity_sensors
+  dehumidifier_switch: !input dehumidifier_switch
+  humidity_on: !input humidity_on
+  humidity_off: !input humidity_off
+  minimum_minutes: !input minimum_minutes
+  decision: >-
+    {% set current = states(dehumidifier_switch) %}
+    {% if current not in ['on', 'off'] or not humidity_sensors
+          or humidity_off >= humidity_on %}
+      hold
+    {% elif as_timestamp(now()) - as_timestamp(states[dehumidifier_switch].last_changed)
+            < minimum_minutes * 60 %}
+      hold
+    {% else %}
+      {% set samples = namespace(valid=true, highest=0) %}
+      {% for sensor in humidity_sensors %}
+        {% set humidity = states(sensor) | float(-1) %}
+        {% if 0 <= humidity <= 100 %}
+          {% set samples.highest = [samples.highest, humidity] | max %}
+        {% else %}
+          {% set samples.valid = false %}
+        {% endif %}
+      {% endfor %}
+      {% if current == 'off' and samples.valid and samples.highest >= humidity_on %}
+        on
+      {% elif current == 'on' and (not samples.valid or samples.highest <= humidity_off) %}
+        off
+      {% else %}
+        hold
+      {% endif %}
+    {% endif %}
+
+actions:
+  - choose:
+      - conditions: "{{ decision == 'on' }}"
+        sequence:
+          - action: switch.turn_on
+            target:
+              entity_id: !input dehumidifier_switch
+      - conditions: "{{ decision == 'off' }}"
+        sequence:
+          - action: switch.turn_off
+            target:
+              entity_id: !input dehumidifier_switch
+
+mode: single

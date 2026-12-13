@@ -1,0 +1,24 @@
+home_street_address:
+  name: Morada (rua e número)
+  max: 255
+  icon: mdi:map-marker
+home_address_extra:
+  name: Piso, fração ou complemento
+  max: 120
+  icon: mdi:door
+home_postal_code:
+  name: Código postal
+  max: 16
+  icon: mdi:mailbox
+home_locality:
+  name: Localidade
+  max: 120
+  icon: mdi:city
+home_municipality:
+  name: Concelho
+  max: 120
+  icon: mdi:map
+home_country:
+  name: País
+  max: 80
+  icon: mdi:earth
