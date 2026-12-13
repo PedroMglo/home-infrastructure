@@ -1,0 +1,26 @@
+contract_version: 1
+connection:
+  conn_id: casa_inteligente_postgres_raw
+  conn_type: postgres
+  description: dlt writes only casa_migration_raw and its native staging/state tables;
+    preserve existing operational schemas and data.
+  host: postgres
+  port: 5432
+  schema: casa_tapo
+  login: casa_migration_raw
+  password: null
+  extra:
+    sslmode: verify-full
+    sslrootcert: /run/project-secrets/ca.crt
+    connect_timeout: 5
+    sslcert: /run/project-secrets/casa_inteligente_postgres_raw.crt
+    sslkey: /run/project-secrets/casa_inteligente_postgres_raw.key
+request:
+  project_id: casa-inteligente
+  required_by:
+  - casa-inteligente.iot.ingest_recorder
+  - casa-inteligente.iot.reconcile_recorder
+  justification: dlt writes only casa_migration_raw and its native staging/state tables;
+    preserve existing operational schemas and data.
+credentials:
+  secret_ref: casa_inteligente_postgres_raw

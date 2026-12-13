@@ -5,5 +5,5 @@ tests/**
 docs/**
 
 connections/**
-
 contracts/**
+# Syntax: glob, as required by Contract v1.

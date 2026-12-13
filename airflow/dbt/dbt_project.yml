@@ -20,6 +20,7 @@ models:
       +materialized: incremental
       +unique_key: reading_id
       +incremental_strategy: delete+insert
+      +on_schema_change: fail
     marts:
       +schema: marts
       +materialized: table

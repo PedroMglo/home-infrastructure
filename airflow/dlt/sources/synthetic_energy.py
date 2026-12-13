@@ -16,7 +16,8 @@ def readings(batch=1, scenario='normal'):
     if scenario in ['late','duplicate'] or batch>=3:
         rows.append({'reading_id':11,'sensor_id':'synthetic_meter_1',
                      'observed_at':'2025-12-30T12:00:00+00:00','revision':111 if batch>=3 else 11,'energy_kwh':1.1})
-    if scenario=='duplicate':rows.extend([dict(rows[-1]),dict(rows[-1])])
+    if scenario=='duplicate':
+        rows.extend([dict(rows[-1]),dict(rows[-1])])
     if scenario in ['schema_evolve','schema_freeze']:
         rows.append({'reading_id':12,'sensor_id':'synthetic_meter_1',
                      'observed_at':'2026-01-01T01:00:00+00:00','revision':120,
@@ -34,5 +35,6 @@ def energy_resource(batch=1,scenario='normal'):
                   schema_contract={'tables':'evolve','columns':'freeze' if scenario=='schema_freeze' else 'evolve','data_type':'freeze'})
     def resource(cursor=dlt.sources.incremental('revision',initial_value=0)):  # noqa: B008 -- official dlt configuration injection
         yield from readings(batch,scenario)
-        if scenario=='extract_fail':raise RuntimeError('Synthetic extraction failure requested')
+        if scenario=='extract_fail':
+            raise RuntimeError('Synthetic extraction failure requested')
     return resource()

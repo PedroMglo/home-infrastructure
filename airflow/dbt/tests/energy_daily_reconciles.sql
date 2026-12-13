@@ -1,3 +1,4 @@
+{{ config(tags=['conformance']) }}
 with raw_totals as (
   select count(*) as n, sum(energy_kwh::numeric(12,3)) as kwh
   from {{ source('synthetic_energy', 'energy_readings') }}

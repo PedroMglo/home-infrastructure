@@ -1,0 +1,11 @@
+# Existing manager runtime; caller verifies this base's image ID before/after build.
+ARG BASE_RUNTIME=casa-inteligente-runtime-base:584a16df1f39
+FROM ${BASE_RUNTIME}
+USER airflow
+COPY requirements.lock /tmp/dlt.lock
+RUN /opt/airflow/runtimes/casa-inteligente-dlt/bin/pip install \
+      --no-cache-dir --only-binary=:all: --require-hashes -r /tmp/dlt.lock \
+ && /opt/airflow/runtimes/casa-inteligente-dlt/bin/pip check
+LABEL com.casa.owner="casa-inteligente" \
+      com.casa.purpose="migration-runtime" \
+      org.opencontainers.image.base.digest="sha256:584a16df1f39f334e99e58db7b2924f79ba09f71ad87fe3ad00bc3a63dbe2fd0"

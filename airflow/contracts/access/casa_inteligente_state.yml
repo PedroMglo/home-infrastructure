@@ -12,5 +12,10 @@ request:
   project_id: casa-inteligente
   required_by:
   - casa-inteligente.energy.conformance
+  - casa-inteligente.iot.ingest_recorder
+  - casa-inteligente.iot.reconcile_recorder
+  - casa-inteligente.iot.build_models
   justification: Guardar de forma persistente e isolada por projeto os artefactos
-    ou o estado incremental dos testes sintéticos de conformidade.
+    ou o estado incremental dos testes sintéticos de conformidade. Suportar também
+    os fluxos de migração do existente, sujeitos às mesmas aprovações e sem ativação
+    automática.

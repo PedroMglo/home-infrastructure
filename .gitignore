@@ -16,3 +16,6 @@ __pycache__/
 **/.dlt/.last_run_context
 **/.dlt/.sources
 **/load_packages/
+.state/
+backups/
+**/secrets.toml

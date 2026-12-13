@@ -1,8 +1,8 @@
 contract_version: '1.0'
 project_id: casa-inteligente
-name: Casa Inteligente — synthetic conformance reference
-description: Deterministic synthetic energy readings validating the platform; no operational
-  home data.
+name: Casa Inteligente — conformidade e migração
+description: Referência sintética e migração dos dados existentes; fluxos reais bloqueados
+  até promoção aprovada.
 ownership:
   owner: PedroMglo
   repository: PedroMglo/home-infrastructure
@@ -18,6 +18,9 @@ resources:
   connections:
   - casa_inteligente_test_raw
   - casa_inteligente_test_dbt
+  - casa_inteligente_recorder_read
+  - casa_inteligente_postgres_raw
+  - casa_inteligente_postgres_dbt
   pools:
   - casa_inteligente_dlt
   - casa_inteligente_tasks

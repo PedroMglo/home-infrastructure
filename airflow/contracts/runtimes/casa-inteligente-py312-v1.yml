@@ -2,11 +2,15 @@ contract_version: 1
 runtime:
   id: casa-inteligente-py312-v1
   type: docker
-  image: sha256:584a16df1f39f334e99e58db7b2924f79ba09f71ad87fe3ad00bc3a63dbe2fd0
+  image: sha256:61bd101f43a9a387b0dd13e4049890e7934cee1a220640afc4718cd9305832cd
   dependencies_file: airflow/requirements.lock
 request:
   project_id: casa-inteligente
   required_by:
   - casa-inteligente.energy.conformance
+  - casa-inteligente.iot.ingest_recorder
+  - casa-inteligente.iot.reconcile_recorder
+  - casa-inteligente.iot.build_models
   justification: Executar a referência sintética de conformidade num ambiente Docker
-    imutável, com dependências fixadas e auditadas.
+    imutável, com dependências fixadas e auditadas. Suportar também os fluxos de migração
+    do existente, sujeitos às mesmas aprovações e sem ativação automática.

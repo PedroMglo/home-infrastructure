@@ -1,20 +1,74 @@
-# Runbook
+# Operação e desenvolvimento
 
-1. Publicar commit assinado na branch airflow; pedir/aprovar SHA e lock no manager.
-2. Validar contrato, parsing oficial/policies, dependências e testes isolados.
-3. Promover pelo deployment central depois de drenar runs ativos; não mudar a
-   branch operacional ou instalar pacotes durante tasks.
-4. Despausar apenas este DAG de conformidade e executar com execute_conformance=true,
-   batch=1/scenario=normal. Batch2/scenario=duplicate inclui janela sobreposta,
-   duplicados e dado atrasado; batch3 permite reprocessar revisões históricas.
-5. Consultar logs Airflow, dlt load_info, artefactos dbt por run/comando e grafo Marquez.
-   Uma falha de ingestão/qualidade/freshness deve impedir o Asset final.
-6. Erros sintéticos: extract_fail, schema_freeze, quality_fail. São testes opt-in;
-   nunca usar cenários destrutivos em dados reais. Estado/load packages preservados.
-7. Rollback para SHA/runtime anterior aprovado depois de drain. Não apagar schemas,
-   dados ou working_dir para fazer rollback. Recuperar checkpoint dlt pelo destino
-   apenas numa área descartável/recuperação revista.
+A branch de deployment é `airflow`; projeto `casa-inteligente`. main/dev e a VM
+operacional não são alterados por esta integração. O manager gere contratos,
+autorizações, runtimes, Connections, Pools e promoção por SHA imutável.
 
-Canal real de alertas adiado por instrução do owner; perfil central está preparado,
-mas não há garantia de entrega. Alterações manuais de estado no Airflow não
-acionam os mesmos callbacks que uma execução normal; não as usar como teste de falha.
+## Validações
+
+- Hooks existentes: Gitleaks, compilação, Ruff, testes unitários e proteção contra
+  inclusão de dados privados. Manter assinatura SSH/YubiKey.
+- Validar pelo Project Contract atual do manager e descobrir os contratos em
+  airflow/contracts/. O consumidor não escreve estado VERIFIED nem aprova pedidos.
+- Parsing em container isolado sem rede ou secrets de produção. O ensaio
+  tests/dags/check_recorder.py carrega as policies públicas atuais do manager com
+  índice de requisitos local; todos os recursos ficam pending por ausência de
+  aprovações. É um ensaio, não autorização nem deployment.
+- Fixtures PostgreSQL exclusivamente sintéticas, container ID/owner/network=none
+  verificados. Não copiar dados reais para testes. Artefactos ficam fora do Git.
+
+## Referência sintética
+
+`execute_conformance=false` por defeito, ambiente central conformance obrigatório.
+As tasks dbt run/test/freshness selecionam tag:conformance, preservando a referência
+sem tentar construir os modelos de migração. Pipeline/dados/credenciais/Assets
+sintéticos permanecem exclusivos de teste. Datas e resultados são determinísticos.
+
+## Migração
+
+Os DAGs reais exigem `execute_migration=true` e configuração central production.
+O manifesto ainda é conformance; a mudança de ambiente/deployment exige revisão
+separada e todos os gates aplicáveis. Nenhum schedule real foi ativado.
+
+A Variable existente `casa_inteligente_runtime` fornece dlt_python, dbt_binary,
+dbt_profiles, artifact_root, state_dir e environment. A migração precisa também
+de source_generation e raw_schema=casa_migration_raw. Não resolver Variables ou
+Connections durante parsing. Credenciais só por SDK/Secrets Backend; stdin para
+o processo dlt e DBT_ENV_SECRET_CASA_PASSWORD para o dbt, sem argv/XCom/Git/logs.
+
+Profile dbt `casa_inteligente`: a configuração central escolhe a base e target
+adequados ao ambiente. Os modelos da migração pedem schemas explícitos
+casa_migration_staging/intermediate/marts; a macro de schema original é preservada.
+CASA_MIGRATION_RAW_SCHEMA define a fonte raw na execução, com default apenas para
+permitir parsing; esse default não aprova nem cria a fonte.
+
+Proposta administrativa PostgreSQL em scripts/sql/001_recorder_roles.proposed.sql:
+roles/grants/schemas não foram aplicados. Depois de carga aprovada, o administrador
+concede ao dbt SELECT apenas nas tabelas necessárias. Nunca usar superuser normal.
+A antiga namespace SQL casa_migration_* permanece isolada e é declarada nos pedidos;
+as Connections pertencem ao namespace administrativo casa_inteligente_*.
+
+## Runtime e recuperação
+
+requirements.lock é a única resolução do dlt do projeto, incluindo OpenLineage.
+Airflow e dbt têm os ambientes do manager. A receita scripts/Containerfile.runtime
+herda o runtime existente verificado por hash e instala apenas wheels com hashes.
+A imagem candidata e os layers-base são verificados antes de pedir aprovação.
+Não instalar dependências durante parsing/tasks nem substituir workers ativos.
+
+dlt mantém identidade estável, recuperação oficial do destino e um único writer
+pelo Pool. Não eliminar working_dir com packages pendentes. Replay/reconciliação
+preservam revisões; regressão de IDs exige revisão da geração. Rollback de código
+não recua dados, schemas ou checkpoints. A branch airflow-migration e os dois
+históricos anteriores ficam preservados para revisão/rollback, sem force-push.
+
+Lineage efetivo, alertas reais, identidade HA, histórico/marts de negócio, cargas
+reais, reconciliação e cutover não são declarados concluídos por esta integração.
+E-REDES migra apenas o existente: ver docs/migration-boundary.md.
+
+## Governação dos pedidos
+
+Dependências da plataforma usam os contratos obrigatórios e o fluxo nativo do
+manager. Só o manager gera issues canónicos a partir do commit publicado.
+Qualquer issue de outro tipo no manager passa primeiro pelo proprietário.
+Não substituir o fluxo por issues narrativos nem por aprovações do agente.

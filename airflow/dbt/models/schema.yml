@@ -22,10 +22,12 @@ models:
     data_type: bigint
   - name: energy_kwh
     description: Synthetic non-negative interval energy in kWh.
-    data_type: numeric
+    data_type: numeric(12,3)
   config:
     contract:
       enforced: true
+    tags:
+    - conformance
 - name: int_energy_intervals
   description: One row per reading_id; incremental delete+insert keyed on reading_id
     supports historical corrections.
@@ -47,7 +49,7 @@ models:
     data_type: bigint
   - name: energy_kwh
     description: Synthetic energy_kwh; see data dictionary.
-    data_type: numeric
+    data_type: numeric(12,3)
   - name: observed_date
     data_tests:
     - not_null
@@ -56,6 +58,8 @@ models:
   config:
     contract:
       enforced: true
+    tags:
+    - conformance
 - name: energy_daily
   description: One row per sensor_id and UTC observed_date; synthetic energy totals
     reconciled to raw.
@@ -78,11 +82,67 @@ models:
   - name: energy_kwh
     data_tests:
     - not_null
-    data_type: numeric
+    data_type: numeric(14,3)
     description: Synthetic energy_kwh; see data dictionary.
   config:
     contract:
       enforced: true
+    tags:
+    - conformance
+- name: stg_eredes_originals
+  description: Um binário por SHA-256; numericidade e unidades não são inferidas.
+  columns:
+  - name: sha256
+    data_tests:
+    - unique
+    - not_null
+  config:
+    materialized: view
+    schema: casa_migration_staging
+    tags:
+    - migration
+    - eredes_archive
+- name: stg_eredes_captures
+  description: Uma captura por manifesto, incluindo o conteúdo histórico intacto.
+  columns:
+  - name: manifest_id
+    data_tests:
+    - unique
+    - not_null
+  - name: semantic_status
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - unvalidated
+  config:
+    materialized: view
+    schema: casa_migration_staging
+    tags:
+    - migration
+    - eredes_archive
+- name: int_eredes_archive
+  description: Uma captura com binário existente; nenhuma granularidade energética.
+  columns:
+  - name: manifest_id
+    data_tests:
+    - unique
+    - not_null
+  config:
+    materialized: view
+    schema: casa_migration_intermediate
+    tags:
+    - migration
+    - eredes_archive
+- name: eredes_archive_inventory
+  description: Inventário por tipo, contrato e formato; não representa cobertura ou
+    consumo.
+  config:
+    materialized: view
+    schema: casa_migration_marts
+    tags:
+    - migration
+    - eredes_archive
 unit_tests:
 - name: utc_day_boundary
   model: int_energy_intervals

@@ -11,6 +11,10 @@ request:
   project_id: casa-inteligente
   required_by:
   - casa-inteligente.energy.conformance
+  - casa-inteligente.iot.ingest_recorder
+  - casa-inteligente.iot.reconcile_recorder
+  - casa-inteligente.iot.build_models
   justification: Limitar a capacidade e a concorrência da referência sintética de
     conformidade, respeitando o âmbito partilhado do worker e os controlos nativos
-    do Airflow e Docker.
+    do Airflow e Docker. Suportar também os fluxos de migração do existente, sujeitos
+    às mesmas aprovações e sem ativação automática.

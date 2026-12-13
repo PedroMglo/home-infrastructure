@@ -97,9 +97,14 @@ def conformance():
         os.environ['OPENLINEAGE_CONTEXT']=json.dumps({'parent':{'run':{'runId':parent_run},'job':{'namespace':parent_namespace,'name':parent_job}}})
         os.environ['PATH']=str(Path(dbt_binary).parent)+os.pathsep+os.environ.get('PATH',os.defpath)
         argv=[dbt_binary]
-        if command=='freshness':argv+=['source','freshness']
-        elif command=='docs':argv=[str(Path(dbt_binary).with_name('dbt')),'docs','generate']
-        else:argv+=[command]
+        if command=='freshness':
+            argv+=['source','freshness']
+        elif command=='docs':
+            argv=[str(Path(dbt_binary).with_name('dbt')),'docs','generate']
+        else:
+            argv+=[command]
+        if command in ['run','test','freshness']:
+            argv+=['--select','tag:conformance']
         argv+=['--project-dir',str(root/'dbt'),'--profiles-dir',profiles,
                '--target-path',str(output),'--log-path',str(output/'logs')]
         result=subprocess.run(argv,check=False)

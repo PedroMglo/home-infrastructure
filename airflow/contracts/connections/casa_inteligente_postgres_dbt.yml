@@ -1,0 +1,25 @@
+contract_version: 1
+connection:
+  conn_id: casa_inteligente_postgres_dbt
+  conn_type: postgres
+  description: Read migration raw data and build project-owned staging/intermediate/marts
+    only; no operational or metadata writes.
+  host: postgres
+  port: 5432
+  schema: casa_tapo
+  login: casa_migration_dbt
+  password: null
+  extra:
+    sslmode: verify-full
+    sslrootcert: /run/project-secrets/ca.crt
+    connect_timeout: 5
+    sslcert: /run/project-secrets/casa_inteligente_postgres_dbt.crt
+    sslkey: /run/project-secrets/casa_inteligente_postgres_dbt.key
+request:
+  project_id: casa-inteligente
+  required_by:
+  - casa-inteligente.iot.build_models
+  justification: Read migration raw data and build project-owned staging/intermediate/marts
+    only; no operational or metadata writes.
+credentials:
+  secret_ref: casa_inteligente_postgres_dbt
