@@ -1,0 +1,7 @@
+restore_from_destination = true
+
+[runtime]
+dlthub_telemetry = false
+
+[load]
+workers = 1

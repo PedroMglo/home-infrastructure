@@ -1,0 +1,19 @@
+#!/usr/bin/bash
+set -euo pipefail
+ruff check airflow
+python3 -m unittest discover -s airflow/tests/unit -q
+python3 - <<'PY'
+import re
+import subprocess
+from pathlib import PurePosixPath
+names = subprocess.check_output(['git', 'diff', '--cached', '--name-only', '--diff-filter=ACM', '-z']).decode().split('\0')
+for name in filter(None, names):
+    path = PurePosixPath(name)
+    if set(path.parts) & {'.state', '.private', 'backups', '__pycache__', 'target', 'logs'}:
+        raise SystemExit('Private/generated data cannot be staged')
+    if path.name in {'secrets.toml', 'profiles.yml'}:
+        raise SystemExit('Runtime credentials cannot be staged')
+    content = subprocess.check_output(['git', 'show', ':' + name]).decode()
+    if re.search(r'(?m)^-----BEGIN [A-Z ]*PRIVATE KEY-----$', content):
+        raise SystemExit('Private key marker refused')
+PY

@@ -1,0 +1,23 @@
+version: 2
+sources:
+  - name: eredes_archive
+    description: Originais imutáveis e ocorrências de captura; sem interpretação energética.
+    schema: "{{ env_var('CASA_MIGRATION_RAW_SCHEMA') }}"
+    tables:
+      - name: originals
+        description: Um binário por SHA-256, preservado sem atualização.
+        columns:
+          - name: sha256
+            data_tests: [not_null, unique]
+      - name: captures
+        description: Uma ocorrência por hash do manifesto original completo.
+        columns:
+          - name: manifest_id
+            data_tests: [not_null, unique]
+          - name: sha256
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('eredes_archive', 'originals')
+                    field: sha256

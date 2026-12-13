@@ -1,0 +1,26 @@
+name: Casa migration — offline unit checks
+
+on:
+  push:
+    branches: [airflow-migration]
+  pull_request:
+    branches: [airflow-migration]
+
+permissions:
+  contents: read
+
+jobs:
+  offline-unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate admission with synthetic fixtures only
+        run: python3 -m unittest discover -s airflow/tests/unit -v
+      - name: Compile consumer modules without importing external runtimes
+        run: python3 -m compileall -q airflow
+
+# The manager owns deployment/authorization/runtime integration gates.
+# This workflow neither loads data nor deploys a bundle.

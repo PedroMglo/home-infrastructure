@@ -1,0 +1,6 @@
+# Syntax: glob, as required by Contract v1.
+dlt/**
+dbt/**
+scripts/**
+tests/**
+docs/**

@@ -1,0 +1,24 @@
+version: 2
+models:
+  - name: stg_eredes_originals
+    description: Um binário por SHA-256; numericidade e unidades não são inferidas.
+    columns:
+      - name: sha256
+        data_tests: [unique, not_null]
+  - name: stg_eredes_captures
+    description: Uma captura por manifesto, incluindo o conteúdo histórico intacto.
+    columns:
+      - name: manifest_id
+        data_tests: [unique, not_null]
+      - name: semantic_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [unvalidated]
+  - name: int_eredes_archive
+    description: Uma captura com binário existente; nenhuma granularidade energética.
+    columns:
+      - name: manifest_id
+        data_tests: [unique, not_null]
+  - name: eredes_archive_inventory
+    description: Inventário por tipo, contrato e formato; não representa cobertura ou consumo.
