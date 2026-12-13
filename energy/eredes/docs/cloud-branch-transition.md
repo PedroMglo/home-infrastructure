@@ -135,6 +135,9 @@ sem outro scheduler/sonda periódica.
 Continuam pendentes CI remota, ativação autorizada, identidade/credenciais e
 paridade cloud real. Os gates de dados do manager continuam em
 [activation-readiness.md](../../../airflow/docs/activation-readiness.md).
+O [recibo de validação local e CI](../../../docs/migration/cloud-branch-transition-validation.json)
+regista 126 testes, análise estática dos cinco workflows e a rejeição remota por
+limite da conta, com zero steps executados. Não equivale a uma CI aprovada.
 
 Referências oficiais:
 [variáveis nativas](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables),

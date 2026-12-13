@@ -4,6 +4,24 @@ A autorização administrativa e o estado efetivo foram revistos após os merges
 O recibo sanitizado está em [activation-readiness-2026-12-13.json](activation-readiness-2026-12-13.json).
 É uma observação datada, não uma fonte de autorização nem uma nova policy.
 
+## Preparação cloud posterior à observação inicial
+
+Publicado o código `470aee0be16bd03bfa7bbdb7561a7f8e3f285ed5`: os controladores
+E-REDES e o coletor admitem seleção administrativa nativa de branch, mantendo
+defaults `main`/`dev`. A recuperação de OAuth/sessão/TLS conserva proveniência e
+isolamento por branch; o primeiro bootstrap em `airflow` exige reset manual.
+Não foram mudados default branch, variáveis, trust, Secrets ou fontes operacionais.
+A sonda antiga está arquivada byte a byte fora dos workflows ativos.
+
+Passaram **126 testes locais**, lint, `actionlint` dos cinco workflows e scanner
+do histórico/hooks. A [CI deste código](https://github.com/PedroMglo/home-infrastructure/actions/runs/49116884599)
+foi bloqueada por faturação/limite antes de executar qualquer step. O PR #84
+continua aberto; o deployment observado mantém `23d4475` e runtime v1/conformance.
+Ver [procedimento e rollback cloud](../../energy/eredes/docs/cloud-branch-transition.md)
+e [recibo](../../docs/migration/cloud-branch-transition-validation.json).
+O cutover cloud exige identidade/credenciais válidas e validação real, incluindo
+cron natural. A preparação local não conclui esses testes nem a retirada de `main`.
+
 ## Resultado observado
 
 - 13 dos 14 PRs de autorização integrados; [#84, raw IoT](https://github.com/PedroMglo/Airflow-Management/pull/84)
@@ -63,7 +81,7 @@ alterados serviços/host, instalados packages globais ou reativada a PIF. O cole
 E-REDES mantém o GitHub Actions cloud existente; não depende do PC/Airflow.
 
 A [proposta de manifesto](deployment-contract-v1.proposed.json) usa o formato nativo
-de oito campos e aponta ao código publicado `874bf2469d1d85b3c16cc09069e0579f312fa260`.
+de oito campos e aponta agora ao código publicado `470aee0be16bd03bfa7bbdb7561a7f8e3f285ed5`.
 Passou o JSON Schema oficial do Deployment Contract v1. É uma proposta ao owner
 da plataforma, sem aplicação, edição do manager ou novo issue fora dos contratos
 autorizados. Mantém conformance e não amplia permissões. Os gates acima impedem
