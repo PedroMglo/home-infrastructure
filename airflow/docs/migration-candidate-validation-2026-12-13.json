@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-13T06:51:34.784883+00:00",
+  "scope": "synthetic candidate acceptance; no deployment/production parity",
+  "baseline_commit": "feb09dfb8d2df5dc243eb1dc866e61b5ae421a88",
+  "runtime": {
+    "id": "sha256:e873bf1173b10742ac88dce714282566af49cc740daaad1b3e280661e7447965",
+    "base": "sha256:584a16df1f39f334e99e58db7b2924f79ba09f71ad87fe3ad00bc3a63dbe2fd0",
+    "requirements_sha256": "c5c4b68adad785a33ef8dba06bdae081bea00c0666f87a4dc7498bbb74bfdb4c"
+  },
+  "airflow_version": "3.4.1",
+  "dbt_version": "1.12.8",
+  "unit_suites": {
+    "application": 28,
+    "data": 43,
+    "cloud": 39
+  },
+  "dag_count": 10,
+  "project_checks": 43,
+  "native_requests": 16,
+  "native_models": 70,
+  "native_dbt_passes": 86,
+  "native_parity": {
+    "status": "PASS",
+    "synthetic": true,
+    "objects": [
+      {
+        "object": "iot_canonical_observations",
+        "rows": 56,
+        "differences": 0
+      },
+      {
+        "object": "iot_device_current_state",
+        "rows": 22,
+        "differences": 0
+      },
+      {
+        "object": "iot_room_environment",
+        "rows": 3,
+        "differences": 0
+      },
+      {
+        "object": "iot_environment_segments",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "object": "iot_environment_hour_segments",
+        "rows": 2,
+        "differences": 0
+      },
+      {
+        "object": "iot_room_hourly_environment",
+        "rows": 2,
+        "differences": 0
+      },
+      {
+        "object": "iot_room_daily_environment",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "object": "iot_energy_counter_deltas",
+        "rows": 19,
+        "differences": 0
+      },
+      {
+        "object": "iot_energy_consumption_hourly",
+        "rows": 8,
+        "differences": 0
+      },
+      {
+        "object": "iot_energy_consumption_daily",
+        "rows": 6,
+        "differences": 0
+      },
+      {
+        "object": "iot_device_availability",
+        "rows": 11,
+        "differences": 0
+      },
+      {
+        "object": "iot_water_leak_events",
+        "rows": 0,
+        "differences": 0
+      },
+      {
+        "object": "iot_dehumidifier_sessions",
+        "rows": 0,
+        "differences": 0
+      },
+      {
+        "object": "iot_environment_pairs",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "object": "iot_room_dew_point",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "object": "iot_room_absolute_humidity",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "object": "int_iot_recorder_restart_windows",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "object": "iot_observation_aggregates",
+        "rows": 2,
+        "differences": 0
+      },
+      {
+        "object": "int_iot_tapo_history_reconciliation",
+        "rows": 9,
+        "differences": 0
+      },
+      {
+        "object": "iot_tapo_history_gap_means",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "object": "iot_energy_outage_balances",
+        "rows": 7,
+        "differences": 0
+      },
+      {
+        "object": "int_iot_tapo_connectivity_windows",
+        "rows": 0,
+        "differences": 0
+      },
+      {
+        "object": "iot_p410m_hourly_history",
+        "rows": 2,
+        "differences": 0
+      }
+    ],
+    "historical_ids_preserved": true,
+    "identity_snapshot": true,
+    "new_sequence_ids_compared_by_business_key": true
+  },
+  "matter_parity": {
+    "status": "PASS",
+    "synthetic": true,
+    "objects": [
+      {
+        "object": "observations",
+        "expected": 25,
+        "actual": 25,
+        "differences": 0
+      },
+      {
+        "object": "diagnostics",
+        "expected": 3,
+        "actual": 3,
+        "differences": 0
+      }
+    ]
+  },
+  "evidence_sha256": {
+    "source-ci-final.log": "0a8077b94a51bfb5e429d7537d7d53997938537c70e28e2c8932dec12ea896f2",
+    "recorder-final2.log": "97efe642add56d9aaddfbb15db15542b45d4b4edb49e7bf30769645bea01dcb6",
+    "archive-final.log": "998da7e775dd218e148479c643224ee97ea805ac7043b8baff796cfd5c943ff5",
+    "catalog-changes.log": "a57dfb3f2622835c226a935d1c8e233a6a8db71d7a497938279869736dc43b02",
+    "dlt-lineage-final3.log": "54eb77706344fe83f445923a8d88b7150c83c683dc364b5d43e49a354bb1f73f",
+    "dbt-lineage.log": "377a05b2bae147e527bcd82805619256b1d530327f546a91f5f53766a97dd117",
+    "check_recorder.py.log": "c076ad5357f4501513a59604aebe6ff2766bfa442df62e21ca31d9f09964f9b5",
+    "native-parity-replay.json": "1703515b10bcb01e3f7b8b04303bb553dff5c510660c869b5104cecb28a324bc",
+    "dbt-all-final-full-refresh/run_results.json": "5912ae715637cd7cf550d45fdaf62fb260cc3d30fabb766492ffc36146b4abc3"
+  },
+  "production_services_modified": false,
+  "manager_modified": false,
+  "production_parity": "pending",
+  "cloud_collector": "preserved GitHub hosted runner; no Airflow collector DAG",
+  "signature_waiver": "Explicit owner instruction for this migration; hooks and external gates retained"
+}

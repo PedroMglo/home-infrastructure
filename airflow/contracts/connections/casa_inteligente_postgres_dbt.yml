@@ -20,6 +20,7 @@ request:
   required_by:
   - casa-inteligente.iot.build_models
   - casa-inteligente.iot.build_legacy_models
+  - casa-inteligente.iot.build_native_models
   justification: Ler os dados raw autorizados e gerir exclusivamente os modelos e
     testes dbt da migração nos schemas de transformação designados, preservando precisão,
     histórico e qualidade. Sem escrita na origem ou nos metadados da plataforma.

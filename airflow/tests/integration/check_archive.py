@@ -15,6 +15,7 @@ sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "dlt/sources"),
                str(ROOT / "dlt/pipelines"), str(ROOT / "tests/unit")]
 load_reviewed_originals = importlib.import_module("eredes_originals").load_reviewed_originals
 fixture = importlib.import_module("test_eredes_contract").fixture
+workbook = importlib.import_module("test_xlsx_archive").workbook
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--dsn-file", type=Path, required=True)
@@ -48,6 +49,9 @@ with tempfile.TemporaryDirectory(prefix="casa-archive-state-") as state:
     original = fixture()
     run([original, original], state)
     assert counts() == (1, 1)
+    with psycopg2.connect(credentials) as connection, connection.cursor() as cursor:
+        cursor.execute(f"select count(*) from {dataset}.original_rows")
+        assert cursor.fetchone()[0] == 0, 'JSON archive invented XLSX positional rows'
     run([original], state)
     assert counts() == (1, 1), "Replay duplicated an original or capture"
     second = copy.deepcopy(original)
@@ -86,7 +90,21 @@ with psycopg2.connect(credentials) as connection:
         cursor.execute(f"select count(*) from {dataset}.originals "
                        "where encode(sha256(file_content),'hex')=sha256")
         assert cursor.fetchone()[0] == 2, "Stored original bytes changed"
-print(json.dumps({"status": "PASS", "originals": 2, "captures": 3,
+manifest, content = fixture(workbook())
+manifest.update(original_name='readings.xlsx',
+                source='https://balcaodigital.e-redes.pt/readings/history',
+                contract_version='eredes.portal.readings-xlsx/observed-2026-12-12')
+manifest['remote_path'] = manifest['remote_path'].replace('.json', '.xlsx')
+for _ in range(2):
+    with tempfile.TemporaryDirectory(prefix='casa-xlsx-recovered-') as recovered:
+        run([(manifest, content)], recovered)
+    assert counts() == (3, 4), 'XLSX replay changed content identity'
+    with psycopg2.connect(credentials) as connection, connection.cursor() as cursor:
+        cursor.execute(f"select sheet_name,row_number,raw_values from {dataset}.original_rows")
+        assert cursor.fetchall() == [('Synthetic', 2, ['Header', None, '0.123456789012345678901234567890', '0', '2'])]
+        cursor.execute(f"select encode(sha256(file_content),'hex')=sha256 from {dataset}.originals where file_format='xlsx'")
+        assert cursor.fetchone()[0] is True
+print(json.dumps({"status": "PASS", "originals": 3, "captures": 4,
                   "checks": ["load", "replay", "new_capture", "binary_revision",
                              "invalid_snapshot_atomicity", "file_budget", "state_recovery",
-                             "legacy_metadata", "bytea_sha256"]}))
+                             "legacy_metadata", "bytea_sha256", "empty_row_schema", "xlsx_precision_positions_replay"]}))

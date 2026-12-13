@@ -17,11 +17,17 @@ Sem dependências PIF. Sem scheduler/runner/checkpoint/ledger próprio.
 Preservar dados históricos e serviços Home Assistant/Recorder/Matter.
 Mudanças persistentes do host pertencem a sysworkspace, com fontes e commit.
 Segredos, perfis, dados privados e outputs ficam fora de Git.
-Hooks e assinatura YubiKey permanecem ativos.
+Hooks permanecem ativos. O proprietário dispensou expressamente a assinatura
+de commits durante esta tarefa de migração, por se ausentar. Usar apenas a
+opção por comando git -c commit.gpgsign=false; não alterar configuração global
+ou políticas do manager/GitHub. Não declarar esses commits assinados/verificados.
+Requisitos de assinatura para publicação/deployment continuam gates externos.
 O código HA Container preservado é histórico e não gere a VM atual. Não reativar
-serviços legacy nem aplicar o home.json histórico durante os testes. Não copiar
-workflows antigos de scheduling/dispatch: os processos de dados migram para
-Airflow. O inventário docs/migration/source-inventory.json distingue fontes
+serviços legacy nem aplicar o home.json histórico durante os testes. Exceção expressa do proprietário nesta sessão: a recolha E-REDES mantém o
+GitHub Actions/runner cloud e a entrega no OneDrive, sem depender do PC. Não criar
+um DAG Airflow concorrente para a recolha. Airflow assume apenas ingestão dos
+originais e processamento posterior. Preservar os workflows cloud operacionais
+atuais; a proibição de scheduling paralelo mantém-se para os restantes fluxos. O inventário docs/migration/source-inventory.json distingue fontes
 integradas, funcionalidades ainda em migração e artefactos locais preservados.
 
 Owner de fontes, testes e state: Casa Inteligente. Worktree interno T1,
@@ -38,3 +44,8 @@ Não criar issues genéricos/manualizar pedidos de recursos nem contornar gates.
 Qualquer issue de outro tipo no manager exige revisão e aprovação prévia do
 utilizador, com proposta concreta preparada. Continuar as partes independentes
 sem alterar o trabalho concorrente da plataforma.
+
+O coletor cloud existente é preservado em energy/eredes/ e .github/; não pertence
+ao GitDagBundle. Os workflows mantêm gates dev/main e não correm na branch airflow.
+Não reativar os jobs antigos de promoção/release HA Container. A fonte operacional
+cloud continua nas branches atuais até uma transição separada e autorizada.

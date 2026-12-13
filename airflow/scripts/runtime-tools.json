@@ -1,0 +1,13 @@
+{
+  "tools": [
+    {
+      "name": "rclone",
+      "version": "1.75.2",
+      "source": "https://github.com/rclone/rclone/releases/download/v1.75.2/rclone-v1.75.2-linux-amd64.zip",
+      "archive_sha256": "349ac8fba6ff65d6247043f1750cdcb518ec5d500ef91463a10d37c0ccdf3702",
+      "binary_sha256": "ed7ab1f17876bb006c3df3949a3044959671afd9112362dacaa5dd1647735bc1"
+    }
+  ],
+  "python_lock": "airflow/requirements.lock",
+  "scope": "Project runtime only; no host installation"
+}

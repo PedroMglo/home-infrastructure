@@ -1,8 +1,8 @@
 #!/usr/bin/bash
 set -euo pipefail
 gitleaks git --pre-commit --staged --redact --no-banner
-python3 -m compileall -q home.py lab.py ci.py deploy.py tests tools airflow
-ruff check home.py lab.py ci.py deploy.py tests tools airflow
+python3 -m compileall -q home.py lab.py ci.py deploy.py tests tools energy/eredes airflow
+ruff check home.py lab.py ci.py deploy.py tests tools energy/eredes airflow
 python3 ci.py
 python3 - <<'PY'
 import re

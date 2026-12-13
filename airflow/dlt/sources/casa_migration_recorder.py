@@ -3,13 +3,14 @@
 import hashlib
 import json
 import re
+from decimal import Decimal
 
 
 def recorder_source(credentials, *, generation, reconcile=False):
     """Reconcile retained rows periodically; an ID cursor alone misses late commits."""
     import dlt
     from dlt.sources.sql_database import sql_table
-    from sqlalchemy import func, select
+    from sqlalchemy import Text, func, select
 
     if not isinstance(generation, str) or not re.fullmatch(r"[a-z][a-z0-9_]{2,63}", generation):
         raise ValueError("recorder_source_generation_required")
@@ -18,13 +19,21 @@ def recorder_source(credentials, *, generation, reconcile=False):
     def source():
         cursor = None if reconcile else dlt.sources.incremental("state_id", initial_value=0)
 
+        def exact_payload(query, table, incremental=None, engine=None):
+            # SQLAlchemy's JSON decoder uses binary floats. Select PostgreSQL's
+            # JSON text instead; validation must never round-trip those numbers.
+            return query.with_only_columns(*[
+                c.cast(Text).label('payload_text') if c.name == 'payload' else c
+                for c in query.selected_columns
+            ])
+
         def guard_generation(query, table, incremental, engine):
             if incremental is not None and incremental.start_value:
                 with engine.connect() as connection:
                     maximum = connection.scalar(select(func.max(table.c.state_id)))
                 if maximum is None or maximum < incremental.start_value:
                     raise ValueError("recorder_watermark_regressed_review_generation")
-            return query
+            return exact_payload(query, table)
 
         rows = sql_table(
             credentials=credentials, schema="iot_raw", table="recorder_states",
@@ -37,31 +46,36 @@ def recorder_source(credentials, *, generation, reconcile=False):
 
         def identify(row):
             # Immutable distinct revisions and a native merge projection share this read.
-            payload = row["payload"]
+            payload_text = row['payload_text']
+            def reject_constant(_value):
+                raise ValueError('nonfinite_recorder_json')
+            payload = json.loads(payload_text, parse_float=Decimal, parse_constant=reject_constant)
             identifier = row.get("state_id", row.get("id"))
             if not isinstance(payload, dict) or type(identifier) is not int or identifier <= 0:
                 raise ValueError("invalid_recorder_projection")
-            raw = json.dumps(payload, sort_keys=True, separators=(",", ":"),
-                             ensure_ascii=False, allow_nan=False).encode()
             row["source_generation"] = generation
-            row["payload_sha256"] = hashlib.sha256(raw).hexdigest()
+            row["payload_sha256"] = hashlib.sha256(payload_text.encode()).hexdigest()
             return row
 
         rows.add_map(identify)
-        rows.apply_hints(columns={"payload": {"data_type": "json"},
+        rows.apply_hints(columns={"payload": {"data_type": "json", "nullable": True},
+                                  "payload_text": {"data_type": "text", "nullable": True},
                                   "source_generation": {"data_type": "text", "nullable": False},
                                   "payload_sha256": {"data_type": "text", "nullable": False}})
+
         # Recorder aggregates can be revised without a monotonic update cursor.
         # Match the existing retained-range reconciliation and keep every payload revision.
         statistics = sql_table(
             credentials=credentials, schema="iot_raw", table="recorder_statistics",
             chunk_size=5000, defer_table_reflect=True,
             included_columns=["kind", "id", "statistic_id", "event_at", "payload"],
+            query_adapter_callback=exact_payload,
             write_disposition={"disposition": "merge", "strategy": "insert-only"},
             primary_key=["source_generation", "kind", "id", "payload_sha256"],
         )
         statistics.add_map(identify)
-        statistics.apply_hints(columns={"payload": {"data_type": "json"},
+        statistics.apply_hints(columns={"payload": {"data_type": "json", "nullable": True},
+                                        "payload_text": {"data_type": "text", "nullable": True},
                                         "source_generation": {"data_type": "text", "nullable": False},
                                         "payload_sha256": {"data_type": "text", "nullable": False}})
 

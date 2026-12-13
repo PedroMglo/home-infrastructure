@@ -8,12 +8,12 @@ with associated as (
            e.attributes ->> 'unit_of_measurement' as received_unit,
            count(s.id) over (partition by e.event_key) as mapping_count
     from {{ ref('int_recorder_events') }} e
-    left join {{ ref('stg_legacy_iot_source_addresses') }} a
+    left join {{ ref('stg_catalog_iot_source_addresses' if var('enable_live_catalog', false) else 'stg_legacy_iot_source_addresses') }} a
         on a.source_code='ha-home' and a.technical_key=e.entity_id
-    left join {{ ref('stg_legacy_iot_channel_sources') }} s
+    left join {{ ref('stg_catalog_iot_channel_sources' if var('enable_live_catalog', false) else 'stg_legacy_iot_channel_sources') }} s
         on s.address_id=a.id and s.source_code=a.source_code and s.valid_during @> e.observed_at
-    left join {{ ref('stg_legacy_iot_channels') }} c on c.id=s.channel_id
-    left join {{ ref('stg_legacy_iot_metric_types') }} m on m.code=c.metric_code
+    left join {{ ref('stg_catalog_iot_channels' if var('enable_live_catalog', false) else 'stg_legacy_iot_channels') }} c on c.id=s.channel_id
+    left join {{ ref('stg_catalog_iot_metric_types' if var('enable_live_catalog', false) else 'stg_legacy_iot_metric_types') }} m on m.code=c.metric_code
     where e.source_generation='{{ var("recorder_generation", "not_configured") | replace("'", "''") }}'
 ), lexical as (
     select *,

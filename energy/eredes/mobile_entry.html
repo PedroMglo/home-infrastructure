@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-PT">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-REDES · Navegador cloud</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f3f5f7; color: #172433; font: 17px/1.5 system-ui, sans-serif; }
+  main { width: min(100%, 560px); margin: auto; padding: 24px 20px; }
+  h1 { font-size: 1.65rem; line-height: 1.2; margin: 8px 0 20px; }
+  .eyebrow { color: #4c6275; font-size: .9rem; margin: 0; }
+  .status { padding: 16px; border-radius: 12px; background: white; border: 1px solid #d9e0e6; }
+  .button { display: flex; align-items: center; justify-content: center; min-height: 56px;
+    margin: 16px 0; padding: 12px; border-radius: 12px; color: white; background: #174e42;
+    font-weight: 650; text-decoration: none; touch-action: manipulation; }
+  .secondary { color: #174e42; background: white; border: 1px solid #c6d5d0; }
+  summary { min-height: 48px; padding: 12px 0; cursor: pointer; font-weight: 650; }
+  li { margin-bottom: 12px; }
+  small { display: block; color: #4c6275; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid #c47a00; outline-offset: 3px; }
+</style>
+<main>
+  <p class="eyebrow">Acesso privado · Tailscale</p>
+  <h1>Navegador E-REDES</h1>
+  <p id="status" class="status" role="status" aria-live="polite">A verificar o estado da recolha…</p>
+  <a class="button" href="/vnc.html?resize=scale&amp;autoconnect=1">Abrir navegador</a>
+  <p>Completa apenas o login e qualquer CAPTCHA/MFA. A automação seleciona a instalação e exporta os ficheiros.</p>
+  <a class="button secondary" href="RUN_URL" target="_blank" rel="noreferrer">Ver execução no GitHub</a>
+  <details>
+    <summary>Ajuda no telemóvel</summary>
+    <ul>
+      <li>Mantém o telemóvel na vertical. A janela remota adapta-se à largura disponível.</li>
+      <li>No navegador remoto, toca brevemente para clicar. O painel lateral do noVNC permite abrir o teclado.</li>
+      <li>Na entrada privada usa <strong>eredes</strong> e a password KeePass do navegador cloud. Dentro do portal usa as tuas credenciais E-REDES.</li>
+    </ul>
+  </details>
+  <small>Depois de concluíres o login/CAPTCHA, podes fechar este separador. A recolha continua na cloud. O navegador remoto fecha quando já não for necessário.</small>
+</main>
+<script>
+  const phases = {
+    starting: 'O navegador está a arrancar.',
+    manual_login_required: 'Entra na E-REDES no navegador.',
+    automatic_normal_form_submission: 'A iniciar sessão na E-REDES.',
+    manual_security_challenge_required: 'Completa a validação de segurança no navegador.',
+    signin_accepted: 'Login aceite. A aguardar confirmação da sessão.',
+    confirming_session: 'A aguardar confirmação da nova sessão pelo portal.',
+    extracting: 'A preparar as exportações automáticas.',
+    resuming_after_login: 'Login renovado. A retomar automaticamente o histórico.',
+    readings_navigation: 'A abrir o histórico de leituras.',
+    readings_site_selection: 'A selecionar automaticamente a instalação.',
+    readings_response: 'A obter as leituras.',
+    readings_export: 'A exportar o Excel das leituras.',
+    power_navigation: 'A abrir o histórico de potências.',
+    power_site_selection: 'A selecionar a instalação para as potências.',
+    power_period_selection: 'A selecionar o período das potências.',
+    power_response: 'A obter as potências.',
+    extraction_complete: 'Exportações capturadas. A verificar o envio para o OneDrive.',
+    extraction_partial: 'A extração precisa de revisão. Consulta o resultado no GitHub.'
+  };
+  async function update() {
+    try {
+      const response = await fetch('/status.json', {cache: 'no-store'});
+      if (!response.ok) throw new Error('unavailable');
+      const state = await response.json();
+      document.querySelector('#status').textContent = phases[state.phase] || 'A recolha está em curso.';
+    } catch {
+      document.querySelector('#status').textContent = 'O navegador terminou ou a ligação está indisponível. Confirma o resultado no GitHub.';
+    }
+  }
+  update();
+  setInterval(() => { if (!document.hidden) update(); }, 4000);
+</script>
+</html>

@@ -19,9 +19,16 @@ def load_recorder(*, source_credentials, destination_credentials, generation,
         destination=dlt.destinations.postgres(credentials=destination_credentials),
         dataset_name=dataset_name, pipelines_dir=state_dir, restore_from_destination=True,
     )
-    info = pipeline.run(recorder_source(source_credentials, generation=generation,
-                                        reconcile=reconcile))
+    source = recorder_source(source_credentials, generation=generation, reconcile=reconcile)
+    info = pipeline.run(source)
     info.raise_on_failed_jobs()
+    # dlt 1.33 creates resources only after receiving data. Reserve the declared
+    # schemas through its public Schema API, including its normal metadata fields,
+    # so a valid empty SQL projection is queryable without placeholder records.
+    from materialize_schema import materialize_declared_schema
+    materialize_declared_schema(pipeline, source)
+    from dlt_lineage import emit_load
+    emit_load(pipeline, info)
     return info
 
 

@@ -1,3 +1,4 @@
 # Project dlt runtime; Airflow and dbt remain manager-owned environments.
 dlt[postgres,sql_database]==1.33.0
 openlineage-python==1.55.0
+tapo==0.13.0

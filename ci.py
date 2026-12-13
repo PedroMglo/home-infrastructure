@@ -55,7 +55,7 @@ def main():
 
     # Test the candidate's own suites, including on a future main branch. Tests
     # stay with production sources; source validation never deploys the workload.
-    for folder in ('tests', 'airflow/tests/unit'):
+    for folder in ('tests', 'airflow/tests/unit', 'energy/eredes/tests'):
         subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', folder, '-v'],
                        env=dict(os.environ, HOME_SOURCE=str(root)), cwd=root, check=True)
     print('Complete source and unit suites passed; runtime/deployment gates remain separate')

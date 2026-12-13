@@ -16,3 +16,14 @@ precedência HA, granularidades existentes e limitações declaradas de cobertur
 Não ampliar comandos sobre dispositivos nem transformar lacunas em zeros.
 
 A milestone tem de distinguir paridade do existente de funcionalidades futuras.
+
+## Exceção de execução cloud E-REDES
+
+Clarificação expressa do proprietário nesta sessão: manter a recolha E-REDES no
+GitHub Actions/runner cloud existente, com autenticação/assistência móvel e
+entrega dos originais no OneDrive, mesmo com o PC desligado. O Airflow não passa
+a executar nem a agendar essa recolha. Gere a ingestão dos originais e as etapas
+posteriores. Esta decisão substitui as propostas anteriores de retirar o runner
+ou migrar o coletor cloud para Airflow e é uma exceção explícita ao princípio de
+orquestração única. Nenhuma recolha será agendada em ambos. Preservar o coletor
+e os seus serviços de suporte; não os incluir na lista de eliminação PIF.

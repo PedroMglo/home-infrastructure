@@ -143,6 +143,23 @@ models:
     tags:
     - migration
     - eredes_archive
+- name: stg_eredes_original_rows
+  description: Uma linha por SHA/folha/número original; cabeçalhos, lacunas e valores
+    lexicais preservados.
+  columns:
+  - name: sha256
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_eredes_originals')
+          field: sha256
+  - name: sheet_name
+    data_tests:
+    - not_null
+  - name: row_number
+    data_tests:
+    - not_null
 unit_tests:
 - name: utc_day_boundary
   model: int_energy_intervals

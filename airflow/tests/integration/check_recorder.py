@@ -11,7 +11,7 @@ import psycopg2
 from sqlalchemy import URL, create_engine
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "dlt/sources"), str(ROOT / "dlt/pipelines")]
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "dlt/sources"), str(ROOT / "dlt/pipelines")]
 from recorder import load_recorder  # noqa: E402
 
 parser = argparse.ArgumentParser()
@@ -56,11 +56,11 @@ def current_payload(statistic=False):
     with psycopg2.connect(dbname=fixture["database"], host=fixture["socket"], user=fixture["loader_role"], password=fixture["password"]) as conn:
         with conn.cursor() as c:
             if statistic:
-                c.execute(f"""SELECT r.payload FROM {dataset}.recorder_statistics r
+                c.execute(f"""SELECT coalesce(r.payload_text::jsonb,r.payload) FROM {dataset}.recorder_statistics r
                     JOIN {dataset}.recorder_statistics_current c USING(source_generation,kind,id,payload_sha256)
                     WHERE c.source_generation='fixture_v1' AND c.kind='statistics' AND c.id=1""")
             else:
-                c.execute(f"""SELECT r.payload FROM {dataset}.recorder_states r
+                c.execute(f"""SELECT coalesce(r.payload_text::jsonb,r.payload) FROM {dataset}.recorder_states r
                     JOIN {dataset}.recorder_state_current c USING(source_generation,state_id,payload_sha256)
                     WHERE c.source_generation='fixture_v1' AND c.state_id=1""")
             rows = c.fetchall()
@@ -73,8 +73,18 @@ kind text NOT NULL,id bigint NOT NULL,statistic_id text NOT NULL,event_at timest
 payload jsonb NOT NULL, PRIMARY KEY(kind,id));
 CREATE OR REPLACE VIEW iot_raw.recorder_statistics AS SELECT * FROM iot_raw.fixture_statistics;
 GRANT SELECT ON iot_raw.recorder_statistics TO casa_fixture_source;
-INSERT INTO iot_raw.fixture_statistics VALUES
-('statistics',1,'sensor.synthetic','2026-12-13T00:00:00Z','{"observation":{"mean":20}}'),
+""")
+# Empty sources must create zero-row relations, never synthetic placeholder rows.
+with tempfile.TemporaryDirectory(prefix="casa-recorder-empty-") as empty:
+    run(empty)
+assert count() == (0, 0), "Empty source did not preserve an empty target"
+with psycopg2.connect(dbname=fixture["database"], host=fixture["socket"], user=fixture["loader_role"], password=fixture["password"]) as conn:
+    with conn.cursor() as c:
+        for table in ('recorder_state_current', 'recorder_statistics', 'recorder_statistics_current'):
+            c.execute(f"SELECT count(*) FROM {dataset}.{table}")
+            assert c.fetchone()[0] == 0, "Empty schema materialization invented rows"
+admin("""INSERT INTO iot_raw.fixture_statistics VALUES
+('statistics',1,'sensor.synthetic','2026-12-13T00:00:00Z','{"observation":{"mean":20,"precision":0.123456789012345678901234567890}}'),
 ('statistics_short_term',1,'sensor.synthetic','2026-12-13T00:00:00Z','{"observation":{"mean":21}}');""")
 admin("""INSERT INTO iot_raw.fixture_states VALUES
 (1,'sensor.synthetic','2026-12-13T00:00:00Z','{"estado":"0","atributos":"{}"}'),
@@ -82,6 +92,10 @@ admin("""INSERT INTO iot_raw.fixture_states VALUES
 with tempfile.TemporaryDirectory(prefix="casa-recorder-state-") as state:
     run(state)
     assert count() == (2, 2)
+    with psycopg2.connect(dbname=fixture["database"], host=fixture["socket"], user=fixture["loader_role"], password=fixture["password"]) as conn:
+        with conn.cursor() as c:
+            c.execute(f"SELECT payload_text::jsonb->'observation'->>'precision' FROM {dataset}.recorder_statistics WHERE kind='statistics'")
+            assert c.fetchone()[0] == '0.123456789012345678901234567890', 'Numeric precision was lost in raw transport'
     run(state)
     assert count() == (2, 2), "Incremental replay duplicated source rows"
     admin("""INSERT INTO iot_raw.fixture_states VALUES
@@ -113,7 +127,7 @@ with tempfile.TemporaryDirectory(prefix="casa-recorder-state-") as state:
             c.execute(f"SELECT count(*) FROM {dataset}.recorder_statistics")
             assert c.fetchone()[0] == 3, "Recorder aggregate correction lost its prior revision"
     assert current_payload(statistic=True)['observation']['mean'] == 22
-    admin("""UPDATE iot_raw.fixture_statistics SET payload='{"observation":{"mean":20}}'
+    admin("""UPDATE iot_raw.fixture_statistics SET payload='{"observation":{"mean":20,"precision":0.123456789012345678901234567890}}'
     WHERE kind='statistics' AND id=1;""")
     run(state)
     assert current_payload(statistic=True)['observation']['mean'] == 20, "Aggregate reversion ignored"
@@ -145,5 +159,5 @@ with tempfile.TemporaryDirectory(prefix="casa-recorder-state-") as state:
             raise AssertionError("Cross-role privilege was not blocked")
 source.dispose()
 print(json.dumps({"status": "PASS", "raw_revisions": 5, "source_events": 4,
-                  "checks": ["full_load", "incremental", "replay", "late_id_reconciliation",
+                  "checks": ["empty_schema", "exact_numeric_precision", "full_load", "incremental", "replay", "late_id_reconciliation",
                              "immutable_revision", "reconcile_replay", "state_reversion", "state_recovery", "watermark_regression", "aggregate_revisions", "aggregate_reversion", "negative_permissions"]}))

@@ -32,6 +32,7 @@ def main():
         processor.dbt_run_metadata = ParentRunMetadata(
             run_id=parent['run']['runId'],job_name=parent['job']['name'],
             job_namespace=parent['job']['namespace'])
+    status = {'status': 'PASS', 'events': 0}
     try:
         events = processor.parse().events()
         client = OpenLineageClient()
@@ -45,9 +46,13 @@ def main():
                         del owner.facets[name]
             client.emit(event)
             count += 1
+        status['events'] = count
         LOG.info('Official dbt lineage events emitted: %s',count)
     except Exception:  # noqa: BLE001 - observability failures must not retry completed data writes
-        LOG.error('dbt lineage emission failed; preserve native artifacts for replay',exc_info=False)
+        status['status'] = 'FAIL'
+        LOG.error('DBT_LINEAGE_FAIL preserve native artifacts for replay',exc_info=False)
+    from pathlib import Path
+    (Path(args.target_path) / 'lineage-status.json').write_text(json.dumps(status))
 
 
 if __name__ == '__main__':

@@ -5,6 +5,10 @@ from datetime import UTC, datetime, timedelta
 from airflow.sdk import Asset, Param, TaskGroup, dag, task
 from resource_gate import assert_resources_ready
 
+PARENT_NAMESPACE = '{{ macros.OpenLineageProviderPlugin.lineage_job_namespace() }}'
+PARENT_JOB = '{{ macros.OpenLineageProviderPlugin.lineage_job_name(task_instance) }}'
+PARENT_RUN = '{{ macros.OpenLineageProviderPlugin.lineage_run_id(task_instance) }}'
+
 LEGACY_EXPORT = Asset(uri='postgres://postgres:5432/casa_tapo/iot_raw/migration_legacy_iot')
 RAW_LEGACY = Asset(uri='postgres://postgres:5432/casa_tapo/casa_migration_raw/legacy_iot_archive')
 
@@ -28,7 +32,7 @@ No source writes, device access, PIF clients or legacy checkpoint imports.
 def archive_legacy():
     with TaskGroup('ingestion'):
         @task(pool='casa_inteligente_dlt', inlets=[LEGACY_EXPORT], outlets=[RAW_LEGACY])
-        def load_archive():
+        def load_archive(parent_namespace, parent_job, parent_run):
             import json
             import os
             from pathlib import Path
@@ -58,13 +62,15 @@ def archive_legacy():
                 'state_dir': str(Path(runtime['state_dir']) / 'legacy-iot'),
             }
             env = os.environ.copy()
+            env['OPENLINEAGE_CONTEXT'] = json.dumps({'parent': {'run': {'runId': parent_run},
+                'job': {'namespace': parent_namespace, 'name': parent_job}}})
             env.update(DLT_USE_JSON='simplejson', DLT_PROJECT_DIR=str(root / 'dlt'),
                        PYTHONPATH=os.pathsep.join([str(root / 'scripts'), str(root / 'dlt/sources')]))
             subprocess.run([runtime['dlt_python'], str(root / 'dlt/pipelines/legacy_iot.py')],
                            input=json.dumps(configuration), text=True, env=env,
                            cwd=root / 'dlt', check=True, timeout=540)
 
-        load_archive()
+        load_archive(PARENT_NAMESPACE, PARENT_JOB, PARENT_RUN)
 
 
 archive_legacy()

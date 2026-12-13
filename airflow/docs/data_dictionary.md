@@ -86,3 +86,18 @@ Ver legacy-iot-migration.md para granularidade, limitações, qualidade e opera�
 As observações Recorder candidatas (geração/state_id/binding) e os diagnósticos
 (evento/binding/motivo) estão desativados por defeito. As referências atuais
 preservam o retorno a um hash anterior. Ver [recorder-projection.md](recorder-projection.md).
+
+## Composição nativa e arquivo lexical
+
+Ver [migração](migration-completion.md) e YAML de modelos para o catálogo completo.
+`original_rows`: SHA/sheet_name/row_number, raw_values array de strings/null; zero
+interpretação de datas, fórmulas ou números. Os três objetos E-REDES vivem em
+`acounting.casa_migration_eredes_raw`, separados de `casa_tapo.casa_migration_raw`.
+Catálogo: geração/capture_id/collection/kind/key/hash nas revisões; current replace
+representa exclusões, census distingue vazio de captura incompleta.
+Matter: documento/captured_at/hash e geração/fabric/node/time/hash, com verificação
+externa dos serials. Tapo: geração/id/revision, current referencia a revisão atual.
+`iot_records`: record_key de domínio, id histórico preservado; `iot_observations`:
+record_key/binding, revisão atual, id estável. Sequences são só IDs de dados.
+Histórias de propriedades/capacidades: chave do objeto e intervalo [from,to),
+sem sobreposição; gaps e valores ausentes não são medições zero.

@@ -49,6 +49,11 @@ sources:
           arguments:
             to: source('eredes_archive', 'originals')
             field: sha256
+  - name: original_rows
+    description: Valores posicionais XLSX como strings/null; sem converter datas,
+      unidades ou energia. JSON produz zero linhas.
+    config:
+      enabled: '{{ var(''enable_eredes_rows'', false) }}'
   config:
     tags:
     - migration

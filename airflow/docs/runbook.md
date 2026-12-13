@@ -32,6 +32,14 @@ sintéticos permanecem exclusivos de teste. Datas e resultados são determiníst
 
 ## Migração
 
+Estado e procedimentos atuais: [candidato completo](migration-completion.md).
+O teste do gate agora cobre dez DAGs. A plataforma fornece também gerações
+revistas catalog_generation/matter_generation/tapo_generation, legacy_freeze_id e
+legacy_recorder_generation/legacy_matter_generation/legacy_tapo_generation.
+Não inferir gerações de nomes. A ingestão E-REDES requer `eredes_dbt_profiles`, `eredes_raw_schema`,
+onedrive_config, onedrive_client_id e rclone_binary, todos autorizados centralmente.
+Esses metadados não contêm os tokens nem aprovam permissões.
+
 Os DAGs reais exigem `execute_migration=true` e configuração central production.
 O manifesto ainda é conformance; a mudança de ambiente/deployment exige revisão
 separada e todos os gates aplicáveis. Nenhum schedule real foi ativado.

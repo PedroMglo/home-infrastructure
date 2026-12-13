@@ -1,0 +1,32 @@
+name: E-REDES bounded 15 minute exploration
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+  issues: read
+
+concurrency:
+  group: eredes-cloud-dispatch
+  cancel-in-progress: false
+
+jobs:
+  launch:
+    if: github.repository == 'PedroMglo/home-infrastructure' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Stop after the configured UTC deadline or an open collection incident
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EREDES_DISPATCH_MODE: explore
+          EREDES_DISPATCH_FAMILY: load_profile
+          EREDES_EXPLORATION_UNTIL: ${{ vars.EREDES_EXPLORATION_UNTIL }}
+        run: python3 .github/eredes_dispatch.py

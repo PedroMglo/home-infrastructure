@@ -9,6 +9,13 @@ dbt gere SQL, qualidade e dependências entre modelos; PostgreSQL armazena;
 OpenLineage/Marquez e Airflow-Management pertencem à plataforma central.
 Sem dependências executáveis PIF. Metadados históricos PIF são preservados.
 
+## Candidato atual
+
+Ver [migração completa](migration-completion.md) para os dez DAGs, runtime v2,
+16 contratos e evidência atual. As secções abaixo registam a baseline histórica
+anterior, sem conceder autorização de produção. E-REDES preserva o coletor cloud
+GitHub e migra apenas o downstream, por exceção expressa do proprietário.
+
 ## Conformidade e migração
 
 O manifesto conserva o ambiente conformance e a criticidade low até promoção

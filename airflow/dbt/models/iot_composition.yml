@@ -1,0 +1,26 @@
+version: 2
+models:
+  - name: int_iot_record_candidates
+    description: Histórico e eventos atuais associados apenas por geração/identidade explícitas; nenhum ID é inventado por nomes de dispositivos.
+    columns:
+      - name: record_key
+        data_tests: [not_null, unique]
+  - name: iot_records
+    description: Um registo de domínio por identidade; IDs históricos preservados, novos IDs por sequência PostgreSQL nativa, sem checkpoint próprio.
+    columns:
+      - name: id
+        data_tests: [not_null, unique]
+      - name: record_key
+        data_tests: [not_null, unique]
+  - name: int_iot_observation_candidates
+    description: Uma observação por registo/binding; a revisão atual substitui a projeção antiga sem somar ambas.
+    columns:
+      - name: observation_key
+        data_tests: [not_null, unique]
+  - name: iot_observations
+    description: Fact incremental nativa dbt, com IDs estáveis e histórico raw separado; full refresh bloqueado para preservar a identidade.
+    columns:
+      - name: id
+        data_tests: [not_null, unique]
+      - name: observation_key
+        data_tests: [not_null, unique]

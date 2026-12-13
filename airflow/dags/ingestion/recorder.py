@@ -5,6 +5,10 @@ from datetime import UTC, datetime, timedelta
 from airflow.sdk import Asset, Param, TaskGroup, dag, task
 from resource_gate import assert_resources_ready
 
+PARENT_NAMESPACE = '{{ macros.OpenLineageProviderPlugin.lineage_job_namespace() }}'
+PARENT_JOB = '{{ macros.OpenLineageProviderPlugin.lineage_job_name(task_instance) }}'
+PARENT_RUN = '{{ macros.OpenLineageProviderPlugin.lineage_run_id(task_instance) }}'
+
 RAW_RECORDER = Asset(uri="postgres://postgres:5432/casa_tapo/casa_migration_raw/recorder_states")
 RAW_STATISTICS = Asset(uri="postgres://postgres:5432/casa_tapo/casa_migration_raw/recorder_statistics")
 CURRENT_RECORDER = Asset(uri="postgres://postgres:5432/casa_tapo/casa_migration_raw/recorder_state_current")
@@ -62,7 +66,7 @@ Schedule/catchup changes require an approved cutover release; no parallel poller
         with TaskGroup("ingestion"):
             @task(pool="casa_inteligente_dlt", inlets=[SOURCE_STATES, SOURCE_STATISTICS],
                   outlets=[RAW_RECORDER, RAW_STATISTICS, CURRENT_RECORDER, CURRENT_STATISTICS])
-            def load_recorder(prepared, reconcile):
+            def load_recorder(prepared, reconcile, parent_namespace, parent_job, parent_run):
                 import json
                 import os
                 from pathlib import Path
@@ -89,6 +93,8 @@ Schedule/catchup changes require an approved cutover release; no parallel poller
                     "reconcile": reconcile,
                 }
                 env = os.environ.copy()
+                env['OPENLINEAGE_CONTEXT'] = json.dumps({'parent': {'run': {'runId': parent_run},
+                    'job': {'namespace': parent_namespace, 'name': parent_job}}})
                 env.update(DLT_USE_JSON="simplejson", DLT_PROJECT_DIR=str(root / "dlt"),
                            PYTHONPATH=os.pathsep.join([str(root / "scripts"), str(root / "dlt/sources")]))
                 # Private credentials travel over stdin, never argv/XCom/logs or Git.
@@ -96,7 +102,7 @@ Schedule/catchup changes require an approved cutover release; no parallel poller
                                input=json.dumps(configuration), text=True, env=env,
                                cwd=root / "dlt", check=True, timeout=540)
 
-            loaded = load_recorder(prepared, reconcile)
+            loaded = load_recorder(prepared, reconcile, PARENT_NAMESPACE, PARENT_JOB, PARENT_RUN)
         prepared >> loaded
 
     return workflow()

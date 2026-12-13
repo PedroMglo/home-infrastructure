@@ -1,0 +1,23 @@
+contract_version: 1
+runtime:
+  id: casa-inteligente-py312-v2
+  type: docker
+  image: sha256:e873bf1173b10742ac88dce714282566af49cc740daaad1b3e280661e7447965
+  dependencies_file: airflow/requirements.lock
+request:
+  project_id: casa-inteligente
+  required_by:
+  - casa-inteligente.energy.conformance
+  - casa-inteligente.iot.ingest_recorder
+  - casa-inteligente.iot.reconcile_recorder
+  - casa-inteligente.iot.build_models
+  - casa-inteligente.iot.archive_legacy
+  - casa-inteligente.iot.build_legacy_models
+  - casa-inteligente.iot.ingest_catalog
+  - casa-inteligente.iot.build_native_models
+  - casa-inteligente.energy.ingest_originals
+  - casa-inteligente.energy.build_archive
+  justification: 'Runtime candidato imutável: dlt e dependências anteriores mantidas,
+    Tapo 0.13.0 e rclone 1.75.2 oficial verificado. Bibliotecas de protocolo sem PIF;
+    sem instalar nos workers existentes. Fonte/lock/imagem e acessos exigem nova aprovação;
+    não herda a aprovação v1.'

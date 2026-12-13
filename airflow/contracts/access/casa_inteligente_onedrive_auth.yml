@@ -1,0 +1,22 @@
+contract_version: 1
+access:
+  id: casa_inteligente_onedrive_auth
+  type: volume
+  host: null
+  port: null
+  protocol: null
+  volume: airflow-management_casa-onedrive-auth
+  mount_path: /opt/airflow/project-state/casa-inteligente/onedrive-auth
+  mode: rw
+request:
+  project_id: casa-inteligente
+  required_by:
+  - casa-inteligente.energy.ingest_originals
+  justification: 'Perfil delegado pessoal AppFolder já existente, exclusivo da ingestão:
+    configuração rclone privada, renovável e persistente, 0600/owner do runtime. Aprovação
+    administrativa específica de secrets/OAuth; não fornece valores, não aumenta scopes,
+    não usa a identidade do coletor sem entrega autorizada e não contorna a aprovação
+    de egress/capacidades. Nunca incluir este volume em Git ou artefactos públicos.
+    Volume OAuth dedicado, separado do estado dlt e de artefactos; tratar como secrets
+    T1, não como dados publicáveis. Não aprovar sem política de owner/0600, backup
+    cifrado, rotação e egress revista.'

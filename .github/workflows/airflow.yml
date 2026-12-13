@@ -15,12 +15,12 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - run: python3 -m compileall -q home.py lab.py ci.py deploy.py tests tools airflow
+      - run: python3 -m compileall -q home.py lab.py ci.py deploy.py tests tools energy/eredes airflow
       - name: Lint public sources
         run: |
           python3 -m venv "$RUNNER_TEMP/casa-ci"
           "$RUNNER_TEMP/casa-ci/bin/pip" --disable-pip-version-check install ruff==0.15.16
-          "$RUNNER_TEMP/casa-ci/bin/ruff" check home.py lab.py ci.py deploy.py tests tools airflow
+          "$RUNNER_TEMP/casa-ci/bin/ruff" check home.py lab.py ci.py deploy.py tests tools energy/eredes airflow
       - name: Validate application and data unit suites
         run: python3 ci.py
       - name: Scan complete source history with pinned Gitleaks

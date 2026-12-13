@@ -44,7 +44,12 @@ def _reject_constant(_value):
 
 def _container(content, suffix):
     if suffix == ".json":
-        json.loads(content, parse_constant=_reject_constant)
+        def unique(pairs):
+            value = dict(pairs)
+            if len(value) != len(pairs):
+                raise ValueError('duplicate_json_keys')
+            return value
+        json.loads(content, parse_constant=_reject_constant, object_pairs_hook=unique)
         return
     with zipfile.ZipFile(io.BytesIO(content)) as archive:
         members = archive.infolist()

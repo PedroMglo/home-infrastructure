@@ -57,3 +57,6 @@ unit_tests:
   expect:
     format: sql
     fixture: projection_expected
+  overrides:
+    vars:
+      enable_live_catalog: false

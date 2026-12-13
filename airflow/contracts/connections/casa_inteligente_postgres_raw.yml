@@ -21,6 +21,7 @@ request:
   - casa-inteligente.iot.ingest_recorder
   - casa-inteligente.iot.reconcile_recorder
   - casa-inteligente.iot.archive_legacy
+  - casa-inteligente.iot.ingest_catalog
   justification: Carregar e preservar dados originais e revisões da migração apenas
     nos schemas raw autorizados de casa_tapo, através do dlt. Sem superuser, escrita
     na origem, controlo de dispositivos ou identidade PIF.

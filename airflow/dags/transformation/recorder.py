@@ -5,6 +5,10 @@ from datetime import UTC, datetime, timedelta
 from airflow.sdk import Asset, Param, TaskGroup, dag, task
 from resource_gate import assert_resources_ready
 
+PARENT_NAMESPACE = '{{ macros.OpenLineageProviderPlugin.lineage_job_namespace() }}'
+PARENT_JOB = '{{ macros.OpenLineageProviderPlugin.lineage_job_name(task_instance) }}'
+PARENT_RUN = '{{ macros.OpenLineageProviderPlugin.lineage_run_id(task_instance) }}'
+
 RAW_RECORDER = Asset(uri="postgres://postgres:5432/casa_tapo/casa_migration_raw/recorder_states")
 RAW_STATISTICS = Asset(uri="postgres://postgres:5432/casa_tapo/casa_migration_raw/recorder_statistics")
 CURRENT_RECORDER = Asset(uri="postgres://postgres:5432/casa_tapo/casa_migration_raw/recorder_state_current")
@@ -18,16 +22,22 @@ LEGACY_OBSERVATIONS = Asset(
 )
 
 
-def build_models_dag(legacy=False):
+def build_models_dag(legacy=False, native=False):
+    native_inputs = [Asset(uri='postgres://postgres:5432/casa_tapo/casa_migration_raw/' + table)
+                     for table in ('catalog_current', 'catalog_snapshot_revisions', 'matter_snapshots',
+                                   'tapo_history_revisions', 'tapo_history_current')]
+    native_outputs = [Asset(uri='postgres://postgres:5432/casa_tapo/casa_migration_marts/' + table)
+                      for table in ('iot_canonical_observations','iot_device_current_state')]
     @dag(
-        dag_id="casa-inteligente.iot." + ("build_legacy_models" if legacy else "build_models"), schedule=None,
+        dag_id="casa-inteligente.iot." + ("build_native_models" if native else "build_legacy_models" if legacy else "build_models"), schedule=None,
         start_date=datetime(2026, 12, 13, tzinfo=UTC), catchup=False,
         is_paused_upon_creation=True, max_active_runs=1, max_active_tasks=1,
         dagrun_timeout=timedelta(minutes=20),
         default_args={"pre_execute": assert_resources_ready, "owner": "PedroMglo", "retries": 1,
                       "retry_delay": timedelta(minutes=1),
                       "execution_timeout": timedelta(minutes=10), "pool": "casa_inteligente_tasks"},
-        description="Build and test frozen historical IoT SQL." if legacy else "Build and test migrated Recorder SQL.",
+        description=("Build and test composed historical/current IoT SQL." if native else
+                     "Build and test frozen historical IoT SQL." if legacy else "Build and test migrated Recorder SQL."),
         doc_md="""Manual/opt-in until approved cutover. dbt build executes SQL and tests;
     non-zero exit fails the task and prevents Asset publication. Per-run artifacts retain
     manifest.json/run_results.json/logs outside Git. Existing business marts are not replaced.
@@ -37,9 +47,9 @@ def build_models_dag(legacy=False):
     )
     def recorder_models():
         with TaskGroup("transformation"):
-            @task(inlets=[RAW_LEGACY] if legacy else [RAW_RECORDER, RAW_STATISTICS, CURRENT_RECORDER, CURRENT_STATISTICS],
-                  outlets=[LEGACY_OBSERVATIONS] if legacy else [RECORDER_INVENTORY])
-            def build_models():
+            @task(inlets=([RAW_LEGACY, RAW_RECORDER, RAW_STATISTICS, CURRENT_RECORDER, CURRENT_STATISTICS]+native_inputs) if native else [RAW_LEGACY] if legacy else [RAW_RECORDER, RAW_STATISTICS, CURRENT_RECORDER, CURRENT_STATISTICS],
+                  outlets=native_outputs if native else [LEGACY_OBSERVATIONS] if legacy else [RECORDER_INVENTORY])
+            def build_models(parent_namespace, parent_job, parent_run):
                 import json
                 import os
                 from pathlib import Path
@@ -63,22 +73,43 @@ def build_models_dag(legacy=False):
                 output = (Path(runtime["artifact_root"]) / run_key / "transformation.build_models"
                           / str(context["ti"].try_number) / "dbt")
                 env = os.environ.copy()
+                env['OPENLINEAGE_CONTEXT'] = json.dumps({'parent': {'run': {'runId': parent_run},
+                    'job': {'namespace': parent_namespace, 'name': parent_job}}})
                 env.update(DBT_ENV_SECRET_CASA_PASSWORD=connection.password,
                            CASA_MIGRATION_RAW_SCHEMA=runtime["raw_schema"])
                 arguments = [runtime["dbt_binary"], "build", "--select",
-                             "tag:legacy_iot" if legacy else "tag:recorder",
+                             "+tag:iot_composition" if native else "tag:legacy_iot" if legacy else "tag:recorder",
                              "--project-dir", str(root / "dbt"),
                              "--profiles-dir", runtime["dbt_profiles"],
                              "--target-path", str(output), "--log-path", str(output / "logs")]
-                if legacy:
+                if native:
+                    variables = {name: runtime[name] for name in (
+                        'catalog_generation','source_generation','matter_generation','tapo_generation',
+                        'legacy_freeze_id','legacy_recorder_generation','legacy_matter_generation','legacy_tapo_generation')}
+                    variables['recorder_generation'] = variables.pop('source_generation')
+                    variables.update(enable_live_catalog=True,enable_recorder_projection=True,
+                                     enable_matter_projection=True,enable_tapo_projection=True,enable_iot_composition=True)
+                    arguments += ['--vars',json.dumps(variables)]
+                elif legacy:
                     arguments += ["--vars", json.dumps({"legacy_freeze_id": runtime["legacy_freeze_id"]})]
-                subprocess.run(arguments,
-                               env=env, check=True, timeout=540)
+                result = subprocess.run(arguments, env=env, check=False, timeout=540)
+                if (output / 'run_results.json').exists():
+                    try:
+                        subprocess.run([str(Path(runtime['dbt_binary']).with_name('python')),
+                            str(root / 'scripts/dbt_lineage.py'), '--project-dir', str(root / 'dbt'),
+                            '--profiles-dir', runtime['dbt_profiles'], '--target-path', str(output)],
+                            env=env, check=False, timeout=30)
+                    except (OSError, subprocess.TimeoutExpired):
+                        import logging
+                        logging.getLogger(__name__).error('DBT_LINEAGE_FAIL preserve artifacts for replay')
+                result.check_returncode()
 
-            build_models()
+            build_models(PARENT_NAMESPACE, PARENT_JOB, PARENT_RUN)
 
     return recorder_models()
 
 
 recorder = build_models_dag()
 legacy = build_models_dag(legacy=True)
+
+native = build_models_dag(native=True)

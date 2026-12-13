@@ -21,6 +21,8 @@ def load_legacy_iot(*, source_credentials, destination_credentials, freeze_id,
     )
     info = pipeline.run(legacy_iot_source(source_credentials, freeze_id=freeze_id))
     info.raise_on_failed_jobs()
+    from dlt_lineage import emit_load
+    emit_load(pipeline, info)
     return info
 
 

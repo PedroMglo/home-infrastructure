@@ -51,6 +51,27 @@ def originals_source(items):
                        "source_contract": metadata["contract_version"],
                        "semantic_status": "unvalidated", "metadata": metadata}
 
-        return originals, captures
+        @dlt.resource(name='original_rows', primary_key=['sha256', 'sheet_name', 'row_number'],
+                      write_disposition={'disposition': 'merge', 'strategy': 'insert-only'},
+                      columns={'sha256': {'data_type': 'text', 'nullable': False},
+                               'sheet_name': {'data_type': 'text', 'nullable': False},
+                               'row_number': {'data_type': 'bigint', 'nullable': False},
+                               'raw_values': {'data_type': 'json', 'nullable': False}})
+        def original_rows():
+            from casa_migration_xlsx import LIMITS, canonical, xlsx_rows
+
+            seen, count, size = set(), 0, 0
+            for record in reviewed:
+                if record.sha256 in seen or record.file_format != 'xlsx':
+                    continue
+                seen.add(record.sha256)
+                for row in xlsx_rows(record.content):
+                    count += 1
+                    size += len(canonical(row).encode())
+                    if count > LIMITS['max_records'] or size > LIMITS['max_output_bytes']:
+                        raise ValueError('eredes_positional_rows_budget_exceeded')
+                    yield {'sha256': record.sha256, **row}
+
+        return originals, captures, original_rows
 
     return source()
