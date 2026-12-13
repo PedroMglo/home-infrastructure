@@ -11,8 +11,11 @@ analysis-paths: [analyses]
 models:
   casa_migration:
     staging:
+      +schema: staging
       +materialized: view
     intermediate:
+      +schema: intermediate
       +materialized: view
     marts:
+      +schema: marts
       +materialized: view

@@ -1,0 +1,18 @@
+contract_version: 1
+access:
+  id: casa_migration_state
+  type: volume
+  host: null
+  port: null
+  protocol: null
+  volume: casa_migration_state
+  mount_path: /opt/airflow/project-state/casa-migration
+  mode: rw
+request:
+  project_id: casa-migration
+  required_by:
+  - casa-migration.iot.ingest_recorder
+  - casa-migration.iot.reconcile_recorder
+  - casa-migration.iot.build_models
+  justification: Persistent project-owned state outside Git; isolated from other projects
+    and matched to immutable bundle/runtime.

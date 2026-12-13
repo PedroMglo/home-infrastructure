@@ -18,3 +18,18 @@ Nenhum CPE, NIF, morada ou dado de contador real consta dos fixtures.
 Novas capturas do mesmo binário não o sobrescrevem. Revisões binárias mantêm
 ambos os originais. A deduplicação lógica das futuras medições é outro contrato.
 IDs, nomes de schemas e relações com tabelas legacy exigem mapa antes do cutover.
+
+Recorder:
+
+| Objeto | Granularidade |
+| --- | --- |
+| raw.recorder_states | geração + state_id + hash do payload, sem apagar revisões |
+| raw.recorder_statistics | geração + tipo + id + hash; horários e curtos distintos |
+| stg_recorder_events | evento atual por geração + state_id |
+| stg_recorder_statistics | agregado atual por geração + tipo + id |
+| int_recorder_events | evento atual com estado original e atributos JSON |
+| recorder_archive_inventory | geração + entidade; contagens e extremos observados |
+
+O inventário não demonstra cobertura temporal. Zero e false permanecem valores
+originais, e unavailable/unknown não se convertem em zero. Dados SQLite negativos
+já arquivados pertencem ao backfill histórico e não são lidos pela projeção live.

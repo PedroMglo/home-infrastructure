@@ -1,2 +1,2 @@
 # Consumer dlt environment only. Airflow/dbt are separate manager runtimes.
-dlt[postgres]==1.33.0
+dlt[postgres,sql_database]==1.33.0

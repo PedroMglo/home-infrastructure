@@ -1,0 +1,14 @@
+contract_version: 1
+runtime:
+  id: casa-migration-py312-v1
+  type: python
+  image: null
+  dependencies_file: airflow/requirements.lock
+request:
+  project_id: casa-migration
+  required_by:
+  - casa-migration.iot.ingest_recorder
+  - casa-migration.iot.reconcile_recorder
+  - casa-migration.iot.build_models
+  justification: Isolated Python 3.12 dlt consumer runtime; immutable hash-locked
+    dependencies; Airflow and dbt remain manager-owned runtimes.

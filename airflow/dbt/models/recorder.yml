@@ -1,0 +1,76 @@
+version: 2
+sources:
+- name: recorder
+  description: Projeção Recorder já existente; revisões raw imutáveis, sem alteração
+    da fonte.
+  schema: '{{ env_var(''CASA_MIGRATION_RAW_SCHEMA'') }}'
+  tables:
+  - name: recorder_states
+    description: Uma revisão de payload por geração da origem, state_id e SHA-256
+      canónico JSON.
+    columns:
+    - name: source_generation
+      data_tests:
+      - not_null
+    - name: state_id
+      data_tests:
+      - not_null
+    - name: payload_sha256
+      data_tests:
+      - not_null
+  - name: recorder_statistics
+    description: Revisões dos agregados horários e curtos já existentes no Recorder;
+      resolução nativa preservada.
+models:
+- name: stg_recorder_revisions
+  description: Todas as revisões preservadas; granularidade geração/evento/hash, incluindo
+    correções tardias.
+  columns:
+  - name: revision_key
+    data_tests:
+    - not_null
+    - unique
+- name: stg_recorder_events
+  description: Uma revisão atual por geração e state_id; o histórico completo permanece
+    no modelo de revisões.
+  columns:
+  - name: event_key
+    data_tests:
+    - not_null
+    - unique
+- name: int_recorder_events
+  description: Um evento atual; estado original e atributos JSON. Available não certifica
+    validade semântica da medição.
+  columns:
+  - name: event_key
+    data_tests:
+    - not_null
+    - unique
+  - name: source_state_quality
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - available
+          - unavailable
+          - unknown
+          - invalid
+- name: recorder_archive_inventory
+  description: Inventário de eventos atuais por geração/entidade; não equivale à cobertura
+    nem ao consumo energético.
+- name: stg_recorder_statistics_revisions
+  description: Uma revisão de agregado por geração/tipo/id/hash; correções não apagam
+    versões anteriores.
+  columns:
+  - name: revision_key
+    data_tests:
+    - not_null
+    - unique
+- name: stg_recorder_statistics
+  description: Um agregado atual por geração/tipo/id; preserva o payload e granularidade
+    originais.
+  columns:
+  - name: event_key
+    data_tests:
+    - not_null
+    - unique

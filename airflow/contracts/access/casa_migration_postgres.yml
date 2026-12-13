@@ -1,0 +1,18 @@
+contract_version: 1
+access:
+  id: casa_migration_postgres
+  type: network
+  host: postgres
+  port: 5432
+  protocol: tcp
+  volume: null
+  mount_path: null
+  mode: null
+request:
+  project_id: casa-migration
+  required_by:
+  - casa-migration.iot.ingest_recorder
+  - casa-migration.iot.reconcile_recorder
+  - casa-migration.iot.build_models
+  justification: Private existing PostgreSQL endpoint only, with TLS verify-full and
+    separately approved Connections/roles.
