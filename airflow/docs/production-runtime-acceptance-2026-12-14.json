@@ -1,0 +1,35 @@
+{
+  "status": "PASS_NATIVE_RUNTIME_POLICY_ONLY",
+  "manager_commit": "ef0ce8aee5980d9f7c757710f3a7c4dc12b2710c",
+  "source": "80d97c553f1be35034083d994c266ae859797cc7",
+  "envelopes": 17,
+  "runtime_image": "sha256:e873bf1173b10742ac88dce714282566af49cc740daaad1b3e280661e7447965",
+  "image_audit_matches": 31,
+  "production_allowed_original": false,
+  "production_workloads_started": false,
+  "schema": 1,
+  "production_manifest": {
+    "issue": 235,
+    "merge_pr": 236,
+    "source_sha": "80d97c553f1be35034083d994c266ae859797cc7"
+  },
+  "native_authorization_records": {
+    "existing_resource_merge_pr": 255,
+    "image_policy_merge_pr": 256,
+    "image_report_reader_merge_pr": 259,
+    "independent_image_request_issue": 262,
+    "image_resource_registry_grant_merged": false
+  },
+  "credential_preparation": {
+    "certificates": 6,
+    "credential_entries": 6,
+    "production_store_modified": false,
+    "passwords_rotated": false,
+    "old_access_withdrawn": false
+  },
+  "limits": [
+    "Administrative index-only and runtime-policy preflight; not operational PRE/POST or resource delivery proof.",
+    "Known 31 image matches retained; scoped exceptions expire on 2026-12-20T23:59:59Z.",
+    "No business DAG or production ingestion executed by this verification."
+  ]
+}

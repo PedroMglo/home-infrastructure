@@ -8,6 +8,25 @@ superada nesta verificação: HTTP 200, refresh oficial persistido e leitura por
 segundo processo PASS às 18:19. Ver [recibo](onedrive-oauth-functional-2026-12-14.json).
 Não houve ativação de DAGs de negócio ou alteração das branches operacionais.
 
+## Atualização posterior — contratos e preflight
+
+O registo e o manifesto de produção já foram integrados (#214/#219/#236 do
+manager), com fonte `80d97c5`. As 16 autorizações de recursos foram integradas
+no #255; a política de aceitação exata da imagem e a leitura imutável do
+relatório foram integradas nos #256/#259. O preflight nativo index-only
+passou com 17 contratos, preservando os 31 matches e a validade das exceções.
+O pedido nativo adicional IMAGE-SECURITY é o manager #262; o seu registo
+independente ainda precisa de integração. Ver o
+[recibo administrativo](production-runtime-acceptance-2026-12-14.json).
+
+Os seis certificados e inputs de credenciais estão preparados privadamente.
+Não foram instalados no backend de produção, não houve rotação de passwords
+nem retirada de acessos DEV. A transição prevê retirar só a Casa da
+conformance, confirmar drain, guardar rollback privado e validar os acessos
+PRD pelo provider oficial. PostgreSQL, VM e o coletor cloud são preservados.
+A sequência abaixo conserva o plano completo; os pontos administrativos
+acima já concluídos não devem ser pedidos novamente.
+
 ## Sequência executável e responsáveis
 
 1. **Runtime — decisão do proprietário tomada; manager aplica o contrato.**
