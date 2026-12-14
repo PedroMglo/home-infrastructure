@@ -6,6 +6,19 @@ O recibo sanitizado está em [activation-readiness-2026-12-13.json](activation-r
 
 ## Atualização de 14/12 — Connections e destino dbt
 
+Continuação da entrega: as propostas SQL `001`/`002`/`003` passaram primeiro em
+transações com ROLLBACK e foram depois aplicadas aos seus destinos. Estão criadas
+as seis roles **NOLOGIN**, os schemas vazios de migração e a vista restrita de
+exportação legacy. Nenhuma role existente foi alterada e não houve carga ou
+consulta de linhas de negócio. Dez verificações nativas de privilégios sobre
+metadados passaram; não equivalem a autenticação por Connection ou teste no worker.
+Ver [recibo](role-preparation-2026-12-14.json).
+
+A emissão das credenciais e certificados continua pendente da localização do
+emissor da CA existente. Não foi criada uma CA substituta. Antes de habilitar
+LOGIN são necessários isolamento entre bases de dados e verificação mTLS nativa.
+As roles novas permanecem sem login; os 17 contratos não foram alterados.
+
 Após o merge do [manager PR #169](https://github.com/PedroMglo/Airflow-Management/pull/169),
 reproduzido o preview nativo com main protegida `79872a0`: **57 checks PASS,
 zero FAIL** para o candidato `498a567`, associado a runtime v2, lock correto,
