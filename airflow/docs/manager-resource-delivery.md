@@ -1,17 +1,30 @@
 # Estado dos recursos da Casa no fluxo nativo
 
-Este documento é um handoff operacional do consumidor; não é um contrato novo,
-issue genérico, fonte de autorizações ou alteração do manager. Usar os contratos
-existentes em `airflow/contracts/`, o fluxo nativo e código protegido do manager.
+Este documento regista o estado observado do consumidor. Os pedidos de recursos
+usam os contratos existentes em `airflow/contracts/`, os respetivos issues/PRs
+nativos e código protegido do manager.
 Repositório `PedroMglo/home-infrastructure`, branch autorizada `airflow`.
-Código candidato: `471f4c242bc535c353db8ff496f4c2372c3eb4d0`,
-[CI aprovada](https://github.com/PedroMglo/home-infrastructure/actions/runs/49203010569).
+Código candidato: `498a5674101be5ee9af09cc14612de24ca6ac9c5`.
 Proposta de deployment no formato nativo: `deployment-contract-v1.proposed.json`,
 sem aplicação nem autorização de produção.
 
 Este documento é apenas um relatório de estado. Não requer encaminhamento manual
 nem cria uma etapa operacional para o proprietário: pedidos, decisões,
 provisionamento e provas acompanham-se nos issues/PRs nativos.
+
+## Estado após o PR #114 — 14/12, 06:01 UTC
+
+**17/17 hashes atuais aprovados, todos em conformance; 2/17 hashes VERIFIED no
+índice observado.** Os merges OAuth #112 e download #114 estão concluídos.
+Não faltam novas aprovações destes contratos. O candidato ainda não foi admitido:
+o binding efetivo mantém runtime/lock e Connections da referência `23d4475` e
+o gate novo rejeita cinco referências usadas na defesa/testes de path traversal.
+O workflow oficial e os imports explícitos foram alinhados no consumidor, com
+143 testes e o standard do repositório aprovados localmente. Não houve deployment
+ou carga real. Ver [recibo](resource-delivery-after-pr114-2026-12-14.json) e
+[admissão](manager-contract-compatibility-2026-12-14.json).
+
+As secções seguintes são o registo histórico anterior, com 16 contratos.
 
 ## Entregas acompanhadas nos issues existentes
 

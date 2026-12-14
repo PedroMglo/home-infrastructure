@@ -31,7 +31,12 @@ Python registados, mas `production_allowed: false`; não autoriza produção nem
 substitui automaticamente o runtime v2 solicitado pela Casa. As observações
 anteriores abaixo conservam o estado que existia em cada momento.
 
-Candidato atual: `471f4c242bc535c353db8ff496f4c2372c3eb4d0`, com
+Candidato após a compatibilização: `498a5674101be5ee9af09cc14612de24ca6ac9c5`.
+A proposta nativa de deployment seleciona esse SHA, sem aplicação. As alterações
+são de CI/imports dos testes e evidências; runtime, lock, dados e os 17 contratos
+permanecem inalterados. A admissão continua bloqueada pelos motivos acima.
+
+Candidato anterior: `471f4c242bc535c353db8ff496f4c2372c3eb4d0`, com
 [CI aprovada](https://github.com/PedroMglo/home-infrastructure/actions/runs/49203010569)
 e 143 testes normais. O download nativo em dois lotes verificou as mesmas 25
 versões de manifesto/24 originais em 23,983 s. O inventário encontrou apenas

@@ -131,5 +131,20 @@
     "url": "https://github.com/PedroMglo/Airflow-Management/actions/runs/49223885724",
     "last_observed_status": "pending",
     "not_a_provisioning_result": true
-  }
+  },
+  "published_consumer_candidate": "498a5674101be5ee9af09cc14612de24ca6ac9c5",
+  "remote_ci": [
+    {
+      "name": "Validate complete Casa source",
+      "run_id": 49225539658,
+      "conclusion": "success",
+      "url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49225539658"
+    },
+    {
+      "name": "Validate Airflow source branch",
+      "run_id": 49225539539,
+      "conclusion": "success",
+      "url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49225539539"
+    }
+  ]
 }
