@@ -1,5 +1,28 @@
 # OneDrive — aplicação dedicada de leitura
 
+## Entrega no worker — 14/12/2026
+
+O deployment conformance está concluído e o perfil dedicado foi entregue ao
+volume aprovado, UID 1000, pasta 0700 e ficheiro 0600. Validada a configuração
+estrita com cliente público, consumers e Files.Read/offline_access. O perfil do
+coletor cloud e os originais ficaram intactos.
+
+A renovação no worker continua **não comprovada**. Houve timeouts nos testes
+rclone, incluindo diagnóstico IPv4 e repetição após reconciliação nativa.
+Uma sonda sem credenciais ao OpenID público também falhou; os oito IPs DNS do
+login Microsoft resolvidos no worker não coincidiam com a ACL. A entrega funcional
+da rede segue o [pedido existente #46](https://github.com/PedroMglo/Airflow-Management/issues/46#issuecomment-7708228720).
+Não repetir consentimento, aumentar scopes ou usar o perfil do coletor para
+contornar esta falha. Não foi demonstrada rejeição OAuth de credenciais pelo servidor.
+
+O rclone continua responsável pelo refresh. A expiração local do access token
+dedicado foi usada apenas para forçar a prova, sem alterar/revogar tokens remotos;
+o refresh token permanece no perfil privado. Este volume passa a ser o destino
+de execução; a origem privada conservada não deve ser utilizada como escritor
+concorrente nem sobrepor um token já rodado. Nenhum token ou ID físico é publicado.
+Ver [recibo](conformance-delivery-2026-12-14.json). Os resultados locais anteriores
+abaixo não comprovam a disponibilidade atual no worker.
+
 O proprietário disponibilizou em 14/12/2026 a aplicação
 `Airflow-OneDrive-Ingestion`, client ID público
 `f9bd87e8-2a3c-4a46-8657-99bef2ad872b`, authority

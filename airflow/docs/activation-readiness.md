@@ -4,6 +4,35 @@ A autorização administrativa e o estado efetivo foram revistos após os merges
 O recibo sanitizado está em [activation-readiness-2026-12-13.json](activation-readiness-2026-12-13.json).
 É uma observação datada, não uma fonte de autorização nem uma nova policy.
 
+## Atualização de 14/12 — deployment conformance concluído; OAuth bloqueado por rede
+
+O fluxo nativo terminou com sucesso na
+[run 49341089227](https://github.com/PedroMglo/Airflow-Management/actions/runs/49341089227),
+manager `9ab4222`. O recibo efetivo está PASS, sem projetos diferidos. A Casa usa
+`9fd4c10` e runtime v2; a API apresenta os dez DAGs nesse SHA, todos pausados e
+sem runs ativos. Os 17 contratos do consumidor e a exceção v2 têm status nativo
+VERIFIED, hashes exatos e provas do worker atual. Não é uma ativação de produção.
+
+O perfil dedicado OneDrive foi entregue ao volume autorizado: UID 1000, pasta
+0700 e ficheiro 0600. A identidade pública e os scopes de leitura foram validados;
+não foi usado nem alterado o perfil do coletor cloud. Porém, a renovação rclone
+não foi demonstrada: dois testes excederam 90 s e o diagnóstico IPv4 excedeu 35 s.
+A reconciliação nativa da rede passou, mas verificou-se divergência entre DNS e
+ACL: oito respostas IPv4 para o login Microsoft no worker, zero autorizadas.
+Um pedido sem credenciais ao endpoint público OpenID também terminou em timeout.
+
+O [Access Contract existente #46](https://github.com/PedroMglo/Airflow-Management/issues/46#issuecomment-7708228720)
+foi reaberto com a reprodução; o hash e a aprovação mantêm-se. É necessário
+comprovar conectividade funcional e rotação DNS com os controlos autorizados;
+não abrir Internet, desativar TLS ou fixar IPs à mão no worker. O status nativo
+VERIFIED do controlo instalado não equivale a renovação OAuth operacional.
+
+Ver [recibo atual](conformance-delivery-2026-12-14.json). Não houve DAG de negócio,
+download de originais nesta verificação, carga real ou mudança de branch/default.
+Continuam pendentes OAuth funcional, autorização/runtime de produção, interfaces
+operacionais, paridade real, recuperação, lineage, cutover e retirada final.
+As secções abaixo preservam o histórico das tentativas anteriores.
+
 ## Atualização de 14/12 — modo OAuth resolvido; revisão administrativa mudou
 
 A plataforma integrou a correção equivalente pelo PR manager #201. O #202 foi

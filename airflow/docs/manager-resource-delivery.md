@@ -12,6 +12,26 @@ Este documento é apenas um relatório de estado. Não requer encaminhamento man
 nem cria uma etapa operacional para o proprietário: pedidos, decisões,
 provisionamento e provas acompanham-se nos issues/PRs nativos.
 
+## Deployment efetivo — 14/12
+
+Run nativa `49341089227` SUCCESS, manager `9ab4222`: Casa `9fd4c10`, runtime v2,
+conformance, dez DAGs pausados, zero runs ativos e nenhum projeto diferido.
+Revalidados os 17 contratos do consumidor e a exceção v2 contra os hashes e a
+identidade do worker efetivo; todos com status nativo VERIFIED.
+
+Perfil OAuth dedicado entregue em 0700/0600, mas refresh **não comprovado**:
+timeouts persistem após reconciliação nativa. Um teste sem credenciais confirmou
+indisponibilidade do endpoint público Microsoft; o worker resolveu oito IPs e
+nenhum estava na ACL. O pedido já aprovado
+[#46](https://github.com/PedroMglo/Airflow-Management/issues/46#issuecomment-7708228720)
+foi reaberto para entrega funcional, sem alterar o contrato nem repetir aprovação.
+Não tratar o status dos controlos como prova de conectividade OAuth permanente.
+
+[Recibo atual](conformance-delivery-2026-12-14.json). Sem dados reais, execução de
+DAGs de negócio, produção ou alteração do coletor E-REDES cloud. A janela sem
+merges deixou de ser o bloqueio desta entrega; o deployment foi concluído pela
+sessão da plataforma. As observações seguintes são históricas.
+
 ## Estado após a correção integrada — 14/12
 
 O PR manager #201 resolveu o modo privado; #202 foi fechado como substituído.
