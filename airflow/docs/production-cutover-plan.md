@@ -27,6 +27,26 @@ PRD pelo provider oficial. PostgreSQL, VM e o coletor cloud são preservados.
 A sequência abaixo conserva o plano completo; os pontos administrativos
 acima já concluídos não devem ser pedidos novamente.
 
+## Atualização — transição autorizada e recuperação DEV pendente
+
+Os PRs #264 e #265 foram integrados. A deploy key PRD exclusiva está registada
+read-only e o snapshot do SHA aprovado passou no mecanismo nativo. O plano
+`gitops_deploy.py --plan` em `aab2265` avançou até PRE-11 e devolveu apenas
+PENDING_CREDENTIALS para as seis Connections Casa. Os 17 contratos estão
+autorizados; isto ainda não verifica recursos entregues ou PRE/POST operacional.
+
+A aplicação de DEV foi bloqueada pelo recibo anterior ROLLED_BACK_PAUSED,
+com alvo `abbaee1` e snapshot anterior preservado. A recuperação dessa
+transação pertence ao owner do manager e está registada no
+[issue #20](https://github.com/PedroMglo/Airflow-Management/issues/20#issuecomment-7715006559).
+Não substituir o recibo por PASS sem recuperação efetivamente verificada.
+
+A transição dos seis acessos foi autorizada após drain e tem rollback privado
+preparado. Aguarda a aplicação efetiva da retirada de Casa/conformance:
+passwords, acessos DEV e perfil OAuth permanecem inalterados. Os dez DAGs DEV
+estão pausados, sem runs ativos; PRD ainda não tem DAGs Casa. Ver
+[recibo desta transição](production-transition-blocker-2026-12-14.json).
+
 ## Sequência executável e responsáveis
 
 1. **Runtime — decisão do proprietário tomada; manager aplica o contrato.**

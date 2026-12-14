@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "manager_commit": "aab22650aba186c3b283ad1902a81468718d334e",
+  "source_sha": "80d97c553f1be35034083d994c266ae859797cc7",
+  "image_resource_grant": {
+    "pr": 264,
+    "merge": "cc7c2875cbccd4799230992bb8739c56be6e1094"
+  },
+  "conformance_disable": {
+    "pr": 265,
+    "merged": true,
+    "applied": false
+  },
+  "source_identity": {
+    "dedicated_production_deploy_key": true,
+    "read_only": true,
+    "immutable_source_read": "PASS"
+  },
+  "native_plan": {
+    "pending": [],
+    "deferred_projects": {
+      "casa-inteligente": {
+        "status": "PENDING_CREDENTIALS",
+        "check": "PRE-11",
+        "resources": [
+          "credentials:casa_inteligente_eredes_dbt",
+          "credentials:casa_inteligente_eredes_raw",
+          "credentials:casa_inteligente_legacy_iot_read",
+          "credentials:casa_inteligente_postgres_dbt",
+          "credentials:casa_inteligente_postgres_raw",
+          "credentials:casa_inteligente_recorder_read"
+        ],
+        "issue": 235
+      }
+    },
+    "operational_pre_post_certified": false
+  },
+  "dev_block": {
+    "status": "ROLLED_BACK_PAUSED",
+    "target_manager": "abbaee1a167985059f23a2aa3dcf806f3896ae2a",
+    "effective_manager": "ea577712f6307181ca1ffa9b0c84872bbb900b5b",
+    "workflow": 49399122560,
+    "job": 152043740881,
+    "error": "Incomplete deployment. Review previous snapshot and pause intent before retrying",
+    "coordination_issue": "https://github.com/PedroMglo/Airflow-Management/issues/20#issuecomment-7715006559"
+  },
+  "credential_transition": {
+    "authorized_after_drain": true,
+    "certificates_and_inputs_prepared": 6,
+    "scoped_rollback_saved_privately": true,
+    "passwords_rotated": false,
+    "production_credentials_installed": false,
+    "dev_access_withdrawn": false,
+    "oauth_profile_transferred": false
+  },
+  "dag_inventory": {
+    "dev": {
+      "casa_dags": 10,
+      "paused": 10,
+      "active_runs": 0
+    },
+    "prd": {
+      "casa_dags": 0,
+      "active_runs": 0
+    }
+  },
+  "business_data_execution": false
+}
