@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-13",
+  "scope": "Code integration and isolated synthetic tests; no deployment or real data loads",
+  "branch": "airflow",
+  "project_id": "casa-inteligente",
+  "parents": [
+    "4b5c27304fafd74237c21a5949922ddc54c40549",
+    "e95f06d920046e8550bb347ec04031256c61fff8"
+  ],
+  "source_branch_history_preserved": true,
+  "manifest_environment": "conformance",
+  "migration_dags_paused_opt_in": true,
+  "project_contract": {
+    "status": "PASS",
+    "checks": 39
+  },
+  "contracts": {
+    "count": 10,
+    "approved": false,
+    "requests": [
+      {
+        "kind": "connection",
+        "id": "casa_inteligente_postgres_dbt",
+        "sha256": "e89db9411766d84ea54ce56cd49502a958b97d7d998444a9f528b2a086965904"
+      },
+      {
+        "kind": "connection",
+        "id": "casa_inteligente_postgres_raw",
+        "sha256": "f485d21bec31c65764428dce85858fa23d1b4b9a6f822d952dad29de575d1727"
+      },
+      {
+        "kind": "connection",
+        "id": "casa_inteligente_recorder_read",
+        "sha256": "f0103cb5f31f1912085692289089c51e9cb1d4b7669710c1f1bd080f09d573a2"
+      },
+      {
+        "kind": "connection",
+        "id": "casa_inteligente_test_dbt",
+        "sha256": "fdc8aad763611f73c68f2078d722cddaa450aed2afe2cfc3039bb7f801b1979c"
+      },
+      {
+        "kind": "connection",
+        "id": "casa_inteligente_test_raw",
+        "sha256": "85e0af24e10c2d0081006334282e5b77db101545cc7068429f7fb73132358087"
+      },
+      {
+        "kind": "runtime",
+        "id": "casa-inteligente-py312-v1",
+        "sha256": "68e1d8f80d67e999e18ac342656de402fc37b9102dde6e0d1fd796d6af9ac284"
+      },
+      {
+        "kind": "resource",
+        "id": "casa_inteligente_dlt",
+        "sha256": "fe62f53f93ff30c69877e45d465b316d705ca722759c8c6384f071679b4d1d4b"
+      },
+      {
+        "kind": "resource",
+        "id": "casa_inteligente_worker",
+        "sha256": "2900330b89e2963fbf1dde3bf38dacd43fa35db90e2db5b45104c6082ca8e50b"
+      },
+      {
+        "kind": "access",
+        "id": "casa_inteligente_artifacts",
+        "sha256": "37871089a54b73474ee7a2b060a42a67344d9bbfdf31e0bcdce3e57cbfaa4967"
+      },
+      {
+        "kind": "access",
+        "id": "casa_inteligente_state",
+        "sha256": "5a568fd9ea23fa2d31c8c68939fc8a0280fa2480d23471539a1a673424c597ab"
+      }
+    ]
+  },
+  "runtime": {
+    "base": "sha256:584a16df1f39f334e99e58db7b2924f79ba09f71ad87fe3ad00bc3a63dbe2fd0",
+    "image": "sha256:61bd101f43a9a387b0dd13e4049890e7934cee1a220640afc4718cd9305832cd",
+    "base_layers_preserved": true,
+    "requirements_sha256": "54096357790f396de68d78891cf510f4f898ca8e4a57aad86d8f48086b5cbc91",
+    "owner": "casa-inteligente",
+    "scope": "Project runtime only; no running service changed"
+  },
+  "dag_tests": {
+    "status": "PASS",
+    "dags": 4,
+    "manager_policy_sha256": {
+      "platform_policy.py": "6e3b0a38b3b42281182a6737d33717eeea9b17d92f43d08d72456abfa399a3ad",
+      "resource_gate.py": "cff8c7f166280af026ff47bb9975968c3d028e763d7ca30cec2050feb9a9231d",
+      "airflow_local_settings.py": "d699dd014f5ffcdc48d38565135b12220f7929c55b0abd9e3e2099cfa9f07f3a"
+    },
+    "all_tasks_pending_without_approvals": true,
+    "network": "none",
+    "production_secrets": false
+  },
+  "unit_tests": {
+    "status": "PASS",
+    "count": 9
+  },
+  "runtime_regression": {
+    "status": "PASS",
+    "conformance_readings": 11,
+    "recorder_events": 4,
+    "recorder_revisions": 5,
+    "aggregate_revisions": 3,
+    "archive_originals": 2,
+    "archive_captures": 3
+  },
+  "dbt": {
+    "conformance-initial": {
+      "status": "PASS",
+      "results": 18,
+      "sha256": "2e780da78de4db64be2d391bcaddeb84c37a544f92245cdf2d80d1261e6b1603"
+    },
+    "conformance": {
+      "status": "PASS",
+      "results": 18,
+      "sha256": "8666a61f566cb3488c64896565431d77e30bfa5b7dbe59d75889bd79842dac76"
+    },
+    "recorder": {
+      "status": "PASS",
+      "results": 18,
+      "sha256": "981bd67e28856f3b103276bebd430e243213917031c5bce677765e5eb9be99f8"
+    },
+    "archive": {
+      "status": "PASS",
+      "results": 19,
+      "sha256": "b61cd4ab77de6368bd1d1cbd1195d2f3c2f9cccacd2438b22f09fa4709c75ae1"
+    }
+  },
+  "dbt_catalog_generated": true,
+  "pending": [
+    "Native contract discovery and approval for new resource content",
+    "Manager runtime audit and assigned-worker deployment",
+    "Production environment promotion and credentials/grants",
+    "Real source identity, business parity, lineage, alerts, recovery and cutover"
+  ],
+  "retention": {
+    "worktree": "T1 internal, locked until promotion/rollback review; review after 14 days",
+    "runtime_image": "Project-owned derived image; base layers reused; retain until manager audit/deployment review",
+    "test_outputs": "T2 synthetic, private .state, retained until evidence review",
+    "production_data": "not copied, deleted or altered"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-14T18:08:56.261079+00:00",
+  "status": "PASS",
+  "scope": "Read-only system catalogs in the two existing Casa databases; no application rows or routine source",
+  "application_rows_read": false,
+  "ddl_or_grants_changed": false,
+  "databases": {
+    "casa_tapo": {
+      "relation_kinds": {
+        "r": 37,
+        "S": 27,
+        "i": 84,
+        "v": 29
+      },
+      "constraints": 267,
+      "functions": 15,
+      "security_definer_functions": 2,
+      "non_internal_triggers": 5,
+      "view_dependency_edges": 98,
+      "schemas": 10
+    },
+    "acounting": {
+      "relation_kinds": {
+        "r": 12,
+        "S": 3,
+        "i": 18,
+        "v": 3
+      },
+      "constraints": 116,
+      "functions": 0,
+      "security_definer_functions": 0,
+      "non_internal_triggers": 0,
+      "view_dependency_edges": 6,
+      "schemas": 9
+    }
+  },
+  "limitations": [
+    "Catalog objects are not proof that external consumers are known or migrated",
+    "Planner estimates in private evidence are not exact row counts or reconciliation",
+    "Separate read-only statements are not one atomic multi-database snapshot",
+    "No application payload, function body or private SQL is published; full catalog metadata remains private"
+  ]
+}

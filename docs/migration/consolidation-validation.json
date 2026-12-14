@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-13",
+  "scope": "Public source consolidation only; no operational deployment or private data migration",
+  "base_commit": "ac441acd8bec468af41c1dec8c94337d85cb6930",
+  "candidate_branch": "airflow",
+  "source_main": "d34f172184a5d3709b3283d1d634e54f38c80c4b",
+  "source_dev": "d3839d0e4df3f7f56886d393c89bb02f0973969b",
+  "source_records_reviewed": 207,
+  "source_inventory_sha256": "afcc2e179425f58a99d17e2badddd1ae7c3c82ebcad9fba1bf94a5b00b60e2af",
+  "operational_unit_tests": {
+    "status": "PASS",
+    "count": 28,
+    "mocked_processes": true
+  },
+  "data_unit_tests": {
+    "status": "PASS",
+    "count": 9
+  },
+  "ruff": "PASS",
+  "actionlint": "PASS",
+  "project_contract": {
+    "status": "PASS",
+    "checks": 39,
+    "manager_commit": "3d3d8dbfd4f391506a2c60bc9b74230cdacb517a",
+    "manager_validator_sha256": "c7f3ec0e95073ba707e42b32d11033e4e71cc499016895875753bba45f83d732"
+  },
+  "resource_contracts": {
+    "status": "PASS",
+    "count": 10,
+    "all_hashes_unchanged": true
+  },
+  "data_bundle_sources_unchanged": true,
+  "exact_source_copies_verified": true,
+  "generated_local_sources_equal_tracked": true,
+  "source_worktrees_clean": true,
+  "runtime_tests_repeated": false,
+  "reason_runtime_not_repeated": "No change to the data bundle or operational runtime code; runtime evidence remains at the prior tested source",
+  "production_services_modified": false,
+  "private_data_copied": false,
+  "main_promoted": false,
+  "pending": [
+    "Manager resource approvals/provisioning and immutable deployment",
+    "Functional replacement and parity of inventoried data processes",
+    "Home Assistant VM and private automation recovery evidence",
+    "Owner-reviewed succession PR/default branch decision after cutover"
+  ]
+}

@@ -1,20 +1,55 @@
-# Home infrastructure workload
+# Casa — projeto completo e migração de dados
 
-This repository owns Home Assistant application code, initial configuration and
-private workload data. Host units, global configuration, packages, firewall and
-VPN changes belong to sysworkspace and require its versioned workflow.
+A branch órfã airflow é a origem canónica de deployment, independente de main/dev.
+O proprietário autorizou consolidar nesta branch os componentes públicos do
+projeto completo, preparando a futura sucessão de main. Manter aplicação,
+blueprints, ferramentas operacionais, documentação e testes fora do bundle de
+dados. Testes acompanham as fontes também numa futura main; a antiga restrição
+de os manter exclusivamente em dev não se aplica a esta consolidação.
+Não promover/renomear branches nem mudar a branch por defeito nesta etapa.
+Novo código de dados pertence a airflow/. Não alterar serviços, branches ou
+dados operacionais para testar. Preservar a referência sintética, desativada por defeito em produção.
+O Airflow-Management em construção é o owner
+do contrato, runtimes, Connections, Pools e promoção; não o modificar daqui.
+Manifestos só pedem recursos e nunca autorizam acessos.
 
-main is production; dev owns tests and experiments in a separate worktree.
-Never switch the running production checkout to dev. Never copy private production
-data into dev. Development uses localhost:18124, subnet 10.204.0.0/24 and isolated
-networking; production retains localhost:18123, subnet 10.203.0.0/24 and the
-explicitly approved connected profile. Preserve the legacy resource identities.
-Keep .state, .private, backups, authentication, addresses, inventory IP/MAC and
-credentials out of Git. Keep native hooks and YubiKey signatures enabled.
+Sem dependências PIF. Sem scheduler/runner/checkpoint/ledger próprio.
+Preservar dados históricos e serviços Home Assistant/Recorder/Matter.
+Mudanças persistentes do host pertencem a sysworkspace, com fontes e commit.
+Segredos, perfis, dados privados e outputs ficam fora de Git.
+Hooks permanecem ativos. O proprietário dispensou expressamente a assinatura
+de commits durante esta tarefa de migração, por se ausentar. Usar apenas a
+opção por comando git -c commit.gpgsign=false; não alterar configuração global
+ou políticas do manager/GitHub. Não declarar esses commits assinados/verificados.
+Requisitos de assinatura para publicação/deployment continuam gates externos.
+O código HA Container preservado é histórico e não gere a VM atual. Não reativar
+serviços legacy nem aplicar o home.json histórico durante os testes. Exceção expressa do proprietário nesta sessão: a recolha E-REDES mantém o
+GitHub Actions/runner cloud e a entrega no OneDrive, sem depender do PC. Não criar
+um DAG Airflow concorrente para a recolha. Airflow assume apenas ingestão dos
+originais e processamento posterior. Preservar os workflows cloud operacionais
+atuais; a proibição de scheduling paralelo mantém-se para os restantes fluxos. O inventário docs/migration/source-inventory.json distingue fontes
+integradas, funcionalidades ainda em migração e artefactos locais preservados.
 
-No privileged/host networking, inbound LAN/Internet exposure, host policy changes
-or unreviewed device passthrough. Production must stay running after safe checks.
-Any disruptive networking activation needs a concrete plan, backup, recovery and
-explicit approval. Preserve all user settings and other workloads. Autostart is
-managed only through the versioned sysworkspace user unit, not a competing script.
-Run the dev suite against production code before promoting production changes.
+Owner de fontes, testes e state: Casa Inteligente. Worktree interno T1,
+retido até revisão de integração/rollback. Os worktrees anteriores de migração e
+integração conservam os seus locks Git; não os remover por esta consolidação. Fixtures
+descartáveis de testes são T2, exclusivamente sintéticas. Nenhum artefacto
+externo, build volumoso ou eliminação de recursos existentes foi autorizado.
+
+## Pedidos ao Airflow-Management
+
+Por instrução expressa do proprietário, dependências da plataforma usam os
+contratos obrigatórios já definidos no manager e o respetivo fluxo nativo.
+Não criar issues genéricos/manualizar pedidos de recursos nem contornar gates.
+Qualquer issue de outro tipo no manager exige revisão e aprovação prévia do
+utilizador, com proposta concreta preparada. Continuar as partes independentes
+sem alterar o trabalho concorrente da plataforma.
+
+O coletor cloud existente é preservado em energy/eredes/ e .github/; não pertence
+ao GitDagBundle. Os workflows têm defaults main (controlador) / dev (coletor).
+Na branch airflow continuam bloqueados por defeito. A transição preparada usa
+as variáveis nativas EREDES_CONTROLLER_BRANCH e EREDES_COLLECTOR_BRANCH; não as
+alterar nem mudar default branch, trust OIDC ou credenciais durante testes locais.
+Consultar energy/eredes/docs/cloud-branch-transition.md antes de qualquer ativação.
+Não reativar os jobs antigos de promoção/release HA Container. A fonte operacional
+cloud continua nas branches atuais até uma transição separada e autorizada.

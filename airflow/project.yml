@@ -1,0 +1,29 @@
+contract_version: '1.0'
+project_id: casa-inteligente
+name: Casa Inteligente — migração e produção
+description: Migração e operação dos dados existentes, sujeitas aos contratos e à
+  promoção aprovada. Referência sintética preservada fora dos DAGs de produção.
+ownership:
+  owner: PedroMglo
+  repository: PedroMglo/home-infrastructure
+components:
+- airflow
+- dlt
+- dbt
+- openlineage
+environment: production
+criticality: low
+resources:
+  runtime: casa-inteligente-py312-v2
+  connections:
+  - casa_inteligente_recorder_read
+  - casa_inteligente_postgres_raw
+  - casa_inteligente_postgres_dbt
+  - casa_inteligente_legacy_iot_read
+  - casa_inteligente_eredes_raw
+  - casa_inteligente_eredes_dbt
+  pools:
+  - casa_inteligente_dlt
+  - casa_inteligente_tasks
+  state_mib: 512
+  artifact_retention_days: 30

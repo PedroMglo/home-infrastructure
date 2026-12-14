@@ -1,0 +1,25 @@
+contract_version: 1
+connection:
+  conn_id: casa_inteligente_eredes_dbt
+  conn_type: postgres
+  description: Originais E-REDES em schemas shadow de acounting; sem escrita no curado
+    existente nem dependência PIF.
+  host: postgres
+  port: 5432
+  schema: acounting
+  login: casa_migration_eredes_dbt
+  password: null
+  extra:
+    sslmode: verify-full
+    sslrootcert: /run/project-secrets/ca.crt
+    connect_timeout: 5
+    sslcert: /run/project-secrets/casa_inteligente_eredes_dbt.crt
+    sslkey: /run/project-secrets/casa_inteligente_eredes_dbt.key
+request:
+  project_id: casa-inteligente
+  required_by:
+  - casa-inteligente.energy.build_archive
+  justification: Originais E-REDES em schemas shadow de acounting; sem escrita no
+    curado existente nem dependência PIF.
+credentials:
+  secret_ref: casa_inteligente_eredes_dbt

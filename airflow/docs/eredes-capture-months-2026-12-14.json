@@ -1,0 +1,10 @@
+{
+  "observed_at": "2026-12-14T02:50:05.502470+00:00",
+  "status": "PASS",
+  "capture_month_directories": [
+    "2026/12"
+  ],
+  "non_year_control_directories": 2,
+  "scope": "Read-only inventory of capture directories; control directories are preserved and are not ingestion checkpoints.",
+  "source_modified": false
+}

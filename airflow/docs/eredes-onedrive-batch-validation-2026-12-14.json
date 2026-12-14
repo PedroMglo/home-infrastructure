@@ -1,0 +1,26 @@
+{
+  "observed_at": "2026-12-14T02:59:54.304203+00:00",
+  "status": "PASS",
+  "capture_count": 25,
+  "unique_original_count": 24,
+  "unique_original_bytes": 5322561,
+  "elapsed_seconds": 23.983,
+  "parity_with_individually_verified_source": true,
+  "native_copy_batches": 2,
+  "native_transfers_per_batch": 2,
+  "remote_source": "fixed approved OneDrive archive",
+  "destination": "new private temporary local directory only",
+  "maximum_original_bytes": 134217728,
+  "maximum_original_file_bytes": 16777216,
+  "checks": [
+    "all_requested_files_present",
+    "per_file_and_total_budgets",
+    "native_hard_total_transfer_limit",
+    "individual_metadata_path_sha256_admission",
+    "duplicate_binary_download_deduplication"
+  ],
+  "source_modified": false,
+  "database_loaded": false,
+  "dag_executed": false,
+  "scope": "One read-only source sample; not an SLO or production deployment guarantee."
+}

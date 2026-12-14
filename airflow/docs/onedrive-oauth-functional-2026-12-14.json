@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "created_profile": false,
+  "dedicated_identity_validated": true,
+  "native_refresh_persisted": true,
+  "second_process_read_passed": true,
+  "remote_write": false,
+  "original_download": false,
+  "collector_profile_touched": false,
+  "file_mode": "0600",
+  "directory_mode": "0700",
+  "worker_image": "sha256:60db74108f40cef9978f46e47d5a7d86665c5278b3df9cbd3510d0c18ff16731",
+  "bundle_commit": "9fd4c10f0ba22c9ae174a634e1177b8b3f438d4e",
+  "manager_commit": "d9a221fde1d91f0643a3686437eb4149f056c215",
+  "environment": "conformance",
+  "schema": 1,
+  "observed_at": "2026-12-14T18:19:18.788227+00:00",
+  "public_https_metadata_http_code": "200",
+  "method": "Official rclone about metadata, forced access-cache expiry in dedicated profile, native refresh persisted and second-process read",
+  "production_authorized": false,
+  "limitations": [
+    "Functional evidence for the observed conformance worker; production still requires scoped administrative resources and deployment",
+    "No OneDrive original downloads, ingestion, business DAGs or production loads",
+    "One successful verification does not establish continuous DNS/egress resilience"
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "contract": "eredes.operational-acceptance/1",
+  "observed_date": "2026-12-12",
+  "status": "PARTIAL_AUTONOMY_PIF_ORIGINAL_GUARD_CAPABILITY_PENDING",
+  "execution": "GitHub-hosted Ubuntu; no local collector runner",
+  "landing": "Personal OneDrive Apps/Eredes",
+  "source": {
+    "load_profile_real_capture": "PASS",
+    "readings_xlsx_json_real_capture": "PASS",
+    "metadata_real_capture": "PASS",
+    "monthly_power": "NOT_CAPTURED_EXCLUDED_FROM_INITIAL_PIF_CONTRACT",
+    "natural_schedule": {
+      "parent": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49024363081",
+      "event": "schedule",
+      "created_at": "2026-12-12T20:47:27Z",
+      "dispatch": "PASS",
+      "child": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49024374478",
+      "result": "MANUAL_SECURITY_CHALLENGE_REQUIRED",
+      "signin_http_status": 403,
+      "credential_submissions": 1,
+      "originals": 0
+    },
+    "session_duration": {
+      "jwt_declared_seconds_unverified": 5460,
+      "effective_session_duration": "NOT_CONFIRMED",
+      "human_intervention_frequency": "UNDETERMINED"
+    },
+    "latest_human_daily_capture": {
+      "run": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49021550187",
+      "originals": 3,
+      "sha256_readback": "PASS",
+      "repeat_publish_without_writes": "PASS"
+    },
+    "cross_page_recovery_fixture": {
+      "run": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49026953893",
+      "result": "PASS_SYNTHETIC_ONLY",
+      "actual_recovery_after_expiry": "NOT_DEMONSTRATED"
+    },
+    "final_supported_daily": {
+      "run": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49028589728",
+      "result": "SUCCESS",
+      "signin_http_status": 200,
+      "profile_confirmed": true,
+      "automatic_normal_form_submissions": 1,
+      "human_security_pauses": 1,
+      "human_security_wait_seconds": 454.1,
+      "readings_json_bytes": 3505,
+      "readings_xlsx_bytes": 8415,
+      "metadata_bytes": 5225,
+      "originals_verified": 3,
+      "repeat_publish_without_writes": "PASS",
+      "missing_requested_exports": [],
+      "power_probe_requested": false,
+      "browser_closed_before_upload": true,
+      "manual_site_period_or_export_selection": false,
+      "actual_renewed_login_after_expiry": "NOT_DEMONSTRATED"
+    },
+    "diagnostic_cron_canary": "DISABLED_AFTER_NATURAL_PARENT_PROOF"
+  },
+  "archive": {
+    "canonical_manifests": 24,
+    "known_source_contracts": 7,
+    "canonical_equivalent_legacy_aliases": 1,
+    "unknown_original_contracts": 0,
+    "families": {
+      "load_profile": 12,
+      "readings": 6,
+      "metadata": 6
+    },
+    "sha256_verified_upload_and_replay": "PASS",
+    "logical_deduplication": "PENDING_ENERGY_NORMALIZATION",
+    "actual_energy_correction_recovery": "NOT_DEMONSTRATED",
+    "post_final_schema_validation": 24
+  },
+  "onedrive_oauth": {
+    "application_scope": "Files.ReadWrite.AppFolder offline_access",
+    "post_natural_expiry_refresh": "PASS",
+    "proof_run": "https://github.com/PedroMglo/home-infrastructure/actions/runs/48899455376",
+    "pif_and_collector_rotating_configs_separate": true
+  },
+  "pif": {
+    "core": "0.15.2",
+    "sdk": "0.3.11",
+    "processor": "casa.eredes.original_contract@0.2.0",
+    "processor_sha256": "10343ff9b2b7e6898d415ba238da07dc6c6b143321c3ce6852ad5434f153a6f8",
+    "consumer_commit": "88f5295a2a137fa56cb117b1fb3037aad99383f0",
+    "refs_and_profiles_provisioned_by_owner": true,
+    "scoped_inventory": "PASS",
+    "plan": "PASS",
+    "foreign_ref_sql_authoring_negatives": "PASS_403",
+    "raw_ingestion_and_replay": "BLOCKED_PROCESSOR_INPUT_BYTE_LIMIT",
+    "last_transport_error": "TEMPORARY_TRANSPORT_FAILURE_FOLLOWED_BY_SUCCESSFUL_EXTRACTION",
+    "consumer_submitted_concurrent_jobs": false,
+    "last_processing_error": "processor_input_byte_limit",
+    "sandbox_input_byte_limit_unchanged": 8388608,
+    "source_partitioning": "NOT_SUPPORTED_FOR_ONEDRIVE_ORIGINAL_STORE_IN_0.15.2",
+    "original_run_cancelled_by_owner": true,
+    "pipeline_revision_1_deactivated_by_owner": true,
+    "planned_capacity": "explicit original_guard metadata-only view with strict passthrough of complete originals",
+    "processor_wheel_change_required": false
+  },
+  "postgres": {
+    "existing_raw_tables_preserved": 2,
+    "new_raw_tables": 4,
+    "dedicated_role_and_client_certificate": true,
+    "tls_and_grants_positive_negative_checks": "PASS_BY_DBA",
+    "curated_and_tapo_changes": false,
+    "raw_content_acceptance": "NOT_ACCEPTED_ZERO_ENERGY_ROWS_CONFIRMED_BY_OWNER"
+  },
+  "limits": {
+    "initial_requested_start": "2026-10-26",
+    "source_declared_availability_start": "2026-11-03",
+    "partial_october_backfill": "PENDING",
+    "missing_means_zero": false,
+    "units_timezone_dst_quality_excel_json_semantics": "PENDING_PIF",
+    "new_paid_cloud_resources": false
+  },
+  "tests": {
+    "consumer_unit_tests": 48,
+    "lint": "PASS",
+    "official_processor_sandbox": "PASS",
+    "canonical_manifest_schema_validation": 21,
+    "cloud_gateway_mobile_security_calendar_cross_page_fixtures": "PASS"
+  },
+  "observed_at": "2026-12-12T21:45:08.030550+00:00"
+}

@@ -1,0 +1,102 @@
+{
+  "observed_at": "2026-12-14T00:56:59.528877+00:00",
+  "code_commit": "0f1420ab283a5e4e3d3ec611a4e6dd53e005b9aa",
+  "scope": "Consumer production target binding; no deployment or security grant",
+  "local_unit_tests": {
+    "application": 28,
+    "data": 49,
+    "cloud": 49,
+    "total": 126,
+    "status": "PASS"
+  },
+  "native_dag_parsing": {
+    "dags": 10,
+    "missing_resources_rejected": true,
+    "status": "PASS"
+  },
+  "task_body_tests": {
+    "tests": 10,
+    "sdk": "Airflow 3.4.1",
+    "io": "mocked",
+    "status": "PASS"
+  },
+  "native_dbt_parse": {
+    "status": "PASS",
+    "synthetic": true,
+    "profiles": [
+      {
+        "dag": "casa-inteligente.iot.build_legacy_models",
+        "database": "casa_tapo",
+        "models_parsed": 60,
+        "native_profile": true,
+        "database_access": false
+      },
+      {
+        "dag": "casa-inteligente.iot.build_native_models",
+        "database": "casa_tapo",
+        "models_parsed": 123,
+        "native_profile": true,
+        "database_access": false
+      },
+      {
+        "dag": "casa-inteligente.energy.build_archive",
+        "database": "acounting",
+        "models_parsed": 61,
+        "native_profile": true,
+        "database_access": false
+      }
+    ]
+  },
+  "fixture": {
+    "image": "sha256:e873bf1173b10742ac88dce714282566af49cc740daaad1b3e280661e7447965",
+    "network": "none",
+    "rootfs": "read-only",
+    "data": "synthetic only",
+    "production_secrets": false,
+    "retention": "T2 tmpfs disposable; existing project evidence retained T1 until review"
+  },
+  "lint": "PASS",
+  "history_secret_scan": "PASS",
+  "native_hooks": "PASS",
+  "template_sha256": "46c9fb211f8b10b8f4deca868ce22361d8c47b812836cce36b1cbdbab35f5d3c",
+  "remote_ci": {
+    "id": 49188097894,
+    "conclusion": "success",
+    "url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49188097894"
+  },
+  "native_proposal": {
+    "schema": "Deployment Contract v1",
+    "validation": "PASS",
+    "environment": "conformance",
+    "applied": false,
+    "schema_observed_on_manager_main": "cec61646b64383058dc4f203484ae567370d0703"
+  },
+  "manager_resource_pr": {
+    "number": 108,
+    "head": "6192b0ad80f8b89c362f3e03f9a005965205ca71",
+    "status": "open",
+    "supersedes": 84,
+    "grant_applied": false,
+    "current_checks": "12 success/skipped across push and pull_request"
+  },
+  "active_observed": {
+    "manager_commit": "0991d2ecaca75fac5f09cdeb7520017f97627cb7",
+    "source": "23d4475e4f26db40749e95ad3b33c1c18ed72326",
+    "runtime": "casa-inteligente-py312-v1",
+    "environment": "conformance",
+    "allowed_connections": 2
+  },
+  "manager_modified": false,
+  "host_modified": false,
+  "real_data_accessed": false,
+  "deployment_performed": false,
+  "schedules_changed": false,
+  "pif_reactivated": false,
+  "remaining": [
+    "Runtime v2 audit and effective immutable security binding",
+    "Native resource provisioning, TLS credentials and restricted source interfaces",
+    "Approved isolated DEV/PRD bindings and remaining Matter/Tapo DAG wiring",
+    "Real shadow/parity/recovery/performance/lineage/alerts",
+    "Authorized cutover, cloud branch succession and concrete legacy retirement"
+  ]
+}

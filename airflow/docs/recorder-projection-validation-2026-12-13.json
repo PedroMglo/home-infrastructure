@@ -1,0 +1,548 @@
+{
+  "date": "2026-12-13",
+  "scope": "Recorder revision correction and opt-in typed observation candidate; synthetic acceptance only",
+  "base_commit": "ac41638979f2fe98a62f3f5a83af440a41c5c05a",
+  "oracle_commit": "d3839d0e4df3f7f56886d393c89bb02f0973969b",
+  "runtime": {
+    "runtime_image": "sha256:61bd101f43a9a387b0dd13e4049890e7934cee1a220640afc4718cd9305832cd",
+    "fixture_container_id": "d311dda4a9ff6b7f01f97dbd859493586a2c50c1922bc33152f3aa0fc6967a80",
+    "fixture_network": "none",
+    "dlt": "1.33.0",
+    "dbt_core": "1.12.8",
+    "dbt_postgres": "1.11.0",
+    "airflow": "3.4.1",
+    "fixture_data": "synthetic only",
+    "retention": "T2 private outputs retained for evidence review; disposable PG data, no production state copied"
+  },
+  "current_revision": {
+    "regression_reproduced": {
+      "source": "0",
+      "projected": "7",
+      "matches": false
+    },
+    "corrected": {
+      "source": "0",
+      "projected": "0",
+      "matches": true
+    },
+    "state_and_statistics_reversions": true,
+    "native_dlt_transformers_and_merge": true,
+    "immutable_history_preserved": true,
+    "checkpoint_owner": "dlt",
+    "integration": {
+      "status": "PASS",
+      "raw_revisions": 5,
+      "source_events": 4,
+      "checks": [
+        "full_load",
+        "incremental",
+        "replay",
+        "late_id_reconciliation",
+        "immutable_revision",
+        "reconcile_replay",
+        "state_reversion",
+        "state_recovery",
+        "watermark_regression",
+        "aggregate_revisions",
+        "aggregate_reversion",
+        "negative_permissions"
+      ]
+    },
+    "integration_log_sha256": "a30fa763f678bd63cb7f82cc19b8c47405ec66319aea99aa482a7fc6db45bf1d"
+  },
+  "dbt": {
+    "positive": {
+      "projection": {
+        "results": 41,
+        "models": 11,
+        "data_tests": 29,
+        "unit_tests": 1,
+        "run_results_sha256": "85638ee717a7d42597765814e62f6230cc8221a41439366567f7cf6d6e3e2150",
+        "manifest_sha256": "c737c088e67df11f816d18e9be5a2617fdba0eb861796ccb94aa33f0908d1a81"
+      },
+      "recorder-regression": {
+        "results": 19,
+        "models": 6,
+        "data_tests": 13,
+        "unit_tests": 0,
+        "run_results_sha256": "f6fcf7ce36399831139101ef8fb9939bf3a249146d08083c1b74e729ec16fe7d",
+        "manifest_sha256": "3d5fb8f828e015785550134d0483a11569d5b08f01cfd713258b9a6c8c0bba1c"
+      },
+      "historic-regression": {
+        "results": 100,
+        "models": 47,
+        "data_tests": 53,
+        "unit_tests": 0,
+        "run_results_sha256": "15b3b2b9841265b316c9ec1b1df4a080878d433604434e1d1d17450ccf651c29",
+        "manifest_sha256": "9a9ae81fe2e1c62f433a4f52c15449b31fba1ccd8275f61048adab4531275a26"
+      },
+      "integrity-restored": {
+        "results": 1,
+        "models": 0,
+        "data_tests": 1,
+        "unit_tests": 0,
+        "run_results_sha256": "44386e8404fe2bc66f5e24b73250c7a0ea2d204cb450ac0b09ad652a266e9e42",
+        "manifest_sha256": "b4b0e3cb81393c585e73b60b0e288e69af44e1112daaa2abe5c426530edabbda"
+      }
+    },
+    "expected_negative": {
+      "missing-generation": {
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "failed_tests": [
+          "test.casa_inteligente.recorder_projection_configuration"
+        ],
+        "skipped_results": 23,
+        "run_results_sha256": "1efc22e1de8ec9955c045d55facfebbc630d7b7b5a191bfc06f8d2698db46a9e"
+      },
+      "wrong-catalog": {
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "failed_tests": [
+          "test.casa_inteligente.legacy_iot_census",
+          "test.casa_inteligente.recorder_projection_configuration"
+        ],
+        "skipped_results": 23,
+        "run_results_sha256": "1d1f45a8fbafe0ed5429a4ab3114b8964cbe021bec79f3662d0fec27d4c7fd74"
+      },
+      "integrity-negative": {
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "failed_tests": [
+          "test.casa_inteligente.recorder_current_integrity"
+        ],
+        "skipped_results": 0,
+        "run_results_sha256": "6582e30fe8eb7ba85264e47735e3310abc7a1976459bec2e6d75789511a197af"
+      }
+    },
+    "unit_fixture_inputs": 36,
+    "native_unit_tests": 1,
+    "new_models_disabled_by_default": true,
+    "default_parse_manifest_sha256": "10c0d8a2d1453302854df7998f004e2960364d0c7fcaa190ed1e9d2725d8648c",
+    "new_models_selected_by_existing_dags": false
+  },
+  "parity": {
+    "status": "PASS",
+    "synthetic": true,
+    "objects": [
+      {
+        "object": "observations",
+        "expected": 32,
+        "actual": 32,
+        "multiset_differences": 0
+      },
+      {
+        "object": "diagnostics",
+        "expected": 12,
+        "actual": 12,
+        "multiset_differences": 0
+      }
+    ]
+  },
+  "airflow": {
+    "dags_parsed": 6,
+    "native_resource_guard_rejects_missing_approval": true,
+    "all_tasks_pending": true,
+    "task_body_tests": 4,
+    "task_body_test_mode": "mocks, not real DAG runs",
+    "dag_parse_log_sha256": "d2e1e32e43478d8160da8896ad73a0bdd19071d1d62b44b38d8460ab71c78be0",
+    "task_guard_log_sha256": "9630a4a0858dc61c021fafe9df5048620b882c0e26b89c2698e405a8fa234bb1"
+  },
+  "validation": {
+    "project_contract_checks": 40,
+    "project_contract_status": "PASS",
+    "unchanged_native_resource_contracts": 11,
+    "resource_contracts_approve_access": false,
+    "operational_unit_tests": 28,
+    "data_unit_tests": 13,
+    "ruff": "0.15.16",
+    "gitleaks": "8.30.1",
+    "private_fixture_password_absent_from_logs": true
+  },
+  "manager_code_modified": false,
+  "production_data_or_services_modified": false,
+  "host_persistent_changes": false,
+  "source_sha256": [
+    {
+      "path": "airflow/dlt/sources/casa_migration_recorder.py",
+      "sha256": "27e59b4cc66dfac85b3d7991194c959fe19f04ca9016ebc83bf9baffad5ea99c"
+    },
+    {
+      "path": "airflow/tests/integration/check_recorder.py",
+      "sha256": "3eed5d79b0eac6eba31b33a7976e1bd499aca596466d07a28d5e7905826729ca"
+    },
+    {
+      "path": "airflow/tests/integration/check_recorder_projection.py",
+      "sha256": "f061e48b14145819f212010b88c2e943c9fa74b1a538446cf83ee753b903479c"
+    },
+    {
+      "path": "airflow/dbt/macros/generate_schema_name.sql",
+      "sha256": "9d4d4140a305bb33217de323def0718f5fbc5bb7593b1b945531ca1b89ba630a"
+    },
+    {
+      "path": "airflow/dbt/tests/capture_inventory_reconciles.sql",
+      "sha256": "34f262b0d5bcc3f4ad68445754ac60fa6685428e1c1e4ead2bdb207754c440ec"
+    },
+    {
+      "path": "airflow/dbt/tests/energy_daily_reconciles.sql",
+      "sha256": "ac3de3378493cbfb42da6e5bd3c2b9c016661e89b64d6b32a267e07d8cd96e30"
+    },
+    {
+      "path": "airflow/dbt/tests/energy_non_negative.sql",
+      "sha256": "905c49c75a37e14d209e0a3d1e041a6815c6a2c5dec5be9adb8663a8cd2219e3"
+    },
+    {
+      "path": "airflow/dbt/tests/original_hash_and_bytes.sql",
+      "sha256": "46a51b7353d9595f97a0a6a765b9bac781e1f4c05b15d9dcc319eaf64cea8ba5"
+    },
+    {
+      "path": "airflow/dbt/tests/recorder_inventory_reconciles.sql",
+      "sha256": "eba9185db69b7f6040c0c0a60ce24af468d1510eb58ad4579a233e45de769831"
+    },
+    {
+      "path": "airflow/dbt/tests/legacy_iot_census.sql",
+      "sha256": "4b4aefa5578669eff0ddd1ed0002ca71684dac7c6e44737fdd7525450ba18e3a"
+    },
+    {
+      "path": "airflow/dbt/tests/legacy_iot_freeze_is_immutable.sql",
+      "sha256": "48195ed6796318485b856890ea74350e75fcec8547b70b5ce2f42b01eeca75ce"
+    },
+    {
+      "path": "airflow/dbt/tests/legacy_iot_payload_integrity.sql",
+      "sha256": "bf9245d62b4849a1f2380d85438dd4298f81fbd1be99d88e7b5f1e0548185784"
+    },
+    {
+      "path": "airflow/dbt/tests/legacy_iot_composite_keys.sql",
+      "sha256": "46829ade37ae9a34a9afa8ea55464a296139c5f4a0720b2667a2210b45b3d721"
+    },
+    {
+      "path": "airflow/dbt/tests/legacy_iot_temporal_overlap.sql",
+      "sha256": "0d97bbcc7911da78c302a16305053b65dcc263889762ddeaf777c805eab1e3ab"
+    },
+    {
+      "path": "airflow/dbt/tests/legacy_iot_relationships.sql",
+      "sha256": "d5aa3d17daacc7460b412310bde0ee0ca2df0780b911df1f451bc356f4063e46"
+    },
+    {
+      "path": "airflow/dbt/tests/recorder_projection_typed_values.sql",
+      "sha256": "444b65915f7ff4008a5cfea19bee40a8c9f57970f61180393e48f5c0908f3dc0"
+    },
+    {
+      "path": "airflow/dbt/tests/recorder_projection_mapping.sql",
+      "sha256": "51e95729c25e13b1ee5db7876e63e814873b3d94c300231aa9cfe2edc76af611"
+    },
+    {
+      "path": "airflow/dbt/tests/recorder_projection_configuration.sql",
+      "sha256": "f609bff56abc3b845dc2869a47d4c4b7f9d5b1f290ada8699ee27ddbe1581faf"
+    },
+    {
+      "path": "airflow/dbt/tests/recorder_current_integrity.sql",
+      "sha256": "11a83dcd0d02f72fedb62910fa08dd128f8513a6c77c1bd45216d17cf0fde29a"
+    },
+    {
+      "path": "airflow/dbt/tests/fixtures/projection_addresses.sql",
+      "sha256": "4b173cba2e19db3dbc0901e4bde9dc4d26374f7c9a822094e63702e909cb1486"
+    },
+    {
+      "path": "airflow/dbt/tests/fixtures/projection_bindings.sql",
+      "sha256": "377175ea40c290181921641e80567cfa443fb061281026ae41c85f5adf15bbae"
+    },
+    {
+      "path": "airflow/dbt/tests/fixtures/projection_channels.sql",
+      "sha256": "7e56232047da18d248c7e100881b269c48c0c903018c5dc1c1ba22bc08820868"
+    },
+    {
+      "path": "airflow/dbt/tests/fixtures/projection_metrics.sql",
+      "sha256": "dec2e41c2a83d62a1efc4e782490e8acc46907376aea452933d21e7f7264a3d3"
+    },
+    {
+      "path": "airflow/dbt/tests/fixtures/projection_events.sql",
+      "sha256": "d660ec8dc9a720ca2acfeb5f3dd0eb614395e2a42c692d14025388be9b94b1c9"
+    },
+    {
+      "path": "airflow/dbt/tests/fixtures/projection_expected.sql",
+      "sha256": "1b5e052996d55ab7c5ef45ca12bf4871421c234842b9a744096ff8a32896b3de"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_energy_readings.sql",
+      "sha256": "9d2c09d40abf60ce233bd55a1aeabf3dd4d13534c0bd4403ae8e378cc349199e"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_eredes_captures.sql",
+      "sha256": "8c2dd3fdfc93c7e7e758680fb64f78901b1926cf2538d5dd176d5d929c4a1cff"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_eredes_originals.sql",
+      "sha256": "2454bfb66b590db6f0f4d96414198434a6aacb67f7c7d852394f514cd4a27a7b"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_recorder_events.sql",
+      "sha256": "5aa9ba5e58c865418b9fecd321b34a93aacb82ff9944a32ed016b2c9b570ddcd"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_recorder_revisions.sql",
+      "sha256": "5536a108efebf74433f6d76bbb9616e78a6ef4c41a894e77c56ebbe4d6675f13"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_recorder_statistics.sql",
+      "sha256": "3a766622ad1dd96a1a316bb9ee17e2e57b1863b5dd5b815dc69f64cbf71d8c6e"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_recorder_statistics_revisions.sql",
+      "sha256": "178f94df6799ccb118552ad1d8b3c60235d997f1150628970089400261f3316d"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_archive.sql",
+      "sha256": "9767593eeee08d370d3a9f18e0f25f852952e2dd9ddac6975f8a555201fb7ade"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_channel_capabilities.sql",
+      "sha256": "fa14ab6a1333a39a77a8ea997bf3203170741ff14a58d74523bbfde03330070e"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_channel_sources.sql",
+      "sha256": "abe549c9ce0b893dafcb4a9656bf5cd6421db99419f6b02c3ee914f18be8e349"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_channels.sql",
+      "sha256": "7578279a087c594da050f298d1774555bf33a8b6c3154fad3339dc97a8044dde"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_device_config_history.sql",
+      "sha256": "8d57e0caf1f4ba93d2dd7313ace6c70bec33a557622515c701d785d8ef9ac574"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_device_identifiers.sql",
+      "sha256": "04f9a1765d758b0207f843375d592aac4a2a033dbad9fa442af93649f8e017f4"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_device_location_history.sql",
+      "sha256": "6b15e59cfaaa284e2c63d3190e3b2b47a663709ab8adf96f11105aa58ebe9f0c"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_device_models.sql",
+      "sha256": "ab8b94f3d0d5ae13af80be34e1c727ca76aa34957c185e7da9d7c4057000969d"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_device_properties.sql",
+      "sha256": "acffcbd1b53414e57c1358d86b9740fb7979f8cda38998538345f3c431d0abfe"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_devices.sql",
+      "sha256": "64dc54ee5d482f7fb7d9d53242a6acb45d38de924c9b8dba6061ac893fb0dccf"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_locations.sql",
+      "sha256": "3f4a318bf2d2c14b4fe572d5b5fcb83f3fc02c9ecbb1b6aea1e0ce97c8527cdd"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_metric_types.sql",
+      "sha256": "60517df5c91bfdf691391705227cdb777d826c8665cb67c9343e6a048a9dcba0"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_observation_aggregates.sql",
+      "sha256": "e0ee2c1abe9eac7105e8e2913f981fceea19a8d45891c6c6972bc1f0c42909ad"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_observations.sql",
+      "sha256": "aaac0da01a9eab79e114126e9123f83f1e44d1c440675043aa31a18bb348203b"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_source_addresses.sql",
+      "sha256": "67cb3869ce1379d566994273b417eeae5af65d0dbbbc13421d390127105792c1"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_raw_ingestion_runs.sql",
+      "sha256": "60a7f71da6704ffb4d04d97693446b7e855c8a0aa7f8022a1caded342f302768"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_raw_record_revisions.sql",
+      "sha256": "f3e791b59f1d4a00df908e2b482d0cf861ead3231a21dd9f87ac8b85cd01d664"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_raw_recorder_restart_reviews.sql",
+      "sha256": "87b1543193528d37177fe29102ecafa8da68f2f1d6b53880d03f0e99e2cfa408"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_raw_records.sql",
+      "sha256": "ab3430fef0968be94887428d9a0d8a4894260ba5a3254d164543dd6c05c4c04c"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_raw_sources.sql",
+      "sha256": "945e509ef463b79e71b423d19f81ede31e985d6fcd652e504d875104682a3488"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_raw_tapo_connectivity_outages.sql",
+      "sha256": "6f9a9591480c01c8b634c1084caafccf1fbefd1d6c1d71e8e9c207b9ea5d71cc"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_raw_tapo_history_receipts.sql",
+      "sha256": "30a40b3ed9e051fd20946446e8cb4b8c1fcfb67e100f6793c089be466223b4b8"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_raw_transformation_errors.sql",
+      "sha256": "ec8c2e686eefae17d23197dcd48467895c52d72acf848e9216804f7c35022e62"
+    },
+    {
+      "path": "airflow/dbt/models/staging/stg_legacy_recorder_live_recorder_runs.sql",
+      "sha256": "2f607c35de82ad35dff4e9fecbf6ef7f08438cd4530cabac777fb53ac871a4d7"
+    },
+    {
+      "path": "airflow/dbt/models/intermediate/int_energy_intervals.sql",
+      "sha256": "97522bddeb1ad01087ad37766c145c96c9cf7908add0d909f1a8f90a9d96a5ac"
+    },
+    {
+      "path": "airflow/dbt/models/intermediate/int_eredes_archive.sql",
+      "sha256": "5d5a9c92085ddf5953ae39d1d608c8bf96eeac146bb600ea2dde2a5a8b09139e"
+    },
+    {
+      "path": "airflow/dbt/models/intermediate/int_recorder_events.sql",
+      "sha256": "e3eb830391f6ed025244ea757ae82f83aa8eed081c970b6b3a5cd5c0e90bc045"
+    },
+    {
+      "path": "airflow/dbt/models/intermediate/int_legacy_recorder_restart_windows.sql",
+      "sha256": "8e21aee528e188e1bb4a7ab8432f35a73e148aa918249a6d0c53b4a46a87a853"
+    },
+    {
+      "path": "airflow/dbt/models/intermediate/int_legacy_tapo_history_reconciliation.sql",
+      "sha256": "14f016c716aace0a321f6699899990fda07de72a67ef8ffdc053e3b9a8e77831"
+    },
+    {
+      "path": "airflow/dbt/models/intermediate/int_legacy_tapo_connectivity_windows.sql",
+      "sha256": "bcdaff57098fb7e36173d71c4b671a6e863c82c572f2bcfc909e0c840ab08e9d"
+    },
+    {
+      "path": "airflow/dbt/models/intermediate/int_recorder_observation_candidates.sql",
+      "sha256": "fc102ebc3d8a94544a5ab036746b0b820bd5cf36aed695293ee9aa551cf7ec57"
+    },
+    {
+      "path": "airflow/dbt/models/marts/energy_daily.sql",
+      "sha256": "0e396410fd80b8dc6da7036c526fe3b6f32bf1c42b3ca93c0ae1d253ea8ef378"
+    },
+    {
+      "path": "airflow/dbt/models/marts/eredes_archive_inventory.sql",
+      "sha256": "db1928889578bd71a9b2e0d5d364443f2ee35d2875ce3b4e52aebe4572657376"
+    },
+    {
+      "path": "airflow/dbt/models/marts/recorder_archive_inventory.sql",
+      "sha256": "4345098e2a3523fefc885c703b67ff688acc9c590ac96023519cceb7deed2a43"
+    },
+    {
+      "path": "airflow/dbt/models/marts/legacy_iot_canonical_observations.sql",
+      "sha256": "4614a5eb38087f27568b13ae408cd110e1b9eceecfa961b97feffc96d6159b38"
+    },
+    {
+      "path": "airflow/dbt/models/marts/legacy_iot_device_current_state.sql",
+      "sha256": "9a63038e95bbb4bfdee655c074238e2c99987ad9714ccae8f0752d129765d1ca"
+    },
+    {
+      "path": "airflow/dbt/models/marts/legacy_iot_room_environment.sql",
+      "sha256": "ac1e5cefaf2dfe740776459281993276923cba93038150d3d660152e5d193fee"
+    },
+    {
+      "path": "airflow/dbt/models/marts/legacy_iot_environment_segments.sql",
+      "sha256": "1b05b2024357abd7ed45e2a15e4b068ae31f52497ac6cb324636e7fab6c79bf9"
+    },
+    {
+      "path": "airflow/dbt/models/marts/legacy_iot_environment_hour_segments.sql",
+      "sha256": "7add61b9406681e8b0e23681bd00f0636976b15c48927f28366504ce72391d4b"
+    },
+    {
+      "path": "airflow/dbt/models/marts/legacy_iot_room_hourly_environment.sql",
+      "sha256": "5d701c6c0aa2aeb60ed1071c67a499d806188a5f533f1cf3e7e0719a99dcca4b"
+    },
+    {
+      "path": "airflow/dbt/models/marts/legacy_iot_room_daily_environment.sql",
+      "sha256": "4b68bd82f66a092ebfb612d2ad8139d6149afd8a703f2d2ea49e47a4693a0985"
+    },
+    {
+      "path": "airflow/dbt/models/marts/legacy_iot_energy_counter_deltas.sql",
+      "sha256": "a80c01e5375fb5f10028a84ebd0499056fa2289bc6a2f612172c43b4ae83dcd5"
+    },
+    {
+      "path": "airflow/dbt/models/marts/legacy_iot_energy_consumption_hourly.sql",
+      "sha256": "1140f52284c4b6a75ee4ad0e60c038bf7bf87b322d12c46ffc17ae9613b52b63"
+    },
+    {
+      "path": "airflow/dbt/models/marts/legacy_iot_energy_consumption_daily.sql",
+      "sha256": "fa67c864af4077380ab1a9d170b441bad50a1342b401dfc696d66f211d4fb3f6"
+    },
+    {
+      "path": "airflow/dbt/models/marts/legacy_iot_device_availability.sql",
+      "sha256": "c181b9c4718c3128e8960172bd4e2b9a82416606b9648a82ac19daf9b195d05a"
+    },
+    {
+      "path": "airflow/dbt/models/marts/legacy_iot_water_leak_events.sql",
+      "sha256": "b8c3c83a24000fce0256dbe8beacf39f56880f3a4d5a3bdacf7df9866b96532b"
+    },
+    {
+      "path": "airflow/dbt/models/marts/legacy_iot_dehumidifier_sessions.sql",
+      "sha256": "f97542748ffb5430e2a80740f10facc5f671c21befbbb842125736f0f134672a"
+    },
+    {
+      "path": "airflow/dbt/models/marts/legacy_iot_environment_pairs.sql",
+      "sha256": "0b0e2d49621ff5ef64554aca62b2bbb3f0819cc729606ec4ce23ffe61fcb02f2"
+    },
+    {
+      "path": "airflow/dbt/models/marts/legacy_iot_room_dew_point.sql",
+      "sha256": "9cac9ade7fe842bf831176ce5b1ec6f23f9c5843447928fbea24f16b5dd95ed0"
+    },
+    {
+      "path": "airflow/dbt/models/marts/legacy_iot_room_absolute_humidity.sql",
+      "sha256": "2a80daaf6a0aa1f26fcdf4c9130ebdd19a74212cc7735163f5203264cfa85929"
+    },
+    {
+      "path": "airflow/dbt/models/marts/legacy_iot_observation_aggregates.sql",
+      "sha256": "8b4787e3851b431274838780a04e083524c9339f5315f7139244dcd0f4541994"
+    },
+    {
+      "path": "airflow/dbt/models/marts/legacy_iot_tapo_history_gap_means.sql",
+      "sha256": "b47a34a2da868ef6a2559a4efe4be85133d65fea873d95c7634c43f494d12e61"
+    },
+    {
+      "path": "airflow/dbt/models/marts/legacy_iot_energy_outage_balances.sql",
+      "sha256": "bb41be52b6f67f72163b1417bb04ac8203893ae57001d6f2d718674b2420bf64"
+    },
+    {
+      "path": "airflow/dbt/models/marts/legacy_iot_p410m_hourly_history.sql",
+      "sha256": "09c7a8e1e086f71be9c9d916b26f027d7c58a43b6eeaa26e6c17b43f008e54e2"
+    },
+    {
+      "path": "airflow/dbt/models/marts/recorder_observations.sql",
+      "sha256": "c294c25eb754dd8f9c09065545cc5c5ed4f7823c976eef9935e7e74a59363ce2"
+    },
+    {
+      "path": "airflow/dbt/models/marts/recorder_observation_errors.sql",
+      "sha256": "d20bc7fbe2576b1e0bf366c63c3c9c9856b94152f6f9f9c53a4f701294e3a2cd"
+    },
+    {
+      "path": "airflow/dbt/models/recorder.yml",
+      "sha256": "09805e6394874953a8dc60b089384e9c3550c012304846b2441bb927b960030a"
+    },
+    {
+      "path": "airflow/dbt/models/schema.yml",
+      "sha256": "cc107138ca19fd9eceae9ad4677864ca548066318c41ad11a956759d281b0962"
+    },
+    {
+      "path": "airflow/dbt/models/sources.yml",
+      "sha256": "c0a8fd58e5790e211b33300f7c38f17620fc36946f872b6082dffc7646f906a0"
+    },
+    {
+      "path": "airflow/dbt/models/legacy_iot.yml",
+      "sha256": "afbfbd06da6bca3c64b4577d06ae885e176aba2072d2f5ed32705e8190b8ab37"
+    },
+    {
+      "path": "airflow/dbt/models/recorder_projection.yml",
+      "sha256": "efead5d64549360d63f4c52877558de7825ea0dde1834f44dd290c0f12eaeb9d"
+    }
+  ],
+  "pending": [
+    "Signed publication and CI of exact candidate SHA",
+    "External manager approval/provisioning and immutable runtime/deployment",
+    "Real physical identity and source-generation validation; authorized catalog continuity",
+    "Other live sources, operational windows and non-overlapping historical/live composition",
+    "Real source parity, performance, recovery and PostgreSQL grants/constraints",
+    "Connected lineage, actual alert acceptance or explicit applicable exception",
+    "Production cutover and concrete authorized PIF/legacy cleanup"
+  ]
+}

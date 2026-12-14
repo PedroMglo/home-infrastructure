@@ -1,0 +1,21 @@
+contract_version: 1
+resource:
+  id: casa_inteligente_dlt
+  cpu: null
+  memory_mb: null
+  gpu_count: null
+  pool: casa_inteligente_dlt
+  pool_slots: 1
+  max_concurrent_tasks: 1
+request:
+  project_id: casa-inteligente
+  required_by:
+  - casa-inteligente.iot.ingest_recorder
+  - casa-inteligente.iot.reconcile_recorder
+  - casa-inteligente.iot.archive_legacy
+  - casa-inteligente.iot.ingest_catalog
+  - casa-inteligente.energy.ingest_originals
+  justification: Limitar a capacidade e a concorrência da referência sintética de
+    conformidade, respeitando o âmbito partilhado do worker e os controlos nativos
+    do Airflow e Docker. Suportar também os fluxos de migração do existente, sujeitos
+    às mesmas aprovações e sem ativação automática.

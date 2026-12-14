@@ -1,0 +1,25 @@
+contract_version: 1
+access:
+  id: casa_inteligente_artifacts
+  type: volume
+  host: null
+  port: null
+  protocol: null
+  volume: airflow-management_casa-artifacts
+  mount_path: /opt/airflow/artifacts/casa-inteligente
+  mode: rw
+request:
+  project_id: casa-inteligente
+  required_by:
+  - casa-inteligente.iot.ingest_recorder
+  - casa-inteligente.iot.reconcile_recorder
+  - casa-inteligente.iot.build_models
+  - casa-inteligente.iot.archive_legacy
+  - casa-inteligente.iot.build_legacy_models
+  - casa-inteligente.iot.ingest_catalog
+  - casa-inteligente.iot.build_native_models
+  - casa-inteligente.energy.ingest_originals
+  - casa-inteligente.energy.build_archive
+  justification: Artefactos oficiais dbt e evidência de execução de produção, isolados
+    por projeto, ambiente, run, task e tentativa. Aplicar retenção e controlo de acesso
+    aprovados, sem secrets ou dados privados nos logs e sem eliminar evidência existente.

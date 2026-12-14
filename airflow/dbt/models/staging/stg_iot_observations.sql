@@ -1,0 +1,2 @@
+{{ config(enabled=var('enable_iot_composition', false),materialized='view',schema='casa_migration_staging',tags=['iot_composition']) }}
+select id,channel_id,channel_source_id,source_code,metric_code,value_kind,aggregation,source_record_id,observed_at,measured_at,source_event_at,ingested_at,time_basis,value_numeric,value_boolean,value_text,quality,period_start,period_end,source_clock from {{ ref('iot_observations') }}

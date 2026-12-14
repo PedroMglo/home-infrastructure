@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Public-source CI contract; physical devices and private runtime are excluded."""
+"""Validate the complete Casa source tree without accessing operational services."""
 import argparse
 import json
 import os
@@ -12,6 +12,7 @@ import home
 
 
 def release_metadata(root):
+    """Read the historical Container release format for explicit comparisons."""
     data = json.loads((root / 'release.json').read_text())
     if (data.get('schema') != 1 or not re.fullmatch(r'\d+\.\d+\.\d+', data.get('version', ''))
             or not re.fullmatch(r'[0-9a-f]{40}', data.get('validation_ref', ''))
@@ -24,22 +25,20 @@ def release_metadata(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--validation-source', type=Path)
+    parser.add_argument('--validation-source', type=Path,
+                        help='Optional immutable dev source for historical Container comparison')
     args = parser.parse_args()
     root = home.ROOT
-    data = home.validate()
+    home.validate()
     files = subprocess.check_output(['git', 'ls-files', '-z'], cwd=root).decode().split('\0')
-    forbidden = {'.state', '.private', 'backups', '.storage', 'secrets.yaml'}
+    forbidden = {'.state', '.private', 'backups', '.storage', 'secrets.yaml',
+                 'secrets.toml', 'profiles.yml', '__pycache__'}
     if any(set(Path(name).parts) & forbidden for name in files if name):
         raise ValueError('Private runtime must never be tracked')
-    production = data['deployment'] == 'production'
-    source = args.validation_source.resolve() if args.validation_source else root
-    if production:
+
+    if args.validation_source:
+        source = args.validation_source.resolve()
         meta = release_metadata(root)
-        if any(name == p or name.startswith(p + '/') for name in files for p in ('tests', 'tools', 'DEVELOPMENT.md')):
-            raise ValueError('Experiments must remain on dev')
-        if not args.validation_source:
-            raise ValueError('Production validation needs the pinned development checkout')
         sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source).decode().strip()
         if sha != meta['validation_ref']:
             raise ValueError('Validation source differs from immutable reviewed ref')
@@ -48,17 +47,18 @@ def main():
                 or dev['subnet'] != '10.204.0.0/24' or dev['network_profile'] != 'isolated'
                 or dev['image'] != home.spec()['image']):
             raise ValueError('Development isolation/image contract mismatch')
-        shared = ['home.py', 'lab.py', 'ci.py', 'deploy.py']
+        shared = ['home.py', 'lab.py', 'deploy.py']
         shared += [name for name in files if name.startswith(('seeds/', 'migrations/'))]
         for name in shared:
             if (root / name).read_bytes() != (source / name).read_bytes():
-                raise ValueError('Production code differs from the tested candidate: ' + name)
-    elif source != root:
-        raise ValueError('Development must test its own sources')
-    environment = dict(os.environ, HOME_SOURCE=str(root))
-    subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', str(source / 'tests')],
-                   env=environment, cwd=root, check=True)
-    print('CI contract and regression suite passed; no physical-device claim')
+                raise ValueError('Container source differs from the reviewed ref: ' + name)
+
+    # Test the candidate's own suites, including on a future main branch. Tests
+    # stay with production sources; source validation never deploys the workload.
+    for folder in ('tests', 'airflow/tests/unit', 'energy/eredes/tests'):
+        subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', folder, '-v'],
+                       env=dict(os.environ, HOME_SOURCE=str(root)), cwd=root, check=True)
+    print('Complete source and unit suites passed; runtime/deployment gates remain separate')
 
 
 if __name__ == '__main__':

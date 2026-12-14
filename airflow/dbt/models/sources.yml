@@ -1,0 +1,60 @@
+version: 2
+sources:
+- name: synthetic_energy
+  schema: raw
+  description: Deterministic synthetic conformance input; no real household data.
+  tables:
+  - name: energy_readings
+    description: One synthetic observation per reading_id; revision is the ingestion
+      cursor.
+    config:
+      freshness:
+        warn_after:
+          count: 1
+          period: day
+        error_after:
+          count: 2
+          period: day
+      loaded_at_field: to_timestamp(_dlt_load_id::double precision)
+    columns:
+    - name: reading_id
+      data_tests:
+      - unique
+      - not_null
+  config:
+    tags:
+    - conformance
+- name: eredes_archive
+  description: Originais imutáveis e ocorrências de captura; sem interpretação energética.
+  schema: '{{ env_var(''CASA_MIGRATION_RAW_SCHEMA'', ''casa_migration_raw'') }}'
+  tables:
+  - name: originals
+    description: Um binário por SHA-256, preservado sem atualização.
+    columns:
+    - name: sha256
+      data_tests:
+      - not_null
+      - unique
+  - name: captures
+    description: Uma ocorrência por hash do manifesto original completo.
+    columns:
+    - name: manifest_id
+      data_tests:
+      - not_null
+      - unique
+    - name: sha256
+      data_tests:
+      - not_null
+      - relationships:
+          arguments:
+            to: source('eredes_archive', 'originals')
+            field: sha256
+  - name: original_rows
+    description: Valores posicionais XLSX como strings/null; sem converter datas,
+      unidades ou energia. JSON produz zero linhas.
+    config:
+      enabled: '{{ var(''enable_eredes_rows'', false) }}'
+  config:
+    tags:
+    - migration
+    - eredes_archive

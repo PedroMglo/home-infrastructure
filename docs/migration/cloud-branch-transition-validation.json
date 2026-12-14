@@ -1,0 +1,107 @@
+{
+  "observed_at": "2026-12-13T13:43:36.179108+00:00",
+  "code_commit": "470aee0be16bd03bfa7bbdb7561a7f8e3f285ed5",
+  "branch": "airflow",
+  "local_tests": {
+    "application": 28,
+    "data": 49,
+    "cloud": 49,
+    "total": 126,
+    "status": "PASS"
+  },
+  "workflow_validation": {
+    "tool": "actionlint",
+    "workflow_count": 5,
+    "status": "PASS",
+    "kind": "static"
+  },
+  "lint": "PASS",
+  "history_and_staged_secret_scan": "PASS",
+  "native_hooks": "PASS",
+  "signing": "Unsigned by explicit task-specific owner waiver; global signing and hooks unchanged",
+  "github_before": {
+    "full_name": "PedroMglo/home-infrastructure",
+    "default_branch": "main",
+    "visibility": "private"
+  },
+  "branch_variables_before": {
+    "EREDES_CONTROLLER_BRANCH": {
+      "available": false,
+      "not_found": true
+    },
+    "EREDES_COLLECTOR_BRANCH": {
+      "available": false,
+      "not_found": true
+    }
+  },
+  "cloud_schedule_changed": false,
+  "cloud_activated": false,
+  "cloud_real_access_tested": false,
+  "cloud_credential_state_cross_branch": false,
+  "credential_first_airflow_bootstrap": "Requires explicit manual reset; no implicit stale bootstrap",
+  "inactive_cron_archive": {
+    "path": "docs/migration/archive/eredes-cron-canary.yml",
+    "original_commit": "d34f172184a5d3709b3283d1d634e54f38c80c4b",
+    "git_blob_verified": "b1f7bb1158ce44984d53d648afcd3a1f8b5cd908"
+  },
+  "remote_ci": [
+    {
+      "id": 49116884599,
+      "name": "Validate complete Casa source",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49116884599",
+      "event": "push",
+      "head_sha": "470aee0be16bd03bfa7bbdb7561a7f8e3f285ed5",
+      "jobs": [
+        {
+          "id": 151089071986,
+          "conclusion": "failure",
+          "steps": 0
+        }
+      ],
+      "annotations": [
+        {
+          "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+        }
+      ]
+    }
+  ],
+  "native_deployment_proposal": {
+    "contract_version": 1,
+    "environment": "conformance",
+    "applied": false,
+    "schema_source": "PedroMglo/Airflow-Management@main:contracts/v1/deployment.schema.json",
+    "schema_git_blob": "dabcc282897de969ff6d665e6e5c7af660c9e71a",
+    "schema_sha256": "7d3327283c5e4ade4fc42baf0e72493cff963361f42d47e2b585e5b55fb8f87d",
+    "schema_validation": "PASS"
+  },
+  "manager_pr84": {
+    "state": "open",
+    "merged": false,
+    "merged_at": null,
+    "html_url": "https://github.com/PedroMglo/Airflow-Management/pull/84"
+  },
+  "platform_baseline_observed": {
+    "source_commit": "23d4475e4f26db40749e95ad3b33c1c18ed72326",
+    "runtime_id": "casa-inteligente-py312-v1",
+    "environment": "conformance",
+    "allowed_connection_count": 2,
+    "reference": "airflow/docs/activation-readiness.md"
+  },
+  "manager_modified": false,
+  "host_modified": false,
+  "real_data_accessed": false,
+  "main_dev_modified": false,
+  "default_branch_changed": false,
+  "services_modified": false,
+  "data_or_credential_deletion": false,
+  "remaining_validation": [
+    "Remote CI after account limit resolution",
+    "Platform v2/provider/resource provisioning through approved native contracts",
+    "Real credentials, restricted interfaces, backups and security acceptance",
+    "Real shadow/parity/performance/recovery/lineage and alert validation",
+    "Authorized cloud OIDC/OAuth handoff and branch/default cutover with natural cron evidence",
+    "Concrete PIF/legacy retirement inventory and authorized cleanup after parity/recovery"
+  ]
+}

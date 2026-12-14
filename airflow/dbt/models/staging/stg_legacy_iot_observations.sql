@@ -1,0 +1,5 @@
+{{ config(schema='casa_migration_staging', tags=['migration', 'legacy_iot']) }}
+select r."id", r."channel_id", r."channel_source_id", r."source_code", r."metric_code", r."value_kind", r."aggregation", r."source_record_id", r."observed_at", r."measured_at", r."source_event_at", r."ingested_at", r."time_basis", r."value_numeric", r."value_boolean", r."value_text", r."quality", r."period_start", r."period_end", r."source_clock"
+from {{ ref('stg_legacy_iot_archive') }} a
+cross join lateral jsonb_to_record(a.payload) as r("id" bigint, "channel_id" bigint, "channel_source_id" bigint, "source_code" text, "metric_code" text, "value_kind" text, "aggregation" text, "source_record_id" bigint, "observed_at" timestamp with time zone, "measured_at" timestamp with time zone, "source_event_at" timestamp with time zone, "ingested_at" timestamp with time zone, "time_basis" text, "value_numeric" numeric, "value_boolean" boolean, "value_text" text, "quality" text, "period_start" timestamp with time zone, "period_end" timestamp with time zone, "source_clock" jsonb)
+where a.collection='iot.observations' and a.record_kind='row'

@@ -1,0 +1,2385 @@
+{
+  "date": "2026-12-13",
+  "purpose": "Complete Casa successor source inventory; not a runtime/deployment manifest",
+  "candidate_branch": "airflow",
+  "candidate_base": "ac441acd8bec468af41c1dec8c94337d85cb6930",
+  "sources": [
+    {
+      "name": "main",
+      "commit": "d34f172184a5d3709b3283d1d634e54f38c80c4b",
+      "file_count": 30,
+      "files": [
+        {
+          "path": ".githooks/pre-commit",
+          "git_blob": "e549fda78d316695e59bda1d189b0974da89f2eb",
+          "mode": "100755",
+          "status": "adapted_for_complete_project",
+          "destination": ".githooks/pre-commit"
+        },
+        {
+          "path": ".github/CODEOWNERS",
+          "git_blob": "26f2246ebc0b863ae185603b3798eb951c98bf7c",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": ".github/CODEOWNERS"
+        },
+        {
+          "path": ".github/EREDES_SCHEDULE.md",
+          "git_blob": "404e3cb091e3631e37b808130181bf27595aa7ac",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            30
+          ],
+          "destination": ".github/EREDES_SCHEDULE.md"
+        },
+        {
+          "path": ".github/dependabot.yml",
+          "git_blob": "3a626c3a7f273f265f605f38cea73e62608085e8",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": ".github/dependabot.yml"
+        },
+        {
+          "path": ".github/eredes_dispatch.py",
+          "git_blob": "a477a24697a7f87a62ca1a1bee0d15d3f7fdd56d",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            30
+          ],
+          "destination": ".github/eredes_dispatch.py"
+        },
+        {
+          "path": ".github/workflows/eredes-cron-canary.yml",
+          "git_blob": "b1f7bb1158ce44984d53d648afcd3a1f8b5cd908",
+          "mode": "100644",
+          "status": "historical_diagnostic_archived",
+          "reason": "One-shot cron diagnostic preserved byte-for-byte outside active workflows; future validation observes native controller schedule events, without another periodic probe.",
+          "casa_issues": [
+            20,
+            21,
+            30
+          ],
+          "destination": "docs/migration/archive/eredes-cron-canary.yml"
+        },
+        {
+          "path": ".github/workflows/eredes-explore.yml",
+          "git_blob": "473940cd301d7fba902466896a704fbd025924c0",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            30
+          ],
+          "destination": ".github/workflows/eredes-explore.yml"
+        },
+        {
+          "path": ".github/workflows/eredes-schedule.yml",
+          "git_blob": "4a3a49f3517f126f3df18633e7f08ec9ddc85bee",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            30
+          ],
+          "destination": ".github/workflows/eredes-schedule.yml"
+        },
+        {
+          "path": ".github/workflows/pipeline.yml",
+          "git_blob": "3b50e276e7d46923b5045effa486c2cee63e84e5",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            30
+          ],
+          "destination": ".github/workflows/pipeline.yml"
+        },
+        {
+          "path": ".gitignore",
+          "git_blob": "c32a817672e675b85d8b92cfa0543d90b1eba46b",
+          "mode": "100644",
+          "status": "adapted_for_complete_project",
+          "destination": ".gitignore"
+        },
+        {
+          "path": "AGENTS.md",
+          "git_blob": "6134025f8d92c453a75f1cfd8e93ed44987be865",
+          "mode": "100644",
+          "status": "adapted_for_complete_project",
+          "destination": "AGENTS.md"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "git_blob": "f5177c8f64716088969b5e56f5c43cf76939dc11",
+          "mode": "100644",
+          "status": "adapted_for_complete_project",
+          "destination": "CONTRIBUTING.md"
+        },
+        {
+          "path": "README.md",
+          "git_blob": "a7e3310b7d3c40b8adfb52b00f23ed8c27b5820f",
+          "mode": "100644",
+          "status": "retained_historical_document",
+          "destination": "docs/history/README-main.md"
+        },
+        {
+          "path": "SECURITY.md",
+          "git_blob": "0838c4e52c68619a65d9fcfcc9dc7e4456c2a615",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "SECURITY.md"
+        },
+        {
+          "path": "ci.py",
+          "git_blob": "c24900f019da46511e707158759efe6b5a313f15",
+          "mode": "100644",
+          "status": "adapted_for_complete_project",
+          "destination": "ci.py"
+        },
+        {
+          "path": "deploy.py",
+          "git_blob": "11ea815ae9260bee1ee4d61988a00675b4c46d2d",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "deploy.py"
+        },
+        {
+          "path": "home.json",
+          "git_blob": "34838fe84559415f254bfcf33bfa94b95df91535",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "home.json"
+        },
+        {
+          "path": "home.py",
+          "git_blob": "e9a5386639c3bc3bb57363abca6dd1d391e7d45f",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "home.py"
+        },
+        {
+          "path": "lab.py",
+          "git_blob": "3ac47cb33e2f749641a8e650b126fe388183d63e",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "lab.py"
+        },
+        {
+          "path": "migrations/ui-editors-v1.yaml",
+          "git_blob": "cf8e96469a5ecaf466194b5b30dfdb0be102f4e0",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "migrations/ui-editors-v1.yaml"
+        },
+        {
+          "path": "release.json",
+          "git_blob": "d20ee8fc213d541e2529e81d151be38f800b5a4d",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "release.json"
+        },
+        {
+          "path": "releases/0.1.0.md",
+          "git_blob": "23d8d104dac6cfdd5f40c6488f6eeef0d5607ca2",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "releases/0.1.0.md"
+        },
+        {
+          "path": "releases/0.1.1.md",
+          "git_blob": "95df95455b17fb2496b0c29865eb8041733707f5",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "releases/0.1.1.md"
+        },
+        {
+          "path": "seeds/automations.yaml",
+          "git_blob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/automations.yaml"
+        },
+        {
+          "path": "seeds/configuration.yaml",
+          "git_blob": "3214792e6e0c5ee22dbc5c92c3c5dff1eeab5ee4",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/configuration.yaml"
+        },
+        {
+          "path": "seeds/home-dashboard.yaml",
+          "git_blob": "f54150932c78aee35657567601d27f35c6f581ef",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/home-dashboard.yaml"
+        },
+        {
+          "path": "seeds/home-profile-automation.yaml",
+          "git_blob": "adf5629cca41c1f328d41d126fb2ba136128de1b",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/home-profile-automation.yaml"
+        },
+        {
+          "path": "seeds/home-profile.yaml",
+          "git_blob": "bdea71927434349e64405a8b23d3c301309e35ca",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/home-profile.yaml"
+        },
+        {
+          "path": "seeds/scenes.yaml",
+          "git_blob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/scenes.yaml"
+        },
+        {
+          "path": "seeds/scripts.yaml",
+          "git_blob": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/scripts.yaml"
+        }
+      ],
+      "counts": {
+        "adapted_for_complete_project": 5,
+        "cloud_source_preserved_candidate": 5,
+        "historical_diagnostic_archived": 1,
+        "retained_historical_document": 1,
+        "retained_unchanged": 18
+      }
+    },
+    {
+      "name": "dev",
+      "commit": "d3839d0e4df3f7f56886d393c89bb02f0973969b",
+      "file_count": 122,
+      "files": [
+        {
+          "path": ".githooks/pre-commit",
+          "git_blob": "8dbdd6b5a5a6fa263c4f6e7225e5a01ddf7f6d26",
+          "mode": "100755",
+          "status": "adapted_for_complete_project",
+          "destination": ".githooks/pre-commit"
+        },
+        {
+          "path": ".github/CODEOWNERS",
+          "git_blob": "26f2246ebc0b863ae185603b3798eb951c98bf7c",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": ".github/CODEOWNERS"
+        },
+        {
+          "path": ".github/EREDES_SCHEDULE.md",
+          "git_blob": "404e3cb091e3631e37b808130181bf27595aa7ac",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            30
+          ],
+          "destination": ".github/EREDES_SCHEDULE.md"
+        },
+        {
+          "path": ".github/dependabot.yml",
+          "git_blob": "3a626c3a7f273f265f605f38cea73e62608085e8",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": ".github/dependabot.yml"
+        },
+        {
+          "path": ".github/eredes_dispatch.py",
+          "git_blob": "a477a24697a7f87a62ca1a1bee0d15d3f7fdd56d",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            30
+          ],
+          "destination": ".github/eredes_dispatch.py"
+        },
+        {
+          "path": ".github/workflows/eredes-explore.yml",
+          "git_blob": "473940cd301d7fba902466896a704fbd025924c0",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            30
+          ],
+          "destination": ".github/workflows/eredes-explore.yml"
+        },
+        {
+          "path": ".github/workflows/eredes-interactive.yml",
+          "git_blob": "71c070c0985102fb6c5eebb2c9625456f47ae40f",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            30
+          ],
+          "destination": ".github/workflows/eredes-interactive.yml"
+        },
+        {
+          "path": ".github/workflows/eredes-schedule.yml",
+          "git_blob": "4a3a49f3517f126f3df18633e7f08ec9ddc85bee",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            30
+          ],
+          "destination": ".github/workflows/eredes-schedule.yml"
+        },
+        {
+          "path": ".github/workflows/pipeline.yml",
+          "git_blob": "e3cea347429d81bb923c6263a252f28c8e986c83",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            30
+          ],
+          "destination": ".github/workflows/pipeline.yml"
+        },
+        {
+          "path": ".gitignore",
+          "git_blob": "c6b8eb5e857204559f85ec7c38a07fec823770bb",
+          "mode": "100644",
+          "status": "adapted_for_complete_project",
+          "destination": ".gitignore"
+        },
+        {
+          "path": "AGENTS.md",
+          "git_blob": "6134025f8d92c453a75f1cfd8e93ed44987be865",
+          "mode": "100644",
+          "status": "adapted_for_complete_project",
+          "destination": "AGENTS.md"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "git_blob": "f5177c8f64716088969b5e56f5c43cf76939dc11",
+          "mode": "100644",
+          "status": "retained_historical_document",
+          "destination": "docs/history/CONTRIBUTING-container.md"
+        },
+        {
+          "path": "DEVELOPMENT.md",
+          "git_blob": "0fb00b2c79d4b492a844749dd50516fb298d87b8",
+          "mode": "100644",
+          "status": "retained_historical_document",
+          "destination": "docs/history/DEVELOPMENT-container.md"
+        },
+        {
+          "path": "README.md",
+          "git_blob": "42350b6ff096ceb93d7108e2cc26d9919bac921b",
+          "mode": "100644",
+          "status": "retained_historical_document",
+          "destination": "docs/history/README-dev.md"
+        },
+        {
+          "path": "SECURITY.md",
+          "git_blob": "0838c4e52c68619a65d9fcfcc9dc7e4456c2a615",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "SECURITY.md"
+        },
+        {
+          "path": "blueprints/automation/casa/desumidificador_casa.yaml",
+          "git_blob": "6bfabc921d1ce6d7cf92a81b07bd28ef128fb1df",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "blueprints/automation/casa/desumidificador_casa.yaml"
+        },
+        {
+          "path": "ci.py",
+          "git_blob": "c24900f019da46511e707158759efe6b5a313f15",
+          "mode": "100644",
+          "status": "adapted_for_complete_project",
+          "destination": "ci.py"
+        },
+        {
+          "path": "deploy.py",
+          "git_blob": "11ea815ae9260bee1ee4d61988a00675b4c46d2d",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "deploy.py"
+        },
+        {
+          "path": "energy/eredes/AGENTS.md",
+          "git_blob": "4d868fba8ec1ad94758cd5382d99898e35c9d131",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/AGENTS.md"
+        },
+        {
+          "path": "energy/eredes/README.md",
+          "git_blob": "be4fa1c2850eb4064f501d5a9286c14c74449080",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/README.md"
+        },
+        {
+          "path": "energy/eredes/auth_cache.py",
+          "git_blob": "b443d31e4ecc874df4f458b12e071e37dae280c3",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/auth_cache.py"
+        },
+        {
+          "path": "energy/eredes/auth_evidence.py",
+          "git_blob": "ee145a4c5cfcfc29f60d89247f30cba09a7f9df2",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/auth_evidence.py"
+        },
+        {
+          "path": "energy/eredes/auth_probe.py",
+          "git_blob": "912dd9d2a036816ddfefced1b93d0d8307a0775c",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/auth_probe.py"
+        },
+        {
+          "path": "energy/eredes/browser_ui.py",
+          "git_blob": "533d9f4676bbdb04252238aceaa7bc57cbc4a288",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/browser_ui.py"
+        },
+        {
+          "path": "energy/eredes/cloud_verify.py",
+          "git_blob": "9ccd5527869efa534a2ecb4d5b5dbf9188a137e4",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/cloud_verify.py"
+        },
+        {
+          "path": "energy/eredes/docs/cloud-acceptance-2026-12-11.json",
+          "git_blob": "b66420c9254815c628d2c99f0e3ddf98ebdb9aa6",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/docs/cloud-acceptance-2026-12-11.json"
+        },
+        {
+          "path": "energy/eredes/docs/investigation.md",
+          "git_blob": "40dc277416a21e61c8ffcb6582a6801dba023604",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/docs/investigation.md"
+        },
+        {
+          "path": "energy/eredes/docs/monthly-power-public-contract-review.json",
+          "git_blob": "19d3095bb541236dd942d9fcc5602338d3cbfd7f",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/docs/monthly-power-public-contract-review.json"
+        },
+        {
+          "path": "energy/eredes/docs/official-access-request.md",
+          "git_blob": "27d3a9b14280a77942c504e504988c9811f9fa6e",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/docs/official-access-request.md"
+        },
+        {
+          "path": "energy/eredes/docs/operational-acceptance-2026-12-12.json",
+          "git_blob": "3c40679d247d3608de285b323df374dba0e1a086",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/docs/operational-acceptance-2026-12-12.json"
+        },
+        {
+          "path": "energy/eredes/docs/operations.md",
+          "git_blob": "fa885e4af4047317e037d5550b286f09852c2b98",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/docs/operations.md"
+        },
+        {
+          "path": "energy/eredes/docs/phone-login.md",
+          "git_blob": "920b2c1d67e150cda90fefc2c783377682a600b0",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/docs/phone-login.md"
+        },
+        {
+          "path": "energy/eredes/interactive_archive.py",
+          "git_blob": "6daa40aac8a728ba10738114dd7f9fa7684c3f4e",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/interactive_archive.py"
+        },
+        {
+          "path": "energy/eredes/mobile_entry.html",
+          "git_blob": "ef8c4b6edfc5fb7a7ea8d5a288c4dd169d33a115",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/mobile_entry.html"
+        },
+        {
+          "path": "energy/eredes/pif/.gitignore",
+          "git_blob": "e2f1965dcfa0d2b9911bfcf37bf0cda6671b0139",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/README.md",
+          "git_blob": "1c500b654242753edf4cf20cb69c8e501f8f8e89",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/connections/onedrive.template.json",
+          "git_blob": "c62cf14306f0993329aafcf8507ad0933094a7d3",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/connections/postgres.proposed.json",
+          "git_blob": "1a2d3dc75ab4a6019dcd6e0be6bdab1fde2ce603",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/evidence/acceptance.json",
+          "git_blob": "6a08b631f5b6c469e14ed66091f23c12efc44370",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/evidence/manifest-inventory-2026-12-12.json",
+          "git_blob": "58183741085f2526e27b58ef333fb6e0daa4704f",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/evidence/manifest-inventory-after-daily-49028589728.json",
+          "git_blob": "90225fcb60d416b28c35e3c1fb44fc154ba8bd44",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/evidence/operational-update-2026-12-12.json",
+          "git_blob": "8fb24794f4f4ca896d2d8bf895e2fb443dc6c0d0",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/evidence/pipeline-v2-preparation.json",
+          "git_blob": "80e6f7da7efd3f93986e859390bfa94c604300b7",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/pipelines/originals.v1.json",
+          "git_blob": "e3d215985021e63026b8ba47d025f02f6c8c92b7",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/pipelines/originals.v2.json",
+          "git_blob": "722ff4c6d3fac3af2c114b880ffe3fa2b5a38c11",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/prepare_private_handoff.py",
+          "git_blob": "85e2de7f60b97e294e19d0071da134b6a83b6486",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/processors/original_contract/.gitignore",
+          "git_blob": "2432065efb18cdbeaef6665f6ccc1942934d14b6",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/processors/original_contract/README.md",
+          "git_blob": "af2715d5a3510354de1e1de973cf8566a15b718d",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/processors/original_contract/casa_eredes_originals/__init__.py",
+          "git_blob": "ad67890f31ca8bd91883351c4030ae60a278f6a3",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/processors/original_contract/casa_eredes_originals/policy.py",
+          "git_blob": "2bf0089eeaa02d605389d87a0ffbebe9043ed856",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/processors/original_contract/processor.json",
+          "git_blob": "a22be54403305a3ec499e8a1308ea4deb6c7df63",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/processors/original_contract/pyproject.toml",
+          "git_blob": "8bbe756f3f599c6145d6b693e4a7112268732e30",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/processors/original_contract/requirements.lock",
+          "git_blob": "067fa7d44687626c534fa287c1d1f2bbaefefd30",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/processors/original_contract/test-case.json",
+          "git_blob": "e5b103204f83e0c64556b584690fb9adc87a3f6c",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/sql/002_originals.proposed.sql",
+          "git_blob": "013ad35fea229da971e965176c8e579ac1fcbea2",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/pif/sql/grants.proposed.sql",
+          "git_blob": "69b6704462bc9a10aae1a5301841444283fb01a8",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/portal_daily_exports.py",
+          "git_blob": "663af9aa595a2656e3dd51ba1c2f57c6f4d1671e",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/portal_daily_exports.py"
+        },
+        {
+          "path": "energy/eredes/portal_exports.py",
+          "git_blob": "8fe71ea4f473bbc4abd2686d0d77bdb16f6aaafb",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/portal_exports.py"
+        },
+        {
+          "path": "energy/eredes/publish_queue.py",
+          "git_blob": "b691746c2c429ca218ae6e04d51fe2d4cfece871",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/publish_queue.py"
+        },
+        {
+          "path": "energy/eredes/remote_login.py",
+          "git_blob": "a3d1fe7363cab45d67dc826b7fcb3a6c23b4e488",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/remote_login.py"
+        },
+        {
+          "path": "energy/eredes/remote_mobile.py",
+          "git_blob": "ff7bd78d165a35d286ee369552fea8ef5fa25f29",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/remote_mobile.py"
+        },
+        {
+          "path": "energy/eredes/requirements-auth.in",
+          "git_blob": "131786f82757fab1a4b3b742fcdf9371623beb42",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/requirements-auth.in"
+        },
+        {
+          "path": "energy/eredes/requirements-auth.lock",
+          "git_blob": "4aef2d19d5d113fd67092aaca2ab0a868893f5cf",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/requirements-auth.lock"
+        },
+        {
+          "path": "energy/eredes/session_reuse.py",
+          "git_blob": "b8473d3d3189f2c320ff230d334f61bb8ef3b886",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/session_reuse.py"
+        },
+        {
+          "path": "energy/eredes/tailscale-access.json",
+          "git_blob": "1823d5ffd9cb913b58736b51ee045794848c1b5a",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/tailscale-access.json"
+        },
+        {
+          "path": "energy/eredes/tests/test_auth_evidence.py",
+          "git_blob": "f900a3cd3e48272538885ab0cbbd5c91dfba3b97",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/tests/test_auth_evidence.py"
+        },
+        {
+          "path": "energy/eredes/tests/test_auth_probe.py",
+          "git_blob": "41da60d5aea4710c748955ef1da4917d5f079bf6",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/tests/test_auth_probe.py"
+        },
+        {
+          "path": "energy/eredes/tests/test_interactive_archive.py",
+          "git_blob": "40df41d827d34dbde15f59737f780db52c43b55c",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/tests/test_interactive_archive.py"
+        },
+        {
+          "path": "energy/eredes/tests/test_pif_original_policy.py",
+          "git_blob": "14839de9ae497e7781cb2ad43ac12f0e576eb6b9",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/tests/test_portal_daily_exports.py",
+          "git_blob": "2ff019c8f98570fd1f071aa52c156e0ab9d8a777",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/tests/test_portal_daily_exports.py"
+        },
+        {
+          "path": "energy/eredes/tests/test_portal_exports.py",
+          "git_blob": "aebf3814f8ef5d4f37bae90151b8c6533ef82ec2",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/tests/test_portal_exports.py"
+        },
+        {
+          "path": "energy/eredes/tests/test_private_pif_handoff.py",
+          "git_blob": "c4348f87ae44118a23c4b98c87c390311fb79755",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Retired PIF implementation stays only at immutable source; admission/archive replacement exists under airflow, full parity and cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ]
+        },
+        {
+          "path": "energy/eredes/tests/test_schedule_dispatch.py",
+          "git_blob": "a00064fc09c5a9943508002ba17d2804f2f9afab",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/tests/test_schedule_dispatch.py"
+        },
+        {
+          "path": "energy/eredes/tests/test_transport.py",
+          "git_blob": "7e8744b652570ecf23ab89f942e43bd294ef218c",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/tests/test_transport.py"
+        },
+        {
+          "path": "energy/eredes/transport.py",
+          "git_blob": "9279dd98191f070cb22d2c17294000b86223f26d",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            22,
+            26
+          ],
+          "destination": "energy/eredes/transport.py"
+        },
+        {
+          "path": "home.json",
+          "git_blob": "f3d1b8ec030719e120bca97a451b326da042cca4",
+          "mode": "100644",
+          "status": "retained_reference_configuration",
+          "destination": "docs/history/home-development.json"
+        },
+        {
+          "path": "home.py",
+          "git_blob": "e9a5386639c3bc3bb57363abca6dd1d391e7d45f",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "home.py"
+        },
+        {
+          "path": "iot/01_model.sql",
+          "git_blob": "fffe7010725f4fa6dbb7015d094253e30370c952",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/02_catalog.sql",
+          "git_blob": "40aaf36d355958c63d4d7b14904e4a5ca558a23a",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/03_ingestion.sql",
+          "git_blob": "05be6bf328c93e1c4fb567ec3ecb054b7bc541b4",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/04_analytics.sql",
+          "git_blob": "9a45e8ffcc0b5618581ebb025424cd91c4a18843",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/05_backfill.sql",
+          "git_blob": "0b9d2eedab36cd0a8481bf19f69b2b9f7c13f53e",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/06_cutover.sql",
+          "git_blob": "3c4a965258ecea4ef36fb68870f20327d0d14b14",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/07_retire.sql",
+          "git_blob": "980363654e1a42c774cfcd772ff3500b3e34c1ce",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/08_metered_plug_metrics.sql",
+          "git_blob": "0bce19bb7d43d83a3fe603d8806c74b627db7ab5",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/09_recorder_restart_windows.sql",
+          "git_blob": "a9d85ad647f809a9c8170cbd3c3dabf18bc6048e",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/10_observation_aggregates.sql",
+          "git_blob": "9464cbcd83499e72cf5c20ab1463974e4c26734f",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/11_tapo_history_reception.sql",
+          "git_blob": "68c6563feb84488cac4ae0954c19b11a3c14bba5",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/12_tapo_history_reconciliation.sql",
+          "git_blob": "4fb2af5b31477a20be9facff89114f4cf0869ae3",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/13_tapo_history_production_access.sql",
+          "git_blob": "cad9a9bf10259b0601534f70a40626aadf820d56",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/14_recorder_reviewed_windows.sql",
+          "git_blob": "b0905b5563aa72ec5bd174260c8ed0738d9e2448",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/15_energy_outage_balances.sql",
+          "git_blob": "f9478debfecde07285d46f7af4c597137845625a",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/16_tapo_connectivity_windows.sql",
+          "git_blob": "55afb6be6b3c90629955ff14ac9c89a5ebc5126c",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/17_p410m_hourly_history.sql",
+          "git_blob": "6b09632015c6030055bfae58d8bfb0faaba0ada1",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/README.md",
+          "git_blob": "bad819fa6abd78043e44d024ae520c36e3d1facf",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/archive_statistics.py",
+          "git_blob": "4567e5a2a43c0b6bf1a3bb89e0e4a95f2cce5838",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/matter_snapshot.py",
+          "git_blob": "d5a349f21fcab382a1f7ef2e1c4172fdaa23acc0",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/reconcile_tapo.py",
+          "git_blob": "7631646bf3f9e5f18d629faf72145270c1f1f06c",
+          "mode": "100755",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/run.py",
+          "git_blob": "0e8387b1e2ddb268f677f96f7bf3386a55a26f8b",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/tapo_recovery.py",
+          "git_blob": "1b13e5d900476ce786e3d8ab060923d5c2137c4b",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/tapo_replay.py",
+          "git_blob": "5e1532db2296cc6f449f26752128bfda0a6dd68d",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/test_tapo_recovery.py",
+          "git_blob": "794de439a5118dd88268e407ae921b81184b4704",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/tests-aggregates.sql",
+          "git_blob": "2be3d4baa63c40df56c41a322b5aaf6ab7d4d4e9",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/tests-energy-outage-balances.sql",
+          "git_blob": "8d280664956a622a4547d9ef0709a885314174cf",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/tests-tapo-connectivity.sql",
+          "git_blob": "70b9e99b7250018dd49a8031046bc4d5de84f249",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/tests-tapo-reconciliation.sql",
+          "git_blob": "78af2e14ea05a578c9b5316ad445ab47db68f8a5",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "iot/tests.sql",
+          "git_blob": "b583f4245bebfc30f67b2f8bcd13e2a3d1a8e6d3",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "lab.py",
+          "git_blob": "3ac47cb33e2f749641a8e650b126fe388183d63e",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "lab.py"
+        },
+        {
+          "path": "migrations/recorder-live-v1.sql",
+          "git_blob": "f01af22a19d57776f9ade8d846180dd94c4455fb",
+          "mode": "100644",
+          "status": "data_migration_pending",
+          "reason": "Recorder candidate exists under airflow; migrate remaining identity, Matter/Tapo and SQL semantics without restoring legacy dispatch/checkpoints.",
+          "casa_issues": [
+            13,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "path": "migrations/ui-editors-v1.yaml",
+          "git_blob": "cf8e96469a5ecaf466194b5b30dfdb0be102f4e0",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "migrations/ui-editors-v1.yaml"
+        },
+        {
+          "path": "releases/0.1.0.md",
+          "git_blob": "23d8d104dac6cfdd5f40c6488f6eeef0d5607ca2",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "releases/0.1.0.md"
+        },
+        {
+          "path": "releases/0.1.1.md",
+          "git_blob": "95df95455b17fb2496b0c29865eb8041733707f5",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "releases/0.1.1.md"
+        },
+        {
+          "path": "seeds/automations.yaml",
+          "git_blob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/automations.yaml"
+        },
+        {
+          "path": "seeds/configuration.yaml",
+          "git_blob": "3214792e6e0c5ee22dbc5c92c3c5dff1eeab5ee4",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/configuration.yaml"
+        },
+        {
+          "path": "seeds/home-dashboard.yaml",
+          "git_blob": "f54150932c78aee35657567601d27f35c6f581ef",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/home-dashboard.yaml"
+        },
+        {
+          "path": "seeds/home-profile-automation.yaml",
+          "git_blob": "adf5629cca41c1f328d41d126fb2ba136128de1b",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/home-profile-automation.yaml"
+        },
+        {
+          "path": "seeds/home-profile.yaml",
+          "git_blob": "bdea71927434349e64405a8b23d3c301309e35ca",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/home-profile.yaml"
+        },
+        {
+          "path": "seeds/scenes.yaml",
+          "git_blob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/scenes.yaml"
+        },
+        {
+          "path": "seeds/scripts.yaml",
+          "git_blob": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/scripts.yaml"
+        },
+        {
+          "path": "tests/test_deploy.py",
+          "git_blob": "c35777e12c94dfa1afa016e14656ffa8f3aeca2e",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "tests/test_deploy.py"
+        },
+        {
+          "path": "tests/test_lab.py",
+          "git_blob": "bf2b715cf8e8710e606d9efc279b0569bb145a9b",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "tests/test_lab.py"
+        },
+        {
+          "path": "tools/network_probe.py",
+          "git_blob": "3560346344e06048bee00ae53e93bea930b97d82",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "tools/network_probe.py"
+        }
+      ],
+      "counts": {
+        "adapted_for_complete_project": 4,
+        "cloud_source_preserved_candidate": 39,
+        "data_migration_pending": 55,
+        "retained_historical_document": 3,
+        "retained_reference_configuration": 1,
+        "retained_unchanged": 20
+      }
+    },
+    {
+      "name": "local-operational",
+      "commit": "336cbff54bcae8f0811e829b0746fe7ca6ce3c90",
+      "file_count": 25,
+      "files": [
+        {
+          "path": ".githooks/pre-commit",
+          "git_blob": "e549fda78d316695e59bda1d189b0974da89f2eb",
+          "mode": "100755",
+          "status": "adapted_for_complete_project",
+          "destination": ".githooks/pre-commit"
+        },
+        {
+          "path": ".github/CODEOWNERS",
+          "git_blob": "26f2246ebc0b863ae185603b3798eb951c98bf7c",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": ".github/CODEOWNERS"
+        },
+        {
+          "path": ".github/dependabot.yml",
+          "git_blob": "3a626c3a7f273f265f605f38cea73e62608085e8",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": ".github/dependabot.yml"
+        },
+        {
+          "path": ".github/workflows/pipeline.yml",
+          "git_blob": "3b50e276e7d46923b5045effa486c2cee63e84e5",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            30
+          ],
+          "destination": ".github/workflows/pipeline.yml"
+        },
+        {
+          "path": ".gitignore",
+          "git_blob": "c32a817672e675b85d8b92cfa0543d90b1eba46b",
+          "mode": "100644",
+          "status": "adapted_for_complete_project",
+          "destination": ".gitignore"
+        },
+        {
+          "path": "AGENTS.md",
+          "git_blob": "6134025f8d92c453a75f1cfd8e93ed44987be865",
+          "mode": "100644",
+          "status": "adapted_for_complete_project",
+          "destination": "AGENTS.md"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "git_blob": "f5177c8f64716088969b5e56f5c43cf76939dc11",
+          "mode": "100644",
+          "status": "adapted_for_complete_project",
+          "destination": "CONTRIBUTING.md"
+        },
+        {
+          "path": "README.md",
+          "git_blob": "a7e3310b7d3c40b8adfb52b00f23ed8c27b5820f",
+          "mode": "100644",
+          "status": "adapted_for_complete_project",
+          "destination": "README.md"
+        },
+        {
+          "path": "SECURITY.md",
+          "git_blob": "0838c4e52c68619a65d9fcfcc9dc7e4456c2a615",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "SECURITY.md"
+        },
+        {
+          "path": "ci.py",
+          "git_blob": "c24900f019da46511e707158759efe6b5a313f15",
+          "mode": "100644",
+          "status": "adapted_for_complete_project",
+          "destination": "ci.py"
+        },
+        {
+          "path": "deploy.py",
+          "git_blob": "11ea815ae9260bee1ee4d61988a00675b4c46d2d",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "deploy.py"
+        },
+        {
+          "path": "home.json",
+          "git_blob": "34838fe84559415f254bfcf33bfa94b95df91535",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "home.json"
+        },
+        {
+          "path": "home.py",
+          "git_blob": "e9a5386639c3bc3bb57363abca6dd1d391e7d45f",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "home.py"
+        },
+        {
+          "path": "lab.py",
+          "git_blob": "3ac47cb33e2f749641a8e650b126fe388183d63e",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "lab.py"
+        },
+        {
+          "path": "migrations/ui-editors-v1.yaml",
+          "git_blob": "cf8e96469a5ecaf466194b5b30dfdb0be102f4e0",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "migrations/ui-editors-v1.yaml"
+        },
+        {
+          "path": "release.json",
+          "git_blob": "d20ee8fc213d541e2529e81d151be38f800b5a4d",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "release.json"
+        },
+        {
+          "path": "releases/0.1.0.md",
+          "git_blob": "23d8d104dac6cfdd5f40c6488f6eeef0d5607ca2",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "releases/0.1.0.md"
+        },
+        {
+          "path": "releases/0.1.1.md",
+          "git_blob": "95df95455b17fb2496b0c29865eb8041733707f5",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "releases/0.1.1.md"
+        },
+        {
+          "path": "seeds/automations.yaml",
+          "git_blob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/automations.yaml"
+        },
+        {
+          "path": "seeds/configuration.yaml",
+          "git_blob": "3214792e6e0c5ee22dbc5c92c3c5dff1eeab5ee4",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/configuration.yaml"
+        },
+        {
+          "path": "seeds/home-dashboard.yaml",
+          "git_blob": "f54150932c78aee35657567601d27f35c6f581ef",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/home-dashboard.yaml"
+        },
+        {
+          "path": "seeds/home-profile-automation.yaml",
+          "git_blob": "adf5629cca41c1f328d41d126fb2ba136128de1b",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/home-profile-automation.yaml"
+        },
+        {
+          "path": "seeds/home-profile.yaml",
+          "git_blob": "bdea71927434349e64405a8b23d3c301309e35ca",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/home-profile.yaml"
+        },
+        {
+          "path": "seeds/scenes.yaml",
+          "git_blob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/scenes.yaml"
+        },
+        {
+          "path": "seeds/scripts.yaml",
+          "git_blob": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/scripts.yaml"
+        }
+      ],
+      "counts": {
+        "adapted_for_complete_project": 6,
+        "cloud_source_preserved_candidate": 1,
+        "retained_unchanged": 18
+      }
+    },
+    {
+      "name": "local-eredes-schedule",
+      "commit": "86ffab9bcd3d731fd7de9fa7f9b8b229346a5c36",
+      "file_count": 30,
+      "files": [
+        {
+          "path": ".githooks/pre-commit",
+          "git_blob": "e549fda78d316695e59bda1d189b0974da89f2eb",
+          "mode": "100755",
+          "status": "adapted_for_complete_project",
+          "destination": ".githooks/pre-commit"
+        },
+        {
+          "path": ".github/CODEOWNERS",
+          "git_blob": "26f2246ebc0b863ae185603b3798eb951c98bf7c",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": ".github/CODEOWNERS"
+        },
+        {
+          "path": ".github/EREDES_SCHEDULE.md",
+          "git_blob": "404e3cb091e3631e37b808130181bf27595aa7ac",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            30
+          ],
+          "destination": ".github/EREDES_SCHEDULE.md"
+        },
+        {
+          "path": ".github/dependabot.yml",
+          "git_blob": "3a626c3a7f273f265f605f38cea73e62608085e8",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": ".github/dependabot.yml"
+        },
+        {
+          "path": ".github/eredes_dispatch.py",
+          "git_blob": "a477a24697a7f87a62ca1a1bee0d15d3f7fdd56d",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            30
+          ],
+          "destination": ".github/eredes_dispatch.py"
+        },
+        {
+          "path": ".github/workflows/eredes-cron-canary.yml",
+          "git_blob": "b1f7bb1158ce44984d53d648afcd3a1f8b5cd908",
+          "mode": "100644",
+          "status": "historical_diagnostic_archived",
+          "reason": "One-shot cron diagnostic preserved byte-for-byte outside active workflows; future validation observes native controller schedule events, without another periodic probe.",
+          "casa_issues": [
+            20,
+            21,
+            30
+          ],
+          "destination": "docs/migration/archive/eredes-cron-canary.yml"
+        },
+        {
+          "path": ".github/workflows/eredes-explore.yml",
+          "git_blob": "473940cd301d7fba902466896a704fbd025924c0",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            30
+          ],
+          "destination": ".github/workflows/eredes-explore.yml"
+        },
+        {
+          "path": ".github/workflows/eredes-schedule.yml",
+          "git_blob": "4a3a49f3517f126f3df18633e7f08ec9ddc85bee",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            30
+          ],
+          "destination": ".github/workflows/eredes-schedule.yml"
+        },
+        {
+          "path": ".github/workflows/pipeline.yml",
+          "git_blob": "3b50e276e7d46923b5045effa486c2cee63e84e5",
+          "mode": "100644",
+          "status": "cloud_source_preserved_candidate",
+          "reason": "Owner exception: retain GitHub cloud collection. Candidate has explicit branch selection, main/dev defaults unchanged; no airflow activation. Real parity/cutover pending.",
+          "casa_issues": [
+            20,
+            21,
+            30
+          ],
+          "destination": ".github/workflows/pipeline.yml"
+        },
+        {
+          "path": ".gitignore",
+          "git_blob": "c32a817672e675b85d8b92cfa0543d90b1eba46b",
+          "mode": "100644",
+          "status": "adapted_for_complete_project",
+          "destination": ".gitignore"
+        },
+        {
+          "path": "AGENTS.md",
+          "git_blob": "6134025f8d92c453a75f1cfd8e93ed44987be865",
+          "mode": "100644",
+          "status": "adapted_for_complete_project",
+          "destination": "AGENTS.md"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "git_blob": "f5177c8f64716088969b5e56f5c43cf76939dc11",
+          "mode": "100644",
+          "status": "adapted_for_complete_project",
+          "destination": "CONTRIBUTING.md"
+        },
+        {
+          "path": "README.md",
+          "git_blob": "a7e3310b7d3c40b8adfb52b00f23ed8c27b5820f",
+          "mode": "100644",
+          "status": "adapted_for_complete_project",
+          "destination": "README.md"
+        },
+        {
+          "path": "SECURITY.md",
+          "git_blob": "0838c4e52c68619a65d9fcfcc9dc7e4456c2a615",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "SECURITY.md"
+        },
+        {
+          "path": "ci.py",
+          "git_blob": "c24900f019da46511e707158759efe6b5a313f15",
+          "mode": "100644",
+          "status": "adapted_for_complete_project",
+          "destination": "ci.py"
+        },
+        {
+          "path": "deploy.py",
+          "git_blob": "11ea815ae9260bee1ee4d61988a00675b4c46d2d",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "deploy.py"
+        },
+        {
+          "path": "home.json",
+          "git_blob": "34838fe84559415f254bfcf33bfa94b95df91535",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "home.json"
+        },
+        {
+          "path": "home.py",
+          "git_blob": "e9a5386639c3bc3bb57363abca6dd1d391e7d45f",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "home.py"
+        },
+        {
+          "path": "lab.py",
+          "git_blob": "3ac47cb33e2f749641a8e650b126fe388183d63e",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "lab.py"
+        },
+        {
+          "path": "migrations/ui-editors-v1.yaml",
+          "git_blob": "cf8e96469a5ecaf466194b5b30dfdb0be102f4e0",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "migrations/ui-editors-v1.yaml"
+        },
+        {
+          "path": "release.json",
+          "git_blob": "d20ee8fc213d541e2529e81d151be38f800b5a4d",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "release.json"
+        },
+        {
+          "path": "releases/0.1.0.md",
+          "git_blob": "23d8d104dac6cfdd5f40c6488f6eeef0d5607ca2",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "releases/0.1.0.md"
+        },
+        {
+          "path": "releases/0.1.1.md",
+          "git_blob": "95df95455b17fb2496b0c29865eb8041733707f5",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "releases/0.1.1.md"
+        },
+        {
+          "path": "seeds/automations.yaml",
+          "git_blob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/automations.yaml"
+        },
+        {
+          "path": "seeds/configuration.yaml",
+          "git_blob": "3214792e6e0c5ee22dbc5c92c3c5dff1eeab5ee4",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/configuration.yaml"
+        },
+        {
+          "path": "seeds/home-dashboard.yaml",
+          "git_blob": "f54150932c78aee35657567601d27f35c6f581ef",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/home-dashboard.yaml"
+        },
+        {
+          "path": "seeds/home-profile-automation.yaml",
+          "git_blob": "adf5629cca41c1f328d41d126fb2ba136128de1b",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/home-profile-automation.yaml"
+        },
+        {
+          "path": "seeds/home-profile.yaml",
+          "git_blob": "bdea71927434349e64405a8b23d3c301309e35ca",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/home-profile.yaml"
+        },
+        {
+          "path": "seeds/scenes.yaml",
+          "git_blob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/scenes.yaml"
+        },
+        {
+          "path": "seeds/scripts.yaml",
+          "git_blob": "0967ef424bce6791893e9a57bb952f80fd536e93",
+          "mode": "100644",
+          "status": "retained_unchanged",
+          "destination": "seeds/scripts.yaml"
+        }
+      ],
+      "counts": {
+        "adapted_for_complete_project": 6,
+        "cloud_source_preserved_candidate": 5,
+        "historical_diagnostic_archived": 1,
+        "retained_unchanged": 18
+      }
+    }
+  ],
+  "source_worktrees": [
+    {
+      "worktree": "home-infrastructure",
+      "head": "336cbff54bcae8f0811e829b0746fe7ca6ce3c90",
+      "tracked_and_public_untracked_status": "clean"
+    },
+    {
+      "worktree": "home-infrastructure-dev",
+      "head": "d3839d0e4df3f7f56886d393c89bb02f0973969b",
+      "tracked_and_public_untracked_status": "clean"
+    },
+    {
+      "worktree": "home-infrastructure-eredes-schedule",
+      "head": "86ffab9bcd3d731fd7de9fa7f9b8b229346a5c36",
+      "tracked_and_public_untracked_status": "clean"
+    }
+  ],
+  "local_review": {
+    "scope": "Public project areas only; no recursive export of private/runtime directories",
+    "additional_public_untracked_sources": [],
+    "excluded_generated_copies": "PIF processor build/lib and dist reproduce tracked legacy sources and outputs",
+    "excluded_in_place": [
+      ".state",
+      ".private",
+      "backups",
+      ".storage",
+      ".venv*",
+      ".research",
+      "__pycache__",
+      ".ruff_cache",
+      "generated package metadata",
+      "VM disks and operational PostgreSQL data"
+    ],
+    "private_data_migration": "Not performed; originals remain in their environments"
+  },
+  "active_data_root": "airflow/",
+  "legacy_schedulers_copied": false,
+  "pif_consumers_copied": false,
+  "production_data_or_services_modified": false,
+  "promotion_to_main": "Pending explicit review, functional/security parity, recovery and authorized cutover",
+  "migration_candidate_progress": {
+    "historical_iot": {
+      "models": 47,
+      "typed_relations": 23,
+      "analytic_and_reconciliation_views": 23,
+      "synthetic_parity_differences": 0,
+      "mapping": "airflow/tests/integration/legacy_iot_map.json",
+      "evidence": "airflow/docs/legacy-iot-validation-2026-12-13.json",
+      "production_parity": "pending"
+    },
+    "provider_compatibility": "https://github.com/PedroMglo/Airflow-Management/issues/21",
+    "note": "Original per-file pending classifications remain valid until real parity and cutover; candidate code does not close production acceptance.",
+    "native_iot": {
+      "models_built": 70,
+      "tests_passed": 86,
+      "analytic_views_compared": 23,
+      "differences": 0,
+      "production_parity": "pending",
+      "evidence": "airflow/docs/migration-completion.md"
+    },
+    "eredes_cloud_exception": "Existing GitHub Actions collector preserved; no Airflow collector DAG; only downstream migrated. PIF consumer code excluded.",
+    "eredes_cloud_transition": {
+      "defaults": {
+        "controller": "main",
+        "collector": "dev"
+      },
+      "candidate_prepared": true,
+      "activated": false,
+      "credential_caches_cross_branch": false,
+      "first_airflow_oauth_bootstrap": "explicit manual reset required",
+      "evidence": "energy/eredes/docs/cloud-branch-transition.md",
+      "production_parity": "pending"
+    }
+  },
+  "cloud_collector_preserved": true
+}

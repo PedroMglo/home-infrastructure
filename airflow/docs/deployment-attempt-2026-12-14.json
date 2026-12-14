@@ -1,0 +1,78 @@
+{
+  "observed_at": "2026-12-14T16:28:41.094001+00:00",
+  "project": "casa-inteligente",
+  "environment": "conformance",
+  "candidate": "9fd4c10f0ba22c9ae174a634e1177b8b3f438d4e",
+  "manager_commit": "a3d3c32322f85e58a67041e655bf4f14f4ae1012",
+  "deployment_pr": 196,
+  "deployment_run": "https://github.com/PedroMglo/Airflow-Management/actions/runs/49331660338",
+  "native_result": {
+    "dev": "FAIL_ROLLED_BACK_PAUSED",
+    "prd": "SUCCESS_OTHER_PROJECTS_ONLY"
+  },
+  "candidate_validation": {
+    "status": "PASS",
+    "dags": 10,
+    "dbt_parse": "PASS"
+  },
+  "staging_observation": {
+    "verified_envelopes": 17,
+    "desired_envelopes": 18,
+    "failed_resource": "casa_inteligente_onedrive_auth",
+    "observed_directory_uid": 1000,
+    "observed_directory_mode": "0770",
+    "required_directory_mode": "0700",
+    "profile_delivered": false,
+    "scope": "Observation before rollback, not current live availability"
+  },
+  "cause": "Grouped volume initialization discarded the authorized private directory mode and applied shared 0770 defaults",
+  "correction": {
+    "pull_request": "https://github.com/PedroMglo/Airflow-Management/pull/202",
+    "source": "03995b9d08a3f2edda147c12411759b71022bf36",
+    "tests": 242,
+    "local_status": "PASS",
+    "remote_ci": "PASS",
+    "merged": false
+  },
+  "rollback_review": {
+    "observed_at": "2026-12-14T16:27:31.497375+00:00",
+    "status": "ROLLBACK_ACKNOWLEDGED_PAUSED",
+    "failed_manager": "a3d3c32322f85e58a67041e655bf4f14f4ae1012",
+    "retained_manager": "3486e36f2341ce399e47a6ae8b70c998e05d7afd",
+    "healthy_services_match_snapshot": 7,
+    "active_runs": 0,
+    "all_dags_paused": true,
+    "candidate_admitted": false,
+    "business_data_loaded": false,
+    "acknowledged": true,
+    "resource_proofs": [
+      {
+        "project_id": "casa-inteligente",
+        "commit": "23d4475e4f26db40749e95ad3b33c1c18ed72326",
+        "status": "VERIFIED_BY_NATIVE_RECONCILER"
+      },
+      {
+        "project_id": "conformance-files",
+        "commit": "653ea257754e390d701cb3ee6eaacdf0e9dd940a",
+        "status": "VERIFIED_BY_NATIVE_RECONCILER"
+      },
+      {
+        "project_id": "conformance-tabular",
+        "commit": "a12157da6064dacaaaf03da205c95f88f1b8ab5e",
+        "status": "VERIFIED_BY_NATIVE_RECONCILER"
+      }
+    ],
+    "scope": "Only prior approved versions reverified; no failed candidate admitted"
+  },
+  "business_dag_executed": false,
+  "business_data_loaded": false,
+  "oauth_collector_credential_changed": false,
+  "production_enabled": false,
+  "scope": "Failed resource-delivery attempt; not migration acceptance or an authorization record",
+  "workflow": {
+    "state": "disabled_manually",
+    "reason": "Temporary incident pause to prevent repeating known private-volume initialization failure before corrective PR #202 is integrated",
+    "restore_after": "Merge correction and resume native deployment",
+    "observed_at": "2026-12-14T16:30:44.738912+00:00"
+  }
+}

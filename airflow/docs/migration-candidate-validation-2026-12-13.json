@@ -1,0 +1,327 @@
+{
+  "date": "2026-12-13T06:51:34.784883+00:00",
+  "scope": "synthetic candidate acceptance; no deployment/production parity",
+  "baseline_commit": "feb09dfb8d2df5dc243eb1dc866e61b5ae421a88",
+  "runtime": {
+    "id": "sha256:e873bf1173b10742ac88dce714282566af49cc740daaad1b3e280661e7447965",
+    "base": "sha256:584a16df1f39f334e99e58db7b2924f79ba09f71ad87fe3ad00bc3a63dbe2fd0",
+    "requirements_sha256": "c5c4b68adad785a33ef8dba06bdae081bea00c0666f87a4dc7498bbb74bfdb4c"
+  },
+  "airflow_version": "3.4.1",
+  "dbt_version": "1.12.8",
+  "unit_suites": {
+    "application": 28,
+    "data": 43,
+    "cloud": 39
+  },
+  "dag_count": 10,
+  "project_checks": 43,
+  "native_requests": 16,
+  "native_models": 70,
+  "native_dbt_passes": 86,
+  "native_parity": {
+    "status": "PASS",
+    "synthetic": true,
+    "objects": [
+      {
+        "object": "iot_canonical_observations",
+        "rows": 56,
+        "differences": 0
+      },
+      {
+        "object": "iot_device_current_state",
+        "rows": 22,
+        "differences": 0
+      },
+      {
+        "object": "iot_room_environment",
+        "rows": 3,
+        "differences": 0
+      },
+      {
+        "object": "iot_environment_segments",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "object": "iot_environment_hour_segments",
+        "rows": 2,
+        "differences": 0
+      },
+      {
+        "object": "iot_room_hourly_environment",
+        "rows": 2,
+        "differences": 0
+      },
+      {
+        "object": "iot_room_daily_environment",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "object": "iot_energy_counter_deltas",
+        "rows": 19,
+        "differences": 0
+      },
+      {
+        "object": "iot_energy_consumption_hourly",
+        "rows": 8,
+        "differences": 0
+      },
+      {
+        "object": "iot_energy_consumption_daily",
+        "rows": 6,
+        "differences": 0
+      },
+      {
+        "object": "iot_device_availability",
+        "rows": 11,
+        "differences": 0
+      },
+      {
+        "object": "iot_water_leak_events",
+        "rows": 0,
+        "differences": 0
+      },
+      {
+        "object": "iot_dehumidifier_sessions",
+        "rows": 0,
+        "differences": 0
+      },
+      {
+        "object": "iot_environment_pairs",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "object": "iot_room_dew_point",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "object": "iot_room_absolute_humidity",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "object": "int_iot_recorder_restart_windows",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "object": "iot_observation_aggregates",
+        "rows": 2,
+        "differences": 0
+      },
+      {
+        "object": "int_iot_tapo_history_reconciliation",
+        "rows": 9,
+        "differences": 0
+      },
+      {
+        "object": "iot_tapo_history_gap_means",
+        "rows": 1,
+        "differences": 0
+      },
+      {
+        "object": "iot_energy_outage_balances",
+        "rows": 7,
+        "differences": 0
+      },
+      {
+        "object": "int_iot_tapo_connectivity_windows",
+        "rows": 0,
+        "differences": 0
+      },
+      {
+        "object": "iot_p410m_hourly_history",
+        "rows": 2,
+        "differences": 0
+      }
+    ],
+    "historical_ids_preserved": true,
+    "identity_snapshot": true,
+    "new_sequence_ids_compared_by_business_key": true
+  },
+  "matter_parity": {
+    "status": "PASS",
+    "synthetic": true,
+    "objects": [
+      {
+        "object": "observations",
+        "expected": 25,
+        "actual": 25,
+        "differences": 0
+      },
+      {
+        "object": "diagnostics",
+        "expected": 3,
+        "actual": 3,
+        "differences": 0
+      }
+    ]
+  },
+  "evidence_sha256": {
+    "source-ci-final.log": "0a8077b94a51bfb5e429d7537d7d53997938537c70e28e2c8932dec12ea896f2",
+    "recorder-final2.log": "97efe642add56d9aaddfbb15db15542b45d4b4edb49e7bf30769645bea01dcb6",
+    "archive-final.log": "998da7e775dd218e148479c643224ee97ea805ac7043b8baff796cfd5c943ff5",
+    "catalog-changes.log": "a57dfb3f2622835c226a935d1c8e233a6a8db71d7a497938279869736dc43b02",
+    "dlt-lineage-final3.log": "54eb77706344fe83f445923a8d88b7150c83c683dc364b5d43e49a354bb1f73f",
+    "dbt-lineage.log": "377a05b2bae147e527bcd82805619256b1d530327f546a91f5f53766a97dd117",
+    "check_recorder.py.log": "11a6ca6446b104bec54ac403595646ef374d4e06e2071a0d9a9b1876269e7d61",
+    "native-parity-replay.json": "1703515b10bcb01e3f7b8b04303bb553dff5c510660c869b5104cecb28a324bc",
+    "dbt-all-final-full-refresh/run_results.json": "5912ae715637cd7cf550d45fdaf62fb260cc3d30fabb766492ffc36146b4abc3",
+    "check_task_guards.py.log": "eb6bbc07db0523e554d7488cbc43e3da74ac92c4142cc9d814f7551ff392e963",
+    "archive-image.log": "cdcc520735f1100a5ad9734d6f03d8cdddd98d49ffee345ddf049238953ff15f",
+    "eredes-security.log": "7ec02421189ec66b13621428790e41383e4abb96276a4f40b837b601769f3a3b",
+    "published-requests.json": "131a287c46506c3ce62b779233090d9732a0844ee8a65a5a79daeb6460512b3e"
+  },
+  "production_services_modified": false,
+  "manager_modified": false,
+  "production_parity": "pending",
+  "cloud_collector": "preserved GitHub hosted runner; no Airflow collector DAG",
+  "signature_waiver": "Explicit owner instruction for this migration; hooks and external gates retained",
+  "tested_code_commit": "fa5a03d992630d7f75443b52abe998e26cd4db14",
+  "code_ci": {
+    "conclusion": "success",
+    "run_id": 49078831823,
+    "url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49078831823"
+  },
+  "task_body_mock_tests": 6,
+  "eredes_security": {
+    "positive": [
+      "native_dlt_load",
+      "dbt_read_raw",
+      "dbt_write_marts"
+    ],
+    "negative_permissions": 7,
+    "workloads_superuser": false,
+    "scope": "New synthetic database/roles in verified networkless tmpfs fixture; no production DDL"
+  },
+  "archive_tested_inside_exact_candidate_image": true,
+  "native_resource_lifecycle_results": [
+    {
+      "kind": "access",
+      "id": "casa_inteligente_artifacts",
+      "issue": 44,
+      "request_sha256": "a3a9f0cf0675b6bb615d1794755138db67cb2416c25225d48737d7b1b3e11957",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/44"
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_graph",
+      "issue": 45,
+      "request_sha256": "b98bd906770f182610e4c10bd812fef8d1f18c5a935765865b1ca42eb6c84cb9",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/45"
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_microsoft_login",
+      "issue": 46,
+      "request_sha256": "880e464c48b56dfd5d479089800bef312f88a50b7c241cb103e63f0d3e4aee2e",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/46"
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_onedrive_auth",
+      "issue": 47,
+      "request_sha256": "39b6689a531ac622358d4161900a3d818d19122456d96422553c6ef305d6be98",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/47"
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_state",
+      "issue": 48,
+      "request_sha256": "4a29f311658b0180366308cdfbbb6fdb2a06fe1324d086be0b91e32806c5ee0d",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/48"
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_eredes_dbt",
+      "issue": 49,
+      "request_sha256": "96d297d83e3d6b80dd75109a50cc1a74895d5625460da54334fedfaa8ee9e793",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/49"
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_eredes_raw",
+      "issue": 50,
+      "request_sha256": "15fcb6e642857ec704daa87419bc79808808f8cab3405e1aeee2e910d7407809",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/50"
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_legacy_iot_read",
+      "issue": 51,
+      "request_sha256": "f58db3f424147fc6f2e28eee25c745a6bbb616bf174c0d64ac491569619df3be",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/51"
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_postgres_dbt",
+      "issue": 52,
+      "request_sha256": "79d06e3cb0c015311a7c4fbed9b653ebd542fc4a9f14cf1137fb23a8b21f79be",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/52"
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_postgres_raw",
+      "issue": 53,
+      "request_sha256": "e2bf6b0bdb499c037b2f44dec83ae830d7aeb6b851a5b52822a9dd7d2552c4bb",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/53"
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_recorder_read",
+      "issue": 19,
+      "request_sha256": "8eecf33fa2545dfe091573a49e6cb171abcb841e4549f66d857970fe7147f017",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/19"
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_test_dbt",
+      "issue": 6,
+      "request_sha256": "fdc8aad763611f73c68f2078d722cddaa450aed2afe2cfc3039bb7f801b1979c",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/6"
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_test_raw",
+      "issue": 7,
+      "request_sha256": "85e0af24e10c2d0081006334282e5b77db101545cc7068429f7fb73132358087",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/7"
+    },
+    {
+      "kind": "resource",
+      "id": "casa_inteligente_dlt",
+      "issue": 54,
+      "request_sha256": "826ef3be13d0c697af7b8557894c2cf50aa82ee9fe3e2a0be98f2606dfcd7282",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/54"
+    },
+    {
+      "kind": "resource",
+      "id": "casa_inteligente_worker",
+      "issue": 55,
+      "request_sha256": "8b3d37ce7f11c21b62f0469a76b7008f275cc04ecef949b5134b7924a0181e21",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/55"
+    },
+    {
+      "kind": "runtime",
+      "id": "casa-inteligente-py312-v2",
+      "issue": 56,
+      "request_sha256": "8c804782e66fa508c31643420b817cbeb9200a0074647c99d869d940e77ca1a8",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/56"
+    },
+    {
+      "kind": "security_exception",
+      "id": "dlt_orjson_conformance_001",
+      "issue": 31,
+      "request_sha256": "56cc3219b180a5f3298baaf28ac4cd3a1ba44571c31a286e68e54cc9924f6b45",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/31"
+    }
+  ],
+  "native_consumer_requests": 16,
+  "manager_existing_security_exception_discovered": 1,
+  "evidence_snapshot": "Private project-owned verified-evidence-fa5a03d, retained without credentials in Git",
+  "note": "This evidence update and the additional security acceptance test do not change production code/contracts tested in fa5a03d."
+}

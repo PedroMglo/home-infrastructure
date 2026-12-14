@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-13",
+  "scope": "Isolated synthetic acceptance only; no operational deployment or data migrated",
+  "dlt_version": "1.33.0",
+  "python_version": "3.12.13",
+  "integration": {
+    "status": "PASS",
+    "raw_state_revisions": 5,
+    "current_state_events": 4,
+    "raw_aggregate_revisions": 3,
+    "current_aggregate_events": 2,
+    "checks": [
+      "incremental",
+      "replay",
+      "lower_late_id_reconciliation",
+      "immutable_revisions",
+      "aggregate_correction",
+      "state_recovery",
+      "watermark_regression_failure",
+      "source_loader_dbt_negative_permissions",
+      "zero_false_unavailable_preserved"
+    ]
+  },
+  "dbt": {
+    "status": "PASS",
+    "models": 6,
+    "data_tests": 12,
+    "results_sha256": "edc0dacc66d865831adc0762ab8c431359c39e248c80d17f20c527d2f9cabbe8",
+    "target_schema": "casa_migration_fixture",
+    "layer_schemas": [
+      "casa_migration_fixture_staging",
+      "casa_migration_fixture_intermediate",
+      "casa_migration_fixture_marts"
+    ]
+  },
+  "airflow": {
+    "version": "3.4.1",
+    "image": "sha256:964071d117836f63f4ed8a6b3ab4dd3a49c1d62cbde53cb3797d3a65c7ac8882",
+    "unregistered_project_rejected": true,
+    "graph_semantics": "PASS in isolated process with mocked policy; not deployment authorization",
+    "dags": 3,
+    "schedules": null,
+    "paused": true,
+    "opt_in": true
+  },
+  "manager_contracts": {
+    "status": "PASS",
+    "project_checks": 38,
+    "requests": [
+      {
+        "kind": "connection",
+        "id": "casa_migration_postgres_dbt",
+        "path": "airflow/contracts/connections/casa_migration_postgres_dbt.yml",
+        "sha256": "4c0b6da3009f9cf9210a939b91e805069f5006df8455d0fb87e32b0ca11ebc27"
+      },
+      {
+        "kind": "connection",
+        "id": "casa_migration_postgres_raw",
+        "path": "airflow/contracts/connections/casa_migration_postgres_raw.yml",
+        "sha256": "8f57c23d6e96df835578d9b5a1acccfccf98e00f517e0668c206886b641050ac"
+      },
+      {
+        "kind": "connection",
+        "id": "casa_migration_recorder_read",
+        "path": "airflow/contracts/connections/casa_migration_recorder_read.yml",
+        "sha256": "70712780288a5315686f0a4b6a1d7131ad5ee731d2ff442f5aa4ec68392fa686"
+      },
+      {
+        "kind": "runtime",
+        "id": "casa-migration-py312-v1",
+        "path": "airflow/contracts/runtimes/casa-migration-py312-v1.yml",
+        "sha256": "4f65a370569763f90cf0bb9e3d3ad654960fa39dd005a758992f964076964125"
+      },
+      {
+        "kind": "resource",
+        "id": "casa_migration_dlt",
+        "path": "airflow/contracts/resources/casa_migration_dlt.yml",
+        "sha256": "d8f71bdbdb697bcf9a8a54304cfb4c2141b95d63860496f05b96b6d6d9fa7087"
+      },
+      {
+        "kind": "resource",
+        "id": "casa_migration_tasks",
+        "path": "airflow/contracts/resources/casa_migration_tasks.yml",
+        "sha256": "4af4058bcef20543fbcac0ee9a703b05dca95a82759007e971dea14a23c962e2"
+      },
+      {
+        "kind": "access",
+        "id": "casa_migration_artifacts",
+        "path": "airflow/contracts/access/casa_migration_artifacts.yml",
+        "sha256": "7e3e9d3e5ce3e333f7d4cb8be0a1cf7e29c73d91285c2d473511f3bd297a76e9"
+      },
+      {
+        "kind": "access",
+        "id": "casa_migration_postgres",
+        "path": "airflow/contracts/access/casa_migration_postgres.yml",
+        "sha256": "ae6175f690969cdaa7c41aa333610af5b0e895b85a06dca61fccc9e8d62f1e0a"
+      },
+      {
+        "kind": "access",
+        "id": "casa_migration_state",
+        "path": "airflow/contracts/access/casa_migration_state.yml",
+        "sha256": "2d6190a69273176118cd82d1ca0a254ec0252301b0e18d91379063bb244d3786"
+      }
+    ],
+    "approved": false
+  },
+  "requirements_lock_sha256": "263f76aabe2f524578023f4684f8ae09db85d2de2ee61f3c05bc5541862b52d3",
+  "pending": [
+    "HA identity verification before live load",
+    "approved manager onboarding, roles, credentials and runtime",
+    "live execution and reconciliation",
+    "Matter/Tapo and historical facts/marts",
+    "lineage and real alerts",
+    "cutover, recovery and cleanup"
+  ]
+}

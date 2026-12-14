@@ -1,0 +1,183 @@
+{
+  "observed_at": "2026-12-14T06:54:58.611314+00:00",
+  "manager_commit": "79872a0084092a3226f54b93fab9c8338b7979c0",
+  "manager_pr": 169,
+  "consumer_candidate": "498a5674101be5ee9af09cc14612de24ca6ac9c5",
+  "consumer_revision_checked": "5debf05fefd5d5459693edb5e2976b2ea40b8819",
+  "non_documentation_bundle_changes_since_candidate": [],
+  "environment": "conformance",
+  "preview": {
+    "native_command": "python3 scripts/generate_release.py --source casa-inteligente=<consumer-checkout> --manifest <native-eight-field-proposal.json> --index-only --output <private-preview>",
+    "applied": false,
+    "deployment_sha256": "ddee9ccac53b0afee2ef0ab6b9b223ba55a5718ec41cd2a0dd9b070139bbc1d0",
+    "runtime_id": "casa-inteligente-py312-v2",
+    "requirements_lock_sha256": "c5c4b68adad785a33ef8dba06bdae081bea00c0666f87a4dc7498bbb74bfdb4c",
+    "connection_count": 8,
+    "pools": [
+      "casa_inteligente_dlt",
+      "casa_inteligente_tasks"
+    ]
+  },
+  "static_candidate_admission": {
+    "status": "PASS",
+    "passed": 57,
+    "failed": 0
+  },
+  "repository_standard": "PASS",
+  "administrative_approval_count": 17,
+  "verified_hash_match_count_observed": 2,
+  "runtime_security_gate": {
+    "status": "BLOCKED",
+    "reason": "Uncovered runtime audit finding"
+  },
+  "runtime_security_note": "No matching v2 security exception selected; the old v1 exception is correctly excluded. Issue #163 defers remediation and is not an executable policy grant. Activation remains blocked even in conformance. Production additionally requires explicit approval and a compatible branch/environment registration.",
+  "effective_observation": {
+    "manager_commit": "7e13e4e9a49f0ba37f070dc4be839f0c2d73fe6b",
+    "consumer_commit": "23d4475e4f26db40749e95ad3b33c1c18ed72326",
+    "environment": "conformance",
+    "runtime_id": "casa-inteligente-py312-v1",
+    "allowed_connections": [
+      "casa_inteligente_test_dbt",
+      "casa_inteligente_test_raw"
+    ]
+  },
+  "scope": "Read-only private preview, source validation and runtime policy evaluation. No resource provisioning, network/credential tests, task execution, real data load, rollout, or new approval performed. Resource delivery is owned by the concurrent manager session.",
+  "approvals": [
+    {
+      "kind": "access",
+      "id": "casa_inteligente_artifacts",
+      "request_sha256": "a3a9f0cf0675b6bb615d1794755138db67cb2416c25225d48737d7b1b3e11957",
+      "decision": "approve",
+      "environment": "conformance",
+      "issue_number": 44
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_graph",
+      "request_sha256": "b98bd906770f182610e4c10bd812fef8d1f18c5a935765865b1ca42eb6c84cb9",
+      "decision": "approve",
+      "environment": "conformance",
+      "issue_number": 45
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_microsoft_login",
+      "request_sha256": "880e464c48b56dfd5d479089800bef312f88a50b7c241cb103e63f0d3e4aee2e",
+      "decision": "approve",
+      "environment": "conformance",
+      "issue_number": 46
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_onedrive_auth",
+      "request_sha256": "2370225518b83be1fa83bfb1e6fa422c26857fa483c4fe385745987417bf2491",
+      "decision": "approve",
+      "environment": "conformance",
+      "issue_number": 111
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_onedrive_download",
+      "request_sha256": "b9e057603bf6c7a36ce22ced114015a68ced1f06e61452065e19fa0b8d863420",
+      "decision": "approve",
+      "environment": "conformance",
+      "issue_number": 113
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_state",
+      "request_sha256": "4a29f311658b0180366308cdfbbb6fdb2a06fe1324d086be0b91e32806c5ee0d",
+      "decision": "approve",
+      "environment": "conformance",
+      "issue_number": 48
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_eredes_dbt",
+      "request_sha256": "96d297d83e3d6b80dd75109a50cc1a74895d5625460da54334fedfaa8ee9e793",
+      "decision": "approve",
+      "environment": "conformance",
+      "issue_number": 49
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_eredes_raw",
+      "request_sha256": "15fcb6e642857ec704daa87419bc79808808f8cab3405e1aeee2e910d7407809",
+      "decision": "approve",
+      "environment": "conformance",
+      "issue_number": 50
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_legacy_iot_read",
+      "request_sha256": "f58db3f424147fc6f2e28eee25c745a6bbb616bf174c0d64ac491569619df3be",
+      "decision": "approve",
+      "environment": "conformance",
+      "issue_number": 51
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_postgres_dbt",
+      "request_sha256": "79d06e3cb0c015311a7c4fbed9b653ebd542fc4a9f14cf1137fb23a8b21f79be",
+      "decision": "approve",
+      "environment": "conformance",
+      "issue_number": 52
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_postgres_raw",
+      "request_sha256": "e2bf6b0bdb499c037b2f44dec83ae830d7aeb6b851a5b52822a9dd7d2552c4bb",
+      "decision": "approve",
+      "environment": "conformance",
+      "issue_number": 53
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_recorder_read",
+      "request_sha256": "8eecf33fa2545dfe091573a49e6cb171abcb841e4549f66d857970fe7147f017",
+      "decision": "approve",
+      "environment": "conformance",
+      "issue_number": 19
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_test_dbt",
+      "request_sha256": "fdc8aad763611f73c68f2078d722cddaa450aed2afe2cfc3039bb7f801b1979c",
+      "decision": "approve",
+      "environment": "conformance",
+      "issue_number": 6
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_test_raw",
+      "request_sha256": "85e0af24e10c2d0081006334282e5b77db101545cc7068429f7fb73132358087",
+      "decision": "approve",
+      "environment": "conformance",
+      "issue_number": 7
+    },
+    {
+      "kind": "resource",
+      "id": "casa_inteligente_dlt",
+      "request_sha256": "826ef3be13d0c697af7b8557894c2cf50aa82ee9fe3e2a0be98f2606dfcd7282",
+      "decision": "approve",
+      "environment": "conformance",
+      "issue_number": 54
+    },
+    {
+      "kind": "resource",
+      "id": "casa_inteligente_worker",
+      "request_sha256": "8b3d37ce7f11c21b62f0469a76b7008f275cc04ecef949b5134b7924a0181e21",
+      "decision": "approve",
+      "environment": "conformance",
+      "issue_number": 55
+    },
+    {
+      "kind": "runtime",
+      "id": "casa-inteligente-py312-v2",
+      "request_sha256": "8c804782e66fa508c31643420b817cbeb9200a0074647c99d869d940e77ca1a8",
+      "decision": "approve",
+      "environment": "conformance",
+      "issue_number": 56
+    }
+  ]
+}

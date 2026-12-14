@@ -1,0 +1,15 @@
+# Public template only. Copy to the approved private OAuth volume, mode 0600.
+# Replace IDs with the existing collector archive's physical IDs, not this app's approot.
+# rclone owns the token and its renewal. Never add a real token to this file in Git.
+[eredes_app]
+type = onedrive
+client_id = f9bd87e8-2a3c-4a46-8657-99bef2ad872b
+client_secret =
+tenant = consumers
+region = global
+auth_url = https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize
+token_url = https://login.microsoftonline.com/consumers/oauth2/v2.0/token
+access_scopes = Files.Read offline_access
+drive_type = personal
+drive_id = REPLACE_WITH_EXISTING_DRIVE_ID
+root_folder_id = REPLACE_WITH_EXISTING_EREDES_FOLDER_ID

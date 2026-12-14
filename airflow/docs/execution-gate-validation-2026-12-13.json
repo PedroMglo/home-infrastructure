@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-13",
+  "base_commit": "d3d21a06f0fca54f549808147165df07e748880b",
+  "scope": "Native manager pre_execute hook registered on all six DAGs; no resource grants or deployment",
+  "native_hook": "resource_gate.assert_resources_ready",
+  "dag_default_args_registered": 6,
+  "handler_rejects_missing_approvals": true,
+  "native_pool_gate_preserved": true,
+  "task_body_guard_tests": 4,
+  "mode": "Isolated parsing and callback/body tests; not actual DAG runs or scheduler revocation acceptance",
+  "native_runtime": "Airflow 3.4.1",
+  "native_taskrunner_constructor_callback_path_verified": true,
+  "policy_sha256": {
+    "platform_policy.py": "4e68d0a6548bd804523c7049a7fd39676584e1f21af378e1afb8c9db53cadd93",
+    "resource_gate.py": "13e0ca80774142a4db90ff848a2d902b5fc06b87dd856e854c7a95fc39655e6b",
+    "airflow_local_settings.py": "d699dd014f5ffcdc48d38565135b12220f7929c55b0abd9e3e2099cfa9f07f3a"
+  },
+  "resource_contract_content_changed": false,
+  "remaining": "Real deployed-worker execution, queue/expiry/revocation races and native authorization lifecycle acceptance remain platform gates."
+}
