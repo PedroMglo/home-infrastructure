@@ -78,6 +78,10 @@ Schedule/catchup changes require an approved cutover release; no parallel poller
                 root = Path(prepared["bundle_root"])
                 source = Connection.get("casa_inteligente_recorder_read")
                 destination = Connection.get("casa_inteligente_postgres_raw")
+                if any(connection.conn_type != 'postgres' or connection.host != 'postgres'
+                       or connection.port != 5432 or connection.schema != 'casa_tapo'
+                       for connection in (source, destination)):
+                    raise ValueError('Recorder Connections must match the declared PostgreSQL Assets')
 
                 def credentials(connection):
                     return {"host": connection.host, "port": connection.port,

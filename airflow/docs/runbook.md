@@ -36,7 +36,7 @@ Estado e procedimentos atuais: [candidato completo](migration-completion.md).
 O teste do gate agora cobre dez DAGs. A plataforma fornece também gerações
 revistas catalog_generation/matter_generation/tapo_generation, legacy_freeze_id e
 legacy_recorder_generation/legacy_matter_generation/legacy_tapo_generation.
-Não inferir gerações de nomes. A ingestão E-REDES requer `eredes_dbt_profiles`, `eredes_raw_schema`,
+Não inferir gerações de nomes. A ingestão E-REDES requer `eredes_raw_schema`,
 onedrive_config, onedrive_client_id e rclone_binary, todos autorizados centralmente.
 Esses metadados não contêm os tokens nem aprovam permissões.
 
@@ -45,7 +45,10 @@ O manifesto ainda é conformance; a mudança de ambiente/deployment exige revis�
 separada e todos os gates aplicáveis. Nenhum schedule real foi ativado.
 
 A Variable existente `casa_inteligente_runtime` fornece dlt_python, dbt_binary,
-dbt_profiles, artifact_root, state_dir e environment. A migração precisa também
+artifact_root, state_dir e environment. A referência de conformidade mantém
+dbt_profiles. Os builds de migração usam agora o profile nativo da tentativa,
+ligado à Connection: ver [destinos físicos e profiles](production-target-binding.md).
+A migração precisa também
 de source_generation e raw_schema=casa_migration_raw. Não resolver Variables ou
 Connections durante parsing. Credenciais só por SDK/Secrets Backend; stdin para
 o processo dlt e DBT_ENV_SECRET_CASA_PASSWORD para o dbt, sem argv/XCom/Git/logs.

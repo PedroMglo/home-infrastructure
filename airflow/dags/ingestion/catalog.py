@@ -52,6 +52,10 @@ def ingest_catalog():
             root = Path(__file__).resolve().parents[2]
             source = Connection.get('casa_inteligente_legacy_iot_read')
             destination = Connection.get('casa_inteligente_postgres_raw')
+            if any(connection.conn_type != 'postgres' or connection.host != 'postgres'
+                   or connection.port != 5432 or connection.schema != 'casa_tapo'
+                   for connection in (source, destination)):
+                raise ValueError('Catalog Connections must match the declared PostgreSQL Assets')
 
             def credentials(connection):
                 return {'host': connection.host, 'port': connection.port,

@@ -52,8 +52,9 @@ def ingest_originals():
                 raise ValueError('Explicit bounded capture months required')
             root=Path(__file__).resolve().parents[2]
             connection=Connection.get('casa_inteligente_eredes_raw')
-            if connection.schema!='acounting':
-                raise ValueError('Originals must remain in the approved accounting database')
+            if (connection.conn_type!='postgres' or connection.host!='postgres'
+                    or connection.port!=5432 or connection.schema!='acounting'):
+                raise ValueError('Original Connection must match the declared PostgreSQL Assets')
             cfg={'credentials':{'host':connection.host,'port':connection.port,'database':connection.schema,
                                 'username':connection.login,'password':connection.password,'query':connection.extra_dejson},
                  'rclone_config':runtime['onedrive_config'],'expected_client':runtime['onedrive_client_id'],
