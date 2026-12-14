@@ -26,7 +26,7 @@ sources:
     - conformance
 - name: eredes_archive
   description: Originais imutáveis e ocorrências de captura; sem interpretação energética.
-  schema: '{{ env_var(''CASA_MIGRATION_RAW_SCHEMA'') }}'
+  schema: '{{ env_var(''CASA_MIGRATION_RAW_SCHEMA'', ''casa_migration_raw'') }}'
   tables:
   - name: originals
     description: Um binário por SHA-256, preservado sem atualização.

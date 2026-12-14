@@ -4,6 +4,33 @@ A autorização administrativa e o estado efetivo foram revistos após os merges
 O recibo sanitizado está em [activation-readiness-2026-12-13.json](activation-readiness-2026-12-13.json).
 É uma observação datada, não uma fonte de autorização nem uma nova policy.
 
+## Atualização de 14/12 — credenciais verificadas e exceção v2 integrada
+
+Os PRs manager [#182](https://github.com/PedroMglo/Airflow-Management/pull/182)
+e [#186](https://github.com/PedroMglo/Airflow-Management/pull/186) foram integrados
+com autorização expressa do proprietário. A exceção específica v2 permite apenas
+preparação/verificação em conformance até 20/12/2026; produção e execução de DAGs
+de negócio continuam bloqueadas.
+
+As seis roles novas têm LOGIN e credenciais entregues ao backend privado nativo,
+após seis matrizes mTLS/permissões isoladas PASS e 18 rejeições reais de ligação
+a metadados Airflow DEV/PRD e Marquez. Foram preservadas as entradas existentes.
+Não houve consulta de linhas de negócio nem carga real. Ver
+[recibo](credential-preparation-2026-12-14.json) e
+[procedimento de acesso e rollback](migration-access-preparation.md).
+
+O worker observado mantém runtime v1 e não recebeu ainda o perfil OneDrive.
+O último deployment rejeitou corretamente o candidato no `dbt parse` isolado:
+quatro sources exigiam `CASA_MIGRATION_RAW_SCHEMA`, mesmo estando a lógica de
+migração desativada. Foi uniformizado o default de parsing já existente no source
+legacy. Dois parses reais, sem rede e sem credenciais, passaram: default e schema
+explícito alternativo. As tasks continuam a exigir os destinos reais autorizados.
+O teste reproduzível está em `tests/dags/check_dbt_offline.py`.
+
+Às 15:22 UTC o workflow de deployment continuava `disabled_manually`; a CI e a
+aprovação não substituem o rollout. Não se alterou o índice para VERIFIED nem se
+reativou o workflow. As observações anteriores abaixo preservam a cronologia.
+
 ## Atualização de 14/12 — Connections e destino dbt
 
 Continuação da entrega: as propostas SQL `001`/`002`/`003` passaram primeiro em

@@ -3,7 +3,7 @@ sources:
 - name: recorder
   description: Projeção Recorder já existente; revisões raw imutáveis, sem alteração
     da fonte.
-  schema: '{{ env_var(''CASA_MIGRATION_RAW_SCHEMA'') }}'
+  schema: '{{ env_var(''CASA_MIGRATION_RAW_SCHEMA'', ''casa_migration_raw'') }}'
   tables:
   - name: recorder_states
     description: Uma revisão de payload por geração da origem, state_id e SHA-256

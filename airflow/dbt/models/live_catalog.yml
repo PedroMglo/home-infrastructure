@@ -1,7 +1,7 @@
 version: 2
 sources:
 - name: live_catalog
-  schema: '{{ env_var(''CASA_MIGRATION_RAW_SCHEMA'') }}'
+  schema: '{{ env_var(''CASA_MIGRATION_RAW_SCHEMA'', ''casa_migration_raw'') }}'
   tables:
   - name: catalog_current
   - name: catalog_snapshot_revisions
