@@ -1,0 +1,49 @@
+{
+  "observed_at": "2026-12-14T02:39:55.291852+00:00",
+  "status": "PASS",
+  "scope": "Synthetic integration, separate from read-only reconciliation of real source and from deployment.",
+  "runtime_image": "sha256:e873bf1173b10742ac88dce714282566af49cc740daaad1b3e280661e7447965",
+  "postgres_fixture_image": "sha256:38681dc6eaf55308e2a4c6de392d131652dcfac70e1263e35cd9b5ea3fe39782",
+  "fixture_network": "none",
+  "fixture_storage": "tmpfs",
+  "client_root_read_only": true,
+  "client_has_production_secrets": false,
+  "workload_superuser": false,
+  "dlt": {
+    "status": "PASS",
+    "originals": 3,
+    "captures": 6,
+    "checks": [
+      "load",
+      "replay",
+      "new_capture",
+      "binary_revision",
+      "invalid_snapshot_atomicity",
+      "file_budget",
+      "state_recovery",
+      "legacy_metadata",
+      "bytea_sha256",
+      "empty_row_schema",
+      "xlsx_precision_positions_replay",
+      "browser_canonical_provenances",
+      "physical_paths",
+      "alias_conflict_atomicity"
+    ]
+  },
+  "dbt": {
+    "model_success_count": 5,
+    "test_pass_count": 20,
+    "failed_count": 0,
+    "invocation_id": "9bc1c305-2efd-4659-869f-5bd317d69068",
+    "manifest_preserved": true,
+    "run_results_preserved": true
+  },
+  "normal_unit_tests": 136,
+  "native_structure_checks": 43,
+  "resource_contract_hash_changes": 0,
+  "production_data_written": false,
+  "consumer_dag_executed": false,
+  "additional_resource_requests": [
+    "casa_inteligente_onedrive_download"
+  ]
+}

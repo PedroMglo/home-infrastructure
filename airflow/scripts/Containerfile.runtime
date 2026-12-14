@@ -1,0 +1,15 @@
+# Existing manager runtime; caller verifies this base's image ID before/after build.
+ARG BASE_RUNTIME=casa-inteligente-runtime-base:584a16df1f39
+FROM ${BASE_RUNTIME}
+COPY rclone /opt/airflow/runtimes/casa-inteligente-tools/rclone
+COPY rclone-README.txt /opt/airflow/runtimes/casa-inteligente-tools/README.txt
+ENV PATH="/opt/airflow/runtimes/casa-inteligente-tools:${PATH}"
+USER airflow
+RUN python -c "import hashlib; from pathlib import Path; assert hashlib.sha256(Path('/opt/airflow/runtimes/casa-inteligente-tools/rclone').read_bytes()).hexdigest() == ' ed7ab1f17876bb006c3df3949a3044959671afd9112362dacaa5dd1647735bc1'.strip()"
+COPY requirements.lock /tmp/dlt.lock
+RUN /opt/airflow/runtimes/casa-inteligente-dlt/bin/pip install \
+      --no-cache-dir --only-binary=:all: --require-hashes -r /tmp/dlt.lock \
+ && /opt/airflow/runtimes/casa-inteligente-dlt/bin/pip check
+LABEL com.casa.owner="casa-inteligente" \
+      com.casa.purpose="migration-runtime" \
+      org.opencontainers.image.base.digest="sha256:584a16df1f39f334e99e58db7b2924f79ba09f71ad87fe3ad00bc3a63dbe2fd0"

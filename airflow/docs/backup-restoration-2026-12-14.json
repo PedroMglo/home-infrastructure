@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "archive": "pgops-20261214T045406471281Z.gpg",
+  "started_at": "2026-12-14T17:57:41.424778+00:00",
+  "finished_at": "2026-12-14T17:57:55.795648+00:00",
+  "elapsed_seconds": 14.37,
+  "archive_sha256": "6828525b436e937f0bce64d754879ebd0e8a0cfe73d4ed54708cb6a97077e58e",
+  "isolation": "network=none; no ports; tmpfs PGDATA; no application execution",
+  "restore_image": "sha256:38681dc6eaf55308e2a4c6de392d131652dcfac70e1263e35cd9b5ea3fe39782",
+  "server_version": "18.7 (Debian 18.7-1.pgdg12+2)",
+  "schema": 1,
+  "owner": "Casa Inteligente",
+  "scope": "Restore of the existing morning PostgreSQL archive in a new disposable cluster; no restore over production",
+  "backup_capture_at": "2026-12-14T04:54:13.572121+00:00",
+  "databases_restored": 19,
+  "all_data_comparisons_pass": true,
+  "casa_databases": [
+    {
+      "name": "acounting",
+      "copy_tables": 12,
+      "rows": 0,
+      "sequences": 3,
+      "relations": 36,
+      "data_comparison": "PASS"
+    },
+    {
+      "name": "casa_tapo",
+      "copy_tables": 37,
+      "rows": 180163,
+      "sequences": 27,
+      "relations": 176,
+      "data_comparison": "PASS"
+    }
+  ],
+  "production_modified": false,
+  "existing_archives_removed": false,
+  "limitations": [
+    "Logical snapshots per database, not an atomic cross-database snapshot",
+    "The archive predates the new migration identities, certificates and HBA include",
+    "Does not validate Home Assistant VM, private SQLite files, journals, OneDrive originals, OAuth tokens or CA recovery",
+    "14.37 seconds is this isolated database restore measurement, not an accepted full-service RTO or RPO",
+    "Native tool compares table COPY row multisets and sequence values; complete schema/ACL/consumer parity remains a separate acceptance gate"
+  ]
+}

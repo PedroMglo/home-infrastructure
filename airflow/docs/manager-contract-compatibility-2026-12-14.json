@@ -1,0 +1,150 @@
+{
+  "observed_at": "2026-12-14T06:14:25.037503+00:00",
+  "manager_validator_commit": "a7d16a24556ebc3271ebe8ecfd30886a76063861",
+  "source_base_commit": "87bbc66d8ae41a42734e1102e036181058eafb2e",
+  "changes": "Explicit imports in integration/JSON-guard tests; exact official workflow in airflow.yml and existing complete Casa CI preserved in casa-source.yml. No production source, permissions, lock or runtime change.",
+  "unit_tests": {
+    "status": "PASS",
+    "application": 28,
+    "data": 66,
+    "cloud": 49,
+    "total": 143
+  },
+  "lint": "PASS",
+  "workflow_actionlint": "PASS",
+  "repository_standard": "PASS",
+  "deployment_proposal_schema": "PASS",
+  "project_checks_without_effective_binding": {
+    "status": "FAIL",
+    "counts": {
+      "PASS": 47,
+      "FAIL": 5
+    },
+    "failures": [
+      {
+        "requirement": "EXEC-01",
+        "status": "FAIL",
+        "reason": "Parent traversal in source path"
+      },
+      {
+        "requirement": "EXEC-01",
+        "status": "FAIL",
+        "reason": "Parent traversal in source path"
+      },
+      {
+        "requirement": "EXEC-01",
+        "status": "FAIL",
+        "reason": "Parent traversal in source path"
+      },
+      {
+        "requirement": "EXEC-01",
+        "status": "FAIL",
+        "reason": "Parent traversal in source path"
+      },
+      {
+        "requirement": "EXEC-01",
+        "status": "FAIL",
+        "reason": "Parent traversal in source path"
+      }
+    ]
+  },
+  "project_checks_with_effective_binding": {
+    "status": "FAIL",
+    "counts": {
+      "PASS": 54,
+      "FAIL": 8
+    },
+    "failures": [
+      {
+        "requirement": "AUTH-01",
+        "status": "FAIL",
+        "reason": "authorized connections"
+      },
+      {
+        "requirement": "AUTH-01",
+        "status": "FAIL",
+        "reason": "approved runtime binding"
+      },
+      {
+        "requirement": "DEPS-01",
+        "status": "FAIL",
+        "reason": "approved dependency lock hash"
+      },
+      {
+        "requirement": "EXEC-01",
+        "status": "FAIL",
+        "reason": "Parent traversal in source path"
+      },
+      {
+        "requirement": "EXEC-01",
+        "status": "FAIL",
+        "reason": "Parent traversal in source path"
+      },
+      {
+        "requirement": "EXEC-01",
+        "status": "FAIL",
+        "reason": "Parent traversal in source path"
+      },
+      {
+        "requirement": "EXEC-01",
+        "status": "FAIL",
+        "reason": "Parent traversal in source path"
+      },
+      {
+        "requirement": "EXEC-01",
+        "status": "FAIL",
+        "reason": "Parent traversal in source path"
+      }
+    ]
+  },
+  "parent_traversal_rejections": [
+    {
+      "file": "dlt/sources/casa_migration_xlsx.py",
+      "purpose": "Reject ZIP members and relationships with parent components; no filesystem extraction."
+    },
+    {
+      "file": "tests/unit/test_eredes_contract.py",
+      "purpose": "Reject malicious manifest/original paths."
+    },
+    {
+      "file": "tests/unit/test_legacy_iot_contract.py",
+      "purpose": "Reject invalid freeze identity."
+    },
+    {
+      "file": "tests/unit/test_onedrive_reader.py",
+      "purpose": "Reject traversal in listings, months and requested originals."
+    },
+    {
+      "file": "tests/unit/test_xlsx_archive.py",
+      "purpose": "Reject malicious worksheet relationships."
+    }
+  ],
+  "scope": "Read-only compliance and source/unit verification, not official Airflow parsing, runtime integration or deployment. Security checks and negative tests retained; no obfuscation/encoding of rejected constants.",
+  "pr114": {
+    "url": "https://github.com/PedroMglo/Airflow-Management/pull/114",
+    "state": "MERGED",
+    "merged_at": "2026-12-14T06:01:32Z",
+    "merge_commit": "a7d16a24556ebc3271ebe8ecfd30886a76063861"
+  },
+  "native_reconciliation": {
+    "run_id": 49223885724,
+    "url": "https://github.com/PedroMglo/Airflow-Management/actions/runs/49223885724",
+    "last_observed_status": "pending",
+    "not_a_provisioning_result": true
+  },
+  "published_consumer_candidate": "498a5674101be5ee9af09cc14612de24ca6ac9c5",
+  "remote_ci": [
+    {
+      "name": "Validate complete Casa source",
+      "run_id": 49225539658,
+      "conclusion": "success",
+      "url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49225539658"
+    },
+    {
+      "name": "Validate Airflow source branch",
+      "run_id": 49225539539,
+      "conclusion": "success",
+      "url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49225539539"
+    }
+  ]
+}

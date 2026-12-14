@@ -16,7 +16,11 @@ concurrency:
 
 jobs:
   launch:
-    if: github.repository == 'PedroMglo/home-infrastructure' && github.ref == 'refs/heads/main'
+    if: >-
+      github.repository == 'PedroMglo/home-infrastructure' &&
+      contains(fromJSON('["main","airflow"]'), vars.EREDES_CONTROLLER_BRANCH || 'main') &&
+      contains(fromJSON('["dev","airflow"]'), vars.EREDES_COLLECTOR_BRANCH || 'dev') &&
+      github.ref == format('refs/heads/{0}', vars.EREDES_CONTROLLER_BRANCH || 'main')
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
@@ -26,6 +30,8 @@ jobs:
       - name: Stop after the configured UTC deadline or an open collection incident
         env:
           GH_TOKEN: ${{ github.token }}
+          EREDES_CONTROLLER_BRANCH: ${{ vars.EREDES_CONTROLLER_BRANCH || 'main' }}
+          EREDES_COLLECTOR_BRANCH: ${{ vars.EREDES_COLLECTOR_BRANCH || 'dev' }}
           EREDES_DISPATCH_MODE: explore
           EREDES_DISPATCH_FAMILY: load_profile
           EREDES_EXPLORATION_UNTIL: ${{ vars.EREDES_EXPLORATION_UNTIL }}

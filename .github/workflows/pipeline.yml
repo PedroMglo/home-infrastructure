@@ -1,4 +1,4 @@
-name: Validate, promote and release
+name: Validate and collect E-REDES in the cloud
 
 on:
   push:
@@ -7,10 +7,64 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
-      promote_version:
-        description: 'Only on dev: prepare a production PR for MAJOR.MINOR.PATCH (leave empty to validate)'
+      eredes_verify_onedrive:
+        description: 'Verify the private E-REDES original in OneDrive on a hosted runner; no E-REDES login'
         required: false
+        default: false
+        type: boolean
+      eredes_reset_auth_cache:
+        description: 'After manual Microsoft reauthorization: use the updated bootstrap secret once'
+        required: false
+        default: false
+        type: boolean
+      eredes_auth_probe:
+        description: 'One fresh standard browser login; stop on CAPTCHA/MFA, no extraction'
+        required: false
+        default: false
+        type: boolean
+      eredes_remote_load_profile:
+        description: 'Normal portal login, load-profile Excel/JSON and metadata originals to OneDrive'
+        required: false
+        default: false
+        type: boolean
+      eredes_remote_daily:
+        description: 'Independent readings Excel/JSON and available metadata originals to OneDrive'
+        required: false
+        default: false
+        type: boolean
+      eredes_power_probe:
+        description: 'Experimental monthly power; requires daily. Outside the seven admitted archive contracts; no downstream ingestion.'
+        required: false
+        default: false
+        type: boolean
+      eredes_reuse_session:
+        description: 'Reuse the encrypted human-authorized session on a new hosted runner; no password submission'
+        required: false
+        default: false
+        type: boolean
+      eredes_period:
+        description: 'Profile: YYYY-MM/current/rolling (30 days; closed 90 days on month start) or reconcile'
+        required: false
+        default: '2026-11'
         type: string
+      eredes_automatic_login:
+        description: 'One normal headed-browser form submission; human handles any CAPTCHA/MFA, no retry'
+        required: false
+        default: false
+        type: boolean
+      eredes_unattended:
+        description: 'No remote gateway or saved portal session; stop promptly for human security challenges'
+        required: false
+        default: false
+        type: boolean
+      eredes_remote_smoke:
+        description: 'Synthetic private-gateway/browser test on a hosted runner; no Secrets or E-REDES access'
+        required: false
+        default: false
+        type: boolean
+
+env:
+  EREDES_COLLECTOR_BRANCH: ${{ vars.EREDES_COLLECTOR_BRANCH || 'dev' }}
 
 permissions:
   contents: read
@@ -33,12 +87,20 @@ jobs:
           persist-credentials: false
       - name: Validate deployment contract
         id: contract
+        env:
+          EREDES_PROFILE_SELECTED: ${{ inputs.eredes_remote_load_profile }}
+          EREDES_DAILY_SELECTED: ${{ inputs.eredes_remote_daily }}
+          EREDES_POWER_PROBE: ${{ inputs.eredes_power_probe }}
         run: |
           python3 - <<'PY'
           import os
           from pathlib import Path
           import home
           import ci
+          if os.environ.get('EREDES_PROFILE_SELECTED') == 'true' and os.environ.get('EREDES_DAILY_SELECTED') == 'true':
+              raise SystemExit('Dispatch profile and daily in separate runs to serialize the rotated OneDrive credential')
+          if os.environ.get('EREDES_POWER_PROBE') == 'true' and os.environ.get('EREDES_DAILY_SELECTED') != 'true':
+              raise SystemExit('Monthly power probe requires the daily family')
           data = home.validate()
           production = data['deployment'] == 'production'
           metadata = ci.release_metadata(Path.cwd()) if production else {}
@@ -59,7 +121,7 @@ jobs:
           python3 -m venv /tmp/home-ci
           /tmp/home-ci/bin/pip --disable-pip-version-check install ruff==0.15.16
       - name: Lint public application sources
-        run: /tmp/home-ci/bin/ruff check home.py lab.py ci.py deploy.py
+        run: /tmp/home-ci/bin/ruff check home.py lab.py ci.py deploy.py .github/eredes_dispatch.py
       - name: Regression suite and release provenance
         env:
           PRODUCTION: ${{ steps.contract.outputs.production }}
@@ -67,137 +129,273 @@ jobs:
           if [ "$PRODUCTION" = true ]; then
             python3 ci.py --validation-source .validation
           else
-            /tmp/home-ci/bin/ruff check tests tools
+            /tmp/home-ci/bin/ruff check tests tools energy/eredes
             python3 ci.py
+            python3 -m unittest discover -s energy/eredes/tests -v
           fi
 
-  promote:
-    name: Prepare reviewed production promotion
+  eredes-onedrive:
+    name: E-REDES OneDrive cloud acceptance
     needs: validate
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev' && inputs.promote_version != ''
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.repository == 'PedroMglo/home-infrastructure' &&
+      contains(fromJSON('["dev","airflow"]'), vars.EREDES_COLLECTOR_BRANCH || 'dev') &&
+      github.ref == format('refs/heads/{0}', vars.EREDES_COLLECTOR_BRANCH || 'dev') && inputs.eredes_verify_onedrive
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      contents: write
-      pull-requests: write
-      actions: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      VERSION: ${{ inputs.promote_version }}
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          fetch-depth: 0
           persist-credentials: false
-      - name: Build production candidate without test data or development network
+      - name: Install official rclone binary with pinned version and SHA-256
+        env:
+          RCLONE_VERSION: '1.75.2'
+          RCLONE_SHA256: '349ac8fba6ff65d6247043f1750cdcb518ec5d500ef91463a10d37c0ccdf3702'
         run: |
+          umask 077
+          mkdir -p "$RUNNER_TEMP/eredes-bin"
+          curl --fail --silent --show-error --location --max-time 60 \
+            "https://downloads.rclone.org/v${RCLONE_VERSION}/rclone-v${RCLONE_VERSION}-linux-amd64.zip" \
+            --output "$RUNNER_TEMP/eredes-bin/rclone.zip"
           python3 - <<'PY'
-          import json, os, re, shutil, subprocess
+          import hashlib, os, zipfile
           from pathlib import Path
-          version = os.environ['VERSION']
-          if not re.fullmatch(r'\d+\.\d+\.\d+', version):
-              raise SystemExit('Invalid version')
-          source = Path.cwd()
-          current = json.loads(subprocess.check_output(['git', 'show', 'origin/main:release.json'], text=True))
-          if tuple(map(int, version.split('.'))) <= tuple(map(int, current['version'].split('.'))):
-              raise SystemExit('Promotion version must be newer than main')
-          if not (source / f'releases/{version}.md').is_file():
-              raise SystemExit('Add reviewed release notes on dev first')
-          branch = 'promote/v' + version
-          destination = Path('/tmp/home-promotion')
-          subprocess.run(['git', 'worktree', 'add', '-b', branch, str(destination), 'origin/main'], check=True)
-          files = ['home.py', 'lab.py', 'ci.py', 'deploy.py', 'README.md', 'AGENTS.md',
-                   '.github/workflows/pipeline.yml', '.github/CODEOWNERS', '.github/dependabot.yml',
-                   'CONTRIBUTING.md', 'SECURITY.md']
-          for name in files:
-              target = destination / name
-              target.parent.mkdir(parents=True, exist_ok=True)
-              shutil.copy2(source / name, target)
-          for name in ('seeds', 'migrations', 'releases'):
-              target = destination / name
-              if target.exists():
-                  shutil.rmtree(target)
-              shutil.copytree(source / name, target)
-          candidate = json.loads((destination / 'home.json').read_text())
-          candidate['image'] = json.loads((source / 'home.json').read_text())['image']
-          if candidate['deployment'] != 'production' or candidate['port'] != 18123:
-              raise SystemExit('Unexpected production network contract')
-          (destination / 'home.json').write_text(json.dumps(candidate, indent=2) + '\n')
-          release = dict(schema=1, version=version, validation_ref=os.environ['GITHUB_SHA'], notes=f'releases/{version}.md')
-          (destination / 'release.json').write_text(json.dumps(release, indent=2) + '\n')
-          if any((destination / name).exists() for name in ('tests', 'tools', '.state', '.private', 'backups')):
-              raise SystemExit('Production candidate contains development/private content')
+          root = Path(os.environ['RUNNER_TEMP']) / 'eredes-bin'
+          archive = root / 'rclone.zip'
+          if hashlib.sha256(archive.read_bytes()).hexdigest() != os.environ['RCLONE_SHA256']:
+              raise SystemExit('Official rclone checksum mismatch')
+          with zipfile.ZipFile(archive) as source:
+              executable = root / 'rclone'
+              executable.write_bytes(source.read('rclone-v' + os.environ['RCLONE_VERSION'] + '-linux-amd64/rclone'))
+              executable.chmod(0o700)
+          with open(os.environ['GITHUB_PATH'], 'a') as output:
+              print(root, file=output)
           PY
-      - name: Publish promotion branch and open PR
-        working-directory: /tmp/home-promotion
+      - name: Restore private rotated OAuth credential
+        id: restore
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EREDES_RCLONE_CONFIG: ${{ secrets.EREDES_RCLONE_CONFIG }}
+          EREDES_CACHE_KEY: ${{ secrets.EREDES_CACHE_KEY }}
+          EREDES_CLIENT_ID: ${{ vars.EREDES_CLIENT_ID }}
+          EREDES_RESET_AUTH_CACHE: ${{ inputs.eredes_reset_auth_cache }}
+        run: python3 -m energy.eredes.auth_cache restore --directory "$RUNNER_TEMP/eredes-auth"
+      - name: Verify the real original and repeat the immutable publication
+        env:
+          EREDES_CLIENT_ID: ${{ vars.EREDES_CLIENT_ID }}
         run: |
-          gh auth setup-git
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add --all
-          git commit -m "release: prepare v$VERSION from validated dev"
-          git push origin "HEAD:refs/heads/promote/v$VERSION"
-          python3 - <<'PY'
-          import os
-          from pathlib import Path
-          Path('/tmp/promotion-body.md').write_text(
-              'Production candidate from immutable dev commit `' + os.environ['GITHUB_SHA'] +
-              '`. Tests remain on dev; production network, port and private data are preserved.\n\n'
-              'CI must pass. Review and merge explicitly. The pipeline creates the tag and release after merge. '
-              'Deployment on the Fedora host is a separate local operation with backup and recovery.\n')
-          PY
-          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "promote/v$VERSION" --title "Release v$VERSION" --body-file /tmp/promotion-body.md
-          gh workflow run pipeline.yml --repo "$GITHUB_REPOSITORY" --ref "promote/v$VERSION"
+          python3 -m energy.eredes.cloud_verify \
+            --config "$RUNNER_TEMP/eredes-auth/rclone.conf" \
+            --manifest manifests/2026/12/c271a0472ae07ee391b9293ed6ed36b4e14b9ac87cf5491deb7c8d44a3d5987d-november.json \
+            --sha256 c271a0472ae07ee391b9293ed6ed36b4e14b9ac87cf5491deb7c8d44a3d5987d
+      - name: Encrypt the updated refresh credential even if verification failed
+        id: seal
+        if: always() && steps.restore.outcome == 'success'
+        env:
+          EREDES_CACHE_KEY: ${{ secrets.EREDES_CACHE_KEY }}
+          EREDES_CLIENT_ID: ${{ vars.EREDES_CLIENT_ID }}
+        run: python3 -m energy.eredes.auth_cache seal --directory "$RUNNER_TEMP/eredes-auth"
+      - name: Persist only encrypted credentials for the next hosted runner
+        if: always() && steps.seal.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: eredes-auth-cache-v1
+          path: ${{ runner.temp }}/eredes-auth/credentials.gpg
+          retention-days: 90
+          if-no-files-found: error
 
-  release:
-    name: Publish versioned release
+  eredes-session-reuse:
+    name: E-REDES authorized session reuse
     needs: validate
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.repository == 'PedroMglo/home-infrastructure' &&
+      contains(fromJSON('["dev","airflow"]'), vars.EREDES_COLLECTOR_BRANCH || 'dev') &&
+      github.ref == format('refs/heads/{0}', vars.EREDES_COLLECTOR_BRANCH || 'dev') && inputs.eredes_reuse_session
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 8
     permissions:
-      contents: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      VERSION: ${{ needs.validate.outputs.version }}
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          fetch-depth: 0
           persist-credentials: false
-      - name: Create tag, source bundle, checksum and GitHub Release
+      - name: Install locked browser before restoring credentials
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xauth
+          python3 -m venv "$RUNNER_TEMP/eredes-browser"
+          "$RUNNER_TEMP/eredes-browser/bin/pip" --disable-pip-version-check install \
+            --require-hashes -r energy/eredes/requirements-auth.lock
+          "$RUNNER_TEMP/eredes-browser/bin/python" -m playwright install --with-deps --no-shell chromium
+      - name: Restore only the bounded encrypted authorized portal cookie
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EREDES_CACHE_KEY: ${{ secrets.EREDES_CACHE_KEY }}
+          EREDES_FAMILY: load_profile
+        run: python3 -m energy.eredes.interactive_archive restore
+      - name: Verify the session and inspect only reviewed static export controls
+        run: 'xvfb-run -a --server-args="-screen 0 1280x900x24 -nolisten tcp" "$RUNNER_TEMP/eredes-browser/bin/python" -m energy.eredes.session_reuse'
+
+  eredes-login:
+    name: E-REDES fresh cloud login experiment
+    needs: validate
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.repository == 'PedroMglo/home-infrastructure' &&
+      contains(fromJSON('["dev","airflow"]'), vars.EREDES_COLLECTOR_BRANCH || 'dev') &&
+      github.ref == format('refs/heads/{0}', vars.EREDES_COLLECTOR_BRANCH || 'dev') && inputs.eredes_auth_probe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install locked Playwright and official Chromium before exposing credentials
+        run: |
+          python3 -m venv "$RUNNER_TEMP/eredes-browser"
+          "$RUNNER_TEMP/eredes-browser/bin/pip" --disable-pip-version-check install \
+            --require-hashes -r energy/eredes/requirements-auth.lock
+          "$RUNNER_TEMP/eredes-browser/bin/python" -m playwright install --with-deps --no-shell chromium
+      - name: Submit once through the normal portal login form
+        env:
+          EREDES_USERNAME: ${{ secrets.EREDES_USERNAME }}
+          EREDES_PASSWORD: ${{ secrets.EREDES_PASSWORD }}
+        run: '"$RUNNER_TEMP/eredes-browser/bin/python" -m energy.eredes.auth_probe'
+
+  eredes-remote-smoke:
+    needs: validate
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.repository == 'PedroMglo/home-infrastructure' &&
+      contains(fromJSON('["dev","airflow"]'), vars.EREDES_COLLECTOR_BRANCH || 'dev') &&
+      github.ref == format('refs/heads/{0}', vars.EREDES_COLLECTOR_BRANCH || 'dev') && inputs.eredes_remote_smoke
+    uses: ./.github/workflows/eredes-interactive.yml
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    with:
+      family: load_profile
+      smoke: true
+      unattended: ${{ inputs.eredes_unattended }}
+
+  eredes-load-profile:
+    name: E-REDES load profile independent runner
+    needs: validate
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.repository == 'PedroMglo/home-infrastructure' &&
+      contains(fromJSON('["dev","airflow"]'), vars.EREDES_COLLECTOR_BRANCH || 'dev') &&
+      github.ref == format('refs/heads/{0}', vars.EREDES_COLLECTOR_BRANCH || 'dev') && inputs.eredes_remote_load_profile
+    uses: ./.github/workflows/eredes-interactive.yml
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    with:
+      family: load_profile
+      automatic_login: ${{ inputs.eredes_automatic_login }}
+      period: ${{ inputs.eredes_period }}
+      unattended: ${{ inputs.eredes_unattended }}
+    secrets:
+      TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+      TS_AUDIENCE: ${{ secrets.TS_AUDIENCE }}
+      EREDES_REMOTE_PASSWORD: ${{ secrets.EREDES_REMOTE_PASSWORD }}
+      EREDES_USERNAME: ${{ secrets.EREDES_USERNAME }}
+      EREDES_PASSWORD: ${{ secrets.EREDES_PASSWORD }}
+      EREDES_CACHE_KEY: ${{ secrets.EREDES_CACHE_KEY }}
+      EREDES_RCLONE_CONFIG: ${{ secrets.EREDES_RCLONE_CONFIG }}
+
+  eredes-daily:
+    name: E-REDES daily data independent runner
+    needs: validate
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.repository == 'PedroMglo/home-infrastructure' &&
+      contains(fromJSON('["dev","airflow"]'), vars.EREDES_COLLECTOR_BRANCH || 'dev') &&
+      github.ref == format('refs/heads/{0}', vars.EREDES_COLLECTOR_BRANCH || 'dev') && inputs.eredes_remote_daily
+    uses: ./.github/workflows/eredes-interactive.yml
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    with:
+      family: daily
+      power_probe: ${{ inputs.eredes_power_probe }}
+      automatic_login: ${{ inputs.eredes_automatic_login }}
+      unattended: ${{ inputs.eredes_unattended }}
+    secrets:
+      TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+      TS_AUDIENCE: ${{ secrets.TS_AUDIENCE }}
+      EREDES_REMOTE_PASSWORD: ${{ secrets.EREDES_REMOTE_PASSWORD }}
+      EREDES_USERNAME: ${{ secrets.EREDES_USERNAME }}
+      EREDES_PASSWORD: ${{ secrets.EREDES_PASSWORD }}
+      EREDES_CACHE_KEY: ${{ secrets.EREDES_CACHE_KEY }}
+      EREDES_RCLONE_CONFIG: ${{ secrets.EREDES_RCLONE_CONFIG }}
+
+  eredes-incident:
+    name: Report E-REDES failure without private data
+    needs: [validate, eredes-load-profile, eredes-daily]
+    if: >-
+      always() && github.event_name == 'workflow_dispatch' && github.repository == 'PedroMglo/home-infrastructure' &&
+      contains(fromJSON('["dev","airflow"]'), vars.EREDES_COLLECTOR_BRANCH || 'dev') &&
+      github.ref == format('refs/heads/{0}', vars.EREDES_COLLECTOR_BRANCH || 'dev') &&
+      (inputs.eredes_remote_load_profile || inputs.eredes_remote_daily) &&
+      (needs.validate.result == 'failure' || needs.eredes-load-profile.result == 'failure' || needs.eredes-daily.result == 'failure')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      issues: write
+      actions: write
+    steps:
+      - name: Update one private incident and stop bounded exploration after unattended failure
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROFILE: ${{ inputs.eredes_remote_load_profile }}
+          UNATTENDED: ${{ inputs.eredes_unattended }}
         run: |
           python3 - <<'PY'
-          import hashlib, json, os, re, subprocess
-          from pathlib import Path
-          version, repository, sha = os.environ['VERSION'], os.environ['GITHUB_REPOSITORY'], os.environ['GITHUB_SHA']
-          if not re.fullmatch(r'\d+\.\d+\.\d+', version):
-              raise SystemExit('Invalid release version')
-          tag = 'v' + version
-          def gh(*args):
-              return subprocess.check_output(['gh', *args], text=True).strip()
-          listed = [r for page in json.loads(gh('api', f'repos/{repository}/releases', '--paginate', '--slurp')) for r in page]
-          if any(r['tag_name'] == tag and not r['draft'] for r in listed):
-              print('Version already released; no duplicate tag or release')
-              raise SystemExit(0)
-          existing = subprocess.run(['gh', 'api', f'repos/{repository}/git/ref/tags/{tag}'], capture_output=True, text=True)
-          if existing.returncode == 0:
-              obj = json.loads(existing.stdout)['object']
-              if obj['type'] == 'tag':
-                  obj = json.loads(gh('api', f'repos/{repository}/git/tags/{obj["sha"]}'))['object']
-              if obj['type'] != 'commit' or obj['sha'] != sha:
-                  raise SystemExit('Existing tag belongs to a different commit; never overwritten')
+          import json, os, subprocess
+          repo = 'PedroMglo/home-infrastructure'
+          def api(method, path, body=None):
+              command = ['gh', 'api', '--method', method, 'repos/' + repo + '/' + path]
+              if body is not None:
+                  command += ['--input', '-']
+              result = subprocess.run(command, input=None if body is None else json.dumps(body),
+                                      text=True, capture_output=True, timeout=30)
+              if result.returncode:
+                  raise RuntimeError('github_incident_api_failed_private_details_suppressed')
+              return json.loads(result.stdout) if result.stdout.strip() else None
+          if os.environ.get('UNATTENDED') == 'true':
+              # The controller workflow may not exist on the default branch yet.
+              result = subprocess.run(['gh', 'api', '--method', 'PUT', 'repos/' + repo +
+                  '/actions/workflows/eredes-explore.yml/disable'], capture_output=True, timeout=30)
+              print('Bounded exploration stop requested; workflow available=' + str(result.returncode == 0).lower())
+          title = 'E-REDES: falha na recolha cloud'
+          family = 'load_profile' if os.environ.get('PROFILE') == 'true' else 'daily'
+          run = 'https://github.com/' + repo + '/actions/runs/' + os.environ['GITHUB_RUN_ID']
+          recovery = 'https://github.com/' + repo + '/actions/workflows/eredes-schedule.yml'
+          body = ('A última recolha `' + family + '` falhou: ' + run + '\n\n'
+              'Consultar os códigos fixos do job; esta notificação não atribui a falha a credenciais inválidas. '
+              'Se houver CAPTCHA/MFA, abrir [a recolha no telemóvel](' + recovery + '), escolher Run workflow, '
+              'família `' + family + '` e marcar `ajuda_no_telemovel`. No resumo abrir o run do coletor e '
+              'a ligação privada. Completar apenas login/segurança; instalação, períodos e exportações são automáticos. '
+              'Os originais já entregues no OneDrive são preservados. Não enviar credenciais por issue/chat.\n\n'
+              'A exploração de 15 minutos é interrompida após falha não acompanhada. '
+              'Resolver a causa antes de a reativar; o agendamento diário é independente.')
+          issues = api('GET', 'issues?state=open&per_page=100')
+          matches = [issue for issue in issues if issue.get('title') == title and not issue.get('pull_request')]
+          if matches:
+              already_notified = run in (matches[0].get('body') or '')
+              issue = api('PATCH', 'issues/' + str(matches[0]['number']), {'body': body})
+              if not already_notified:
+                  api('POST', 'issues/' + str(issue['number']) + '/comments', {
+                      'body': 'Nova falha na recolha `' + family + '`: ' + run + '\n\n'
+                              'Se o job pedir validação humana, seguir a recuperação pelo telemóvel no início desta issue.'})
           else:
-              payload = dict(tag=tag, message=f'Validated production release {tag}', object=sha, type='commit')
-              created = subprocess.check_output(['gh', 'api', '--method', 'POST', f'repos/{repository}/git/tags', '--input', '-'], input=json.dumps(payload), text=True)
-              tag_sha = json.loads(created)['sha']
-              payload = dict(ref='refs/tags/' + tag, sha=tag_sha)
-              subprocess.run(['gh', 'api', '--method', 'POST', f'repos/{repository}/git/refs', '--input', '-'], input=json.dumps(payload), text=True, check=True)
-          archive = Path('/tmp') / f'home-infrastructure-{tag}.tar.gz'
-          subprocess.run(['git', 'archive', '--format=tar.gz', '--prefix=home-infrastructure/', '-o', str(archive), sha], check=True)
-          checksum = Path(str(archive) + '.sha256')
-          checksum.write_text(hashlib.sha256(archive.read_bytes()).hexdigest() + '  ' + archive.name + '\n')
-          subprocess.run(['gh', 'release', 'create', tag, '--repo', repository, '--verify-tag',
-                          '--title', f'{tag} · Home Assistant no Fedora', '--notes-file', f'releases/{version}.md',
-                          str(archive), str(checksum)], check=True)
+              issue = api('POST', 'issues', {'title': title, 'body': body, 'assignees': ['PedroMglo']})
+          print('Private E-REDES incident: ' + issue['html_url'])
           PY
+

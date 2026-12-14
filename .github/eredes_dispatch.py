@@ -59,7 +59,12 @@ def api(method, path, body=None):
 
 
 def main():
-    if (os.environ.get("GITHUB_REPOSITORY") != REPO or os.environ.get("GITHUB_REF_NAME") != "main"
+    controller = os.environ.get("EREDES_CONTROLLER_BRANCH") or "main"
+    collector = os.environ.get("EREDES_COLLECTOR_BRANCH") or "dev"
+    if (controller not in {"main", "airflow"} or collector not in {"dev", "airflow"}
+            or os.environ.get("GITHUB_REPOSITORY") != REPO
+            or os.environ.get("GITHUB_REF") != "refs/heads/" + controller
+            or os.environ.get("GITHUB_REF_NAME") != controller
             or os.environ.get("GITHUB_EVENT_NAME") not in {"schedule", "workflow_dispatch"}):
         raise ValueError("unapproved_schedule_context")
     exploration = os.environ.get("EREDES_DISPATCH_MODE") == "explore"
@@ -77,11 +82,12 @@ def main():
             api("PUT", "actions/workflows/" + EXPLORE + "/disable")
             print(json.dumps({"status": "exploration_disabled", "reason": "open_incident" if incident else "window_inactive"}))
             return
-        runs = api("GET", "actions/workflows/pipeline.yml/runs?branch=dev&event=workflow_dispatch&per_page=20")
+        runs = api("GET", "actions/workflows/pipeline.yml/runs?branch=" + collector
+                   + "&event=workflow_dispatch&per_page=20")
         if any(run["status"] != "completed" for run in runs["workflow_runs"]):
             print(json.dumps({"status": "exploration_skipped_active_dispatch"}))
             return
-    result = api("POST", "actions/workflows/pipeline.yml/dispatches", {"ref": "dev", "inputs": plan})
+    result = api("POST", "actions/workflows/pipeline.yml/dispatches", {"ref": collector, "inputs": plan})
     url = result.get("html_url", "") if isinstance(result, dict) else ""
     if not re.fullmatch(r"https://github\.com/PedroMglo/home-infrastructure/actions/runs/\d+", url):
         raise ValueError("dispatch_run_link_not_confirmed_do_not_retry")

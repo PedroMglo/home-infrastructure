@@ -1,0 +1,23 @@
+{
+  "observed_at": "2026-12-14T03:10:05.822534+00:00",
+  "source_commit": "456201bc522e83d709e842b5869daa8ccf35ba0f",
+  "publisher_manager_commit": "ea7498539dbc0debe477eb0f17a0432744e60c12",
+  "native_request": {
+    "kind": "access",
+    "id": "casa_inteligente_onedrive_download",
+    "issue": 113,
+    "request_sha256": "b9e057603bf6c7a36ce22ced114015a68ced1f06e61452065e19fa0b8d863420",
+    "url": "https://github.com/PedroMglo/Airflow-Management/issues/113"
+  },
+  "authorization_pr": {
+    "number": 114,
+    "url": "https://github.com/PedroMglo/Airflow-Management/pull/114",
+    "head_sha": "36b1d8600f8a90dca7de2d52fc8612d7df2873bb",
+    "required_checks": "PASS",
+    "merged": false
+  },
+  "existing_consumer_contracts_reused": 16,
+  "consumer_contract_count": 17,
+  "security_exceptions_manager_only": 1,
+  "scope": "Native issue/proposal evidence only; not approval, resource verification or deployment."
+}

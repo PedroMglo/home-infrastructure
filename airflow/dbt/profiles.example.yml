@@ -1,0 +1,19 @@
+# Copied unchanged to the private run directory by the Airflow task.
+# Every connection value comes from the same authorized Airflow Connection.
+casa_inteligente:
+  target: migration
+  outputs:
+    migration:
+      type: postgres
+      host: "{{ env_var('CASA_DBT_HOST') }}"
+      port: "{{ env_var('CASA_DBT_PORT') | int }}"
+      dbname: "{{ env_var('CASA_DBT_DATABASE') }}"
+      user: "{{ env_var('CASA_DBT_USER') }}"
+      password: "{{ env_var('DBT_ENV_SECRET_CASA_PASSWORD') }}"
+      schema: casa_migration_marts
+      threads: 1
+      connect_timeout: "{{ env_var('CASA_DBT_CONNECT_TIMEOUT') | int }}"
+      sslmode: verify-full
+      sslrootcert: "{{ env_var('CASA_DBT_SSLROOTCERT') }}"
+      sslcert: "{{ env_var('CASA_DBT_SSLCERT') }}"
+      sslkey: "{{ env_var('CASA_DBT_SSLKEY') }}"

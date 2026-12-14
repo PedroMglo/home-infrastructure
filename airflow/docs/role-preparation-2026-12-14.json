@@ -1,0 +1,61 @@
+{
+  "observed_at": "2026-12-14T14:11:43.034077+00:00",
+  "scope": "Create only new NOLOGIN workload roles, empty dedicated migration schemas and restricted legacy read view; preserve source rows and existing roles/grants. No password, LOGIN or certificate issuance.",
+  "scripts": [
+    {
+      "script": "airflow/scripts/sql/001_recorder_roles.proposed.sql",
+      "sha256": "d21ab7881e8a7f3aa50f0bf20e3f2f4343500099f55a5bf4300adb5066125dd7",
+      "database": "casa_tapo",
+      "status": "COMMITTED"
+    },
+    {
+      "script": "airflow/scripts/sql/002_legacy_iot_export.proposed.sql",
+      "sha256": "e6adcb2b6b8799768f1a494327d4fb3c883b689a956c6f2dc6bc0ace8b2a15fe",
+      "database": "casa_tapo",
+      "status": "COMMITTED"
+    },
+    {
+      "script": "airflow/scripts/sql/003_eredes_roles.proposed.sql",
+      "sha256": "f21308d3635dafe7cbb15ee5ec46a64c671716cd4956bf843043a91999ebfa81",
+      "database": "acounting",
+      "status": "COMMITTED"
+    }
+  ],
+  "role_attributes": {
+    "count": 6,
+    "all_nologin": true,
+    "superuser_createdb_createrole_replication_bypassrls": false
+  },
+  "status": "SCHEMAS_AND_NOLOGIN_ROLES_PREPARED",
+  "remaining": [
+    "Private CA issuer location / issuance procedure",
+    "Issue client certificates and credentials through native private store",
+    "HBA/database isolation verified before enabling LOGIN",
+    "Native resource reconciliation and rollout"
+  ],
+  "permission_inquiries": {
+    "method": "PostgreSQL has_table_privilege / has_schema_privilege / pg_has_role as administrator; metadata only, not a workload login or provider test",
+    "status": "PASS",
+    "checks": [
+      "recorder can read its approved projection",
+      "recorder source INSERT/UPDATE/DELETE denied",
+      "legacy can read restricted export view",
+      "legacy cannot SELECT source base records",
+      "raw owns dedicated raw schema",
+      "raw cannot CREATE in operational iot_raw",
+      "dbt cannot use raw_staging",
+      "eredes dbt can use approved raw",
+      "eredes dbt cannot use raw_staging",
+      "eredes raw cannot CREATE in marts"
+    ]
+  },
+  "backup_observation": {
+    "native_tool": "postgres-ops postgresctl backup-status",
+    "archive": "pgops-20261214T045406471281Z.gpg",
+    "age_hours_at_observation": 9.2,
+    "status": "OK",
+    "independent_copy": "VERIFIED",
+    "restore_test_not_repeated_this_turn": true
+  },
+  "credential_status": "No password or client key generated; roles stay NOLOGIN pending issuer, cross-database isolation and native worker verification."
+}

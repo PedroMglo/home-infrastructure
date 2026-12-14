@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-14T19:38:41.345273+00:00",
+  "status": "PASS_PRIVATE_RESTORED_SNAPSHOT",
+  "source": "Existing encrypted morning PostgreSQL backup; restored copy, never the active databases",
+  "archive_sha256": "6828525b436e937f0bce64d754879ebd0e8a0cfe73d4ed54708cb6a97077e58e",
+  "runtime_image": "sha256:e873bf1173b10742ac88dce714282566af49cc740daaad1b3e280661e7447965",
+  "isolation": {
+    "postgres": "New disposable cluster, network none, no ports, new labelled internal volume, 2 GiB memory limit",
+    "client": "Non-root, read-only filesystem, all capabilities dropped, no Docker socket or production credential mounts; shares only disposable PostgreSQL namespace",
+    "workloads": "Normal restricted source/loader/dbt/auditor roles; no superuser in tested loads or models"
+  },
+  "dlt": {
+    "status": "PASS",
+    "kind": "recovered_private_postgresql_backup",
+    "rows_including_census": 102164,
+    "replays": 2,
+    "native_state_restore": true,
+    "source_negative_permissions": true
+  },
+  "dbt": {
+    "version": "1.12.8",
+    "results": {
+      "pass": 53,
+      "success": 47
+    },
+    "elapsed_seconds": 6.399317264556885,
+    "artifact_hashes": {
+      "manifest.json": "d5a3c10ecaef85898f5f84caf719e5c6cf270c6d681ea900aeb24c1248f7ea84",
+      "run_results.json": "19c610c9973d06d252c1d35c576df6730b85cd6fb33945e419151533008daab3"
+    }
+  },
+  "parity": {
+    "status": "PASS",
+    "kind": "recovered_private_postgresql_backup",
+    "objects": 46,
+    "all_differences_zero": true,
+    "synthetic_old_schema_sql_checks": 2
+  },
+  "performance": {
+    "statistics": "24 native dbt table post_hooks ANALYZE {{ this }}; no manual ANALYZE after the final build",
+    "comparison": "MATERIALIZED CTEs with bidirectional EXCEPT ALL; complete JSON rows and multiplicities",
+    "slowest_object_seconds": 0.758,
+    "observed_prior_failure": "The gap-means view exceeded 120 s after rebuilding tables without fresh statistics",
+    "initial_capacity_failure": "First 1 GiB tmpfs cluster filled during replay; only that test cluster failed and was removed; existing data/backups unaffected"
+  },
+  "created_fix": "Preserve original recorder_runs.created; null for old physical schema; reject exports omitting the key; compare all original five columns on this snapshot",
+  "tested_files_sha256": {
+    "airflow/scripts/sql/002_legacy_iot_export.proposed.sql": "4bef2479fc7232aea5d8f43a9e632c507803543f6e05f22b0e8d573ee5e7a918",
+    "airflow/scripts/casa_migration/contracts/legacy_iot.py": "9eb18dd38a1c5112c546c30e98c2b64fba52fd5cedf47157cef4a3541762a5f9",
+    "airflow/tests/integration/check_recovered_legacy_iot.py": "a0527b48600a1802f06864d65b828273ea90d1e69a37b404a5ed30ab09cf13bd",
+    "airflow/dbt/models/legacy_iot.yml": "ae01227df4256b96d26c6d2eef2e16f2f15659ff5c033da8321039b51279ae5d",
+    "airflow/dbt/models/staging/stg_legacy_recorder_live_recorder_runs.sql": "f0e689a8de689e5fd9468f5db3c4b7e30d9669023499842d176b6114a15aff35"
+  },
+  "production_data_modified": false,
+  "production_dag_runs": false,
+  "pif_runtime_executed": false,
+  "limitations": [
+    "Historical archive qualification only; not live Home Assistant/Matter/Tapo interface or complete end-to-end migration",
+    "No Marquez reception, alert delivery, production performance, final RPO/RTO, cloud cutover or production credentials proved by this test",
+    "The source PostgreSQL export still needs the reviewed created upgrade before real ingestion",
+    "Previous failed test datasets are retained only within the disposable private cluster, never production"
+  ]
+}

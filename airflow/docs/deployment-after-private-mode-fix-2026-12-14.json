@@ -1,0 +1,87 @@
+{
+  "observed_at": "2026-12-14T16:49:00.635897+00:00",
+  "project": "casa-inteligente",
+  "environment": "conformance",
+  "candidate": "9fd4c10f0ba22c9ae174a634e1177b8b3f438d4e",
+  "manager_commit": "5b56d6f03a516747b71678afd01d9b04d43b5ab6",
+  "deployment_run": "https://github.com/PedroMglo/Airflow-Management/actions/runs/49336068811",
+  "result": {
+    "dev": "ROLLED_BACK_PAUSED",
+    "prd": "SUCCESS_OTHER_PROJECTS_ONLY"
+  },
+  "private_volume_fix": {
+    "merged_pr": 201,
+    "superseded_pr": 202,
+    "superseded_pr_closed": true,
+    "observed_uid": 1000,
+    "observed_directory_mode": "0700"
+  },
+  "staging": {
+    "verified_envelopes": 18,
+    "desired_consumer_contracts": 17,
+    "security_exceptions": 1,
+    "profile_delivered": false,
+    "scope": "Successful staging before administrative snapshot changed; not current candidate availability"
+  },
+  "failure": {
+    "type": "StaleAdministrativeSnapshot",
+    "message": "Administrative code, policy or existing grants changed",
+    "concurrent_pr": 203,
+    "subsequent_main_change_pr": 204,
+    "latest_main_observed": "9ab4222dd9c3126cf1c82a36d8acc7ebaf4a6b6f"
+  },
+  "rollback_audit": {
+    "observed_at": "2026-12-14T16:47:34.736892+00:00",
+    "status": "READ_ONLY_INFRASTRUCTURE_AUDIT_PASS",
+    "failed_manager": "5b56d6f03a516747b71678afd01d9b04d43b5ab6",
+    "healthy_services_with_prior_images": 7,
+    "prior_bundle_versions_confirmed": true,
+    "active_runs": 0,
+    "all_dags_paused": true,
+    "resource_reverification": "PENDING_STABLE_REVIEWED_MAIN",
+    "acknowledged": false,
+    "candidate_admitted": false,
+    "business_data_loaded": false
+  },
+  "security_definer_review": {
+    "scope": "Catalog metadata only, no function execution or business rows",
+    "checks": [
+      {
+        "role": "casa_migration_recorder_read",
+        "database": "casa_tapo",
+        "executable_non_catalog_security_definer_functions": 0
+      },
+      {
+        "role": "casa_migration_raw",
+        "database": "casa_tapo",
+        "executable_non_catalog_security_definer_functions": 0
+      },
+      {
+        "role": "casa_migration_dbt",
+        "database": "casa_tapo",
+        "executable_non_catalog_security_definer_functions": 0
+      },
+      {
+        "role": "casa_migration_legacy_read",
+        "database": "casa_tapo",
+        "executable_non_catalog_security_definer_functions": 0
+      },
+      {
+        "role": "casa_migration_eredes_raw",
+        "database": "acounting",
+        "executable_non_catalog_security_definer_functions": 0
+      },
+      {
+        "role": "casa_migration_eredes_dbt",
+        "database": "acounting",
+        "executable_non_catalog_security_definer_functions": 0
+      }
+    ]
+  },
+  "workflow_state": "disabled_manually_pending_stable_main_window",
+  "required_next": "Reviewed recovery with native resource revalidation, then approximately 15 minutes without manager main merges during native rollout and OAuth delivery",
+  "business_dag_executed": false,
+  "business_data_loaded": false,
+  "production_enabled": false,
+  "cloud_collector_changed": false
+}

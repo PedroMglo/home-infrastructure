@@ -1,0 +1,408 @@
+{
+  "schema": 1,
+  "kind": "Retirement observation and review list; not a deletion or deployment authorization",
+  "observed_at": "2026-12-14T01:09:05.429443+00:00",
+  "owner": "Casa Inteligente",
+  "physical_deletion_authorized": false,
+  "common_git_database": {
+    "path": "/home/pmglo/home-infrastructure/.git",
+    "classification": "CRITICAL_PRESERVE_SHARED_GIT",
+    "depends_on": [
+      "Active airflow worktree and six other registered worktrees"
+    ],
+    "release_condition": "Independent verified Git recovery/checkout and reviewed retirement of every dependent worktree"
+  },
+  "worktrees": [
+    {
+      "worktree": "/home/pmglo/home-infrastructure",
+      "HEAD": "336cbff54bcae8f0811e829b0746fe7ca6ce3c90",
+      "branch": null,
+      "locked": null,
+      "tracked_changes": 0,
+      "untracked_entries": 0,
+      "owner": "Casa Inteligente",
+      "classification": "REVIEW_AFTER_PARITY_AND_ROLLBACK",
+      "tier_now": "T1",
+      "allocated_bytes": null,
+      "recoverable_bytes": null,
+      "removal_authorized": false
+    },
+    {
+      "worktree": "/home/pmglo/home-infrastructure-airflow",
+      "HEAD": "0d03fed95e74229fb5345dcb0e615f4ef6b69464",
+      "branch": "refs/heads/airflow",
+      "locked": null,
+      "tracked_changes": 0,
+      "untracked_entries": 0,
+      "owner": "Casa Inteligente",
+      "classification": "ACTIVE_PRESERVE",
+      "tier_now": "T1",
+      "allocated_bytes": null,
+      "recoverable_bytes": null,
+      "removal_authorized": false
+    },
+    {
+      "worktree": "/home/pmglo/home-infrastructure-airflow-conformance-fix",
+      "HEAD": "23d4475e4f26db40749e95ad3b33c1c18ed72326",
+      "branch": null,
+      "locked": "Casa owner: synthetic conformance compatibility backport; T1 internal; retain through deployment and rollback review",
+      "tracked_changes": 0,
+      "untracked_entries": 0,
+      "owner": "Casa Inteligente",
+      "classification": "REVIEW_AFTER_PARITY_AND_ROLLBACK",
+      "tier_now": "T1",
+      "allocated_bytes": null,
+      "recoverable_bytes": null,
+      "removal_authorized": false
+    },
+    {
+      "worktree": "/home/pmglo/home-infrastructure-airflow-integration",
+      "HEAD": "9cb3d70e18c5290dd4dcbb5346988dbba7ac10ba",
+      "branch": "refs/heads/integration/airflow-migration",
+      "locked": "Casa integration T1; preserve until airflow promotion and rollback review",
+      "tracked_changes": 0,
+      "untracked_entries": 0,
+      "owner": "Casa Inteligente",
+      "classification": "REVIEW_AFTER_PARITY_AND_ROLLBACK",
+      "tier_now": "T1",
+      "allocated_bytes": null,
+      "recoverable_bytes": null,
+      "removal_authorized": false
+    },
+    {
+      "worktree": "/home/pmglo/home-infrastructure-dev",
+      "HEAD": "d3839d0e4df3f7f56886d393c89bb02f0973969b",
+      "branch": "refs/heads/dev",
+      "locked": null,
+      "tracked_changes": 0,
+      "untracked_entries": 0,
+      "owner": "Casa Inteligente",
+      "classification": "REVIEW_AFTER_PARITY_AND_ROLLBACK",
+      "tier_now": "T1",
+      "allocated_bytes": null,
+      "recoverable_bytes": null,
+      "removal_authorized": false
+    },
+    {
+      "worktree": "/home/pmglo/home-infrastructure-eredes-schedule",
+      "HEAD": "86ffab9bcd3d731fd7de9fa7f9b8b229346a5c36",
+      "branch": "refs/heads/promote/eredes-cloud-schedule",
+      "locked": null,
+      "tracked_changes": 0,
+      "untracked_entries": 0,
+      "owner": "Casa Inteligente",
+      "classification": "REVIEW_AFTER_PARITY_AND_ROLLBACK",
+      "tier_now": "T1",
+      "allocated_bytes": null,
+      "recoverable_bytes": null,
+      "removal_authorized": false
+    },
+    {
+      "worktree": "/home/pmglo/home-infrastructure-migration",
+      "HEAD": "e95f06d920046e8550bb347ec04031256c61fff8",
+      "branch": "refs/heads/airflow-migration",
+      "locked": "Casa migration: source T1; independent orphan, preserve until migration/rollback review",
+      "tracked_changes": 1,
+      "untracked_entries": 0,
+      "owner": "Casa Inteligente",
+      "classification": "REVIEW_AFTER_PARITY_AND_ROLLBACK",
+      "tier_now": "T1",
+      "allocated_bytes": null,
+      "recoverable_bytes": null,
+      "removal_authorized": false
+    }
+  ],
+  "legacy_paths": [
+    {
+      "path": "/home/pmglo/home-infrastructure/.state/iot-runtime",
+      "type": "directory",
+      "link_target": null,
+      "lexical_target": null,
+      "classification": "REVIEW_RUNTIME_AFTER_PARITY_NO_SYMLINK_TARGET_REMOVAL",
+      "owner": "Casa Inteligente",
+      "tier_now": "T1",
+      "allocated_bytes": null,
+      "recoverable_bytes": null,
+      "removal_authorized": false
+    },
+    {
+      "path": "/home/pmglo/home-infrastructure/.state/tapo-recovery-runtime",
+      "type": "symlink",
+      "link_target": "tapo-recovery-runtime-0.15.0",
+      "lexical_target": "/home/pmglo/home-infrastructure/.state/tapo-recovery-runtime-0.15.0",
+      "classification": "REVIEW_RUNTIME_AFTER_PARITY_NO_SYMLINK_TARGET_REMOVAL",
+      "owner": "Casa Inteligente",
+      "tier_now": "T1",
+      "allocated_bytes": null,
+      "recoverable_bytes": null,
+      "removal_authorized": false
+    },
+    {
+      "path": "/home/pmglo/home-infrastructure/.state/tapo-recovery-runtime-0.15.0",
+      "type": "directory",
+      "link_target": null,
+      "lexical_target": null,
+      "classification": "REVIEW_RUNTIME_AFTER_PARITY_NO_SYMLINK_TARGET_REMOVAL",
+      "owner": "Casa Inteligente",
+      "tier_now": "T1",
+      "allocated_bytes": null,
+      "recoverable_bytes": null,
+      "removal_authorized": false
+    },
+    {
+      "path": "/home/pmglo/home-infrastructure/.state/tapo-recovery",
+      "type": "directory",
+      "link_target": null,
+      "lexical_target": null,
+      "classification": "PRESERVE_DATA_UNTIL_RESTORE_AND_RETENTION_REVIEW",
+      "owner": "Casa Inteligente",
+      "tier_now": "T1",
+      "allocated_bytes": null,
+      "recoverable_bytes": null,
+      "removal_authorized": false
+    },
+    {
+      "path": "/home/pmglo/home-infrastructure/.private/iot",
+      "type": "directory",
+      "link_target": null,
+      "lexical_target": null,
+      "classification": "PRESERVE_DATA_UNTIL_RESTORE_AND_RETENTION_REVIEW",
+      "owner": "Casa Inteligente",
+      "tier_now": "T1",
+      "allocated_bytes": null,
+      "recoverable_bytes": null,
+      "removal_authorized": false
+    },
+    {
+      "path": "/home/pmglo/home-infrastructure/.private/recorder",
+      "type": "directory",
+      "link_target": null,
+      "lexical_target": null,
+      "classification": "PRESERVE_DATA_UNTIL_RESTORE_AND_RETENTION_REVIEW",
+      "owner": "Casa Inteligente",
+      "tier_now": "T1",
+      "allocated_bytes": null,
+      "recoverable_bytes": null,
+      "removal_authorized": false
+    }
+  ],
+  "host_units": [
+    {
+      "unit": "pif-api.service",
+      "owner": "sysworkspace",
+      "classification": "PRESERVE_MASK_NO_AUTOMATIC_RESTART",
+      "UnitFileState": "masked",
+      "ActiveState": "inactive"
+    },
+    {
+      "unit": "pif-worker.service",
+      "owner": "sysworkspace",
+      "classification": "PRESERVE_MASK_NO_AUTOMATIC_RESTART",
+      "UnitFileState": "masked",
+      "ActiveState": "inactive"
+    },
+    {
+      "unit": "pif-stream-worker.service",
+      "owner": "sysworkspace",
+      "classification": "PRESERVE_MASK_NO_AUTOMATIC_RESTART",
+      "UnitFileState": "masked",
+      "ActiveState": "inactive"
+    },
+    {
+      "unit": "pif-stream-controller.service",
+      "owner": "sysworkspace",
+      "classification": "PRESERVE_MASK_NO_AUTOMATIC_RESTART",
+      "UnitFileState": "masked",
+      "ActiveState": "inactive"
+    },
+    {
+      "unit": "pif-graph-controller.service",
+      "owner": "sysworkspace",
+      "classification": "PRESERVE_MASK_NO_AUTOMATIC_RESTART",
+      "UnitFileState": "masked",
+      "ActiveState": "inactive"
+    },
+    {
+      "unit": "pif-tailnet.service",
+      "owner": "sysworkspace",
+      "classification": "PRESERVE_MASK_NO_AUTOMATIC_RESTART",
+      "UnitFileState": "masked",
+      "ActiveState": "inactive"
+    },
+    {
+      "unit": "pif-scratch-volume.service",
+      "owner": "sysworkspace",
+      "classification": "PRESERVE_MASK_NO_AUTOMATIC_RESTART",
+      "UnitFileState": "masked",
+      "ActiveState": "inactive"
+    },
+    {
+      "unit": "pif-stream-scratch-volume.service",
+      "owner": "sysworkspace",
+      "classification": "PRESERVE_MASK_NO_AUTOMATIC_RESTART",
+      "UnitFileState": "masked",
+      "ActiveState": "inactive"
+    },
+    {
+      "unit": "pif-drive-archive.service",
+      "owner": "sysworkspace",
+      "classification": "PRESERVE_MASK_NO_AUTOMATIC_RESTART",
+      "UnitFileState": "masked",
+      "ActiveState": "inactive"
+    },
+    {
+      "unit": "pif-drive-archive.timer",
+      "owner": "sysworkspace",
+      "classification": "PRESERVE_MASK_NO_AUTOMATIC_RESTART",
+      "UnitFileState": "masked",
+      "ActiveState": "inactive"
+    },
+    {
+      "unit": "pif-identity-rotation.service",
+      "owner": "sysworkspace",
+      "classification": "PRESERVE_MASK_NO_AUTOMATIC_RESTART",
+      "UnitFileState": "masked",
+      "ActiveState": "inactive"
+    },
+    {
+      "unit": "pif-identity-rotation.timer",
+      "owner": "sysworkspace",
+      "classification": "PRESERVE_MASK_NO_AUTOMATIC_RESTART",
+      "UnitFileState": "masked",
+      "ActiveState": "inactive"
+    },
+    {
+      "unit": "pif-eredes-originals-trigger.service",
+      "owner": "sysworkspace",
+      "classification": "PRESERVE_MASK_NO_AUTOMATIC_RESTART",
+      "UnitFileState": "masked",
+      "ActiveState": "inactive"
+    },
+    {
+      "unit": "pif-eredes-originals-trigger.timer",
+      "owner": "sysworkspace",
+      "classification": "PRESERVE_MASK_NO_AUTOMATIC_RESTART",
+      "UnitFileState": "masked",
+      "ActiveState": "inactive"
+    },
+    {
+      "unit": "casa-iot.service",
+      "owner": "sysworkspace",
+      "classification": "PRESERVE_MASK_NO_AUTOMATIC_RESTART",
+      "UnitFileState": "masked",
+      "ActiveState": "inactive"
+    },
+    {
+      "unit": "casa-iot.timer",
+      "owner": "sysworkspace",
+      "classification": "PRESERVE_MASK_NO_AUTOMATIC_RESTART",
+      "UnitFileState": "masked",
+      "ActiveState": "inactive"
+    },
+    {
+      "unit": "casa-tapo-recovery.service",
+      "owner": "sysworkspace",
+      "classification": "PRESERVE_MASK_NO_AUTOMATIC_RESTART",
+      "UnitFileState": "masked",
+      "ActiveState": "inactive"
+    },
+    {
+      "unit": "casa-tapo-recovery.timer",
+      "owner": "sysworkspace",
+      "classification": "PRESERVE_MASK_NO_AUTOMATIC_RESTART",
+      "UnitFileState": "masked",
+      "ActiveState": "inactive"
+    },
+    {
+      "unit": "home-assistant.service",
+      "owner": "sysworkspace",
+      "classification": "PRESERVE_MASK_NO_AUTOMATIC_RESTART",
+      "UnitFileState": "masked",
+      "ActiveState": "inactive"
+    }
+  ],
+  "shared_pif_volumes": [
+    {
+      "name": "pif-dev-stream-scratch",
+      "driver": "local",
+      "owner": "PIF; coordinate core issue #42",
+      "classification": "EXTERNAL_SHARED_OWNER_NOT_CASA_DELETE",
+      "removal_authorized": false,
+      "allocated_bytes": null,
+      "recoverable_bytes": null
+    },
+    {
+      "name": "pif-stream-scratch",
+      "driver": "local",
+      "owner": "PIF; coordinate core issue #42",
+      "classification": "EXTERNAL_SHARED_OWNER_NOT_CASA_DELETE",
+      "removal_authorized": false,
+      "allocated_bytes": null,
+      "recoverable_bytes": null
+    },
+    {
+      "name": "pif-development-scratch",
+      "driver": "local",
+      "owner": "PIF; coordinate core issue #42",
+      "classification": "EXTERNAL_SHARED_OWNER_NOT_CASA_DELETE",
+      "removal_authorized": false,
+      "allocated_bytes": null,
+      "recoverable_bytes": null
+    },
+    {
+      "name": "pif-production-scratch",
+      "driver": "local",
+      "owner": "PIF; coordinate core issue #42",
+      "classification": "EXTERNAL_SHARED_OWNER_NOT_CASA_DELETE",
+      "removal_authorized": false,
+      "allocated_bytes": null,
+      "recoverable_bytes": null
+    }
+  ],
+  "protected": [
+    "PostgreSQL and every existing database/schema/role until approved cutover",
+    "Home Assistant OS VM, disks, Matter identity and operational integrations",
+    "Airflow/Marquez and official project runtimes/state/artifacts",
+    "E-REDES cloud collector, mobile assistance, OneDrive originals and credentials",
+    "Ignored private data, journals, checkpoints, snapshots and identity material",
+    "Global Python/uv/pip/XDG caches and environments owned by other projects"
+  ],
+  "worktree_note": "Git status counts exclude ignored/private data. Clean is not empty or removable. The modified old migration AGENTS.md preserves a policy already present in canonical AGENTS.md; leave it untouched until owner review.",
+  "vm": {
+    "name": "home-assistant-os-ethernet",
+    "initial_state": "shut off",
+    "authorized_action": "Start existing domain after owner connected Ethernet",
+    "verified_state": "running",
+    "ethernet_carrier": "on",
+    "bridge": "br-haos UP",
+    "home_assistant_version": "2026.12.2",
+    "http_port": 80,
+    "root_http_status": 200,
+    "unauthenticated_api_status": 401,
+    "configuration_changes": false,
+    "autostart_changed": false,
+    "data_extraction": false,
+    "verification_recorded_at": "2026-12-14T01:17:41.615983+00:00"
+  },
+  "private_evidence": "Project-owned .state/retirement; 0700 directory and 0600 files; no contents exported",
+  "size_measurement": {
+    "performed": false,
+    "allocated_bytes": null,
+    "recoverable_bytes": null,
+    "reason": "No recursive measurement; no inference from directory size, scratch/cache name, or reflink references"
+  },
+  "gates_before_any_removal": [
+    "Real baseline, parity and operational consumer cutover accepted",
+    "Verified independent backups and bounded restore for retained data/identities/Git",
+    "Review exact current path/device/inode/symlink identity and all live process references",
+    "Resolve worktree locks, local changes, unpublished history and shared Git dependencies with each owner",
+    "Coordinate shared PIF resources with PIF/core owner and other consumers",
+    "Measure storage only under approved governance; no generic prune or recursive deletion",
+    "Owner approves the exact removal/revocation list after current fingerprints are revalidated"
+  ],
+  "deleted": [],
+  "revoked": [],
+  "system_configuration_modified": false,
+  "host_sources_modified": false,
+  "inventory_metadata_observed_at": "2026-12-14T01:09:05.429443+00:00"
+}

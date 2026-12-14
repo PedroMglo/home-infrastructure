@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-14T18:03:21.601666+00:00",
+  "status": "PASS",
+  "owner": "Casa Inteligente",
+  "tier": "T1 internal",
+  "retention": "Retain until source promotion, recovery and retirement owner review; no automatic deletion",
+  "source_refs_verified": 13,
+  "worktree_heads_verified": 7,
+  "independent_object_copy": true,
+  "object_hardlinks": 0,
+  "object_alternates": false,
+  "full_fsck_pass": true,
+  "source_refs_and_heads_unchanged": true,
+  "existing_checkouts_moved_or_removed": false,
+  "active_checkout_still_uses_original_common_git": true,
+  "limitations": [
+    "Not an independent copy on another physical device",
+    "Does not include uncommitted changes, reflog-only/unreachable objects, ignored/private data, hooks, global Git config or credentials",
+    "Does not authorize removal of any original checkout, lock or common Git directory",
+    "Recovery copy is a baseline snapshot; later commits need a new reviewed capture before retirement"
+  ]
+}

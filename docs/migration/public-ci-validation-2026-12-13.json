@@ -1,0 +1,101 @@
+{
+  "observed_at_utc": "2026-12-13 13:52:47 UTC",
+  "repository": "PedroMglo/home-infrastructure",
+  "visibility": "public",
+  "visibility_changed_by": "repository owner; temporary change explicitly communicated",
+  "code_commit": "470aee0be16bd03bfa7bbdb7561a7f8e3f285ed5",
+  "evidence_commit": "abbfd21684610a1258b93c3dbe671ade2e6f7e6b",
+  "runs": [
+    {
+      "id": 49116884599,
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "head_sha": "470aee0be16bd03bfa7bbdb7561a7f8e3f285ed5",
+      "event": "push",
+      "html_url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49116884599",
+      "updated_at": "2026-12-13T13:51:26Z",
+      "run_started_at": "2026-12-13T13:51:04Z",
+      "job_id": 151091849728,
+      "verified_log_lines": [
+        "All checks passed!",
+        "Ran 28 tests in 0.027s",
+        "OK",
+        "Ran 49 tests in 0.023s",
+        "OK",
+        "Ran 49 tests in 0.342s",
+        "OK",
+        "Complete source and unit suites passed; runtime/deployment gates remain separate",
+        "1:51PM INF no leaks found"
+      ]
+    },
+    {
+      "id": 49117136138,
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "head_sha": "abbfd21684610a1258b93c3dbe671ade2e6f7e6b",
+      "event": "push",
+      "html_url": "https://github.com/PedroMglo/home-infrastructure/actions/runs/49117136138",
+      "updated_at": "2026-12-13T13:51:33Z",
+      "run_started_at": "2026-12-13T13:51:15Z",
+      "job_id": 151091905963,
+      "verified_log_lines": [
+        "All checks passed!",
+        "Ran 28 tests in 0.049s",
+        "OK",
+        "Ran 49 tests in 0.037s",
+        "OK",
+        "Ran 49 tests in 0.483s",
+        "OK",
+        "Complete source and unit suites passed; runtime/deployment gates remain separate",
+        "1:51PM INF no leaks found"
+      ]
+    }
+  ],
+  "remote_tests": {
+    "application": 28,
+    "data": 49,
+    "cloud": 49,
+    "total": 126,
+    "status": "PASS"
+  },
+  "lint": "PASS",
+  "compile": "PASS",
+  "complete_history_secrets_scan": "PASS",
+  "prior_attempt": {
+    "conclusion": "failure",
+    "steps": 0,
+    "cause": "GitHub billing/spending restriction",
+    "preserved_in": "docs/migration/cloud-branch-transition-validation.json"
+  },
+  "rerun": {
+    "method": "Native failed-job rerun via authenticated gh CLI; connector lacks Actions write permission",
+    "automatic_merge": false,
+    "privileged_runner_used": false
+  },
+  "deployment_performed": false,
+  "production_parity_proven": false,
+  "manager_observed": {
+    "resource_pr84": {
+      "state": "open",
+      "merged": false,
+      "url": "https://github.com/PedroMglo/Airflow-Management/pull/84"
+    },
+    "active_source_commit": "23d4475e4f26db40749e95ad3b33c1c18ed72326",
+    "runtime_id": "casa-inteligente-py312-v1",
+    "environment": "conformance",
+    "allowed_connection_count": 2
+  },
+  "remaining_prerequisites": [
+    "Platform v2/provider/resource provisioning through existing native contracts",
+    "Runtime security audit and effective credentials/restricted source interfaces",
+    "Real shadow/reconciliation/performance/recovery/lineage/alert tests",
+    "Authorized cloud OIDC/OAuth handoff and branch/default cutover with natural cron evidence",
+    "Concrete legacy retirement inventory and authorized cleanup after parity/recovery"
+  ],
+  "manager_modified": false,
+  "host_modified": false,
+  "real_data_accessed": false,
+  "main_dev_modified": false
+}

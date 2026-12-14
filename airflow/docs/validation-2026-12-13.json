@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-13",
+  "branch": "airflow-migration",
+  "scope": "development only; synthetic fixtures; no deployment or operational changes",
+  "platform_contract": {
+    "status": "PASS",
+    "checks": 36,
+    "authority": "Airflow-Management work in progress, not an approved release",
+    "schema_sha256": "9b46834d762047d8da8165d4830feea7dd1df4b3bac89f3ed2288e0ba44e3473"
+  },
+  "unit_tests": {
+    "status": "PASS",
+    "count": 9
+  },
+  "lint": {
+    "status": "PASS",
+    "tool": "ruff 0.15.16"
+  },
+  "dlt": {
+    "version": "1.33.0",
+    "status": "PASS",
+    "originals": 2,
+    "captures": 3,
+    "checks": [
+      "in_batch_duplicate",
+      "replay",
+      "new_capture_provenance",
+      "binary_revision_preserved",
+      "invalid_snapshot_no_writes",
+      "file_budget",
+      "destination_state_restore",
+      "historical_metadata_preserved",
+      "bytea_sha256"
+    ]
+  },
+  "dbt": {
+    "version": "1.12.8",
+    "adapter": "dbt-postgres 1.11.0",
+    "status": "PASS",
+    "models": 4,
+    "data_tests": 15,
+    "results_sha256": "65afb97086d6ea8d64614f9987c18bbe084808e1785f6f5ad73e93977cd0cd7b",
+    "manifest_sha256": "d306c6da4e08756b6ba0cbfb62eed31db9432c62c75e9a1ba5334a369ef56ac6"
+  },
+  "postgres_fixture": {
+    "version": "18.4",
+    "network": "none",
+    "connection": "local Unix socket",
+    "roles": "dedicated non-superuser loader and dbt; bootstrap restricted to disposable fixture"
+  },
+  "runtime_image": "sha256:446229a9f4fa2e833fd21d1d7361db8409365a4e7f5902a76d7181bdaadd9f53",
+  "requirements_lock_sha256": "141570c474de1c79c20d12bb2438da836277cd75605795ea8974cc9633f73952",
+  "pending": [
+    "manager admission and resource authorization",
+    "live transport, OAuth and schema mapping",
+    "DAG orchestration and lineage",
+    "energy parsing and semantic validation",
+    "parity, cutover and legacy retirement"
+  ],
+  "retention": {
+    "sources_and_lock": "T1 internal, worktree locked pending integration/rollback review",
+    "test_outputs": "T2 synthetic, ignored .state; retain until evidence review",
+    "existing_data": "not accessed or changed"
+  }
+}

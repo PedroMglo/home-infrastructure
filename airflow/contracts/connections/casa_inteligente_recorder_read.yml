@@ -1,0 +1,27 @@
+contract_version: 1
+connection:
+  conn_id: casa_inteligente_recorder_read
+  conn_type: postgres
+  description: Read only the existing authorized iot_raw.recorder_states projection
+    in casa_tapo; no device control, base-table access or PIF identity.
+  host: postgres
+  port: 5432
+  schema: casa_tapo
+  login: casa_migration_recorder_read
+  password: null
+  extra:
+    sslmode: verify-full
+    sslrootcert: /run/project-secrets/ca.crt
+    connect_timeout: 5
+    sslcert: /run/project-secrets/casa_inteligente_recorder_read.crt
+    sslkey: /run/project-secrets/casa_inteligente_recorder_read.key
+request:
+  project_id: casa-inteligente
+  required_by:
+  - casa-inteligente.iot.ingest_recorder
+  - casa-inteligente.iot.reconcile_recorder
+  justification: Ler exclusivamente as duas projeções Recorder existentes iot_raw.recorder_states
+    e iot_raw.recorder_statistics para cargas incrementais e reconciliação de revisões.
+    Sem tabelas-base, escrita na origem, controlo de dispositivos ou identidade PIF.
+credentials:
+  secret_ref: casa_inteligente_recorder_read

@@ -1,0 +1,26 @@
+contract_version: 1
+access:
+  id: casa_inteligente_onedrive_auth
+  type: volume
+  host: null
+  port: null
+  protocol: null
+  volume: airflow-management_casa-onedrive-auth
+  mount_path: /opt/airflow/project-state/casa-inteligente/onedrive-auth
+  mode: rw
+request:
+  project_id: casa-inteligente
+  required_by:
+  - casa-inteligente.energy.ingest_originals
+  justification: 'Aplicação dedicada Airflow-OneDrive-Ingestion, cliente público
+    f9bd87e8-2a3c-4a46-8657-99bef2ad872b, authority consumers, sem client secret.
+    Consentimento delegado Files.Read e offline_access; apenas leitura dos originais
+    na pasta existente Apps/Eredes. Não usar special/approot da aplicação nova nem
+    copiar ou renovar a credencial do coletor cloud. Perfil rclone privado e renovável,
+    separado de estado dlt e artefactos; 0600/owner do runtime e diretório 0700.
+    Escrita local no perfil serve apenas a persistência OAuth; não autoriza escrita
+    no OneDrive. Files.Read permite leitura da drive no âmbito IAM; root_folder_id
+    limita o caminho do leitor, não constitui isolamento de permissões Microsoft.
+    Secrets T1: não publicar em Git, logs ou artefactos; exigir backup cifrado,
+    rotação e egress revista. Pedido atualizado exige descoberta e autorização
+    nativas do novo hash; não herda automaticamente a aprovação do pedido antigo.'

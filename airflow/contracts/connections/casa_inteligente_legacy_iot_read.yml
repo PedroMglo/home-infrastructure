@@ -1,0 +1,28 @@
+contract_version: 1
+connection:
+  conn_id: casa_inteligente_legacy_iot_read
+  conn_type: postgres
+  description: Leitura exclusiva da view revista iot_raw.migration_legacy_iot para
+    arquivo congelado e capturas atuais de catálogo/sessões/reviews, sem tabelas-base
+    ou escrita na origem.
+  host: postgres
+  port: 5432
+  schema: casa_tapo
+  login: casa_migration_legacy_read
+  password: null
+  extra:
+    sslmode: verify-full
+    sslrootcert: /run/project-secrets/ca.crt
+    connect_timeout: 5
+    sslcert: /run/project-secrets/casa_inteligente_legacy_iot_read.crt
+    sslkey: /run/project-secrets/casa_inteligente_legacy_iot_read.key
+request:
+  project_id: casa-inteligente
+  required_by:
+  - casa-inteligente.iot.archive_legacy
+  - casa-inteligente.iot.ingest_catalog
+  justification: Leitura exclusiva da view revista iot_raw.migration_legacy_iot para
+    arquivo congelado e capturas atuais de catálogo/sessões/reviews, sem tabelas-base
+    ou escrita na origem.
+credentials:
+  secret_ref: casa_inteligente_legacy_iot_read

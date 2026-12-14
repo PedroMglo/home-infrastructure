@@ -1,10 +1,14 @@
 # Agendamento cloud E-REDES
 
-Estes ficheiros apenas lançam o coletor exploratório em `dev`. Não instalam
+Estes ficheiros apenas lançam o coletor cloud, por defeito em `dev`. Não instalam
 serviços na casa, não alteram a aplicação Home Assistant e não recebem passwords
 E-REDES/OneDrive. O workflow filho recebe os Secrets já aprovados do repositório.
-É preciso levar estes ficheiros a `main` por PR revista: cron só funciona no ramo
-predefinido. Não fazer merge integral de `dev`.
+O estado operacional preservado tem controladores em `main` e coletor em `dev`.
+O candidato em `airflow` permite selecionar branches por variáveis nativas,
+mantendo esses defaults. Não foi ativado: ver a
+[transição cloud e rollback](../energy/eredes/docs/cloud-branch-transition.md).
+Cron só funciona na branch predefinida; uma variável não promove código,
+autoriza OIDC ou transfere credenciais. Não fazer merge integral de `dev`.
 
 ## Funcionamento
 
@@ -16,7 +20,8 @@ predefinido. Não fazer merge integral de `dev`.
 - `eredes-explore.yml`: sondagem do mês atual às :07/:22/:37/:52, apenas dentro
   de uma janela UTC explicitamente configurada com duração restante até 24 h.
   Sem janela, com prazo ultrapassado ou com incidente aberto, desativa-se.
-- `eredes_dispatch.py`: chama o workflow `pipeline.yml` em `dev`, em modo
+- `eredes_dispatch.py`: chama o workflow `pipeline.yml` na branch selecionada
+  (`EREDES_COLLECTOR_BRANCH`, default `dev`), em modo
   `eredes_unattended=true`, com uma única submissão normal de login. Publica o
   link do run filho no resumo. Sucesso do lançador significa dispatch confirmado;
   o resultado da recolha está no filho.
@@ -57,15 +62,13 @@ Consulta primeiro o resultado do run: se terminou com sucesso, não precisas de
 entrar. Este modo é exclusivamente manual; o cron continua sem navegador remoto
 e a exploração não o pode ativar.
 
-Em 12/12 às 18:10 UTC, a API ainda não apresentava qualquer run natural do
-diário, apesar do workflow ativo e de dispatches manuais bem-sucedidos.
-`eredes-cron-canary.yml` verifica exclusivamente a entrega de um evento schedule:
-usa uma VM até dois minutos, sem checkout, credenciais energéticas, navegador,
-OneDrive ou PIF. Na primeira execução natural desativa **apenas a própria
-sonda**, preservando o diário e a exploração. Um dispatch manual não a desativa
-nem constitui prova de cron. A sonda não reativa a exploração nem tenta logins.
-Uma prova positiva confirma o scheduler do repositório, não a execução futura
-das famílias diárias; estas continuam a exigir os seus próprios recibos.
+Em 12/12 às 18:10 UTC ainda não existia prova de cron natural. Posteriormente,
+o [lançador 49024363081](https://github.com/PedroMglo/home-infrastructure/actions/runs/49024363081)
+confirmou o evento natural; o filho recebeu HTTP 403/CAPTCHA sem exportação.
+A antiga sonda `eredes-cron-canary.yml` está preservada como arquivo inativo em
+`docs/migration/archive/`, fora de `.github/workflows/`. Não se copia outro cron
+de diagnóstico para o sucessor. A validação após cutover exige os eventos
+naturais dos próprios controladores e os resultados das respetivas famílias.
 
 Consultar o run indicado na issue. Se exigir validação humana, executar o mesmo
 coletor em `dev`, com `eredes_automatic_login=true` e `eredes_unattended=false`.
@@ -98,8 +101,10 @@ Os originais ficam na AppFolder OneDrive, sem artifacts energéticos no GitHub.
 O login automático já passou em ensaios reais, mas também recebeu desafios.
 Não há garantia de autonomia permanente, API pessoal oficial validada,
 backfill anterior ao limite histórico da conta, deduplicação lógica ou ingestão
-PostgreSQL. Os contratos/unidades/qualidade/DST e correções efetivas continuam
-dependentes do processor e dos scopes PIF solicitados na issue #28.
+PostgreSQL neste coletor. A ingestão dos sete contratos existentes é candidata
+em `airflow/`, sujeita ao manager e à validação real. A PIF está descontinuada e
+não é destino, dependência ou rollback. Unidades, semântica energética e DST
+não são desenvolvidos nesta migração; o arquivo preserva os originais existentes.
 
 Referências: [cron e ramo predefinido](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule),
 [dispatch com GITHUB_TOKEN](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow),

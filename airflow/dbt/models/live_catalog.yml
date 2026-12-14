@@ -1,0 +1,696 @@
+version: 2
+sources:
+- name: live_catalog
+  schema: '{{ env_var(''CASA_MIGRATION_RAW_SCHEMA'', ''casa_migration_raw'') }}'
+  tables:
+  - name: catalog_current
+  - name: catalog_snapshot_revisions
+models:
+- name: stg_catalog_current
+  description: Uma captura completa atual do catálogo/sessões/reviews, com censo;
+    replacement nativo dlt e histórico separado.
+- name: stg_catalog_iot_channel_capabilities
+  description: Uma linha atual tipada de iot.channel_capabilities; snapshot raw completo,
+    tipos/IDs/períodos preservados.
+  columns:
+  - name: id
+    description: Coluna original iot.channel_capabilities.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: channel_source_id
+    description: Coluna original iot.channel_capabilities.channel_source_id; tipo
+      bigint.
+    data_type: bigint
+    quote: true
+  - name: valid_during
+    description: Coluna original iot.channel_capabilities.valid_during; tipo tstzrange.
+    data_type: tstzrange
+    quote: true
+  - name: minimum
+    description: Coluna original iot.channel_capabilities.minimum; tipo numeric.
+    data_type: numeric
+    quote: true
+  - name: maximum
+    description: Coluna original iot.channel_capabilities.maximum; tipo numeric.
+    data_type: numeric
+    quote: true
+  - name: details
+    description: Coluna original iot.channel_capabilities.details; tipo jsonb.
+    data_type: jsonb
+    quote: true
+  - name: source_record_id
+    description: Coluna original iot.channel_capabilities.source_record_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    - columns:
+      - source_record_id
+    - columns:
+      - channel_source_id
+    - columns:
+      - valid_during
+      type: gist
+    contract:
+      enforced: true
+    tags:
+    - live_catalog
+    enabled: '{{ var(''enable_live_catalog'', false) }}'
+- name: stg_catalog_iot_channel_sources
+  description: Uma linha atual tipada de iot.channel_sources; snapshot raw completo,
+    tipos/IDs/períodos preservados.
+  columns:
+  - name: id
+    description: Coluna original iot.channel_sources.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: channel_id
+    description: Coluna original iot.channel_sources.channel_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: address_id
+    description: Coluna original iot.channel_sources.address_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: source_code
+    description: Coluna original iot.channel_sources.source_code; tipo text.
+    data_type: text
+    quote: true
+  - name: valid_during
+    description: Coluna original iot.channel_sources.valid_during; tipo tstzrange.
+    data_type: tstzrange
+    quote: true
+  - name: raw_unit
+    description: Coluna original iot.channel_sources.raw_unit; tipo text.
+    data_type: text
+    quote: true
+  - name: factor
+    description: Coluna original iot.channel_sources.factor; tipo numeric.
+    data_type: numeric
+    quote: true
+  - name: conversion
+    description: Coluna original iot.channel_sources.conversion; tipo text.
+    data_type: text
+    quote: true
+  - name: canonical
+    description: Coluna original iot.channel_sources.canonical; tipo boolean.
+    data_type: boolean
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    - columns:
+      - channel_id
+    - columns:
+      - source_code
+    - columns:
+      - valid_during
+      type: gist
+    contract:
+      enforced: true
+    tags:
+    - live_catalog
+    enabled: '{{ var(''enable_live_catalog'', false) }}'
+- name: stg_catalog_iot_channels
+  description: Uma linha atual tipada de iot.channels; snapshot raw completo, tipos/IDs/períodos
+    preservados.
+  columns:
+  - name: id
+    description: Coluna original iot.channels.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: device_id
+    description: Coluna original iot.channels.device_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: metric_code
+    description: Coluna original iot.channels.metric_code; tipo text.
+    data_type: text
+    quote: true
+  - name: label
+    description: Coluna original iot.channels.label; tipo text.
+    data_type: text
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    - columns:
+      - device_id
+    contract:
+      enforced: true
+    tags:
+    - live_catalog
+    enabled: '{{ var(''enable_live_catalog'', false) }}'
+- name: stg_catalog_iot_device_config_history
+  description: Uma linha atual tipada de iot.device_config_history; snapshot raw completo,
+    tipos/IDs/períodos preservados.
+  columns:
+  - name: id
+    description: Coluna original iot.device_config_history.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: property_id
+    description: Coluna original iot.device_config_history.property_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: value
+    description: Coluna original iot.device_config_history.value; tipo jsonb.
+    data_type: jsonb
+    quote: true
+  - name: valid_during
+    description: Coluna original iot.device_config_history.valid_during; tipo tstzrange.
+    data_type: tstzrange
+    quote: true
+  - name: source_record_id
+    description: Coluna original iot.device_config_history.source_record_id; tipo
+      bigint.
+    data_type: bigint
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    - columns:
+      - source_record_id
+    - columns:
+      - valid_during
+      type: gist
+    contract:
+      enforced: true
+    tags:
+    - live_catalog
+    enabled: '{{ var(''enable_live_catalog'', false) }}'
+- name: stg_catalog_iot_device_identifiers
+  description: Uma linha atual tipada de iot.device_identifiers; snapshot raw completo,
+    tipos/IDs/períodos preservados.
+  columns:
+  - name: device_id
+    description: Coluna original iot.device_identifiers.device_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: authority
+    description: Coluna original iot.device_identifiers.authority; tipo text.
+    data_tests:
+    - not_null
+    data_type: text
+    constraints:
+    - type: not_null
+    quote: true
+  - name: kind
+    description: Coluna original iot.device_identifiers.kind; tipo text.
+    data_tests:
+    - not_null
+    data_type: text
+    constraints:
+    - type: not_null
+    quote: true
+  - name: identifier
+    description: Coluna original iot.device_identifiers.identifier; tipo text.
+    data_tests:
+    - not_null
+    data_type: text
+    constraints:
+    - type: not_null
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - authority
+      - kind
+      - identifier
+      unique: true
+    - columns:
+      - device_id
+    contract:
+      enforced: true
+    tags:
+    - live_catalog
+    enabled: '{{ var(''enable_live_catalog'', false) }}'
+- name: stg_catalog_iot_device_location_history
+  description: Uma linha atual tipada de iot.device_location_history; snapshot raw
+    completo, tipos/IDs/períodos preservados.
+  columns:
+  - name: id
+    description: Coluna original iot.device_location_history.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: device_id
+    description: Coluna original iot.device_location_history.device_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: location_id
+    description: Coluna original iot.device_location_history.location_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: valid_during
+    description: Coluna original iot.device_location_history.valid_during; tipo tstzrange.
+    data_type: tstzrange
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    - columns:
+      - device_id
+    - columns:
+      - valid_during
+      type: gist
+    contract:
+      enforced: true
+    tags:
+    - live_catalog
+    enabled: '{{ var(''enable_live_catalog'', false) }}'
+- name: stg_catalog_iot_device_models
+  description: Uma linha atual tipada de iot.device_models; snapshot raw completo,
+    tipos/IDs/períodos preservados.
+  columns:
+  - name: id
+    description: Coluna original iot.device_models.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: manufacturer
+    description: Coluna original iot.device_models.manufacturer; tipo text.
+    data_type: text
+    quote: true
+  - name: model
+    description: Coluna original iot.device_models.model; tipo text.
+    data_type: text
+    quote: true
+  - name: category
+    description: Coluna original iot.device_models.category; tipo text.
+    data_type: text
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    contract:
+      enforced: true
+    tags:
+    - live_catalog
+    enabled: '{{ var(''enable_live_catalog'', false) }}'
+- name: stg_catalog_iot_device_properties
+  description: Uma linha atual tipada de iot.device_properties; snapshot raw completo,
+    tipos/IDs/períodos preservados.
+  columns:
+  - name: id
+    description: Coluna original iot.device_properties.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: device_id
+    description: Coluna original iot.device_properties.device_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: code
+    description: Coluna original iot.device_properties.code; tipo text.
+    data_type: text
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    - columns:
+      - device_id
+    contract:
+      enforced: true
+    tags:
+    - live_catalog
+    enabled: '{{ var(''enable_live_catalog'', false) }}'
+- name: stg_catalog_iot_devices
+  description: Uma linha atual tipada de iot.devices; snapshot raw completo, tipos/IDs/períodos
+    preservados.
+  columns:
+  - name: id
+    description: Coluna original iot.devices.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: inventory_key
+    description: Coluna original iot.devices.inventory_key; tipo text.
+    data_type: text
+    quote: true
+  - name: model_id
+    description: Coluna original iot.devices.model_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: name
+    description: Coluna original iot.devices.name; tipo text.
+    data_type: text
+    quote: true
+  - name: parent_id
+    description: Coluna original iot.devices.parent_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: hardware_version
+    description: Coluna original iot.devices.hardware_version; tipo text.
+    data_type: text
+    quote: true
+  - name: usage_role
+    description: Coluna original iot.devices.usage_role; tipo text.
+    data_type: text
+    quote: true
+  - name: installed_at
+    description: Coluna original iot.devices.installed_at; tipo timestamp with time
+      zone.
+    data_type: timestamp with time zone
+    quote: true
+  - name: retired_at
+    description: Coluna original iot.devices.retired_at; tipo timestamp with time
+      zone.
+    data_type: timestamp with time zone
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    contract:
+      enforced: true
+    tags:
+    - live_catalog
+    enabled: '{{ var(''enable_live_catalog'', false) }}'
+- name: stg_catalog_iot_locations
+  description: Uma linha atual tipada de iot.locations; snapshot raw completo, tipos/IDs/períodos
+    preservados.
+  columns:
+  - name: id
+    description: Coluna original iot.locations.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: parent_id
+    description: Coluna original iot.locations.parent_id; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: name
+    description: Coluna original iot.locations.name; tipo text.
+    data_type: text
+    quote: true
+  - name: kind
+    description: Coluna original iot.locations.kind; tipo text.
+    data_type: text
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    contract:
+      enforced: true
+    tags:
+    - live_catalog
+    enabled: '{{ var(''enable_live_catalog'', false) }}'
+- name: stg_catalog_iot_metric_types
+  description: Uma linha atual tipada de iot.metric_types; snapshot raw completo,
+    tipos/IDs/períodos preservados.
+  columns:
+  - name: code
+    description: Coluna original iot.metric_types.code; tipo text.
+    data_tests:
+    - not_null
+    - unique
+    data_type: text
+    constraints:
+    - type: not_null
+    quote: true
+  - name: description
+    description: Coluna original iot.metric_types.description; tipo text.
+    data_type: text
+    quote: true
+  - name: value_kind
+    description: Coluna original iot.metric_types.value_kind; tipo text.
+    data_type: text
+    quote: true
+  - name: unit
+    description: Coluna original iot.metric_types.unit; tipo text.
+    data_type: text
+    quote: true
+  - name: aggregation
+    description: Coluna original iot.metric_types.aggregation; tipo text.
+    data_type: text
+    quote: true
+  - name: minimum
+    description: Coluna original iot.metric_types.minimum; tipo numeric.
+    data_type: numeric
+    quote: true
+  - name: maximum
+    description: Coluna original iot.metric_types.maximum; tipo numeric.
+    data_type: numeric
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - code
+      unique: true
+    contract:
+      enforced: true
+    tags:
+    - live_catalog
+    enabled: '{{ var(''enable_live_catalog'', false) }}'
+- name: stg_catalog_iot_source_addresses
+  description: Uma linha atual tipada de iot.source_addresses; snapshot raw completo,
+    tipos/IDs/períodos preservados.
+  columns:
+  - name: id
+    description: Coluna original iot.source_addresses.id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: source_code
+    description: Coluna original iot.source_addresses.source_code; tipo text.
+    data_type: text
+    quote: true
+  - name: technical_key
+    description: Coluna original iot.source_addresses.technical_key; tipo text.
+    data_type: text
+    quote: true
+  - name: ha_entity_id
+    description: Coluna original iot.source_addresses.ha_entity_id; tipo text.
+    data_type: text
+    quote: true
+  - name: ha_unique_id
+    description: Coluna original iot.source_addresses.ha_unique_id; tipo text.
+    data_type: text
+    quote: true
+  - name: matter_fabric
+    description: Coluna original iot.source_addresses.matter_fabric; tipo text.
+    data_type: text
+    quote: true
+  - name: matter_node
+    description: Coluna original iot.source_addresses.matter_node; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: matter_endpoint
+    description: Coluna original iot.source_addresses.matter_endpoint; tipo integer.
+    data_type: integer
+    quote: true
+  - name: matter_cluster
+    description: Coluna original iot.source_addresses.matter_cluster; tipo bigint.
+    data_type: bigint
+    quote: true
+  - name: matter_attribute
+    description: Coluna original iot.source_addresses.matter_attribute; tipo bigint.
+    data_type: bigint
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - id
+      unique: true
+    - columns:
+      - source_code
+    contract:
+      enforced: true
+    tags:
+    - live_catalog
+    enabled: '{{ var(''enable_live_catalog'', false) }}'
+- name: stg_catalog_iot_raw_recorder_restart_reviews
+  description: Uma linha atual tipada de iot_raw.recorder_restart_reviews; snapshot
+    raw completo, tipos/IDs/períodos preservados.
+  columns:
+  - name: prior_run_id
+    description: Coluna original iot_raw.recorder_restart_reviews.prior_run_id; tipo
+      bigint.
+    data_tests:
+    - not_null
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: resumed_run_id
+    description: Coluna original iot_raw.recorder_restart_reviews.resumed_run_id;
+      tipo bigint.
+    data_tests:
+    - not_null
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: confirmed_window
+    description: Coluna original iot_raw.recorder_restart_reviews.confirmed_window;
+      tipo tstzrange.
+    data_type: tstzrange
+    quote: true
+  - name: review_reason
+    description: Coluna original iot_raw.recorder_restart_reviews.review_reason; tipo
+      text.
+    data_type: text
+    quote: true
+  - name: reviewed_at
+    description: Coluna original iot_raw.recorder_restart_reviews.reviewed_at; tipo
+      timestamp with time zone.
+    data_type: timestamp with time zone
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - prior_run_id
+      - resumed_run_id
+      unique: true
+    contract:
+      enforced: true
+    tags:
+    - live_catalog
+    enabled: '{{ var(''enable_live_catalog'', false) }}'
+- name: stg_catalog_iot_raw_sources
+  description: Uma linha atual tipada de iot_raw.sources; snapshot raw completo, tipos/IDs/períodos
+    preservados.
+  columns:
+  - name: code
+    description: Coluna original iot_raw.sources.code; tipo text.
+    data_tests:
+    - not_null
+    - unique
+    data_type: text
+    constraints:
+    - type: not_null
+    quote: true
+  - name: protocol
+    description: Coluna original iot_raw.sources.protocol; tipo text.
+    data_type: text
+    quote: true
+  - name: description
+    description: Coluna original iot_raw.sources.description; tipo text.
+    data_type: text
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - code
+      unique: true
+    contract:
+      enforced: true
+    tags:
+    - live_catalog
+    enabled: '{{ var(''enable_live_catalog'', false) }}'
+- name: stg_catalog_recorder_live_recorder_runs
+  description: Uma linha atual tipada de recorder_live.recorder_runs; snapshot raw
+    completo, tipos/IDs/períodos preservados.
+  columns:
+  - name: run_id
+    description: Coluna original recorder_live.recorder_runs.run_id; tipo bigint.
+    data_tests:
+    - not_null
+    - unique
+    data_type: bigint
+    constraints:
+    - type: not_null
+    quote: true
+  - name: start
+    description: Coluna original recorder_live.recorder_runs.start; tipo timestamp
+      with time zone.
+    data_type: timestamp with time zone
+    quote: true
+  - name: end
+    description: Coluna original recorder_live.recorder_runs.end; tipo timestamp with
+      time zone.
+    data_type: timestamp with time zone
+    quote: true
+  - name: closed_incorrect
+    description: Coluna original recorder_live.recorder_runs.closed_incorrect; tipo
+      boolean.
+    data_type: boolean
+    quote: true
+  config:
+    materialized: table
+    indexes:
+    - columns:
+      - run_id
+      unique: true
+    contract:
+      enforced: true
+    tags:
+    - live_catalog
+    enabled: '{{ var(''enable_live_catalog'', false) }}'

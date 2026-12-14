@@ -1,0 +1,18 @@
+contract_version: 1
+access:
+  id: casa_inteligente_microsoft_login
+  type: network
+  host: login.microsoftonline.com
+  port: 443
+  protocol: tcp
+  volume: null
+  mount_path: null
+  mode: null
+request:
+  project_id: casa-inteligente
+  required_by:
+  - casa-inteligente.energy.ingest_originals
+  justification: 'HTTPS do backend oficial OneDrive/rclone com OAuth delegado pessoal
+    existente. Não aprova o download CDN dinâmico: endpoints reais e regras egress
+    completas têm de ser validados pelo owner antes de executar; sem wildcard implícito
+    nem proxy próprio.'

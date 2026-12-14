@@ -1,0 +1,29 @@
+version: 2
+sources:
+  - name: native_iot
+    schema: "{{ env_var('CASA_MIGRATION_RAW_SCHEMA', 'casa_migration_raw') }}"
+    tables:
+      - name: matter_snapshots
+      - name: matter_snapshot_documents
+      - name: tapo_history_revisions
+      - name: tapo_history_current
+models:
+  - name: stg_matter_snapshots
+    description: Um snapshot por geração/fabric/node/captured_at/hash; identidade validada antes da carga.
+  - name: int_matter_observation_candidates
+    description: Um candidato por snapshot e binding temporal; preserva escalas, identidade e indisponibilidade.
+  - name: matter_observations
+    description: Uma observação por snapshot/binding; measured_at e períodos não são fabricados.
+    columns:
+      - name: observation_key
+        data_tests: [not_null, unique]
+  - name: matter_observation_errors
+    description: Diagnósticos com motivos fixos, sem payloads nem fila de trabalhos.
+    columns:
+      - name: error_key
+        data_tests: [not_null, unique]
+  - name: stg_tapo_history_current
+    description: Revisão mais recentemente observada de cada evento/intervalo/evidência Tapo.
+    columns:
+      - name: id
+        data_tests: [not_null, unique]
