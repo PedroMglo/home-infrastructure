@@ -6,6 +6,21 @@ O recibo sanitizado está em [activation-readiness-2026-12-13.json](activation-r
 
 ## Atualização de 14/12 — Connections e destino dbt
 
+Candidato atual: `471f4c242bc535c353db8ff496f4c2372c3eb4d0`, com
+[CI aprovada](https://github.com/PedroMglo/home-infrastructure/actions/runs/49203010569)
+e 143 testes normais. O download nativo em dois lotes verificou as mesmas 25
+versões de manifesto/24 originais em 23,983 s. O inventário encontrou apenas
+2026/12 nos meses de captura atuais. Os nove XLSX reais passaram no leitor lexical
+(13.527 linhas), sem carga de dados reais ou interpretação energética.
+
+O novo egress é o pedido nativo
+[#113](https://github.com/PedroMglo/Airflow-Management/issues/113), preparado no
+[PR #114](https://github.com/PedroMglo/Airflow-Management/pull/114), com checks
+aprovados e ainda sem merge nesta observação. Não altera os 16 hashes anteriores.
+A proposta nativa de deployment aponta ao candidato atual e mantém conformance,
+sem aplicação nem concessão de acessos. A entrega dos recursos acompanha os
+issues oficiais; não requer encaminhar um handoff ou repetir aprovações antigas.
+
 Atualização posterior à aprovação OAuth: o PR #112 foi integrado em `330b73b`.
 Os 16 contratos conservam os hashes; o seu estado efetivo continua sujeito ao
 lifecycle nativo, sem encaminhamento manual adicional de documentação.
@@ -139,7 +154,7 @@ alterados serviços/host, instalados packages globais ou reativada a PIF. O cole
 E-REDES mantém o GitHub Actions cloud existente; não depende do PC/Airflow.
 
 A [proposta de manifesto](deployment-contract-v1.proposed.json) usa o formato nativo
-de oito campos e aponta agora ao código publicado `12e4a9264576d45e319f484be095f91d5926fcc5`.
+de oito campos e aponta agora ao código publicado `471f4c242bc535c353db8ff496f4c2372c3eb4d0`.
 Passou o JSON Schema oficial do Deployment Contract v1. É uma proposta ao owner
 da plataforma, sem aplicação, edição do manager ou novo issue fora dos contratos
 autorizados. Mantém conformance e não amplia permissões. Os gates acima impedem

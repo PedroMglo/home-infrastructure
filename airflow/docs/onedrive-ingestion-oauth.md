@@ -22,7 +22,7 @@ aplicação nova, não o arquivo do coletor. Não criar/mover/copiar originais n
 modificar a configuração, tokens, grants ou workflows do coletor.
 
 `Files.Read` autoriza leitura dos ficheiros do utilizador na drive; fixar
-`root_folder_id` e usar só `lsjson`/`cat` limita o comportamento do leitor,
+`root_folder_id` e usar operações de leitura remota/download local limita o comportamento do leitor,
 **não** cria isolamento IAM por pasta. Não solicitar `Files.Read.All`,
 `Files.ReadWrite*`, `Sites.Read.All` ou `User.Read` para contornar uma falha.
 Esta amplitude de leitura deve constar da revisão administrativa.

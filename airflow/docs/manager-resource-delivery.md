@@ -4,8 +4,8 @@ Este documento é um handoff operacional do consumidor; não é um contrato novo
 issue genérico, fonte de autorizações ou alteração do manager. Usar os contratos
 existentes em `airflow/contracts/`, o fluxo nativo e código protegido do manager.
 Repositório `PedroMglo/home-infrastructure`, branch autorizada `airflow`.
-Código candidato: `12e4a9264576d45e319f484be095f91d5926fcc5`,
-[CI aprovada](https://github.com/PedroMglo/home-infrastructure/actions/runs/49196080619).
+Código candidato: `471f4c242bc535c353db8ff496f4c2372c3eb4d0`,
+[CI aprovada](https://github.com/PedroMglo/home-infrastructure/actions/runs/49203010569).
 Proposta de deployment no formato nativo: `deployment-contract-v1.proposed.json`,
 sem aplicação nem autorização de produção.
 
@@ -90,6 +90,9 @@ O PR #112 já foi integrado com autorização do proprietário; o novo hash OAut
 segue agora provisionamento/verificação no issue #111. As observações anteriores
 de 15/16 aprovações mantêm valor histórico; não significam uma aprovação pendente
 do mesmo PR. A correção de proveniência E-REDES posterior não altera os 16 hashes.
+Existe apenas um pedido adicional: o egress de downloads OneDrive em
+[#113](https://github.com/PedroMglo/Airflow-Management/issues/113), com PR nativo
+[#114](https://github.com/PedroMglo/Airflow-Management/pull/114) ainda por decidir.
 
 O consentimento Microsoft já foi concluído e a renovação dedicada foi demonstrada
 localmente. O perfil está exclusivamente no estado privado da Casa; combinar a
