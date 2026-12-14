@@ -1,0 +1,88 @@
+# Entrega de recursos da Casa à plataforma
+
+Este documento é um handoff operacional do consumidor; não é um contrato novo,
+issue genérico, fonte de autorizações ou alteração do manager. Usar os contratos
+existentes em `airflow/contracts/`, o fluxo nativo e código protegido do manager.
+Repositório `PedroMglo/home-infrastructure`, branch autorizada `airflow`.
+
+## Pedido para transmitir à sessão do manager
+
+> Reconciliar a Casa Inteligente a partir do SHA publicado da branch airflow.
+> Descobrir os 16 contratos nativos e comparar os seus hashes com as decisões
+> administrativas e o índice efetivo. As oito Connections (seis de negócio)
+> já têm approve para o hash atual em main. Provisionar/testar o que já estiver
+> aprovado; não voltar a pedir aprovação do mesmo hash. Para conteúdo novo,
+> seguir descoberta → issue canónico → PR administrativo → merge pelo owner →
+> provisionamento → verificação pelo worker. O PR #108 já foi integrado.
+>
+> O contrato casa_inteligente_onedrive_auth foi atualizado para a aplicação
+> dedicada Airflow-OneDrive-Ingestion, cliente público sem secret, consumers,
+> Files.Read e offline_access. O novo hash é
+> 2370225518b83be1fa83bfb1e6fa422c26857fa483c4fe385745987417bf2491.
+> Não herdar a aprovação do pedido antigo #47 nem alterar manualmente o seu
+> corpo. Preservar integralmente o coletor cloud e a sua credencial de escrita.
+>
+> Devolver os recibos nativos com contrato/hash, decisão, imagem/lock/SHA/ambiente,
+> testes positivos/negativos e disponibilidade efetiva no worker. Manter a
+> referência de conformidade até existir um percurso isolado e aprovado para
+> os ensaios da migração. Não ativar DAGs nem trocar environment para production
+> para resolver artificialmente os gates.
+
+## Recursos concretos
+
+Observação de 14/12/2026: **15/16 registos approve para o hash atual em main**, todos
+no âmbito administrativo conformance. Incluem as seis Connections de negócio
+dos issues #19, #49, #50, #51, #52 e #53, além das duas de teste.
+Só o novo hash OAuth não tem registo. O índice efetivo tem **2/16 correspondências
+de hash VERIFIED**, não uma nova prova de disponibilidade/segurança. Ver
+[recibo sanitizado](resource-delivery-status-2026-12-14.json) com hashes completos.
+
+| Pedidos nativos | Observação | Entrega/teste necessário |
+| --- | --- | --- |
+| `casa_inteligente_test_raw`, `casa_inteligente_test_dbt` | 2 hashes correspondentes | Preservar referência, sem a tratar como autorização de negócio |
+| `casa_inteligente_recorder_read`, `casa_inteligente_legacy_iot_read` | Ausentes do índice | Secrets Backend, roles de leitura/export, TLS verify-full, origem atual/gerações e teste de leitura; escrita indevida recusada |
+| `casa_inteligente_postgres_raw`, `casa_inteligente_postgres_dbt` | Ausentes do índice | Identidades separadas, certificados/passwords no backend, grants raw/dbt e testes de isolamento reais |
+| `casa_inteligente_eredes_raw`, `casa_inteligente_eredes_dbt` | Ausentes do índice | Mesmo procedimento na base prevista pelos contratos, sem misturar teste/produção |
+| `casa-inteligente-py312-v2` | Ausente do índice | Auditoria e binding imutável do runtime/lock/ambiente; resolver #56. Exceção v1/conformance não serve para v2/produção |
+| `casa_inteligente_dlt`, `casa_inteligente_worker` | IDs VERIFIED com hashes antigos | Aplicar decisões atuais para Pools dlt/tasks e concorrência/capacidade; validar no grupo de execução, sem fingir reserva individual de CPU/RAM partilhada |
+| `casa_inteligente_state`, `casa_inteligente_artifacts` | IDs VERIFIED com hashes antigos | Volumes e UID/mounts atuais, persistência/isolamento e retenção. Evitar colisões por run/tentativa e preservar checkpoints |
+| `casa_inteligente_onedrive_auth` | Ausente; contrato atualizado | Volume privado separado, 0700/0600, OAuth dedicado renovável, persistência/backup cifrado e entrega segura após consentimento |
+| `casa_inteligente_graph`, `casa_inteligente_microsoft_login` | Ausentes do índice | Egress HTTPS real de Graph/login, TLS e rejeição de destinos não autorizados; validar separadamente redirects/CDN necessários ao download |
+
+Para Connections, o administrador precisa de preencher as referências de secrets
+já pedidas no backend autorizado e aplicar/rever roles/grants/certificados.
+Criar um registo visual na UI não prova provisionamento. Passwords/certificados
+privados nunca entram nos contratos, mensagens, issues ou artefactos públicos.
+
+O volume OAuth é montado sob a árvore do state, mas tem identidade própria:
+verificar o mount filho real e a sua ausência; não aceitar uma pasta criada no
+volume pai como substituto, nem incluir tokens em backups/artefactos gerais.
+
+## O que cabe ao proprietário
+
+1. Encaminhar o pedido acima à sessão responsável pelo manager.
+2. Rever somente PRs nativos novos/alterados que precisem de decisão; não
+   reaprová-los só porque falta provisionar. Recursos antigos com outro hash
+   continuam históricos, não são automaticamente a autorização atual.
+3. Disponibilizar credenciais ao administrador pelo backend/canal privado
+   autorizado; fazer o consentimento Microsoft no browser quando solicitado.
+4. Após as provas, aceitar a janela de transição e o rollback. Aprovar recursos
+   não autoriza por si só publicação, remoção de dados ou cutover.
+
+O consentimento Microsoft já foi concluído e a renovação dedicada foi demonstrada
+localmente. O perfil está exclusivamente no estado privado da Casa; combinar a
+entrega pelo mecanismo de secrets aprovado, sem o publicar em PRs/artefactos.
+Esse teste local não concede egress ou acesso ao volume no worker.
+
+## Aceitação da entrega
+
+Cada recurso termina com recibo nativo VERIFIED para o hash atual e testes
+aplicáveis. A plataforma deve declarar o SHA e ambiente realmente entregues e
+os recursos ainda pendentes; não basta fechar issues ou mostrar containers ativos.
+Só depois a Casa executa integração/shadow, reconciliação, recuperação, lineage,
+alertas e desempenho reais. O código do manager permanece responsabilidade da
+outra sessão; este handoff não cria uma dependência sobre todo o roadmap v2.
+
+Referências: contrato de pedidos do manager e
+[OAuth dedicado](onedrive-ingestion-oauth.md). O recibo anterior de 2/16 mantém
+valor histórico; o contrato OAuth agora tem o novo hash indicado acima.

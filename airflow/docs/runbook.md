@@ -39,6 +39,9 @@ legacy_recorder_generation/legacy_matter_generation/legacy_tapo_generation.
 Não inferir gerações de nomes. A ingestão E-REDES requer `eredes_raw_schema`,
 onedrive_config, onedrive_client_id e rclone_binary, todos autorizados centralmente.
 Esses metadados não contêm os tokens nem aprovam permissões.
+Aplicação dedicada de leitura e consentimento inicial:
+[OneDrive OAuth](onedrive-ingestion-oauth.md). O coletor cloud conserva a sua
+aplicação de escrita AppFolder; não reutilizar o seu perfil na ingestão.
 
 Os DAGs reais exigem `execute_migration=true` e configuração central production.
 O manifesto ainda é conformance; a mudança de ambiente/deployment exige revisão

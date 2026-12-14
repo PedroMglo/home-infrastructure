@@ -1,4 +1,4 @@
-"""Personal AppFolder read-path tests; no OAuth, network or real manifests."""
+"""Dedicated ingestion read-path tests; no OAuth, network or real manifests."""
 
 from copy import deepcopy
 import hashlib
@@ -12,7 +12,9 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / 'dlt/sources'), str(ROOT / 'scripts')]
-from casa_migration_onedrive import AppFolderReader, ArchiveReadError, reviewed_originals  # noqa: E402
+from casa_migration_onedrive import (  # noqa: E402
+    AUTHORITY, INGESTION_CLIENT_ID, AppFolderReader, ArchiveReadError, reviewed_originals,
+)
 from test_eredes_contract import fixture  # noqa: E402
 
 
@@ -31,29 +33,57 @@ class OneDriveReaderTests(unittest.TestCase):
         self.config = Path(self.temp.name) / 'rclone.conf'
         self.config.write_text('''[eredes_app]
 type = onedrive
-client_id = synthetic-public-client
+client_id = ''' + INGESTION_CLIENT_ID + '''
 client_secret =
 drive_type = personal
 tenant = consumers
+auth_url = ''' + AUTHORITY + '''/oauth2/v2.0/authorize
+token_url = ''' + AUTHORITY + '''/oauth2/v2.0/token
 root_folder_id = synthetic-appfolder
 drive_id = synthetic-drive
-access_scopes = Files.ReadWrite.AppFolder offline_access
+access_scopes = Files.Read offline_access
 token = {"access_token":"synthetic-only","refresh_token":"synthetic-only"}
 ''')
         self.config.chmod(0o600)
-        self.reader = AppFolderReader(self.config, 'synthetic-public-client')
+        self.reader = AppFolderReader(self.config, INGESTION_CLIENT_ID)
 
     def test_scopes_and_unsafe_overrides_fail_closed(self):
         original = self.config.read_text()
-        for change in (original.replace('AppFolder', 'All'), original + 'token_url = https://example.invalid\n',
+        for change in (original.replace('Files.Read ', 'Files.ReadWrite.AppFolder '),
+                       original.replace('Files.Read ', 'Files.Read.All '),
+                       original.replace('Files.Read ', 'Files.Read Files.Read '),
+                       original.replace('Files.Read ', 'Files.Read User.Read '),
+                       original.replace('offline_access', ''),
+                       original.replace('client_secret =', 'client_secret = synthetic-only'),
+                       original.replace('tenant = consumers', 'tenant = common'),
+                       original.replace('/consumers/', '/common/'),
+                       original.replace('login.microsoftonline.com/consumers/oauth2/v2.0/token', 'example.invalid/token'),
+                       original + 'region = us\n',
+                       original + 'disable_site_permission = true\n',
                        original.replace('personal', 'business'), original + '[other]\ntype=local\n'):
             self.config.write_text(change)
             with self.assertRaises(ArchiveReadError):
-                AppFolderReader(self.config, 'synthetic-public-client')
+                AppFolderReader(self.config, INGESTION_CLIENT_ID)
         self.config.write_text(original)
         self.config.chmod(0o644)
         with self.assertRaisesRegex(ArchiveReadError, 'private_config_required'):
-            AppFolderReader(self.config, 'synthetic-public-client')
+            AppFolderReader(self.config, INGESTION_CLIENT_ID)
+
+    def test_collector_or_other_application_cannot_be_substituted_by_runtime(self):
+        self.config.write_text(self.config.read_text().replace(INGESTION_CLIENT_ID, 'synthetic-collector'))
+        with self.assertRaisesRegex(ArchiveReadError, '^onedrive_dedicated_read_scope_required$'):
+            AppFolderReader(self.config, 'synthetic-collector')
+
+    def test_oauth_renewal_directory_must_be_private(self):
+        self.config.parent.chmod(0o755)
+        with self.assertRaisesRegex(ArchiveReadError, '^onedrive_private_config_required$'):
+            AppFolderReader(self.config, INGESTION_CLIENT_ID)
+
+    def test_separate_native_profile_has_no_secret_and_matches_dedicated_app(self):
+        template = ROOT / 'dlt/onedrive-ingestion.conf.example'
+        self.config.write_text(template.read_text() + 'token = {"access_token":"synthetic-only",'
+                               '"refresh_token":"synthetic-only"}\n')
+        AppFolderReader(self.config, INGESTION_CLIENT_ID)
 
     def test_only_native_read_operations_and_no_ambient_credentials(self):
         calls = []

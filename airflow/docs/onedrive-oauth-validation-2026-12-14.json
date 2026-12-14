@@ -1,0 +1,33 @@
+{
+  "observed_at": "2026-12-14T02:03:57.644727+00:00",
+  "authentication_status": "PASS",
+  "application_name": "Airflow-OneDrive-Ingestion",
+  "dedicated_client_id": "f9bd87e8-2a3c-4a46-8657-99bef2ad872b",
+  "public_client_without_secret": true,
+  "configured_scopes": [
+    "Files.Read",
+    "offline_access"
+  ],
+  "authority": "https://login.microsoftonline.com/consumers",
+  "rclone_version": "1.75.2",
+  "rclone_binary_sha256": "ed7ab1f17876bb006c3df3949a3044959671afd9112362dacaa5dd1647735bc1",
+  "consent_completed": true,
+  "existing_collector_folder_bound": true,
+  "native_refresh_forced_by_expired_local_access_token": true,
+  "changed_access_token_and_future_expiry_persisted": true,
+  "refresh_token_persisted": true,
+  "profile_mode": "0600",
+  "directory_mode": "0700",
+  "capture_month": "2026/12",
+  "manifest_listing_count": 25,
+  "canonical_manifest_filename_count": 24,
+  "archive_admission_status": "FAIL_CLOSED",
+  "archive_admission_reason": "one legacy suffixed manifest filename requires provenance reconciliation; originals not admitted",
+  "original_payloads_read": 0,
+  "legacy_manifest_metadata_documents_read": 1,
+  "cloud_collector_modified": false,
+  "worker_secret_delivered": false,
+  "manager_resource_verified": false,
+  "dag_executed": false,
+  "database_loaded": false
+}
