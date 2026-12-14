@@ -29,5 +29,13 @@
     "Functional Microsoft endpoint and persisted official OAuth refresh",
     "Authorized shadow loads, real-data reconciliation, recovery, lineage, alerts and consumer acceptance",
     "Reviewed source/consumer cutover, bounded rollback and exact retirement inventory approval"
-  ]
+  ],
+  "owner_direction_update": {
+    "observed_at": "2026-12-14T18:06:54.642214+00:00",
+    "risk_acceptance_reiterated": true,
+    "keep_official_distributions": true,
+    "remediation_deferred_to_owner_future_milestone": true,
+    "implementation_of_native_production_exception_pending": true,
+    "proposal": "production-security-exception/casa_orjson_production_v2.yml"
+  }
 }

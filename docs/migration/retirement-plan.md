@@ -15,6 +15,17 @@ necessário um checkout/Git independente, recuperação verificada dos objetos e
 refs necessários e revisão de todos os worktrees dependentes. Não mover ou
 eliminar o Git comum durante a migração de dados.
 
+Às 18:03 UTC foi validada uma cópia independente dos objetos Git: 13 refs de
+origem e os HEADs dos sete worktrees, `git fsck --full` PASS, sem hardlinks ou
+alternates. A cópia está no estado privado do projeto, T1 interno, retida até
+revisão de recuperação/cutover. Ver
+[recibo sanitizado](../../airflow/docs/git-recovery-validation-2026-12-14.json).
+Nenhum HEAD/ref/lock original foi alterado. O checkout ativo continua ligado ao
+Git comum antigo; o ensaio não muda essa dependência nem autoriza remoção.
+A cópia está no mesmo disco, não contém alterações não commitadas, objetos
+apenas em reflogs, ficheiros ignorados/privados, hooks ou credenciais. A captura
+também não inclui os commits que vierem a ser criados depois do ensaio.
+
 Três worktrees têm locks explícitos de retenção. O antigo worktree de migração
 tem uma alteração em AGENTS.md: a política de pedidos do manager já consta do
 AGENTS.md canónico. A alteração e os locks foram preservados. Os outros estados
@@ -67,6 +78,12 @@ Eliminação das integrações do anfitrião, se necessária após aceitação, 
 fontes e um commit focado em sysworkspace. Ambientes/dados continuam do projeto.
 
 ## Condições para fechar a retirada
+
+Há agora um [restauro PostgreSQL histórico real PASS](../../airflow/docs/backup-restoration-2026-12-14.json):
+19 bases recuperadas e dados/sequências comparados num cluster descartável sem
+rede/portas. O arquivo das 04:54 antecede as novas identidades/configurações;
+não inclui a VM nem a totalidade dos ficheiros privados. Estas provas reduzem
+o risco de recuperação, mas não concluem as condições abaixo.
 
 1. Baseline e backup/restauro independentes, paridade e consumidores aceites.
 2. Cutover com um único writer, recovery e rollback demonstrados, sem retoma PIF.

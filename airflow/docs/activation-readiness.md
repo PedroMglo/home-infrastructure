@@ -21,6 +21,14 @@ Ver [recibo](backup-restoration-2026-12-14.json),
 [sequência de produção](production-cutover-plan.md) e
 [decisão proposta para o runtime](production-runtime-decision.proposed.md).
 
+O proprietário reiterou depois a aceitação das vulnerabilidades conhecidas e o
+seu tratamento noutra milestone. Mantém-se o runtime oficial v2: não há decisão
+downstream pendente nem exigência de corrigir essas vulnerabilidades antes da
+migração. Está preparado e validado o
+[contrato nativo de exceção para produção](production-security-exception/README.md).
+Falta ao manager publicar/aplicar essa aceitação no ambiente correto; o preflight
+anterior continua a ser a observação datada da configuração efetiva.
+
 O contrato vigente já distingue `air-dev`/development e `main`/production.
 `airflow` permanece a origem canónica do trabalho e da conformidade histórica.
 A sucessão de main exige qualificação e PR revisto, com permissões de ambiente

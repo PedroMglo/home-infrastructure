@@ -8,11 +8,15 @@ de DAGs de negócio ou alteração das branches operacionais nesta verificação
 
 ## Sequência executável e responsáveis
 
-1. **Runtime — Casa prepara; manager aprova.** Resolver a
-   [decisão de distribuição](production-runtime-decision.proposed.md). Produzir
-   imagem/lock compatíveis, auditoria completa e evidências funcionais; submeter
-   o Runtime Contract nativo com hashes reais. O candidato downstream existente
-   não está aprovado para produção. Não ampliar a exceção orjson conformance.
+1. **Runtime — decisão do proprietário tomada; manager aplica o contrato.**
+   Manter o runtime v2 e distribuições oficiais; o proprietário reiterou aceitar
+   as vulnerabilidades conhecidas e adiar a correção para outra milestone que
+   irá criar. Não adotar o downstream nem voltar a condicionar a migração à
+   remediação. Foi preparado o [Security Exception Contract v1 de produção](production-security-exception/README.md),
+   validado nativamente e vinculado à imagem/lock exatos. O manager publica e
+   processa a exceção pelo fluxo existente, aplicando-a à política efetiva de
+   produção. A aprovação conformance anterior não satisfaz esse âmbito técnico.
+   Preservar os findings e os restantes gates; não simular um audit limpo.
 2. **Ambientes — autoridade administrativa do manager.** Registar os ambientes
    necessários e o perfil de execução autorizado. O contrato existente usa
    `air-dev`/development e `main`/production; o registo histórico `airflow` é de
@@ -75,6 +79,13 @@ completa da casa. Faltam os objetos/identidades criados depois do backup, os
 ficheiros privados e identidades/VM, a consistência entre fontes, ACL/schema e
 consumidores, RPO/RTO aceites e o ensaio de rollback de dados/checkpoints. Nenhum
 arquivo existente foi eliminado e nenhum dado em uso foi restaurado.
+
+Foi também validada uma cópia independente dos objetos Git: 13 referências e
+os sete HEADs de worktrees, `git fsck --full` PASS, zero hardlinks/alternates.
+[Recibo](git-recovery-validation-2026-12-14.json). O checkout ativo continua
+dependente do Git comum antigo; ficheiros privados, alterações não commitadas,
+objetos apenas em reflogs e commits posteriores exigem preservação separada.
+A cópia no mesmo disco não substitui recuperação noutro dispositivo.
 
 ## Issues existentes e ordem
 
