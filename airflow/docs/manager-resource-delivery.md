@@ -12,6 +12,19 @@ Este documento é apenas um relatório de estado. Não requer encaminhamento man
 nem cria uma etapa operacional para o proprietário: pedidos, decisões,
 provisionamento e provas acompanham-se nos issues/PRs nativos.
 
+## Estado após a correção integrada — 14/12
+
+O PR manager #201 resolveu o modo privado; #202 foi fechado como substituído.
+Na run `49336068811`, os 18 envelopes passaram no staging e o volume ficou 0700.
+A main mudou durante a verificação final (#203), causando rollback seguro para
+a referência anterior pausada. Não equivale a admissão dos recursos do candidato.
+O perfil OAuth continua privado e ainda não foi entregue ao worker.
+
+O rollout aguarda uma janela estável de cerca de 15 minutos sem merges no manager
+e revisão/reverificação da recuperação pelo código publicado. O workflow foi
+temporariamente suspenso para evitar novas tentativas enquanto a main muda.
+Ver [recibo atual](deployment-after-private-mode-fix-2026-12-14.json).
+
 ## Tentativa após o PR #196 — 14/12
 
 O manifesto administrativo seleciona o candidato corrigido `9fd4c10`. O workflow

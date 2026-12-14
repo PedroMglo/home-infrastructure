@@ -4,6 +4,29 @@ A autorização administrativa e o estado efetivo foram revistos após os merges
 O recibo sanitizado está em [activation-readiness-2026-12-13.json](activation-readiness-2026-12-13.json).
 É uma observação datada, não uma fonte de autorização nem uma nova policy.
 
+## Atualização de 14/12 — modo OAuth resolvido; revisão administrativa mudou
+
+A plataforma integrou a correção equivalente pelo PR manager #201. O #202 foi
+fechado como substituído; já não requer aprovação. Reativado o fluxo nativo após
+CI verde, a tentativa `49336068811` confirmou UID 1000/modo 0700 e os **18 envelopes
+VERIFIED no staging**: 17 contratos do consumidor e a exceção v2.
+
+A publicação final foi recusada por `StaleAdministrativeSnapshot`: o PR #203
+alterou a main durante o rollout. Entrou depois também o #204. O rollback nativo
+voltou à versão anterior pausada; uma auditoria em leitura confirmou sete serviços
+saudáveis com imagens anteriores, versões anteriores na API e zero runs ativos.
+A reverificação administrativa de recursos/acknowledgement desta segunda
+recuperação aguarda uma revisão estável da main. Não editar estados para PASS.
+
+O deployment foi suspenso às 16:44 UTC para evitar repetir este ciclo. Para
+concluir é necessária uma janela de cerca de 15 minutos sem merges no manager,
+recuperação revista, rollout nativo e entrega/teste OAuth no worker. Desenvolvimento
+e serviços podem continuar. O perfil não foi copiado e o coletor cloud permanece
+intacto. Produção e dados reais continuam bloqueados.
+
+Ver [recibo da segunda tentativa](deployment-after-private-mode-fix-2026-12-14.json).
+As secções seguintes são observações históricas, incluindo bloqueios resolvidos.
+
 ## Atualização de 14/12 — rollout, rollback e modo privado OAuth
 
 O PR manager #196 foi integrado com autorização expressa e o workflow foi
