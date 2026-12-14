@@ -1,5 +1,13 @@
 # Sucessão da branch cloud E-REDES
 
+Atualização de 14/12/2026: o contrato atual do manager promove dados production
+a partir de `main`. A proposta atual integra as fontes canónicas de `airflow`
+em `main` por PR, preservando ambos os históricos e a default branch existente.
+O controlador continua em `main` e o coletor em `dev`, sem alterar variáveis,
+Secrets, OIDC ou caches. A sequência abaixo que muda a default branch para
+`airflow` é histórica e fica suspensa; não é necessária para o deployment de
+dados. Uma futura retirada de `dev` exige um cutover cloud próprio e validado.
+
 Preparação em `airflow`, 13/12/2026. Não é uma ativação nem uma prova de recolha
 real nesta branch. Não se alteraram `main`/`dev`, default branch, variáveis,
 Secrets, trust OIDC, tailnet ou workflows ativos. O Airflow-Management não foi

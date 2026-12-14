@@ -51,7 +51,7 @@ O primeiro cluster descartável encheu o tmpfs de 1 GiB; o teste foi repetido
 num volume interno novo com isolamento igual. Não houve falha, restauro ou
 alteração de dados nas bases ativas. Não é uma medição de RTO do serviço.
 
-## Export e ativação ainda necessários
+## Export preparado e ativação ainda necessária
 
 A definição revista está em `scripts/sql/002_legacy_iot_export.proposed.sql`.
 Para uma origem já preparada, reaplicar apenas o bloco CREATE VIEW como
@@ -59,8 +59,15 @@ CREATE OR REPLACE VIEW numa transação com timeouts e baseline privado da
 definição/ACL. Não recriar roles ou dados. O resultado externo continua a ter
 quatro colunas text; `created` é acrescentado ao JSON de recorder_runs e será
 null quando a coluna física não existir. Uma geração congelada anterior não
-deve ser reutilizada para esse export revisto. Esta alteração ainda não foi
-aplicada à origem ativa por esta qualificação.
+deve ser reutilizada para esse export revisto.
+
+A atualização foi aplicada à vista ativa em 14/12/2026 às 19:44 UTC, depois da
+qualificação. A definição anterior coincidiu com o SQL versionado; owner, ACL,
+security barrier e as quatro colunas text foram preservados. Verificação da
+chave `created` aprovada, sem escrita em tabelas, alterações de roles/grants ou
+ingestão de produção. Definição anterior e SQL de rollback guardados privadamente.
+Ver [recibo sanitizado](source-export-upgrade-2026-12-14.json). O recibo anterior
+do histórico descreve o momento da qualificação, antes desta atualização.
 
 Após publicar/aprovar a main, executar Request Deployment production no manager:
 gera os oito campos e o issue/PR nativos. Recursos/decisões conformance não se

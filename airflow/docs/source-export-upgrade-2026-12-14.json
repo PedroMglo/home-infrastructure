@@ -1,0 +1,14 @@
+{
+  "observed_at": "2026-12-14T19:44:57.872592+00:00",
+  "status": "PASS_SOURCE_EXPORT_VIEW_UPGRADE",
+  "source_sql_sha256": "4bef2479fc7232aea5d8f43a9e632c507803543f6e05f22b0e8d573ee5e7a918",
+  "baseline_matches_previous_version": true,
+  "owner_acl_preserved": true,
+  "security_barrier_preserved": true,
+  "outer_columns_preserved": true,
+  "created_key_verified": true,
+  "rollback_definition_saved_privately": true,
+  "base_table_data_modified": false,
+  "role_or_grant_changes": false,
+  "production_ingestion_started": false
+}
