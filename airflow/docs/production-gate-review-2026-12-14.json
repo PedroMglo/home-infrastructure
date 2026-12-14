@@ -1,0 +1,26 @@
+{
+  "status": "BLOCKED",
+  "native_reason": "Production requires both profile and runtime approval",
+  "source_sha": "80d97c553f1be35034083d994c266ae859797cc7",
+  "resources": 16,
+  "environment": "production",
+  "preview_only": true,
+  "operational_configuration_changed": false,
+  "manager_sha": "6e804e486df90ee96d2778582a711677eeca34f8",
+  "source_pr": 40,
+  "manifest_issue": 235,
+  "manifest_pr": 236,
+  "workflow_fix_issue": 232,
+  "workflow_fix_merged": true,
+  "source_main_ci": "PASS",
+  "image_audit_matches": 31,
+  "image_audit_counts": {
+    "Critical": 1,
+    "High": 8,
+    "Medium": 13,
+    "Unknown": 9
+  },
+  "image_audit_report_sha256": "781dafd8ae6dc74713d3c9037eb884dbc37094139892910b61505a62705810ea",
+  "image_risk_exception_approved": false,
+  "production_execution_started": false
+}
