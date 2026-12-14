@@ -6,6 +6,31 @@ O recibo sanitizado está em [activation-readiness-2026-12-13.json](activation-r
 
 ## Atualização de 14/12 — Connections e destino dbt
 
+Observação após o merge do [PR #114](https://github.com/PedroMglo/Airflow-Management/pull/114)
+em `a7d16a2`, às 06:01 UTC: **17/17 hashes pedidos têm aprovação administrativa**,
+todos em conformance. O índice efetivo continua com **2/17 hashes VERIFIED**;
+não foi efetuada uma nova verificação de recursos nesta sessão. O workflow
+nativo [49223885724](https://github.com/PedroMglo/Airflow-Management/actions/runs/49223885724)
+estava pendente na consulta. Ver o
+[recibo atualizado](resource-delivery-after-pr114-2026-12-14.json).
+
+A revalidação com a main protegida `a7d16a2` detetou regras novas de referências
+Python. Foram substituídos imports dinâmicos dos testes por imports explícitos e
+adotado o workflow oficial, preservando a CI completa em `casa-source.yml`.
+Passam o standard do repositório, lint e 143 testes. **A admissão continua FAIL**:
+54 checks passam, três rejeitam Connections/runtime/lock do binding antigo e
+cinco rejeitam literais de path traversal usados pelo leitor XLSX e pelos testes
+de segurança. Esses controlos de segurança e casos negativos foram preservados;
+não se codificaram literais nem se contornou o gate. O
+[relatório](manager-contract-compatibility-2026-12-14.json) identifica os ficheiros.
+
+O bundle efetivo da Casa mantém `23d4475`, runtime v1 e as duas Connections de
+teste. Aprovar recursos de um candidato futuro não seleciona esse candidato no
+manifesto administrativo. O runtime novo do catálogo do manager tem zero findings
+Python registados, mas `production_allowed: false`; não autoriza produção nem
+substitui automaticamente o runtime v2 solicitado pela Casa. As observações
+anteriores abaixo conservam o estado que existia em cada momento.
+
 Candidato atual: `471f4c242bc535c353db8ff496f4c2372c3eb4d0`, com
 [CI aprovada](https://github.com/PedroMglo/home-infrastructure/actions/runs/49203010569)
 e 143 testes normais. O download nativo em dois lotes verificou as mesmas 25

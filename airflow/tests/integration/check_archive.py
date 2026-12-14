@@ -2,7 +2,6 @@
 import argparse
 import copy
 import hashlib
-import importlib
 import json
 from pathlib import Path
 import sys
@@ -14,10 +13,9 @@ from psycopg2.extensions import parse_dsn
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "dlt/sources"),
                str(ROOT / "dlt/pipelines"), str(ROOT / "tests/unit")]
-load_reviewed_originals = importlib.import_module("eredes_originals").load_reviewed_originals
-fixture = importlib.import_module("test_eredes_contract").fixture
-browser_fixture = importlib.import_module("test_eredes_contract").browser_fixture
-workbook = importlib.import_module("test_xlsx_archive").workbook
+from eredes_originals import load_reviewed_originals  # noqa: E402
+from test_eredes_contract import browser_fixture, fixture  # noqa: E402
+from test_xlsx_archive import workbook  # noqa: E402
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--dsn-file", type=Path, required=True)

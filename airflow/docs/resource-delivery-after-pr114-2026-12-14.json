@@ -1,0 +1,234 @@
+{
+  "observed_at": "2026-12-14T06:13:37.846762+00:00",
+  "project_id": "casa-inteligente",
+  "manager_validator_commit": "a7d16a24556ebc3271ebe8ecfd30886a76063861",
+  "consumer_candidate_before_this_update": "87bbc66d8ae41a42734e1102e036181058eafb2e",
+  "index_sha256": "2dbfc326c1fa306cb1c75e18ad70c50bb9c0ee8e7f3046b84c776fb55126ad0e",
+  "scope": "Read-only observation of native administrative approvals and resource index; not a new verification or deployment.",
+  "requested_count": 17,
+  "approved_hash_match_count": 17,
+  "verified_hash_match_count": 2,
+  "resources": [
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_eredes_dbt",
+      "request_sha256": "96d297d83e3d6b80dd75109a50cc1a74895d5625460da54334fedfaa8ee9e793",
+      "approval": {
+        "decision": "approve",
+        "environment": "conformance",
+        "issue_number": 49
+      },
+      "observed_index_status": "ABSENT",
+      "observed_index_hash_matches": false,
+      "verified_hash_match": false
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_eredes_raw",
+      "request_sha256": "15fcb6e642857ec704daa87419bc79808808f8cab3405e1aeee2e910d7407809",
+      "approval": {
+        "decision": "approve",
+        "environment": "conformance",
+        "issue_number": 50
+      },
+      "observed_index_status": "ABSENT",
+      "observed_index_hash_matches": false,
+      "verified_hash_match": false
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_legacy_iot_read",
+      "request_sha256": "f58db3f424147fc6f2e28eee25c745a6bbb616bf174c0d64ac491569619df3be",
+      "approval": {
+        "decision": "approve",
+        "environment": "conformance",
+        "issue_number": 51
+      },
+      "observed_index_status": "ABSENT",
+      "observed_index_hash_matches": false,
+      "verified_hash_match": false
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_postgres_dbt",
+      "request_sha256": "79d06e3cb0c015311a7c4fbed9b653ebd542fc4a9f14cf1137fb23a8b21f79be",
+      "approval": {
+        "decision": "approve",
+        "environment": "conformance",
+        "issue_number": 52
+      },
+      "observed_index_status": "ABSENT",
+      "observed_index_hash_matches": false,
+      "verified_hash_match": false
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_postgres_raw",
+      "request_sha256": "e2bf6b0bdb499c037b2f44dec83ae830d7aeb6b851a5b52822a9dd7d2552c4bb",
+      "approval": {
+        "decision": "approve",
+        "environment": "conformance",
+        "issue_number": 53
+      },
+      "observed_index_status": "ABSENT",
+      "observed_index_hash_matches": false,
+      "verified_hash_match": false
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_recorder_read",
+      "request_sha256": "8eecf33fa2545dfe091573a49e6cb171abcb841e4549f66d857970fe7147f017",
+      "approval": {
+        "decision": "approve",
+        "environment": "conformance",
+        "issue_number": 19
+      },
+      "observed_index_status": "ABSENT",
+      "observed_index_hash_matches": false,
+      "verified_hash_match": false
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_test_dbt",
+      "request_sha256": "fdc8aad763611f73c68f2078d722cddaa450aed2afe2cfc3039bb7f801b1979c",
+      "approval": {
+        "decision": "approve",
+        "environment": "conformance",
+        "issue_number": 6
+      },
+      "observed_index_status": "VERIFIED",
+      "observed_index_hash_matches": true,
+      "verified_hash_match": true
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_test_raw",
+      "request_sha256": "85e0af24e10c2d0081006334282e5b77db101545cc7068429f7fb73132358087",
+      "approval": {
+        "decision": "approve",
+        "environment": "conformance",
+        "issue_number": 7
+      },
+      "observed_index_status": "VERIFIED",
+      "observed_index_hash_matches": true,
+      "verified_hash_match": true
+    },
+    {
+      "kind": "runtime",
+      "id": "casa-inteligente-py312-v2",
+      "request_sha256": "8c804782e66fa508c31643420b817cbeb9200a0074647c99d869d940e77ca1a8",
+      "approval": {
+        "decision": "approve",
+        "environment": "conformance",
+        "issue_number": 56
+      },
+      "observed_index_status": "ABSENT",
+      "observed_index_hash_matches": false,
+      "verified_hash_match": false
+    },
+    {
+      "kind": "resource",
+      "id": "casa_inteligente_dlt",
+      "request_sha256": "826ef3be13d0c697af7b8557894c2cf50aa82ee9fe3e2a0be98f2606dfcd7282",
+      "approval": {
+        "decision": "approve",
+        "environment": "conformance",
+        "issue_number": 54
+      },
+      "observed_index_status": "VERIFIED",
+      "observed_index_hash_matches": false,
+      "verified_hash_match": false
+    },
+    {
+      "kind": "resource",
+      "id": "casa_inteligente_worker",
+      "request_sha256": "8b3d37ce7f11c21b62f0469a76b7008f275cc04ecef949b5134b7924a0181e21",
+      "approval": {
+        "decision": "approve",
+        "environment": "conformance",
+        "issue_number": 55
+      },
+      "observed_index_status": "VERIFIED",
+      "observed_index_hash_matches": false,
+      "verified_hash_match": false
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_artifacts",
+      "request_sha256": "a3a9f0cf0675b6bb615d1794755138db67cb2416c25225d48737d7b1b3e11957",
+      "approval": {
+        "decision": "approve",
+        "environment": "conformance",
+        "issue_number": 44
+      },
+      "observed_index_status": "VERIFIED",
+      "observed_index_hash_matches": false,
+      "verified_hash_match": false
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_graph",
+      "request_sha256": "b98bd906770f182610e4c10bd812fef8d1f18c5a935765865b1ca42eb6c84cb9",
+      "approval": {
+        "decision": "approve",
+        "environment": "conformance",
+        "issue_number": 45
+      },
+      "observed_index_status": "ABSENT",
+      "observed_index_hash_matches": false,
+      "verified_hash_match": false
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_microsoft_login",
+      "request_sha256": "880e464c48b56dfd5d479089800bef312f88a50b7c241cb103e63f0d3e4aee2e",
+      "approval": {
+        "decision": "approve",
+        "environment": "conformance",
+        "issue_number": 46
+      },
+      "observed_index_status": "ABSENT",
+      "observed_index_hash_matches": false,
+      "verified_hash_match": false
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_onedrive_auth",
+      "request_sha256": "2370225518b83be1fa83bfb1e6fa422c26857fa483c4fe385745987417bf2491",
+      "approval": {
+        "decision": "approve",
+        "environment": "conformance",
+        "issue_number": 111
+      },
+      "observed_index_status": "ABSENT",
+      "observed_index_hash_matches": false,
+      "verified_hash_match": false
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_onedrive_download",
+      "request_sha256": "b9e057603bf6c7a36ce22ced114015a68ced1f06e61452065e19fa0b8d863420",
+      "approval": {
+        "decision": "approve",
+        "environment": "conformance",
+        "issue_number": 113
+      },
+      "observed_index_status": "ABSENT",
+      "observed_index_hash_matches": false,
+      "verified_hash_match": false
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_state",
+      "request_sha256": "4a29f311658b0180366308cdfbbb6fdb2a06fe1324d086be0b91e32806c5ee0d",
+      "approval": {
+        "decision": "approve",
+        "environment": "conformance",
+        "issue_number": 48
+      },
+      "observed_index_status": "VERIFIED",
+      "observed_index_hash_matches": false,
+      "verified_hash_match": false
+    }
+  ]
+}
