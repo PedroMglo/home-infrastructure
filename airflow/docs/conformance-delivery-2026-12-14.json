@@ -259,5 +259,15 @@
     "microsoft_login_https": "FAIL_TIMEOUT",
     "onedrive_oauth_refresh": "NOT_PROVEN",
     "fully_operational_resources": false
+  },
+  "latest_oauth_functional_reverification": {
+    "observed_at": "2026-12-14T18:19:18.788227+00:00",
+    "status": "PASS",
+    "public_https_metadata_http_code": "200",
+    "native_refresh_persisted": true,
+    "second_process_read_passed": true,
+    "environment": "conformance",
+    "evidence": "onedrive-oauth-functional-2026-12-14.json",
+    "production_authorized": false
   }
 }

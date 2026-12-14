@@ -2,9 +2,11 @@
 
 O proprietário autorizou avançar para produção. O
 [preflight observado](production-preflight-2026-12-14.json) ainda rejeita a
-prontidão: falta inscrição Casa/production, o runtime v2 não permite produção e
-o endpoint público Microsoft continua inacessível no worker. Não houve ativação
-de DAGs de negócio ou alteração das branches operacionais nesta verificação.
+prontidão: falta inscrição Casa/production e aplicação da exceção de risco já
+autorizada ao runtime de produção. A falha Microsoft do preflight inicial foi
+superada nesta verificação: HTTP 200, refresh oficial persistido e leitura por
+segundo processo PASS às 18:19. Ver [recibo](onedrive-oauth-functional-2026-12-14.json).
+Não houve ativação de DAGs de negócio ou alteração das branches operacionais.
 
 ## Sequência executável e responsáveis
 
@@ -30,11 +32,12 @@ de DAGs de negócio ou alteração das branches operacionais nesta verificação
    ou dos bindings gera o hash aplicável. Os 17 contratos conformance não passam
    automaticamente para DEV/PRD. Usar descoberta, issues e PRs nativos, sem
    duplicar manualmente pedidos ou reutilizar secrets de outro ambiente.
-4. **Microsoft — entrega funcional do Access Contract manager #46.** Demonstrar
-   HTTPS/TLS com a ACL autorizada, incluindo rotação DNS. Depois comprovar refresh
-   oficial rclone persistido e leitura por um segundo processo com o perfil
-   dedicado. O status VERIFIED do controlo instalado não satisfaz esta prova.
-   Preservar o coletor cloud, a credencial respetiva e os originais OneDrive.
+4. **Microsoft — prova funcional conformance concluída; manter validação operacional.**
+   O #46 está fechado. HTTPS/TLS, refresh rclone persistido e leitura por segundo
+   processo passaram no worker atual, sem tocar no coletor cloud ou originais.
+   Não repetir aprovação/consentimento deste recurso por causa do histórico de
+   timeouts. Verificar de novo no ambiente de produção autorizado e cobrir rotação
+   DNS nos testes operacionais; a prova atual não concede acesso nesse ambiente.
 5. **Qualificação — Casa, em ambiente e destinos autorizados.** Executar os gates
    de parsing/policies/runtime e a referência sintética isolada. Qualificar as
    migrações em shadow contra uma baseline recuperável, com ingestão incremental,

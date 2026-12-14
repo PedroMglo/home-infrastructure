@@ -4,6 +4,20 @@ A autorização administrativa e o estado efetivo foram revistos após os merges
 O recibo sanitizado está em [activation-readiness-2026-12-13.json](activation-readiness-2026-12-13.json).
 É uma observação datada, não uma fonte de autorização nem uma nova policy.
 
+## Atualização funcional — Microsoft/OAuth PASS às 18:19 de 14/12
+
+O endpoint público Microsoft respondeu HTTP 200 no worker. O teste oficial rclone
+passou a renovação forçada do access-token cache, persistência do refresh e leitura
+por um segundo processo com o perfil dedicado. UID/modos mantidos, coletor cloud
+intacto, sem download de originais ou DAGs de negócio. O #46 está fechado e esta
+verificação funcional passou; as falhas descritas abaixo são histórico.
+Ver [recibo](onedrive-oauth-functional-2026-12-14.json).
+
+Continuam pendentes inscrição Casa/production, recursos/perfil desse ambiente e
+aplicação nativa da aceitação de risco já reiterada. A validação OAuth é do worker
+conformance, não uma autorização ou um deployment de produção. Depois seguem
+cargas autorizadas, reconciliação, operação, paridade e cutover.
+
 ## Entrada em produção pedida — preflight e restauro às 17:57–17:58 de 14/12
 
 O proprietário pediu avançar para produção. O

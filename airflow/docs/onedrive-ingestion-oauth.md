@@ -7,13 +7,17 @@ volume aprovado, UID 1000, pasta 0700 e ficheiro 0600. Validada a configuração
 estrita com cliente público, consumers e Files.Read/offline_access. O perfil do
 coletor cloud e os originais ficaram intactos.
 
-A renovação no worker continua **não comprovada**. Houve timeouts nos testes
-rclone, incluindo diagnóstico IPv4 e repetição após reconciliação nativa.
-Uma sonda sem credenciais ao OpenID público também falhou; os oito IPs DNS do
-login Microsoft resolvidos no worker não coincidiam com a ACL. A entrega funcional
-da rede segue o [pedido existente #46](https://github.com/PedroMglo/Airflow-Management/issues/46#issuecomment-7708228720).
-Não repetir consentimento, aumentar scopes ou usar o perfil do coletor para
-contornar esta falha. Não foi demonstrada rejeição OAuth de credenciais pelo servidor.
+A renovação no worker está **comprovada às 18:19 UTC**. O OpenID público respondeu
+HTTP 200; o rclone oficial renovou o token após expiração forçada do cache local,
+persistiu a renovação e um segundo processo conseguiu ler metadata com o perfil.
+Ver [recibo funcional](onedrive-oauth-functional-2026-12-14.json). Não houve
+novo consentimento, aumento de scopes, uso do perfil cloud, download de originais
+ou carga de dados. O [pedido #46](https://github.com/PedroMglo/Airflow-Management/issues/46)
+está fechado e já existe esta prova funcional, além do VERIFIED administrativo.
+
+Os timeouts e a divergência DNS/ACL anteriores ficam documentados nos recibos
+históricos. Este ensaio não prova resiliência contínua à rotação DNS. Os recursos
+e permissões de produção continuam a precisar do seu próprio âmbito autorizado.
 
 O rclone continua responsável pelo refresh. A expiração local do access token
 dedicado foi usada apenas para forçar a prova, sem alterar/revogar tokens remotos;

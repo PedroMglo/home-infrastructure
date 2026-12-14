@@ -37,5 +37,15 @@
     "remediation_deferred_to_owner_future_milestone": true,
     "implementation_of_native_production_exception_pending": true,
     "proposal": "production-security-exception/casa_orjson_production_v2.yml"
+  },
+  "latest_oauth_functional_reverification": {
+    "observed_at": "2026-12-14T18:19:18.788227+00:00",
+    "status": "PASS",
+    "public_https_metadata_http_code": "200",
+    "native_refresh_persisted": true,
+    "second_process_read_passed": true,
+    "environment": "conformance",
+    "evidence": "onedrive-oauth-functional-2026-12-14.json",
+    "production_authorized": false
   }
 }
