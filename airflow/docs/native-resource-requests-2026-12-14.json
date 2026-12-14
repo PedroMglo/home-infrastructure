@@ -1,0 +1,127 @@
+{
+  "manager_code_commit": "ea7498539dbc0debe477eb0f17a0432744e60c12",
+  "consumer_source_commit": "12e4a9264576d45e319f484be095f91d5926fcc5",
+  "interface": "scripts/resource_requests.py --project-id casa-inteligente --commit <consumer SHA>",
+  "requests": [
+    {
+      "kind": "access",
+      "id": "casa_inteligente_artifacts",
+      "issue": 44,
+      "request_sha256": "a3a9f0cf0675b6bb615d1794755138db67cb2416c25225d48737d7b1b3e11957",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/44"
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_graph",
+      "issue": 45,
+      "request_sha256": "b98bd906770f182610e4c10bd812fef8d1f18c5a935765865b1ca42eb6c84cb9",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/45"
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_microsoft_login",
+      "issue": 46,
+      "request_sha256": "880e464c48b56dfd5d479089800bef312f88a50b7c241cb103e63f0d3e4aee2e",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/46"
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_onedrive_auth",
+      "issue": 111,
+      "request_sha256": "2370225518b83be1fa83bfb1e6fa422c26857fa483c4fe385745987417bf2491",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/111"
+    },
+    {
+      "kind": "access",
+      "id": "casa_inteligente_state",
+      "issue": 48,
+      "request_sha256": "4a29f311658b0180366308cdfbbb6fdb2a06fe1324d086be0b91e32806c5ee0d",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/48"
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_eredes_dbt",
+      "issue": 49,
+      "request_sha256": "96d297d83e3d6b80dd75109a50cc1a74895d5625460da54334fedfaa8ee9e793",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/49"
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_eredes_raw",
+      "issue": 50,
+      "request_sha256": "15fcb6e642857ec704daa87419bc79808808f8cab3405e1aeee2e910d7407809",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/50"
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_legacy_iot_read",
+      "issue": 51,
+      "request_sha256": "f58db3f424147fc6f2e28eee25c745a6bbb616bf174c0d64ac491569619df3be",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/51"
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_postgres_dbt",
+      "issue": 52,
+      "request_sha256": "79d06e3cb0c015311a7c4fbed9b653ebd542fc4a9f14cf1137fb23a8b21f79be",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/52"
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_postgres_raw",
+      "issue": 53,
+      "request_sha256": "e2bf6b0bdb499c037b2f44dec83ae830d7aeb6b851a5b52822a9dd7d2552c4bb",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/53"
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_recorder_read",
+      "issue": 19,
+      "request_sha256": "8eecf33fa2545dfe091573a49e6cb171abcb841e4549f66d857970fe7147f017",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/19"
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_test_dbt",
+      "issue": 6,
+      "request_sha256": "fdc8aad763611f73c68f2078d722cddaa450aed2afe2cfc3039bb7f801b1979c",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/6"
+    },
+    {
+      "kind": "connection",
+      "id": "casa_inteligente_test_raw",
+      "issue": 7,
+      "request_sha256": "85e0af24e10c2d0081006334282e5b77db101545cc7068429f7fb73132358087",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/7"
+    },
+    {
+      "kind": "resource",
+      "id": "casa_inteligente_dlt",
+      "issue": 54,
+      "request_sha256": "826ef3be13d0c697af7b8557894c2cf50aa82ee9fe3e2a0be98f2606dfcd7282",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/54"
+    },
+    {
+      "kind": "resource",
+      "id": "casa_inteligente_worker",
+      "issue": 55,
+      "request_sha256": "8b3d37ce7f11c21b62f0469a76b7008f275cc04ecef949b5134b7924a0181e21",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/55"
+    },
+    {
+      "kind": "runtime",
+      "id": "casa-inteligente-py312-v2",
+      "issue": 56,
+      "request_sha256": "8c804782e66fa508c31643420b817cbeb9200a0074647c99d869d940e77ca1a8",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/56"
+    },
+    {
+      "kind": "security_exception",
+      "id": "dlt_orjson_conformance_001",
+      "issue": 31,
+      "request_sha256": "56cc3219b180a5f3298baaf28ac4cd3a1ba44571c31a286e68e54cc9924f6b45",
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/31"
+    }
+  ],
+  "scope": "Native issue publication only. Includes 16 consumer contracts and one existing manager-only security exception. Existing Connection issues reused; no resource grants or deployment."
+}

@@ -41,6 +41,15 @@ Só o novo hash OAuth não tem registo. O índice efetivo tem **2/16 correspond�
 de hash VERIFIED**, não uma nova prova de disponibilidade/segurança. Ver
 [recibo sanitizado](resource-delivery-status-2026-12-14.json) com hashes completos.
 
+A descoberta explícita do candidato pelo CLI oficial protegido criou o pedido
+[OAuth #111](https://github.com/PedroMglo/Airflow-Management/issues/111) no formato
+nativo e reutilizou os oito issues de Connections. Ver
+[recibo de pedidos](native-resource-requests-2026-12-14.json). Não houve aprovação,
+merge, alteração do catálogo de deployment ou provisionamento nesta publicação.
+O workflow resource-prs sem issue usa o commit atualmente registado no manager;
+não descobre automaticamente os contratos de um candidato futuro. Não alterar
+o deployment só para publicar um pedido: usar o publisher nativo com SHA explícito.
+
 | Pedidos nativos | Observação | Entrega/teste necessário |
 | --- | --- | --- |
 | `casa_inteligente_test_raw`, `casa_inteligente_test_dbt` | 2 hashes correspondentes | Preservar referência, sem a tratar como autorização de negócio |
