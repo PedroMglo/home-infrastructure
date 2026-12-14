@@ -6,6 +6,22 @@ O recibo sanitizado está em [activation-readiness-2026-12-13.json](activation-r
 
 ## Atualização de 14/12 — Connections e destino dbt
 
+Atualização posterior: candidato `12e4a9264576d45e319f484be095f91d5926fcc5`
+integra a aplicação dedicada OneDrive com Files.Read/offline_access. Consentimento,
+binding privado à pasta existente e renovação oficial foram demonstrados
+localmente; o coletor cloud permanece intacto. A admissão do arquivo real revelou
+um manifesto histórico com nome não canónico e continua bloqueada, sem leitura
+dos originais/carga PostgreSQL. Ver [recibo](onedrive-oauth-validation-2026-12-14.json).
+Passaram 129 testes normais, incluindo onze do leitor, lint, scanner e 43 checks
+de estrutura. A proposta nativa de deployment aponta ao novo candidato, sem aplicação.
+
+A main protegida do manager contém **15/16 aprovações para os hashes atuais**,
+incluindo as oito Connections; os seis pedidos de negócio são #19 e #49–#53.
+Só o novo hash OAuth necessita de descoberta/decisão nativas. O índice efetivo
+continua com **2/16 hashes VERIFIED**: falta provisionar/verificar, não repetir
+aprovações existentes. Ver [entregas ao manager](manager-resource-delivery.md).
+As autorizações observadas mantêm âmbito conformance, não habilitam produção.
+
 Publicado `0f1420ab283a5e4e3d3ec611a4e6dd53e005b9aa`, com
 [CI aprovada](https://github.com/PedroMglo/home-infrastructure/actions/runs/49188097894).
 Os quatro builds dbt de migração usam profiles nativos por tentativa, com host,
@@ -91,8 +107,8 @@ scope e validade próprios; não se aplica automaticamente ao runtime v2.
 
 ## Entregas necessárias para continuar em ambiente real
 
-1. Owner: rever/integrar o PR #108 pendente. Os outros pedidos conservam o âmbito do hash
-   aprovado; não são pedidos de novas permissões implícitas.
+1. Owner: o PR #108 já foi integrado. Não repetir a aprovação dos hashes existentes;
+   rever apenas alterações nativas, incluindo o novo pedido OAuth dedicado.
 2. Plataforma: rever o candidato pelo Deployment Contract v1, selecionar o SHA
    imutável, associar runtime/lock e conjuntos de Connections, e resolver a auditoria
    da imagem e o âmbito de segurança antes de promover. Não trocar o projeto ativo
@@ -113,7 +129,7 @@ alterados serviços/host, instalados packages globais ou reativada a PIF. O cole
 E-REDES mantém o GitHub Actions cloud existente; não depende do PC/Airflow.
 
 A [proposta de manifesto](deployment-contract-v1.proposed.json) usa o formato nativo
-de oito campos e aponta agora ao código publicado `0f1420ab283a5e4e3d3ec611a4e6dd53e005b9aa`.
+de oito campos e aponta agora ao código publicado `12e4a9264576d45e319f484be095f91d5926fcc5`.
 Passou o JSON Schema oficial do Deployment Contract v1. É uma proposta ao owner
 da plataforma, sem aplicação, edição do manager ou novo issue fora dos contratos
 autorizados. Mantém conformance e não amplia permissões. Os gates acima impedem

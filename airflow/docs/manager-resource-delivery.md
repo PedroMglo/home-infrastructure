@@ -4,6 +4,10 @@ Este documento é um handoff operacional do consumidor; não é um contrato novo
 issue genérico, fonte de autorizações ou alteração do manager. Usar os contratos
 existentes em `airflow/contracts/`, o fluxo nativo e código protegido do manager.
 Repositório `PedroMglo/home-infrastructure`, branch autorizada `airflow`.
+Código candidato: `12e4a9264576d45e319f484be095f91d5926fcc5`,
+[CI aprovada](https://github.com/PedroMglo/home-infrastructure/actions/runs/49196080619).
+Proposta de deployment no formato nativo: `deployment-contract-v1.proposed.json`,
+sem aplicação nem autorização de produção.
 
 ## Pedido para transmitir à sessão do manager
 
