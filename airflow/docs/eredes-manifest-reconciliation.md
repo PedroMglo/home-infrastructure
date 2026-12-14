@@ -61,6 +61,31 @@ Ver [recibo de integração](eredes-manifest-integration-2026-12-14.json).
 As fixtures usam bytes sintéticos; os dados reais foram apenas lidos/validados.
 Não foi testado restauro de dados reais, executado DAG ou publicado Asset.
 
+## Download nativo em lote
+
+O percurso normal usa `rclone copy` com origem fixa `eredes_app:` e destino
+exclusivamente num diretório temporário local privado. São dois lotes: metadados
+dos caminhos explicitamente pedidos e binários deduplicados. Não há escrita
+remota, sync, daemon, cache persistente ou checkpoint adicional.
+
+`--files-from`, `--no-traverse`, `--immutable`, dois transfers e limite total
+HARD são mecanismos nativos. Nesta versão, `--files-from` é incompatível com
+`--max-size`: o leitor verifica tamanho individual e presença de **cada** ficheiro
+antes da admissão, além do limite nativo total. Um retorno zero do rclone com
+ficheiro omitido continua a ser falha. Os limites de 512 capturas, 16 MiB por
+original e 128 MiB por lote permanecem; os retries continuam no Airflow.
+
+A amostra real terminou em **23,983 segundos**, com paridade exata das 25 versões
+de manifesto e 24 binários anteriormente verificados individualmente. É uma
+medição de extração, não uma garantia de SLO ou duração end-to-end. Ver
+[recibo do lote](eredes-onedrive-batch-validation-2026-12-14.json).
+Os testes normais passaram agora a **143**, incluindo falhas de transferência,
+ficheiros ausentes/oversized, orçamento e caminhos não admitidos.
+
+O [inventário de meses](eredes-capture-months-2026-12-14.json) encontrou apenas
+`2026/12` nos diretórios de captura atuais. Os dois diretórios de controlo do
+coletor foram preservados; não são usados como checkpoints da ingestão dlt.
+
 ## Estado dos recursos e transição
 
 O proprietário autorizou a integração do PR nativo

@@ -157,7 +157,7 @@ token = {"access_token":"synthetic-only","refresh_token":"synthetic-only"}
         manifest, content = fixture()
         path = manifest_path(manifest)
         reader = SimpleNamespace(manifests=lambda _month: [path],
-                                 original=lambda _path: (manifest, content, path))
+                                 originals=lambda _paths: [(manifest, content, path)])
         self.assertEqual(list(reviewed_originals(reader, ['2026/12'])), [(manifest, content, path)])
 
     def test_unknown_contract_is_not_relabelled(self):
@@ -174,8 +174,113 @@ token = {"access_token":"synthetic-only","refresh_token":"synthetic-only"}
 
     def test_months_bounded_and_no_clock_checkpoint(self):
         manifest, content = fixture()
-        reader = SimpleNamespace(manifests=lambda _month: ['synthetic'], original=lambda _path: (manifest, content))
+        reader = SimpleNamespace(manifests=lambda _month: ['synthetic'], originals=lambda _paths: [(manifest, content)])
         self.assertEqual(list(reviewed_originals(reader, ['2026/12'])), [(manifest, content)])
         for months in ([], ['2026/12', '2026/12'], ['2026/09'], ['../2026/12']):
             with self.assertRaises(ArchiveReadError):
                 list(reviewed_originals(reader, months))
+
+    @staticmethod
+    def fake_download(files, calls):
+        def download(paths, destination, maximum_total, timeout):
+            calls.append(list(paths))
+            destination.mkdir()
+            for path in paths:
+                if path in files:
+                    file = destination / path
+                    file.parent.mkdir(parents=True, exist_ok=True)
+                    file.write_bytes(files[path])
+        return download
+
+    def test_native_copy_is_remote_to_local_with_explicit_limits(self):
+        manifest, content = fixture()
+        path = manifest_path(manifest)
+        files = {path: json.dumps(manifest).encode(), manifest['remote_path']: content}
+        calls = []
+        def run(args, **kw):
+            calls.append((args, kw))
+            i = args.index('copy')
+            self.assertEqual(args[i + 1], 'eredes_app:')
+            target = Path(args[i + 2])
+            self.assertTrue(target.is_absolute())
+            paths = Path(args[args.index('--files-from') + 1]).read_text().splitlines()
+            for name in paths:
+                file = target / name
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_bytes(files[name])
+            return SimpleNamespace(returncode=0)
+        with patch('subprocess.run', side_effect=run):
+            self.assertEqual(list(self.reader.originals([path])), [(manifest, content, path)])
+        self.assertEqual(len(calls), 2)
+        for args, kw in calls:
+            self.assertIn('--immutable', args)
+            self.assertIn('--no-traverse', args)
+            self.assertNotIn('--max-size', args)
+            self.assertIn('--max-transfer', args)
+            self.assertEqual(args[args.index('--cutoff-mode') + 1], 'HARD')
+            self.assertFalse(any(x in args for x in ('sync', 'move', 'delete', '--links')))
+            self.assertEqual(set(kw['env']), {'PATH'})
+            self.assertIn(kw['timeout'], (180, 300))
+
+    def test_batch_keeps_both_envelopes_and_downloads_duplicate_bytes_once(self):
+        legacy, content = browser_fixture()
+        canonical = deepcopy(legacy)
+        del canonical['transport']
+        old_path = 'manifests/2026/12/' + legacy['sha256'] + '-november.json'
+        new_path = manifest_path(canonical)
+        files = {old_path: json.dumps(legacy).encode(), new_path: json.dumps(canonical).encode(),
+                 legacy['remote_path']: content}
+        calls = []
+        with patch.object(self.reader, '_download', side_effect=self.fake_download(files, calls)):
+            self.assertEqual(list(self.reader.originals([old_path, new_path])),
+                             [(legacy, content, old_path), (canonical, content, new_path)])
+        self.assertEqual(len(calls[0]), 2)
+        self.assertEqual(calls[1], [legacy['remote_path']])
+
+    def test_native_zero_exit_with_missing_requested_file_is_failure(self):
+        manifest, _content = fixture()
+        path = manifest_path(manifest)
+        for files in ({}, {path: json.dumps(manifest).encode()}, {path: b'x' * 16385}):
+            with patch.object(self.reader, '_download', side_effect=self.fake_download(files, [])):
+                with self.assertRaisesRegex(ArchiveReadError, '^onedrive_download_missing_or_oversized$'):
+                    list(self.reader.originals([path]))
+
+    def test_bad_metadata_stops_batch_before_binary_download(self):
+        manifest, _content = fixture()
+        manifest['bytes'] = True
+        path = manifest_path(manifest)
+        calls = []
+        with patch.object(self.reader, '_download', side_effect=self.fake_download({path: json.dumps(manifest).encode()}, calls)):
+            with self.assertRaisesRegex(ArchiveReadError, '^onedrive_original_integrity_failed$'):
+                list(self.reader.originals([path]))
+        self.assertEqual(len(calls), 1)
+
+    def test_declared_total_budget_stops_batch_before_binary_download(self):
+        files = {}
+        for i in range(9):
+            manifest, _content = fixture()
+            manifest.update(sha256=hashlib.sha256(str(i).encode()).hexdigest(), bytes=16 * 1024 * 1024)
+            manifest['remote_path'] = 'readings/2026/12/' + manifest['sha256'] + '.json'
+            files[manifest_path(manifest)] = json.dumps(manifest).encode()
+        calls = []
+        with patch.object(self.reader, '_download', side_effect=self.fake_download(files, calls)):
+            with self.assertRaisesRegex(ArchiveReadError, '^onedrive_archive_budget_exceeded$'):
+                list(self.reader.originals(list(files)))
+        self.assertEqual(len(calls), 1)
+
+    def test_native_transfer_failure_is_not_a_successful_empty_archive(self):
+        manifest, _content = fixture()
+        with patch('subprocess.run', return_value=SimpleNamespace(returncode=8)):
+            with self.assertRaisesRegex(ArchiveReadError, '^onedrive_bounded_download_failed$'):
+                list(self.reader.originals([manifest_path(manifest)]))
+
+    def test_batch_rejects_unreviewed_paths_before_transfer(self):
+        manifest, _content = fixture()
+        path = manifest_path(manifest)
+        with patch.object(self.reader, '_download') as download:
+            self.assertEqual(list(self.reader.originals([])), [])
+            for paths in (['../private'], ['https://example.invalid/private'], [path, path],
+                          ['manifests/2026/12/' + f'{i:064x}' + '.json' for i in range(513)]):
+                with self.assertRaisesRegex(ArchiveReadError, '^onedrive_manifest_path_invalid$'):
+                    list(self.reader.originals(paths))
+            download.assert_not_called()

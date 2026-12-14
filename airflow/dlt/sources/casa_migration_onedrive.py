@@ -78,6 +78,86 @@ class AppFolderReader:
         validate_config(config, expected_client)
         self.config, self.client, self.binary = str(Path(config).resolve()), expected_client, binary
 
+    def _download(self, paths, destination, maximum_total, timeout):
+        """Native bounded remote-to-local copy; no remote destination is selectable."""
+        if not paths:
+            return
+        validate_config(self.config, self.client)
+        destination.mkdir()
+        file_list = destination.parent / (destination.name + '-paths.txt')
+        file_list.write_text('\n'.join(sorted(paths)) + '\n')
+        file_list.chmod(0o600)
+        args = [self.binary, '--config', self.config, '--retries', '1', '--low-level-retries', '1',
+                '--contimeout', '15s', '--timeout', '45s', '--log-level', 'ERROR',
+                'copy', 'eredes_app:', str(destination), '--files-from', str(file_list),
+                '--no-traverse', '--immutable', '--transfers', '2', '--checkers', '2',
+                # --files-from cannot be combined with --max-size in this rclone.
+                # Individual sizes are checked by _local_bytes before admission.
+                '--multi-thread-streams', '0',
+                '--max-transfer', str(maximum_total + 1) + 'B', '--cutoff-mode', 'HARD']
+        try:
+            result = subprocess.run(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                    timeout=timeout, env={'PATH': os.defpath}, check=False)
+            if result.returncode:
+                raise ArchiveReadError('onedrive_bounded_download_failed')
+        except (OSError, subprocess.SubprocessError):
+            raise ArchiveReadError('onedrive_bounded_download_failed') from None
+
+    @staticmethod
+    def _local_bytes(directory, path, maximum):
+        try:
+            file = directory / path
+            if file.is_symlink() or not stat.S_ISREG(file.stat().st_mode):
+                raise ValueError()
+            with file.open('rb') as stream:
+                content = stream.read(maximum + 1)
+            if not 0 < len(content) <= maximum:
+                raise ValueError()
+            return content
+        except (OSError, ValueError):
+            # Native --files-from can succeed with missing files; require every file.
+            raise ArchiveReadError('onedrive_download_missing_or_oversized') from None
+
+    def originals(self, paths):
+        if not paths:
+            return
+        if (len(paths) > 512 or len(paths) != len(set(paths))
+                or not all(re.fullmatch(r'manifests/20[0-9]{2}/(?:0[1-9]|1[0-2])/' + MANIFEST_NAME, p)
+                           for p in paths)):
+            raise ArchiveReadError('onedrive_manifest_path_invalid')
+        with tempfile.TemporaryDirectory(prefix='casa-onedrive-read-') as name:
+            root = Path(name)
+            metadata_dir, blobs_dir = root / 'manifests', root / 'originals'
+            self._download(paths, metadata_dir, len(paths) * 16384, 180)
+            manifests, blobs = [], {}
+            for path in paths:
+                try:
+                    manifest = _json(self._local_bytes(metadata_dir, path, 16384))
+                    validate_manifest_path(manifest, path)
+                    blob, size = manifest['remote_path'], manifest['bytes']
+                    if (not isinstance(blob, str) or not BLOB.fullmatch(blob)
+                            or Path(blob).stem != manifest['sha256']
+                            or type(size) is not int or not 0 < size <= MAX_FILE_BYTES
+                            or blob in blobs and blobs[blob] != size):
+                        raise ValueError()
+                    blobs[blob] = size
+                    manifests.append((manifest, path))
+                except ArchiveReadError:
+                    raise
+                except (ValueError, KeyError, TypeError, AttributeError):
+                    raise ArchiveReadError('onedrive_original_integrity_failed') from None
+            if sum(blobs.values()) > 128 * 1024 * 1024:
+                raise ArchiveReadError('onedrive_archive_budget_exceeded')
+            self._download(blobs, blobs_dir, sum(blobs.values()), 300)
+            contents = {p: self._local_bytes(blobs_dir, p, size) for p, size in blobs.items()}
+            for manifest, path in manifests:
+                content = contents[manifest['remote_path']]
+                try:
+                    admit_original(manifest, content, source_manifest_path=path)
+                except ValueError:
+                    raise ArchiveReadError('onedrive_original_integrity_failed') from None
+                yield manifest, content, path
+
     def _read(self, operation, path, maximum):
         # Callers cannot select a backend, method, URL, arguments or another remote.
         validate_config(self.config, self.client)
@@ -149,12 +229,14 @@ def reviewed_originals(reader, months):
             or len(set(months)) != len(months) or not all(MONTH.fullmatch(x) for x in months)
             or any(date.fromisoformat(x.replace('/', '-') + '-01') < date(2026, 10, 1) for x in months)):
         raise ArchiveReadError('onedrive_bounded_months_required')
-    count, size = 0, 0
+    paths = []
     for month in sorted(months):
-        for path in reader.manifests(month):
-            item = reader.original(path)
-            count += 1
-            size += len(item[1])
-            if count > 512 or size > 128 * 1024 * 1024:
-                raise ArchiveReadError('onedrive_archive_budget_exceeded')
-            yield item
+        paths.extend(reader.manifests(month))
+        if len(paths) > 512:
+            raise ArchiveReadError('onedrive_archive_budget_exceeded')
+    size = 0
+    for item in reader.originals(paths):
+        size += len(item[1])
+        if size > 128 * 1024 * 1024:
+            raise ArchiveReadError('onedrive_archive_budget_exceeded')
+        yield item
