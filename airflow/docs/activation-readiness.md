@@ -6,6 +6,29 @@ O recibo sanitizado está em [activation-readiness-2026-12-13.json](activation-r
 
 ## Atualização de 14/12 — Connections e destino dbt
 
+Após o merge do [manager PR #169](https://github.com/PedroMglo/Airflow-Management/pull/169),
+reproduzido o preview nativo com main protegida `79872a0`: **57 checks PASS,
+zero FAIL** para o candidato `498a567`, associado a runtime v2, lock correto,
+oito Connections e dois Pools. O standard do repositório também passa.
+As oito rejeições antigas descritas abaixo estão resolvidas na preparação do
+candidato. O preview usa os oito campos do Deployment Contract v1 e `--index-only`;
+não altera catálogo ativo, recursos, credenciais, perfis operacionais ou serviços.
+Ver [revalidação](candidate-revalidation-after-pr169-2026-12-14.json).
+
+**Ativação ainda bloqueada pela política de segurança:** a avaliação da função
+nativa `checked_runtime` devolve `Uncovered runtime audit finding`. A auditoria
+v2 contém quatro advisories orjson e nenhuma exceção específica v2 foi selecionada;
+a exceção v1 é corretamente excluída. O [issue #163](https://github.com/PedroMglo/Airflow-Management/issues/163)
+regista a remediação adiada, sem transformar a decisão em autorização operacional.
+Este gate impede ativação também em conformance. Produção requer ainda as suas
+aprovações e o registo/transição de branch compatíveis com o contrato vigente.
+
+A entrega dos recursos está a ser tratada pela sessão do manager, conforme
+indicação do proprietário. Na consulta desta revalidação, o índice conserva
+2/17 hashes VERIFIED e o bundle efetivo continua em `23d4475`/runtime v1.
+Não foram repetidos testes de recursos nem executadas tasks nesta sessão.
+As secções abaixo são observações históricas anteriores a esta correção.
+
 Observação após o merge do [PR #114](https://github.com/PedroMglo/Airflow-Management/pull/114)
 em `a7d16a2`, às 06:01 UTC: **17/17 hashes pedidos têm aprovação administrativa**,
 todos em conformance. O índice efetivo continua com **2/17 hashes VERIFIED**;

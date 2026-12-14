@@ -12,6 +12,20 @@ Este documento é apenas um relatório de estado. Não requer encaminhamento man
 nem cria uma etapa operacional para o proprietário: pedidos, decisões,
 provisionamento e provas acompanham-se nos issues/PRs nativos.
 
+## Revalidação após o PR #169
+
+O preview nativo do candidato `498a567` com manager `79872a0` passa **57 checks,
+zero FAIL**, incluindo a associação v2/lock/Connections. O standard passa e os
+17 fingerprints mantêm aprovação conformance. As rejeições anteriores do gate
+de referências e do binding de preview foram resolvidas. Isto não modifica a
+referência efetiva nem prova a entrega de recursos, em curso na outra sessão.
+
+A avaliação nativa da política de runtime permanece bloqueada por finding sem
+exceção v2 aplicável, mesmo em conformance: ver manager #163. A flag de produção
+continua falsa. A [evidência atual](candidate-revalidation-after-pr169-2026-12-14.json)
+separa estes resultados da observação dos 2/17 hashes VERIFIED no índice.
+Nenhum recurso foi provisionado ou testado nesta revalidação.
+
 ## Estado após o PR #114 — 14/12, 06:01 UTC
 
 **17/17 hashes atuais aprovados, todos em conformance; 2/17 hashes VERIFIED no
