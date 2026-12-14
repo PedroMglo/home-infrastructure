@@ -27,7 +27,8 @@ are preserved; downstream dbt checks freeze consistency before publishing marts.
 No source writes, device access, PIF clients or legacy checkpoint imports.
 ''',
     tags=['project:casa-inteligente', 'domain:iot', 'type:ingestion', 'criticality:low'],
-    params={'execute_migration': Param(False, type='boolean')},
+    params={'execute_migration': Param(False, type='boolean'),
+            'legacy_freeze_id': Param(None, type=['null', 'string'], pattern='^[a-z][a-z0-9_]{2,63}$')},
 )
 def archive_legacy():
     with TaskGroup('ingestion'):
@@ -35,6 +36,7 @@ def archive_legacy():
         def load_archive(parent_namespace, parent_job, parent_run):
             import json
             import os
+            import re
             from pathlib import Path
             import subprocess
 
@@ -44,8 +46,12 @@ def archive_legacy():
             if get_current_context()['params']['execute_migration'] is not True:
                 raise AirflowSkipException('Historical migration is opt-in until approved cutover')
             runtime = Variable.get('casa_inteligente_runtime', deserialize_json=True)
+            runtime = {'raw_schema': 'casa_migration_raw', **runtime}
             if runtime['environment'] != 'production' or runtime['raw_schema'] != 'casa_migration_raw':
                 raise ValueError('Historical migration requires the authorized production destination')
+            freeze_id = get_current_context()['params'].get('legacy_freeze_id') or runtime.get('legacy_freeze_id')
+            if not isinstance(freeze_id, str) or not re.fullmatch('[a-z][a-z0-9_]{2,63}', freeze_id):
+                raise ValueError('Explicit reviewed legacy_freeze_id required')
             root = Path(__file__).resolve().parents[2]
             source = Connection.get('casa_inteligente_legacy_iot_read')
             destination = Connection.get('casa_inteligente_postgres_raw')
@@ -62,7 +68,7 @@ def archive_legacy():
             configuration = {
                 'source_credentials': credentials(source),
                 'destination_credentials': credentials(destination),
-                'freeze_id': runtime['legacy_freeze_id'], 'dataset_name': runtime['raw_schema'],
+                'freeze_id': freeze_id, 'dataset_name': runtime['raw_schema'],
                 'state_dir': str(Path(runtime['state_dir']) / 'legacy-iot'),
             }
             env = os.environ.copy()

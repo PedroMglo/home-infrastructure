@@ -11,7 +11,6 @@ access:
 request:
   project_id: casa-inteligente
   required_by:
-  - casa-inteligente.energy.conformance
   - casa-inteligente.iot.ingest_recorder
   - casa-inteligente.iot.reconcile_recorder
   - casa-inteligente.iot.build_models
@@ -21,7 +20,7 @@ request:
   - casa-inteligente.iot.build_native_models
   - casa-inteligente.energy.ingest_originals
   - casa-inteligente.energy.build_archive
-  justification: Guardar de forma persistente e isolada por projeto os artefactos
-    ou o estado incremental dos testes sintéticos de conformidade. Suportar também
-    os fluxos de migração do existente, sujeitos às mesmas aprovações e sem ativação
-    automática.
+  justification: Estado incremental dlt de produção, isolado por projeto e ambiente.
+    O manager resolve o volume físico autorizado; não reutilizar estado ou credenciais
+    de conformance nem inferir permissões deste pedido. Preservar packages e recuperação
+    nativa, sem tabela de checkpoints própria.

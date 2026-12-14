@@ -1,8 +1,8 @@
 contract_version: '1.0'
 project_id: casa-inteligente
-name: Casa Inteligente — conformidade e migração
-description: Referência sintética e migração dos dados existentes; fluxos reais bloqueados
-  até promoção aprovada.
+name: Casa Inteligente — migração e produção
+description: Migração e operação dos dados existentes, sujeitas aos contratos e à
+  promoção aprovada. Referência sintética preservada fora dos DAGs de produção.
 ownership:
   owner: PedroMglo
   repository: PedroMglo/home-infrastructure
@@ -11,13 +11,11 @@ components:
 - dlt
 - dbt
 - openlineage
-environment: conformance
+environment: production
 criticality: low
 resources:
   runtime: casa-inteligente-py312-v2
   connections:
-  - casa_inteligente_test_raw
-  - casa_inteligente_test_dbt
   - casa_inteligente_recorder_read
   - casa_inteligente_postgres_raw
   - casa_inteligente_postgres_dbt

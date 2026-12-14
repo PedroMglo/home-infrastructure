@@ -38,3 +38,11 @@ class LegacyAdmissionTests(unittest.TestCase):
         for freeze in ('', '../prod', 'MAIN', None):
             with self.assertRaises(ValueError):
                 admit_row(self.row(), freeze)
+
+    def test_recorder_created_must_be_explicit_and_preserved(self):
+        with self.assertRaisesRegex(ValueError, 'recorder_run_created_export_required'):
+            admit_row(self.row(collection='recorder_live.recorder_runs', payload_text='{"run_id":1}'), 'fixture_v2')
+        for value in ('null', '"2020-01-01T00:00:00.123456+00:00"'):
+            original = self.row(collection='recorder_live.recorder_runs',
+                                payload_text='{"run_id":1,"created":' + value + '}')
+            self.assertEqual(admit_row(original, 'fixture_v2')['payload_text'], original['payload_text'])

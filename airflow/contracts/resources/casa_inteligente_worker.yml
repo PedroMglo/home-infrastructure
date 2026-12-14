@@ -6,11 +6,10 @@ resource:
   gpu_count: 0
   pool: casa_inteligente_tasks
   pool_slots: 1
-  max_concurrent_tasks: 2
+  max_concurrent_tasks: 1
 request:
   project_id: casa-inteligente
   required_by:
-  - casa-inteligente.energy.conformance
   - casa-inteligente.iot.ingest_recorder
   - casa-inteligente.iot.reconcile_recorder
   - casa-inteligente.iot.build_models
@@ -20,7 +19,7 @@ request:
   - casa-inteligente.iot.build_native_models
   - casa-inteligente.energy.ingest_originals
   - casa-inteligente.energy.build_archive
-  justification: Limitar a capacidade e a concorrência da referência sintética de
-    conformidade, respeitando o âmbito partilhado do worker e os controlos nativos
-    do Airflow e Docker. Suportar também os fluxos de migração do existente, sujeitos
-    às mesmas aprovações e sem ativação automática.
+  justification: Worker de produção limitado a 2 CPU, 2048 MiB e uma task em execução.
+    Serializar os builds dbt que partilham schemas e preservar o single-writer dlt
+    pelos Pools nativos, sem locks ou runners próprios. Não ativa DAGs ou concede
+    Connections, rede ou volumes; exige os respetivos contratos e aprovações.

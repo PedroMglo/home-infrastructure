@@ -98,7 +98,7 @@ SELECT 'iot_raw.transformation_errors'::text AS collection, 'row'::text AS recor
 UNION ALL
 SELECT 'iot_raw.transformation_errors'::text, 'census'::text, '[]'::text, json_build_object('count',count(*))::text FROM iot_raw.transformation_errors
 UNION ALL
-SELECT 'recorder_live.recorder_runs'::text AS collection, 'row'::text AS record_kind, json_build_array(t."run_id")::text AS record_key, row_to_json(t)::text AS payload_text FROM (SELECT "run_id", "start", "end", "closed_incorrect" FROM recorder_live.recorder_runs) t
+SELECT 'recorder_live.recorder_runs'::text AS collection, 'row'::text AS record_kind, json_build_array(t."run_id")::text AS record_key, row_to_json(t)::text AS payload_text FROM (SELECT "run_id", "start", "end", "closed_incorrect", (to_jsonb(r)->>'created')::timestamptz AS "created" FROM recorder_live.recorder_runs r) t
 UNION ALL
 SELECT 'recorder_live.recorder_runs'::text, 'census'::text, '[]'::text, json_build_object('count',count(*))::text FROM recorder_live.recorder_runs;
 REVOKE ALL ON iot_raw.migration_legacy_iot FROM PUBLIC;

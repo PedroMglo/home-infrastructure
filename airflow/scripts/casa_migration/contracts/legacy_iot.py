@@ -56,5 +56,9 @@ def admit_row(row, freeze_id):
             raise ValueError('invalid_legacy_census')
     elif not identity or any(item is None for item in identity):
         raise ValueError('invalid_legacy_record_key')
+    elif row['collection'] == 'recorder_live.recorder_runs' and 'created' not in document:
+        # The v2 export emits null for physical schemas without this column.
+        # Refuse the earlier export that silently omitted an existing value.
+        raise ValueError('recorder_run_created_export_required')
     return {**row, 'source_generation': freeze_id,
             'payload_sha256': hashlib.sha256(payload.encode()).hexdigest()}

@@ -35,7 +35,8 @@ reads retained IDs to recover late commits/revisions. No source writes or PIF ca
 Schedule/catchup changes require an approved cutover release; no parallel poller.
 """,
         tags=["project:casa-inteligente", "domain:iot", "type:ingestion", "criticality:low"],
-        params={"execute_migration": Param(False, type="boolean")},
+        params={"execute_migration": Param(False, type="boolean"),
+                "source_generation": Param(None, type=["null", "string"], pattern="^[a-z][a-z0-9_]{2,63}$")},
     )
     def workflow():
         with TaskGroup("prepare"):
@@ -51,6 +52,7 @@ Schedule/catchup changes require an approved cutover release; no parallel poller
                 if context["params"]["execute_migration"] is not True:
                     raise AirflowSkipException("Migration execution is opt-in until cutover")
                 runtime = Variable.get("casa_inteligente_runtime", deserialize_json=True)
+                runtime = {"raw_schema": "casa_migration_raw", **runtime}
                 if runtime["environment"] != "production":
                     raise ValueError("Live Recorder requires the authorized production environment")
                 if runtime["raw_schema"] != "casa_migration_raw":
@@ -69,12 +71,17 @@ Schedule/catchup changes require an approved cutover release; no parallel poller
             def load_recorder(prepared, reconcile, parent_namespace, parent_job, parent_run):
                 import json
                 import os
+                import re
                 from pathlib import Path
                 import subprocess
 
-                from airflow.sdk import Connection, Variable
+                from airflow.sdk import Connection, Variable, get_current_context
 
                 runtime = Variable.get("casa_inteligente_runtime", deserialize_json=True)
+                runtime = {"raw_schema": "casa_migration_raw", **runtime}
+                generation = get_current_context()["params"].get("source_generation") or runtime.get("source_generation")
+                if not isinstance(generation, str) or not re.fullmatch('[a-z][a-z0-9_]{2,63}', generation):
+                    raise ValueError('Explicit reviewed source_generation required')
                 root = Path(prepared["bundle_root"])
                 source = Connection.get("casa_inteligente_recorder_read")
                 destination = Connection.get("casa_inteligente_postgres_raw")
@@ -91,7 +98,7 @@ Schedule/catchup changes require an approved cutover release; no parallel poller
                 configuration = {
                     "source_credentials": credentials(source),
                     "destination_credentials": credentials(destination),
-                    "generation": runtime["source_generation"],
+                    "generation": generation,
                     "dataset_name": runtime["raw_schema"],
                     "state_dir": str(Path(runtime["state_dir"]) / "recorder"),
                     "reconcile": reconcile,

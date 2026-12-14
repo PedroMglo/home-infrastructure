@@ -14,6 +14,11 @@ migration = {'casa-inteligente.iot.ingest_recorder', 'casa-inteligente.iot.recon
              'casa-inteligente.iot.build_legacy_models', 'casa-inteligente.iot.ingest_catalog',
              'casa-inteligente.iot.build_native_models', 'casa-inteligente.energy.ingest_originals',
              'casa-inteligente.energy.build_archive'}
+assert set(bag.dags) == migration, set(bag.dags)
+# The synthetic reference stays available for explicit isolated tests, outside
+# the production DAG discovery tree and its credential/resource declarations.
+bag.process_file(str(root / 'tests/conformance/energy_conformance.py'))
+assert not bag.import_errors, bag.import_errors
 assert set(bag.dags) == migration | {reference}, set(bag.dags)
 for name in migration:
     dag = bag.dags[name]
@@ -36,4 +41,4 @@ for dag in bag.dags.values():
         pass
     else:
         raise AssertionError('Native resource guard accepted missing approvals: ' + dag.dag_id)
-print('PASS: 10 DAGs parsed; conformance preserved, native resource policy routes every task to pending')
+print('PASS: 9 production DAGs and explicit synthetic reference; native resource policy keeps tasks pending')

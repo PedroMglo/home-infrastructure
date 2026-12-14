@@ -43,7 +43,11 @@ def build_models_dag(legacy=False, native=False):
     manifest.json/run_results.json/logs outside Git. Existing business marts are not replaced.
     """,
         tags=["project:casa-inteligente", "domain:iot", "type:transformation", "criticality:low"],
-        params={"execute_migration": Param(False, type="boolean")},
+        params={"execute_migration": Param(False, type="boolean"),
+                **{name: Param(None, type=["null", "string"], pattern="^[a-z][a-z0-9_]{2,63}$")
+                   for name in (('catalog_generation','source_generation','matter_generation','tapo_generation',
+                                 'legacy_freeze_id','legacy_recorder_generation','legacy_matter_generation',
+                                 'legacy_tapo_generation') if native else ('legacy_freeze_id',) if legacy else ())}},
     )
     def recorder_models():
         with TaskGroup("transformation"):
@@ -52,6 +56,7 @@ def build_models_dag(legacy=False, native=False):
             def build_models(parent_namespace, parent_job, parent_run):
                 import json
                 import os
+                import re
                 from pathlib import Path
                 import subprocess
                 import uuid
@@ -63,10 +68,19 @@ def build_models_dag(legacy=False, native=False):
                 if context["params"]["execute_migration"] is not True:
                     raise AirflowSkipException("Migration execution is opt-in until cutover")
                 runtime = Variable.get("casa_inteligente_runtime", deserialize_json=True)
+                runtime = {"raw_schema": "casa_migration_raw", **runtime}
                 if runtime["environment"] != "production":
                     raise ValueError("Recorder models require the authorized production environment")
                 if runtime["raw_schema"] != "casa_migration_raw":
                     raise ValueError("Model Assets require the authorized raw schema")
+                required = (('catalog_generation','source_generation','matter_generation','tapo_generation',
+                             'legacy_freeze_id','legacy_recorder_generation','legacy_matter_generation',
+                             'legacy_tapo_generation') if native else ('legacy_freeze_id',) if legacy else ())
+                for name in required:
+                    value = context['params'].get(name) or runtime.get(name)
+                    if not isinstance(value, str) or not re.fullmatch('[a-z][a-z0-9_]{2,63}', value):
+                        raise ValueError('Explicit reviewed generation required: ' + name)
+                    runtime[name] = value
                 connection = Connection.get("casa_inteligente_postgres_dbt")
                 if (connection.conn_type != 'postgres' or connection.host != 'postgres'
                         or connection.port != 5432 or connection.schema != 'casa_tapo'

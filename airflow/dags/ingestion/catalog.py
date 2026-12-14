@@ -29,7 +29,8 @@ through insert-from-staging, retaining dbt dependencies and grants. No source
 writes, privileged VM access, custom checkpoints or PIF calls.
 ''',
     tags=['project:casa-inteligente', 'domain:iot', 'type:ingestion', 'criticality:low'],
-    params={'execute_migration': Param(False, type='boolean')},
+    params={'execute_migration': Param(False, type='boolean'),
+            'catalog_generation': Param(None, type=['null', 'string'], pattern='^[a-z][a-z0-9_]{2,63}$')},
 )
 def ingest_catalog():
     with TaskGroup('ingestion'):
@@ -37,6 +38,7 @@ def ingest_catalog():
         def load_catalog(parent_namespace, parent_job, parent_run):
             import json
             import os
+            import re
             from pathlib import Path
             import subprocess
             import uuid
@@ -47,8 +49,12 @@ def ingest_catalog():
             if get_current_context()['params']['execute_migration'] is not True:
                 raise AirflowSkipException('Catalog ingestion is opt-in until approved cutover')
             runtime = Variable.get('casa_inteligente_runtime', deserialize_json=True)
+            runtime = {'raw_schema': 'casa_migration_raw', **runtime}
             if runtime['environment'] != 'production' or runtime['raw_schema'] != 'casa_migration_raw':
                 raise ValueError('Catalog ingestion requires the authorized production destination')
+            generation = get_current_context()['params'].get('catalog_generation') or runtime.get('catalog_generation')
+            if not isinstance(generation, str) or not re.fullmatch('[a-z][a-z0-9_]{2,63}', generation):
+                raise ValueError('Explicit reviewed catalog_generation required')
             root = Path(__file__).resolve().parents[2]
             source = Connection.get('casa_inteligente_legacy_iot_read')
             destination = Connection.get('casa_inteligente_postgres_raw')
@@ -68,7 +74,7 @@ def ingest_catalog():
             configuration = {
                 'source_credentials': credentials(source),
                 'destination_credentials': credentials(destination),
-                'source_generation': runtime['catalog_generation'], 'capture_id': capture_id,
+                'source_generation': generation, 'capture_id': capture_id,
                 'dataset_name': runtime['raw_schema'],
                 'state_dir': str(Path(runtime['state_dir']) / 'catalog'),
             }

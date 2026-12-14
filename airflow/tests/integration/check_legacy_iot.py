@@ -46,11 +46,24 @@ def main():
                           'casa_migration_marts')
                 origin = sql.Identifier(*name.split('.'))
                 target = sql.Identifier(schema, model)
-                query = sql.SQL('''select count(*) from (
-                    (select to_jsonb(s) from {} s except all select to_jsonb(t) from {} t)
+                target_row = sql.SQL('to_jsonb(t)')
+                if name == 'recorder_live.recorder_runs':
+                    cursor.execute("""select exists(select 1 from information_schema.columns
+                        where table_schema='recorder_live' and table_name='recorder_runs'
+                        and column_name='created')""")
+                    if not cursor.fetchone()[0]:
+                        cursor.execute(sql.SQL('select count(*) from {} where created is not null').format(target))
+                        assert cursor.fetchone()[0] == 0, 'Missing original created must remain null'
+                        target_row = sql.SQL("to_jsonb(t)-'created'")
+                query = sql.SQL('''with original_rows as materialized (
+                    select to_jsonb(s) as payload from {} s
+                ), model_rows as materialized (
+                    select {} as payload from {} t
+                ) select count(*) from (
+                    (select payload from original_rows except all select payload from model_rows)
                     union all
-                    (select to_jsonb(t) from {} t except all select to_jsonb(s) from {} s)
-                ) differences''').format(origin, target, target, origin)
+                    (select payload from model_rows except all select payload from original_rows)
+                ) differences''').format(origin, target_row, target)
                 cursor.execute(query)
                 assert cursor.fetchone()[0] == 0, 'SQL parity differs: ' + name
                 cursor.execute(sql.SQL('select count(*) from {}').format(origin))

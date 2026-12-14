@@ -43,6 +43,7 @@ def build_archive():
             if context['params']['execute_migration'] is not True:
                 raise AirflowSkipException('Archive validation is opt-in until approved cutover')
             runtime=Variable.get('casa_inteligente_runtime',deserialize_json=True)
+            runtime={'eredes_raw_schema':'casa_migration_eredes_raw',**runtime}
             if runtime['environment']!='production' or runtime['eredes_raw_schema']!='casa_migration_eredes_raw':
                 raise ValueError('Archive validation requires the approved production destination')
             connection=Connection.get('casa_inteligente_eredes_dbt')

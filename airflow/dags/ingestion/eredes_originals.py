@@ -45,6 +45,7 @@ def ingest_originals():
             if context['params']['execute_migration'] is not True:
                 raise AirflowSkipException('OneDrive ingestion is opt-in until approved cutover')
             runtime=Variable.get('casa_inteligente_runtime',deserialize_json=True)
+            runtime={'eredes_raw_schema':'casa_migration_eredes_raw',**runtime}
             if runtime['environment']!='production' or runtime['eredes_raw_schema']!='casa_migration_eredes_raw':
                 raise ValueError('OneDrive ingestion requires the approved production destination')
             months=context['params']['months']
@@ -57,8 +58,10 @@ def ingest_originals():
                 raise ValueError('Original Connection must match the declared PostgreSQL Assets')
             cfg={'credentials':{'host':connection.host,'port':connection.port,'database':connection.schema,
                                 'username':connection.login,'password':connection.password,'query':connection.extra_dejson},
-                 'rclone_config':runtime['onedrive_config'],'expected_client':runtime['onedrive_client_id'],
-                 'rclone_binary':runtime['rclone_binary'],'months':months,'dataset_name':runtime['eredes_raw_schema'],
+                 'rclone_config':runtime.get('onedrive_config',str(Path(runtime['state_dir']).parent/'onedrive-auth'/'rclone.conf')),
+                 'expected_client':runtime.get('onedrive_client_id','f9bd87e8-2a3c-4a46-8657-99bef2ad872b'),
+                 'rclone_binary':runtime.get('rclone_binary',str(Path(runtime['dlt_python']).parent.parent.parent/'casa-inteligente-tools'/'rclone')),
+                 'months':months,'dataset_name':runtime['eredes_raw_schema'],
                  'state_dir':str(Path(runtime['state_dir'])/'eredes-originals')}
             env=os.environ.copy()
             env['OPENLINEAGE_CONTEXT'] = json.dumps({'parent': {'run': {'runId': parent_run},

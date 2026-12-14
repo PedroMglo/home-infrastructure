@@ -14,6 +14,9 @@ from airflow.sdk.exceptions import AirflowSkipException
 ROOT = Path(__file__).resolve().parents[2]
 BAG = DagBag(dag_folder=str(ROOT / 'dags'), safe_mode=False)
 assert not BAG.import_errors, BAG.import_errors
+GENERATIONS = {name: 'fixture_v1' for name in (
+    'source_generation', 'catalog_generation', 'matter_generation', 'tapo_generation',
+    'legacy_freeze_id', 'legacy_recorder_generation', 'legacy_matter_generation', 'legacy_tapo_generation')}
 
 
 def dbt_connection(database='casa_tapo', **changes):
@@ -29,7 +32,7 @@ class TaskGuardTests(unittest.TestCase):
     def setUp(self):
         self.dag = BAG.dags['casa-inteligente.iot.build_legacy_models']
         self.call = self.dag.get_task('transformation.build_models').python_callable
-        self.context = {'params': {'execute_migration': True}, 'dag': self.dag,
+        self.context = {'params': {'execute_migration': True, **GENERATIONS}, 'dag': self.dag,
                         'run_id': 'synthetic-guard-run', 'ti': SimpleNamespace(try_number=1)}
 
     def test_opt_out_never_resolves_credentials_or_runs_processes(self):
@@ -50,6 +53,35 @@ class TaskGuardTests(unittest.TestCase):
                 patch('airflow.sdk.Connection.get') as connection, patch('subprocess.run') as process:
             with self.assertRaises(ValueError):
                 self.call('fixture','fixture.task','00000000-0000-0000-0000-000000000001')
+            connection.assert_not_called()
+            process.assert_not_called()
+
+    def test_native_manager_runtime_uses_explicit_consumer_params(self):
+        with tempfile.TemporaryDirectory() as output:
+            runtime = {'runtime_id': 'synthetic-runtime', 'environment': 'production',
+                       'dbt_binary': '/fixture/dbt', 'dbt_profiles': '/fixture/profile',
+                       'artifact_root': output, 'state_dir': '/fixture/production',
+                       'dlt_python': '/fixture/python'}
+            self.context['params']['legacy_freeze_id'] = 'recovered_20261214_v2'
+            with patch('airflow.sdk.get_current_context', return_value=self.context), \
+                    patch('airflow.sdk.Variable.get', return_value=runtime), \
+                    patch('airflow.sdk.Connection.get', return_value=dbt_connection()), \
+                    patch('subprocess.run', return_value=subprocess.CompletedProcess(['/fixture/dbt'], 0)) as process:
+                self.call('fixture', 'fixture.task', 'fixture-run')
+            command = process.call_args_list[0].args[0]
+            self.assertEqual(json.loads(command[command.index('--vars') + 1]),
+                             {'legacy_freeze_id': 'recovered_20261214_v2'})
+            self.assertEqual(process.call_args_list[0].kwargs['env']['CASA_MIGRATION_RAW_SCHEMA'],
+                             'casa_migration_raw')
+            self.assertNotIn('legacy_freeze_id', runtime)
+
+    def test_missing_consumer_generation_fails_before_credentials(self):
+        self.context['params'].pop('legacy_freeze_id')
+        with patch('airflow.sdk.get_current_context', return_value=self.context), \
+                patch('airflow.sdk.Variable.get', return_value={'environment': 'production'}), \
+                patch('airflow.sdk.Connection.get') as connection, patch('subprocess.run') as process:
+            with self.assertRaises(ValueError):
+                self.call('fixture', 'fixture.task', 'fixture-run')
             connection.assert_not_called()
             process.assert_not_called()
 
@@ -205,7 +237,7 @@ class TaskGuardTests(unittest.TestCase):
                                 connection.schema = 'acounting'
                             bindings = [connection]
                         context = {**self.context, 'dag': BAG.dags[dag_id],
-                                   'params': {'execute_migration': True, 'months': ['2026/12']}}
+                                   'params': {'execute_migration': True, 'months': ['2026/12'], **GENERATIONS}}
                         runtime = {'environment': 'production', 'raw_schema': 'casa_migration_raw',
                                    'eredes_raw_schema': 'casa_migration_eredes_raw'}
                         with patch('airflow.sdk.get_current_context', return_value=context), \
@@ -230,7 +262,7 @@ class TaskGuardTests(unittest.TestCase):
                 database = 'casa_tapo' if sql_source else 'acounting'
                 connection = dbt_connection(database)
                 context = {**self.context, 'dag': BAG.dags[dag_id],
-                           'params': {'execute_migration': True, 'months': ['2026/12']}}
+                           'params': {'execute_migration': True, 'months': ['2026/12'], **GENERATIONS}}
                 runtime = {'environment': 'production', 'raw_schema': 'casa_migration_raw',
                            'eredes_raw_schema': 'casa_migration_eredes_raw',
                            'source_generation': 'fixture_v1', 'catalog_generation': 'fixture_v1',
