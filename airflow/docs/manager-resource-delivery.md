@@ -4,13 +4,29 @@ Este documento regista o estado observado do consumidor. Os pedidos de recursos
 usam os contratos existentes em `airflow/contracts/`, os respetivos issues/PRs
 nativos e código protegido do manager.
 Repositório `PedroMglo/home-infrastructure`, branch autorizada `airflow`.
-Código candidato: `498a5674101be5ee9af09cc14612de24ca6ac9c5`.
+Código candidato: `9fd4c10f0ba22c9ae174a634e1177b8b3f438d4e`.
 Proposta de deployment no formato nativo: `deployment-contract-v1.proposed.json`,
 sem aplicação nem autorização de produção.
 
 Este documento é apenas um relatório de estado. Não requer encaminhamento manual
 nem cria uma etapa operacional para o proprietário: pedidos, decisões,
 provisionamento e provas acompanham-se nos issues/PRs nativos.
+
+## Tentativa após o PR #196 — 14/12
+
+O manifesto administrativo seleciona o candidato corrigido `9fd4c10`. O workflow
+foi reativado com autorização expressa. O gate dbt passou, mas o staging encontrou
+0770 no volume OAuth em vez do 0700 pedido e aprovado. A publicação foi recusada
+e o rollback deixou a referência anterior pausada. O perfil privado não foi
+entregue. Os 17 envelopes que passaram no staging não são prova dos recursos
+efetivos após rollback.
+
+O [PR manager #202](https://github.com/PedroMglo/Airflow-Management/pull/202)
+preserva o modo privado ao agregar inicializadores; testes/CI passaram e falta
+integração. A retomada exige revisão real da recuperação, novo deployment nativo
+e verificação OAuth no worker. Ver [tentativa e evidências](deployment-attempt-2026-12-14.json).
+Sem carga real, produção ou alteração do coletor cloud. As secções abaixo são
+observações históricas, incluindo bloqueios e hashes entretanto substituídos.
 
 ## Revalidação após o PR #169
 

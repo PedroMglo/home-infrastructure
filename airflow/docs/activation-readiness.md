@@ -4,6 +4,34 @@ A autorização administrativa e o estado efetivo foram revistos após os merges
 O recibo sanitizado está em [activation-readiness-2026-12-13.json](activation-readiness-2026-12-13.json).
 É uma observação datada, não uma fonte de autorização nem uma nova policy.
 
+## Atualização de 14/12 — rollout, rollback e modo privado OAuth
+
+O PR manager #196 foi integrado com autorização expressa e o workflow foi
+reativado. O deployment `49331660338` validou o candidato `9fd4c10`, incluindo
+os dez DAGs e dbt. O staging encontrou o volume OAuth com UID 1000/modo 0770,
+em vez do 0700 autorizado. O gate recusou a publicação e o rollback deixou a
+referência anterior em `ROLLED_BACK_PAUSED`. O perfil OAuth não foi entregue,
+não houve DAG de negócio, carga real ou habilitação de produção.
+
+A causa está na agregação dos inicializadores de volumes do manager: o default
+0770 substituía o 0700 específico. A correção está no
+[PR #202](https://github.com/PedroMglo/Airflow-Management/pull/202), com 242 testes
+e CI PASS, aguardando integração. Não se alteraram contratos nem permissões
+autorizadas para fazer passar a verificação. A revisão do rollback confirmou
+sete serviços saudáveis com imagens/montagens anteriores, zero runs ativos e
+DAGs pausados. O reconciliador nativo voltou a verificar os recursos dos três
+projetos retidos; só então foi reposto o recibo anterior, preservando o registo
+da falha e a revisão privada. Isto não admite o candidato falhado.
+
+O workflow foi temporariamente suspenso às 16:30 UTC para impedir novo rollout
+com o defeito conhecido enquanto o PR #202 aguarda integração. Os serviços
+continuam ativos. Após integrar a correção, reativar e repetir o fluxo nativo.
+
+Ver o [recibo da tentativa](deployment-attempt-2026-12-14.json). Os 17 envelopes
+VERIFIED observados no staging, de 18, não comprovam entrega no worker restaurado.
+A conclusão exige recuperação revista, inicialização corrigida, novo rollout e
+prova OAuth no volume/worker autorizados. As secções seguintes são históricas.
+
 ## Atualização de 14/12 — credenciais verificadas e exceção v2 integrada
 
 Os PRs manager [#182](https://github.com/PedroMglo/Airflow-Management/pull/182)
