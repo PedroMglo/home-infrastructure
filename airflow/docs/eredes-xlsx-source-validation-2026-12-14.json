@@ -1,0 +1,15 @@
+{
+  "observed_at": "2026-12-14T02:45:02.064378+00:00",
+  "status": "PASS",
+  "originals": 9,
+  "lexical_rows": 13527,
+  "checks": [
+    "bounded_lexical_ooxml_parse",
+    "raw_values_kept_as_strings_or_null",
+    "no_formula_evaluation",
+    "source_integrity_rechecked"
+  ],
+  "scope": "One-off read-only check of existing real XLSX original shape, without energy interpretation, data load or DAG execution.",
+  "source_modified": false,
+  "database_loaded": false
+}

@@ -1,7 +1,7 @@
 """Admission of reviewed E-REDES originals; no energy interpretation or I/O."""
 
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 import hashlib
 import io
 import json
@@ -12,6 +12,8 @@ import zipfile
 BASE = "https://balcaodigital.e-redes.pt"
 START = date(2026, 10, 26)
 MAX_FILE_BYTES = 16 * 1024 * 1024
+MANIFEST_NAME = r'[0-9a-f]{64}(?:-november)?\.json'
+LEGACY_BROWSER_CONTRACT = 'eredes.portal.xlsx/observed-unparsed-v1'
 CONTRACTS = {
     "eredes.portal.chart-xlsx/observed-2026-12-11": ("load_profile", ".xlsx", "/consumptions/history"),
     "eredes.portal.xlsx/observed-unparsed-v1": ("load_profile", ".xlsx", "/consumptions/history"),
@@ -36,6 +38,36 @@ class ReviewedOriginal:
     manifest_id: str
     captured_at: datetime
     metadata_json: str
+    source_manifest_path: str | None = None
+
+
+def validate_manifest_path(manifest, path):
+    """Prove publisher naming or the documented first November browser export."""
+    try:
+        match = re.fullmatch(r'manifests/(20[0-9]{2}/(?:0[1-9]|1[0-2]))/(' + MANIFEST_NAME + ')', path)
+        if match is None:
+            raise ValueError()
+        captured = datetime.fromisoformat(manifest['extracted_at'].replace('Z', '+00:00'))
+        if captured.utcoffset() is None or match[1] != captured.astimezone(UTC).strftime('%Y/%m'):
+            raise ValueError()
+        if match[2].endswith('-november.json'):
+            if (match[2] != manifest['sha256'] + '-november.json'
+                    or manifest['contract_version'] != LEGACY_BROWSER_CONTRACT
+                    or manifest.get('transport') != 'official_browser_export'
+                    or manifest['reference_period'] != {'from': '2026-11-01', 'through': '2026-11-30'}
+                    or manifest['landing_contract_version'] != 'eredes.landing/1'):
+                raise ValueError()
+        else:
+            clean = {k: manifest[k] for k in ('source', 'file_type', 'extracted_at', 'reference_period',
+                                            'sha256', 'original_name', 'contract_version')}
+            if 'reference_period_semantics' in manifest:
+                clean['reference_period_semantics'] = manifest['reference_period_semantics']
+            encoded = (json.dumps(clean, ensure_ascii=False, sort_keys=True, indent=2) + '\n').encode()
+            if match[2] != hashlib.sha256(encoded).hexdigest() + '.json':
+                raise ValueError()
+        return path
+    except (ValueError, KeyError, TypeError, AttributeError, OverflowError):
+        raise ValueError('eredes_manifest_path_admission_failed') from None
 
 
 def _reject_constant(_value):
@@ -62,7 +94,7 @@ def _container(content, suffix):
         # No extraction, formula evaluation, external links or energy parsing.
 
 
-def admit_original(manifest, content):
+def admit_original(manifest, content, *, source_manifest_path=None):
     """Validate without mutating/relabeling a legacy manifest or exposing values."""
     try:
         if not isinstance(manifest, dict) or not REQUIRED <= manifest.keys():
@@ -109,12 +141,20 @@ def admit_original(manifest, content):
         elif landing != "eredes.landing/1" or "reference_period_semantics" in manifest:
             raise ValueError()
         allowed = REQUIRED | ({"reference_period_semantics"} if landing.endswith("/2") else set())
+        if 'transport' in manifest:
+            if (manifest['contract_version'] != LEGACY_BROWSER_CONTRACT
+                    or manifest['transport'] != 'official_browser_export'):
+                raise ValueError()
+            allowed |= {'transport'}
         if set(manifest) != allowed:
             raise ValueError()
+        if source_manifest_path is not None:
+            validate_manifest_path(manifest, source_manifest_path)
         _container(content, suffix)
         metadata = json.dumps(manifest, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
         return ReviewedOriginal(digest, content, suffix[1:],
-                                hashlib.sha256(metadata.encode()).hexdigest(), captured, metadata)
+                                hashlib.sha256(metadata.encode()).hexdigest(), captured, metadata,
+                                source_manifest_path)
     except (ValueError, KeyError, TypeError, AttributeError, OverflowError,
             RecursionError, UnicodeError, zipfile.BadZipFile):
         raise ValueError("eredes_original_admission_failed") from None

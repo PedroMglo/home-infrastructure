@@ -10,13 +10,21 @@ def originals_source(items):
     def source():
         reviewed = []
         total = 0
-        for manifest, content in items:
+        paths = {}
+        for item in items:
+            if not isinstance(item, (tuple, list)) or len(item) not in (2, 3):
+                raise ValueError('eredes_archive_original_tuple_required')
+            manifest, content = item[:2]
             if len(reviewed) >= 512:
                 raise ValueError("eredes_archive_file_budget_exceeded")
             total += len(content)
             if total > 128 * 1024 * 1024:
                 raise ValueError("eredes_archive_byte_budget_exceeded")
-            reviewed.append(admit_original(manifest, content))
+            record = admit_original(manifest, content, source_manifest_path=item[2] if len(item) == 3 else None)
+            if record.manifest_id in paths and paths[record.manifest_id] != record.source_manifest_path:
+                raise ValueError('eredes_archive_capture_path_conflict')
+            paths[record.manifest_id] = record.source_manifest_path
+            reviewed.append(record)
 
         @dlt.resource(
             name="originals", primary_key="sha256",
@@ -35,7 +43,8 @@ def originals_source(items):
         @dlt.resource(
             name="captures", primary_key="manifest_id",
             write_disposition={"disposition": "merge", "strategy": "insert-only"},
-            columns={"metadata": {"data_type": "json"}},
+            columns={"metadata": {"data_type": "json"},
+                     "source_manifest_path": {"data_type": "text", "nullable": True}},
         )
         def captures():
             import json
@@ -49,6 +58,7 @@ def originals_source(items):
                 yield {"manifest_id": record.manifest_id, "sha256": record.sha256,
                        "captured_at": record.captured_at, "file_type": metadata["file_type"],
                        "source_contract": metadata["contract_version"],
+                       "source_manifest_path": record.source_manifest_path,
                        "semantic_status": "unvalidated", "metadata": metadata}
 
         @dlt.resource(name='original_rows', primary_key=['sha256', 'sheet_name', 'row_number'],

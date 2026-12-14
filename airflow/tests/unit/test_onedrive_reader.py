@@ -15,7 +15,7 @@ sys.path[:0] = [str(ROOT / 'dlt/sources'), str(ROOT / 'scripts')]
 from casa_migration_onedrive import (  # noqa: E402
     AUTHORITY, INGESTION_CLIENT_ID, AppFolderReader, ArchiveReadError, reviewed_originals,
 )
-from test_eredes_contract import fixture  # noqa: E402
+from test_eredes_contract import browser_fixture, fixture  # noqa: E402
 
 
 def manifest_path(manifest):
@@ -116,7 +116,7 @@ token = {"access_token":"synthetic-only","refresh_token":"synthetic-only"}
         original = deepcopy(manifest)
         with patch.object(self.reader, '_read', side_effect=[json.dumps(manifest).encode(), content]):
             got = self.reader.original(manifest_path(manifest))
-        self.assertEqual(got, (original, content))
+        self.assertEqual(got, (original, content, manifest_path(manifest)))
 
     def test_capture_path_or_binary_tampering_is_rejected(self):
         manifest, content = fixture()
@@ -124,6 +124,41 @@ token = {"access_token":"synthetic-only","refresh_token":"synthetic-only"}
             with patch.object(self.reader, '_read', side_effect=[json.dumps(manifest).encode(), body]):
                 with self.assertRaisesRegex(ArchiveReadError, 'original_integrity_failed'):
                     self.reader.original(path)
+
+    def test_invalid_manifest_is_rejected_before_fetching_original_bytes(self):
+        manifest, _content = fixture()
+        with patch.object(self.reader, '_read', return_value=json.dumps(manifest).encode()) as read:
+            with self.assertRaisesRegex(ArchiveReadError, '^onedrive_original_integrity_failed$'):
+                self.reader.original('manifests/2026/12/' + '0' * 64 + '.json')
+        self.assertEqual(read.call_count, 1)
+
+    def test_browser_manifest_is_listed_and_preserved_with_its_source_path(self):
+        manifest, content = browser_fixture()
+        name = manifest['sha256'] + '-november.json'
+        entry = {'Path': name, 'Size': 798, 'IsDir': False}
+        with patch.object(self.reader, '_read', return_value=json.dumps([entry]).encode()):
+            self.assertEqual(self.reader.manifests('2026/12'), ['manifests/2026/12/' + name])
+        path = 'manifests/2026/12/' + name
+        with patch.object(self.reader, '_read', side_effect=[json.dumps(manifest).encode(), content]):
+            self.assertEqual(self.reader.original(path), (manifest, content, path))
+        entry['Path'] = name.replace('november', 'december')
+        with patch.object(self.reader, '_read', return_value=json.dumps([entry]).encode()):
+            with self.assertRaisesRegex(ArchiveReadError, '^onedrive_manifest_listing_invalid$'):
+                self.reader.manifests('2026/12')
+
+    def test_capture_folder_uses_publishers_utc_month(self):
+        manifest, content = fixture()
+        manifest['extracted_at'] = '2027-01-01T00:30:00+01:00'
+        path = manifest_path(manifest)  # UTC is still 2026/12, as in the collector.
+        with patch.object(self.reader, '_read', side_effect=[json.dumps(manifest).encode(), content]):
+            self.assertEqual(self.reader.original(path), (manifest, content, path))
+
+    def test_reviewed_iterator_keeps_the_physical_manifest_path(self):
+        manifest, content = fixture()
+        path = manifest_path(manifest)
+        reader = SimpleNamespace(manifests=lambda _month: [path],
+                                 original=lambda _path: (manifest, content, path))
+        self.assertEqual(list(reviewed_originals(reader, ['2026/12'])), [(manifest, content, path)])
 
     def test_unknown_contract_is_not_relabelled(self):
         manifest, content = fixture()

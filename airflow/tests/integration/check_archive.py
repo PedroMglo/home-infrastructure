@@ -1,6 +1,7 @@
 """Archive integration acceptance; refuses any non-fixture database."""
 import argparse
 import copy
+import hashlib
 import importlib
 import json
 from pathlib import Path
@@ -15,6 +16,7 @@ sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "dlt/sources"),
                str(ROOT / "dlt/pipelines"), str(ROOT / "tests/unit")]
 load_reviewed_originals = importlib.import_module("eredes_originals").load_reviewed_originals
 fixture = importlib.import_module("test_eredes_contract").fixture
+browser_fixture = importlib.import_module("test_eredes_contract").browser_fixture
 workbook = importlib.import_module("test_xlsx_archive").workbook
 
 parser = argparse.ArgumentParser()
@@ -104,7 +106,38 @@ for _ in range(2):
         assert cursor.fetchall() == [('Synthetic', 2, ['Header', None, '0.123456789012345678901234567890', '0', '2'])]
         cursor.execute(f"select encode(sha256(file_content),'hex')=sha256 from {dataset}.originals where file_format='xlsx'")
         assert cursor.fetchone()[0] is True
-print(json.dumps({"status": "PASS", "originals": 3, "captures": 4,
+
+# The first real browser envelope and its later canonical publication share
+# original bytes but preserve two different metadata documents and source paths.
+legacy, content = browser_fixture(content)
+canonical = copy.deepcopy(legacy)
+del canonical['transport']
+clean = {k: canonical[k] for k in ('source', 'file_type', 'extracted_at', 'reference_period',
+                                 'sha256', 'original_name', 'contract_version')}
+digest = hashlib.sha256((json.dumps(clean, ensure_ascii=False, sort_keys=True, indent=2) + '\n').encode()).hexdigest()
+legacy_path = 'manifests/2026/12/' + legacy['sha256'] + '-november.json'
+canonical_path = 'manifests/2026/12/' + digest + '.json'
+for _ in range(2):
+    with tempfile.TemporaryDirectory(prefix='casa-browser-recovered-') as recovered:
+        run([(legacy, content, legacy_path), (canonical, content, canonical_path)], recovered)
+    assert counts() == (3, 6), 'Browser/canonical replay duplicated bytes or lost a provenance'
+with psycopg2.connect(credentials) as connection, connection.cursor() as cursor:
+    cursor.execute(f"select source_manifest_path,metadata from {dataset}.captures where source_manifest_path is not null")
+    rows = dict(cursor.fetchall())
+    assert rows == {legacy_path: legacy, canonical_path: canonical}, 'Source paths or metadata were rewritten'
+
+# A metadata-identical alias cannot silently overwrite the recorded source path.
+with tempfile.TemporaryDirectory(prefix='casa-ambiguous-alias-') as recovered:
+    try:
+        run([(legacy, content, legacy_path), (legacy, content, canonical_path)], recovered)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('Ambiguous physical capture path accepted')
+assert counts() == (3, 6), 'Ambiguous alias reached destination'
+
+print(json.dumps({"status": "PASS", "originals": 3, "captures": 6,
                   "checks": ["load", "replay", "new_capture", "binary_revision",
                              "invalid_snapshot_atomicity", "file_budget", "state_recovery",
-                             "legacy_metadata", "bytea_sha256", "empty_row_schema", "xlsx_precision_positions_replay"]}))
+                             "legacy_metadata", "bytea_sha256", "empty_row_schema", "xlsx_precision_positions_replay",
+                             "browser_canonical_provenances", "physical_paths", "alias_conflict_atomicity"]}))

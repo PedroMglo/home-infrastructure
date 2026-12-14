@@ -1,0 +1,38 @@
+{
+  "observed_at": "2026-12-14T02:35:00.076595+00:00",
+  "status": "PASS",
+  "capture_month": "2026/12",
+  "capture_count": 25,
+  "unique_original_count": 24,
+  "legacy_browser_capture_count": 1,
+  "canonical_capture_count": 24,
+  "validated_bytes_with_replays": 6125238,
+  "unique_original_bytes": 5322561,
+  "source_contracts": {
+    "eredes.portal.edm.calendar-month/1": 4,
+    "eredes.portal.readings-xlsx/observed-2026-12-12": 3,
+    "eredes.portal.edm.request-3/observed-2026-12-11": 2,
+    "eredes.portal.edm.request-1/observed-2026-12-12": 3,
+    "eredes.portal.chart-xlsx/observed-2026-12-11": 5,
+    "eredes.portal.contract-metadata/observed-2026-12-12": 6,
+    "eredes.portal.xlsx/observed-unparsed-v1": 2
+  },
+  "checks": [
+    "metadata_admission",
+    "manifest_path_proof",
+    "capture_utc_month",
+    "byte_length",
+    "sha256",
+    "json_xlsx_container",
+    "metadata_preserved",
+    "physical_path_provenance",
+    "bounded_batch",
+    "no_ambiguous_capture_paths"
+  ],
+  "purpose": "One-off read-only source reconciliation; not pipeline execution, deployment or restore proof.",
+  "cloud_collector_modified": false,
+  "originals_modified": false,
+  "database_loaded": false,
+  "worker_secret_delivered": false,
+  "dag_executed": false
+}

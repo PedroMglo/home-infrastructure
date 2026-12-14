@@ -1,0 +1,13 @@
+{
+  "observed_at": "2026-12-14T02:44:43.804838+00:00",
+  "status": "PASS",
+  "metadata_samples": 3,
+  "observed_https_download_hosts": {
+    "my.microsoftpersonalcontent.com": 3
+  },
+  "signed_urls_saved": false,
+  "tokens_saved_to_report": false,
+  "additional_file_contents_downloaded": false,
+  "scope": "One-off read-only Graph metadata probe. Host observation does not authorize network access or prove a complete redirect chain.",
+  "official_reference": "https://learn.microsoft.com/en-us/graph/api/driveitem-get-content?view=graph-rest-1.0"
+}

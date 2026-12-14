@@ -105,6 +105,8 @@ models:
 - name: stg_eredes_captures
   description: Uma captura por manifesto, incluindo o conteúdo histórico intacto.
   columns:
+  - name: source_manifest_path
+    description: Caminho físico observado no arquivo OneDrive; nulo apenas em fixtures/importações sem origem OneDrive.
   - name: manifest_id
     data_tests:
     - unique
@@ -124,6 +126,8 @@ models:
 - name: int_eredes_archive
   description: Uma captura com binário existente; nenhuma granularidade energética.
   columns:
+  - name: source_manifest_path
+    description: Proveniência física preservada da captura; não é um destino ou URL executável.
   - name: manifest_id
     data_tests:
     - unique

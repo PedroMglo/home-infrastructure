@@ -26,6 +26,22 @@ def fixture(content=b'{"Body":{"Success":true,"Result":[]}}'):
     }, content
 
 
+def browser_fixture(content=None):
+    if content is None:
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, 'w') as archive:
+            for name, value in (('[Content_Types].xml', '<Types/>'), ('xl/workbook.xml', '<workbook/>')):
+                archive.writestr(zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0)), value)
+        content = buffer.getvalue()
+    manifest, _ = fixture(content)
+    manifest.update(source='https://balcaodigital.e-redes.pt/consumptions/history', file_type='load_profile',
+                    original_name='synthetic.xlsx', contract_version='eredes.portal.xlsx/observed-unparsed-v1',
+                    reference_period={'from': '2026-11-01', 'through': '2026-11-30'},
+                    transport='official_browser_export')
+    manifest['remote_path'] = manifest['remote_path'].replace('readings/', 'load_profile/').replace('.json', '.xlsx')
+    return manifest, content
+
+
 class OriginalAdmissionTests(unittest.TestCase):
     def reject(self, manifest, content):
         with self.assertRaisesRegex(ValueError, "^eredes_original_admission_failed$"):
@@ -54,6 +70,39 @@ class OriginalAdmissionTests(unittest.TestCase):
         new_manifest, new_bytes = fixture(b'{"Body":{"Success":true,"Result":[1]}}')
         self.assertNotEqual(admit_original(old_manifest, old_bytes).sha256,
                             admit_original(new_manifest, new_bytes).sha256)
+
+    def test_documented_browser_envelope_preserves_metadata_and_two_captures(self):
+        manifest, content = browser_fixture()
+        path = 'manifests/2026/12/' + manifest['sha256'] + '-november.json'
+        original = copy.deepcopy(manifest)
+        legacy = admit_original(manifest, content, source_manifest_path=path)
+        canonical = copy.deepcopy(manifest)
+        del canonical['transport']
+        self.assertEqual(json.loads(legacy.metadata_json), original)
+        self.assertEqual(manifest, original)
+        self.assertEqual(legacy.source_manifest_path, path)
+        self.assertEqual(legacy.sha256, admit_original(canonical, content).sha256)
+        self.assertNotEqual(legacy.manifest_id, admit_original(canonical, content).manifest_id)
+
+    def test_browser_transport_is_not_a_generic_extra_field(self):
+        for value in ('unknown', 'official_browser_export malicious', None):
+            manifest, content = browser_fixture()
+            manifest['transport'] = value
+            self.reject(manifest, content)
+        manifest, content = fixture()
+        manifest['transport'] = 'official_browser_export'
+        self.reject(manifest, content)
+
+    def test_legacy_filename_proof_cannot_be_reused_for_another_window(self):
+        manifest, content = browser_fixture()
+        good = 'manifests/2026/12/' + manifest['sha256'] + '-november.json'
+        for path in (good.replace(manifest['sha256'], '0' * 64), good.replace('november', 'december'),
+                     good.replace('/2026/12/', '/2026/11/'), good.replace('manifests/', '../')):
+            with self.assertRaisesRegex(ValueError, '^eredes_original_admission_failed$'):
+                admit_original(manifest, content, source_manifest_path=path)
+        manifest['reference_period'] = {'from': '2026-12-01', 'through': '2026-12-12'}
+        with self.assertRaisesRegex(ValueError, '^eredes_original_admission_failed$'):
+            admit_original(manifest, content, source_manifest_path=good)
 
     def test_integrity_transport_and_private_errors(self):
         for key, value in {

@@ -1,4 +1,4 @@
-# Entrega de recursos da Casa à plataforma
+# Estado dos recursos da Casa no fluxo nativo
 
 Este documento é um handoff operacional do consumidor; não é um contrato novo,
 issue genérico, fonte de autorizações ou alteração do manager. Usar os contratos
@@ -9,7 +9,11 @@ Código candidato: `12e4a9264576d45e319f484be095f91d5926fcc5`,
 Proposta de deployment no formato nativo: `deployment-contract-v1.proposed.json`,
 sem aplicação nem autorização de produção.
 
-## Pedido para transmitir à sessão do manager
+Este documento é apenas um relatório de estado. Não requer encaminhamento manual
+nem cria uma etapa operacional para o proprietário: pedidos, decisões,
+provisionamento e provas acompanham-se nos issues/PRs nativos.
+
+## Entregas acompanhadas nos issues existentes
 
 > Reconciliar a Casa Inteligente a partir do SHA publicado da branch airflow.
 > Descobrir os 16 contratos nativos e comparar os seus hashes com as decisões
@@ -73,14 +77,19 @@ volume pai como substituto, nem incluir tokens em backups/artefactos gerais.
 
 ## O que cabe ao proprietário
 
-1. Encaminhar o pedido acima à sessão responsável pelo manager.
-2. Rever somente PRs nativos novos/alterados que precisem de decisão; não
+1. Rever somente PRs nativos novos/alterados que precisem de decisão; não
    reaprová-los só porque falta provisionar. Recursos antigos com outro hash
    continuam históricos, não são automaticamente a autorização atual.
-3. Disponibilizar credenciais ao administrador pelo backend/canal privado
-   autorizado; fazer o consentimento Microsoft no browser quando solicitado.
-4. Após as provas, aceitar a janela de transição e o rollback. Aprovar recursos
+2. Quando um issue nativo identificar uma entrega de credenciais em falta,
+   usar exclusivamente o backend/canal privado autorizado. O consentimento
+   Microsoft já foi concluído; não é necessário repeti-lo nesta etapa.
+3. Após as provas, aceitar a janela de transição e o rollback. Aprovar recursos
    não autoriza por si só publicação, remoção de dados ou cutover.
+
+O PR #112 já foi integrado com autorização do proprietário; o novo hash OAuth
+segue agora provisionamento/verificação no issue #111. As observações anteriores
+de 15/16 aprovações mantêm valor histórico; não significam uma aprovação pendente
+do mesmo PR. A correção de proveniência E-REDES posterior não altera os 16 hashes.
 
 O consentimento Microsoft já foi concluído e a renovação dedicada foi demonstrada
 localmente. O perfil está exclusivamente no estado privado da Casa; combinar a

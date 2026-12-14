@@ -107,6 +107,12 @@ do perfil ao volume aprovado, egress do worker, reconciliação do arquivo e tes
 de ingestão reais. Não foi modificado workflow cloud, executado DAG ou carregado
 PostgreSQL. Os issues de migração #21/#22 continuam abertos.
 
+Atualização posterior: a [reconciliação do formato histórico](eredes-manifest-reconciliation.md)
+resolveu a incompatibilidade sem modificar a origem. Foram validados em leitura
+os 25 manifestos e os 24 originais distintos do mês, preservando as duas versões
+de envelope. O recibo OAuth acima mantém a observação inicial de rejeição;
+o novo recibo distingue a validação posterior da carga/deployment ainda pendentes.
+
 Owner: Casa (leitor e fonte), titular Microsoft (consentimento), plataforma
 (volume/segurança/runtime/deployment). Retenção do perfil é T1 até entrega e
 validação/rollback aceites; eliminação ou revogação exige decisão explícita.

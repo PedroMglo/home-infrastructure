@@ -1,0 +1,23 @@
+contract_version: 1
+access:
+  id: casa_inteligente_onedrive_download
+  type: network
+  host: my.microsoftpersonalcontent.com
+  port: 443
+  protocol: tcp
+  volume: null
+  mount_path: null
+  mode: null
+request:
+  project_id: casa-inteligente
+  required_by:
+  - casa-inteligente.energy.ingest_originals
+  justification: 'Destino HTTPS de download OneDrive observado nos metadados oficiais
+    Graph de três famílias do arquivo existente, através da aplicação dedicada
+    Files.Read. Graph/login não cobrem este hostname. Permitir apenas TCP 443
+    neste destino, sem wildcard nem novos scopes OAuth. URLs pré-autenticadas
+    permanecem efémeras e privadas: não guardar query strings, tokens ou URLs
+    completas em Git, logs, artefactos ou lineage. O backend oficial rclone
+    continua a gerir os downloads. Esta observação não aprova outros hosts
+    nem prova toda a cadeia de redirects; o recurso só termina VERIFIED após
+    controlo efetivo de rede e teste no worker autorizado pelo fluxo nativo.'

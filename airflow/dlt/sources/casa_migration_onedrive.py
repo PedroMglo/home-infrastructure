@@ -6,7 +6,6 @@ The approved runtime supplies rclone and a dedicated private renewable config.
 
 import configparser
 from datetime import date
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -15,10 +14,12 @@ import stat
 import subprocess
 import tempfile
 
-from casa_migration.contracts.eredes import MAX_FILE_BYTES, admit_original
+from casa_migration.contracts.eredes import (
+    MANIFEST_NAME, MAX_FILE_BYTES, admit_original, validate_manifest_path,
+)
 
 MONTH = re.compile(r'20[0-9]{2}/(?:0[1-9]|1[0-2])')
-MANIFEST = re.compile(r'[0-9a-f]{64}\.json')
+MANIFEST = re.compile(MANIFEST_NAME)
 BLOB = re.compile(r'(?:readings|load_profile|metadata)/20[0-9]{2}/(?:0[1-9]|1[0-2])/[0-9a-f]{64}\.(?:xlsx|json)')
 INGESTION_CLIENT_ID = 'f9bd87e8-2a3c-4a46-8657-99bef2ad872b'
 AUTHORITY = 'https://login.microsoftonline.com/consumers'
@@ -125,27 +126,18 @@ class AppFolderReader:
             raise ArchiveReadError('onedrive_manifest_listing_invalid') from None
 
     def original(self, path):
-        if not re.fullmatch(r'manifests/20[0-9]{2}/(?:0[1-9]|1[0-2])/[0-9a-f]{64}\.json', path):
+        if not re.fullmatch(r'manifests/20[0-9]{2}/(?:0[1-9]|1[0-2])/' + MANIFEST_NAME, path):
             raise ArchiveReadError('onedrive_manifest_path_invalid')
         try:
             manifest = _json(self._read('cat', path, 16384))
+            # Verify metadata/path before downloading any original bytes.
+            validate_manifest_path(manifest, path)
             blob = manifest['remote_path']
             if not isinstance(blob, str) or not BLOB.fullmatch(blob):
                 raise ValueError()
             content = self._read('cat', blob, MAX_FILE_BYTES)
-            reviewed = admit_original(manifest, content)
-            if '/'.join(path.split('/')[1:3]) != reviewed.captured_at.strftime('%Y/%m'):
-                raise ValueError()
-            # Publisher hashes only the original clean export metadata, not its
-            # later transport envelope. Verify the same capture filename contract.
-            clean = {k: manifest[k] for k in ('source', 'file_type', 'extracted_at', 'reference_period',
-                                            'sha256', 'original_name', 'contract_version')}
-            if 'reference_period_semantics' in manifest:
-                clean['reference_period_semantics'] = manifest['reference_period_semantics']
-            encoded = (json.dumps(clean, ensure_ascii=False, sort_keys=True, indent=2) + '\n').encode()
-            if path.rsplit('/', 1)[1] != hashlib.sha256(encoded).hexdigest() + '.json':
-                raise ValueError()
-            return manifest, content
+            admit_original(manifest, content, source_manifest_path=path)
+            return manifest, content, path
         except ArchiveReadError:
             raise
         except (ValueError, KeyError, TypeError, AttributeError):
@@ -160,9 +152,9 @@ def reviewed_originals(reader, months):
     count, size = 0, 0
     for month in sorted(months):
         for path in reader.manifests(month):
-            manifest, content = reader.original(path)
+            item = reader.original(path)
             count += 1
-            size += len(content)
+            size += len(item[1])
             if count > 512 or size > 128 * 1024 * 1024:
                 raise ArchiveReadError('onedrive_archive_budget_exceeded')
-            yield manifest, content
+            yield item

@@ -22,7 +22,7 @@ sintético antigo. Sem dados pessoais; tabelas e Assets são de conformidade.
 | Objeto | Grão | Chave / significado |
 |---|---|---|
 | raw.originals | Um binário original | SHA-256 dos bytes, file_format, byte count e bytea |
-| raw.captures | Uma captura de fonte | manifest_id = hash do JSON canónico do manifesto completo |
+| raw.captures | Uma versão de manifesto de fonte | manifest_id = hash do JSON canónico do manifesto completo; source_manifest_path observado |
 | stg_eredes_originals | Um binário | Projeção sem interpretação de medições |
 | stg_eredes_captures | Uma captura | Data absoluta, contrato, tipo, metadados históricos |
 | int_eredes_archive | Uma captura com binário existente | Join por SHA, sem fan-out adicional |
@@ -30,6 +30,11 @@ sintético antigo. Sem dados pessoais; tabelas e Assets são de conformidade.
 
 semantic_status=unvalidated é estado de domínio atual. metadata conserva
 integralmente o manifesto recebido, incluindo o antigo semantic_validation.
+`source_manifest_path` conserva o caminho físico no arquivo, sem ser acrescentado
+ao JSON original; fica nulo em fixtures/importações sem OneDrive. Duas versões
+de envelope podem referir os mesmos bytes e conservar manifest_id distintos.
+O formato histórico de novembro e o canónico estão documentados em
+[reconciliação de manifestos](eredes-manifest-reconciliation.md).
 extracted_at tem offset obrigatório; reference_period é apenas a janela
 declarada, não prova medição, unidade, qualidade ou cobertura.
 Nenhum CPE, NIF, morada ou dado de contador real consta dos fixtures.

@@ -6,6 +6,16 @@ O recibo sanitizado está em [activation-readiness-2026-12-13.json](activation-r
 
 ## Atualização de 14/12 — Connections e destino dbt
 
+Atualização posterior à aprovação OAuth: o PR #112 foi integrado em `330b73b`.
+Os 16 contratos conservam os hashes; o seu estado efetivo continua sujeito ao
+lifecycle nativo, sem encaminhamento manual adicional de documentação.
+A [reconciliação E-REDES](eredes-manifest-reconciliation.md) valida 25 versões de
+manifesto/24 binários na origem, resolve o formato histórico e preserva caminhos.
+Passaram 136 testes normais, 43 checks estruturais e a integração sintética
+dlt/dbt (5 modelos, 20 testes dbt). Não houve carga real ou execução de DAG.
+Foi acrescentado apenas um pedido de rede observado para os downloads OneDrive,
+`my.microsoftpersonalcontent.com:443`; os 16 hashes anteriores não mudaram.
+
 Atualização posterior: candidato `12e4a9264576d45e319f484be095f91d5926fcc5`
 integra a aplicação dedicada OneDrive com Files.Read/offline_access. Consentimento,
 binding privado à pasta existente e renovação oficial foram demonstrados
