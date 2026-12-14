@@ -1,0 +1,33 @@
+{
+  "observed_at": "2026-12-14T17:58:50.031593+00:00",
+  "manager_commit": "eafe97b63350a9298c10a50b80a7e2701a91b755",
+  "public_endpoint_test": {
+    "returncode": 28,
+    "http_code": "000",
+    "authenticated": false,
+    "tls_verification": true,
+    "worker_image": "sha256:60db74108f40cef9978f46e47d5a7d86665c5278b3df9cbd3510d0c18ff16731"
+  },
+  "production_registration": {
+    "status": "BLOCKED",
+    "reason": "Unregistered project or environment"
+  },
+  "business_dag_executed": false,
+  "configuration_changed": false,
+  "schema": 1,
+  "production_ready": false,
+  "runtime_gate": {
+    "runtime_id": "casa-inteligente-py312-v2",
+    "production_allowed": false,
+    "exception_scope": "Conformance resource preparation/verification only, not business DAGs or production",
+    "source": "Manager policies/runtime-images.json and runtime_policy.py at the recorded manager commit"
+  },
+  "backup_restore_evidence": "backup-restoration-2026-12-14.json",
+  "required_before_retirement": [
+    "Production registration and scoped native resource approvals",
+    "Approved audited compatible runtime",
+    "Functional Microsoft endpoint and persisted official OAuth refresh",
+    "Authorized shadow loads, real-data reconciliation, recovery, lineage, alerts and consumer acceptance",
+    "Reviewed source/consumer cutover, bounded rollback and exact retirement inventory approval"
+  ]
+}

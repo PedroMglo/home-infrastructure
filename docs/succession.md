@@ -46,10 +46,32 @@ encontrado código-fonte independente adicional nas áreas públicas revistas.
    explícito dos históricos independentes, backups e rollback. O proprietário
    decide o merge e a mudança da branch por defeito.
 
-O contrato atual do manager exige a origem `airflow`. Promover o conteúdo para
-main não permite apagar/renomear essa origem de deployment: manter a referência
-autorizada, ou obter antes uma evolução aprovada do contrato no manager. Não se
-abre um issue genérico de compatibilidade nem se altera esse contrato daqui.
+## Contrato de ambientes revisto em 14/12/2026
+
+O manager `eafe97b63350a9298c10a50b80a7e2701a91b755` distingue agora a
+conformidade histórica (`airflow`), desenvolvimento (`air-dev`) e produção
+(`main`). A Casa continua sem inscrição administrativa nos dois últimos
+ambientes. A promoção de produção pode usar o contrato existente; não necessita
+de um issue para permitir uma branch arbitrária.
+
+`airflow` mantém-se como origem canónica deste trabalho. Preparar a sucessão por
+PR e comparação integral, sem force-push, rename ou alteração automática da
+default branch. As permissões conformance não são permissões de produção; a
+inscrição, os recursos, o runtime e o deployment exigem aprovação no ambiente
+correto. `environment: null` é suportado pelo contrato para código portável,
+mas mudar o manifesto não concede acessos nem substitui as decisões por ambiente.
+
+A qualificação funcional deve preceder a mudança da main operacional. O percurso
+de qualificação e os seus destinos isolados têm de ser autorizados pelo manager;
+não executar DAGs de negócio sob a exceção atual de conformidade. Se usar
+desenvolvimento, preparar a referência `air-dev` a partir de código aprovado e
+validar explicitamente os guards atuais, que exigem produção para os fluxos
+reais. Não trocar apenas o nome do ambiente para contornar esses guards.
+
+O plano de produção em
+[production-cutover-plan.md](../airflow/docs/production-cutover-plan.md) separa
+estes passos da retirada física. O PR de sucessão precisa também de rever os
+workflows cloud e a sua seleção de branches, preservando o coletor E-REDES.
 
 Rollback de código não recua dados, schemas, checkpoints nem estado da VM.
 As evidências por fonte, o commit candidato e a release do manager têm de estar

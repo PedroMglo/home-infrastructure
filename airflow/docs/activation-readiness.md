@@ -4,6 +4,29 @@ A autorização administrativa e o estado efetivo foram revistos após os merges
 O recibo sanitizado está em [activation-readiness-2026-12-13.json](activation-readiness-2026-12-13.json).
 É uma observação datada, não uma fonte de autorização nem uma nova policy.
 
+## Entrada em produção pedida — preflight e restauro às 17:57–17:58 de 14/12
+
+O proprietário pediu avançar para produção. O
+[preflight atual](production-preflight-2026-12-14.json) confirma dois gates
+administrativos ainda bloqueantes: Casa/production não registada e runtime v2
+sem autorização de produção. O endpoint público Microsoft voltou a falhar com
+exit 28/HTTP 000 no worker, apesar de #46 ter sido novamente marcado VERIFIED.
+Não houve ativação de DAGs de negócio, carga real ou mudança de main.
+
+Foi concluído um **restauro real do backup existente** em PostgreSQL novo,
+sem rede e sem portas: 19 bases, comparação de dados/sequências PASS em 14,37 s.
+O arquivo das 04:54 antecede as novas identidades/configurações e não inclui VM
+ou todos os ficheiros privados; não equivale a recuperação integral do cutover.
+Ver [recibo](backup-restoration-2026-12-14.json),
+[sequência de produção](production-cutover-plan.md) e
+[decisão proposta para o runtime](production-runtime-decision.proposed.md).
+
+O contrato vigente já distingue `air-dev`/development e `main`/production.
+`airflow` permanece a origem canónica do trabalho e da conformidade histórica.
+A sucessão de main exige qualificação e PR revisto, com permissões de ambiente
+e continuidade do coletor E-REDES. Não é necessário inventar uma exceção para
+permitir uma branch arbitrária de produção.
+
 ## Atualização de 14/12 — deployment conformance concluído; OAuth bloqueado por rede
 
 O fluxo nativo terminou com sucesso na
