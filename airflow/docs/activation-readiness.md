@@ -4,6 +4,31 @@ A autorização administrativa e o estado efetivo foram revistos após os merges
 O recibo sanitizado está em [activation-readiness-2026-12-13.json](activation-readiness-2026-12-13.json).
 É uma observação datada, não uma fonte de autorização nem uma nova policy.
 
+## Atualização de 14/12 — Connections e destino dbt
+
+Publicado `0f1420ab283a5e4e3d3ec611a4e6dd53e005b9aa`, com
+[CI aprovada](https://github.com/PedroMglo/home-infrastructure/actions/runs/49188097894).
+Os quatro builds dbt de migração usam profiles nativos por tentativa, com host,
+base, utilizador e mTLS da mesma Connection aprovada. As cinco tasks de ingestão
+também rejeitam endpoints diferentes dos Assets declarados antes dos loaders.
+Passaram 126 testes normais, parsing de dez DAGs, dez testes das tasks e três
+parsings dbt reais em container sem rede nem dados/secrets de produção.
+Ver [detalhes](production-target-binding.md) e
+[recibo](production-target-binding-validation-2026-12-14.json).
+
+O manager integrou a organização de aprovações em PRs cumulativos. O antigo
+PR #84 foi encerrado como substituído, sem merge; o
+[PR #108](https://github.com/PedroMglo/Airflow-Management/pull/108) contém o mesmo
+hash do pedido #53 e tem checks push/PR aprovados. Aprovação administrativa e
+provisionamento continuam separados. O registo efetivo observado foi atualizado
+para manager `0991d2e`, mas conserva bundle sintético `23d4475`, runtime v1 e duas
+Connections de teste. A main administrativa entretanto avançou para `cec6164`;
+não inferir desse avanço a aplicação do runtime v2 ou a migração de dados.
+
+O issue #21 está fechado pela engenharia/testes isolados no draft #103, cuja
+integração e habilitação operacional continuam pendentes. Não foram consumidas
+APIs draft. Os guards de produção, opt-in, pausa inicial e pre_execute mantêm-se.
+
 ## Preparação cloud posterior à observação inicial
 
 Publicado o código `470aee0be16bd03bfa7bbdb7561a7f8e3f285ed5`: os controladores
@@ -20,8 +45,9 @@ passou no GitHub, tal como a
 [CI de abbfd21, tentativa 2](https://github.com/PedroMglo/home-infrastructure/actions/runs/49117136138/attempts/2).
 Ambas executaram 126 testes, lint, compilação e scanner do histórico com sucesso;
 ver [recibo remoto](../../docs/migration/public-ci-validation-2026-12-13.json).
-O bloqueio anterior de faturação/limite ficou resolvido para estas execuções. O PR #84
-continua aberto; o deployment observado mantém `23d4475` e runtime v1/conformance.
+O bloqueio anterior de faturação/limite ficou resolvido para estas execuções.
+Esta observação de 13/12 capturava o PR #84 aberto e a referência `23d4475`;
+a substituição pelo PR #108 está registada na atualização de 14/12 acima.
 Ver [procedimento e rollback cloud](../../energy/eredes/docs/cloud-branch-transition.md)
 e [recibo](../../docs/migration/cloud-branch-transition-validation.json).
 O cutover cloud exige identidade/credenciais válidas e validação real, incluindo
@@ -29,8 +55,9 @@ cron natural. A preparação local não conclui esses testes nem a retirada de `
 
 ## Resultado observado
 
-- 13 dos 14 PRs de autorização integrados; [#84, raw IoT](https://github.com/PedroMglo/Airflow-Management/pull/84)
-  ainda aberto com checks aprovados. Não foi feito merge nesta sessão.
+- A revisão inicial tinha 13 dos 14 PRs de autorização integrados. O último,
+  [#84, raw IoT](https://github.com/PedroMglo/Airflow-Management/pull/84), foi
+  entretanto substituído pelo #108. Não foi feito merge nesta sessão.
 - Worker e manifesto central ainda usam o SHA `23d4475e4f26db40749e95ad3b33c1c18ed72326`,
   ambiente `conformance`, runtime v1 e só duas Connections de teste.
 - Apenas **2 dos 16 contratos pedidos** coincidem com recursos efetivamente
@@ -64,7 +91,7 @@ scope e validade próprios; não se aplica automaticamente ao runtime v2.
 
 ## Entregas necessárias para continuar em ambiente real
 
-1. Owner: integrar o PR #84 pendente. Os outros pedidos conservam o âmbito do hash
+1. Owner: rever/integrar o PR #108 pendente. Os outros pedidos conservam o âmbito do hash
    aprovado; não são pedidos de novas permissões implícitas.
 2. Plataforma: rever o candidato pelo Deployment Contract v1, selecionar o SHA
    imutável, associar runtime/lock e conjuntos de Connections, e resolver a auditoria
@@ -86,7 +113,7 @@ alterados serviços/host, instalados packages globais ou reativada a PIF. O cole
 E-REDES mantém o GitHub Actions cloud existente; não depende do PC/Airflow.
 
 A [proposta de manifesto](deployment-contract-v1.proposed.json) usa o formato nativo
-de oito campos e aponta agora ao código publicado `470aee0be16bd03bfa7bbdb7561a7f8e3f285ed5`.
+de oito campos e aponta agora ao código publicado `0f1420ab283a5e4e3d3ec611a4e6dd53e005b9aa`.
 Passou o JSON Schema oficial do Deployment Contract v1. É uma proposta ao owner
 da plataforma, sem aplicação, edição do manager ou novo issue fora dos contratos
 autorizados. Mantém conformance e não amplia permissões. Os gates acima impedem
