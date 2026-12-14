@@ -26,6 +26,7 @@ jobs:
           printf '%s  %s\n' 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb "$archive" | sha256sum --check --status
           mkdir -p "$RUNNER_TEMP/gitleaks-bin"
           tar -xzf "$archive" -C "$RUNNER_TEMP/gitleaks-bin" gitleaks
+          git fsck --connectivity-only --no-reflogs --no-dangling HEAD
           "$RUNNER_TEMP/gitleaks-bin/gitleaks" git --log-opts=HEAD --redact --no-banner
 # Full contract/provider/native parsing and promotion gates belong to the manager.
 # Consumer PRs never run on the privileged deployment runner.
