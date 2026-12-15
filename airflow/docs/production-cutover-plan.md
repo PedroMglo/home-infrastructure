@@ -47,6 +47,31 @@ passwords, acessos DEV e perfil OAuth permanecem inalterados. Os dez DAGs DEV
 estão pausados, sem runs ativos; PRD ainda não tem DAGs Casa. Ver
 [recibo desta transição](production-transition-blocker-2026-12-14.json).
 
+## Atualização — 15/12, execução nativa e qualificação restante
+
+A recuperação DEV foi concluída em `dd0b593`: Casa/conformance disabled, sem
+DAGs/runs ativos e sem o worker anterior. A transição autorizada foi aplicada:
+seis passwords rodadas, certificados e inputs PRD instalados, seis entradas
+de negócio retiradas do backend DEV e rollback privado preservado. Não houve
+alteração de grants, schemas ou dados.
+
+O workflow manager `49424327513` verificou os 17 recursos, incluindo conectividade
+nativa das seis Connections PostgreSQL no worker dedicado. A promoção depois
+falhou em PRE-08 (incremental), PRE-09 (dbt_quality) e PRE-10
+(integration/regression/quality), por ausência de qualificação DEV do mesmo SHA.
+Parsing, unit tests isolados, runtime, autorizações e recursos passaram.
+O rollback automático conservou a produção anterior e deixou a transação em
+ROLLED_BACK_PAUSED. Não se executou negócio nem se transferiu OAuth.
+
+A Casa precisa de qualificar os módulos reais em development isolado. O leitor
+de evidência do manager exige runs DEV do mesmo SHA e artefactos nativos;
+hoje pressupõe dlt e dbt em cada DAG e diretórios UUIDv5(run_id)/dbt ou dlt.
+A Casa separa ingestão/transformação e preserva artefactos por DAG/run/task/
+tentativa. Compatibilizar esse contrato com o owner do manager no issue #20,
+sem fabricar PASS ou dispensar checks, antes de adaptar os consumidores.
+Depois recuperar PRD pelo mecanismo nativo revisto e repetir os gates.
+Ver [recibo](production-qualification-blocker-2026-12-15.json).
+
 ## Sequência executável e responsáveis
 
 1. **Runtime — decisão do proprietário tomada; manager aplica o contrato.**

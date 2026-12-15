@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "manager": "dd0b593965892a17d7ee52840fb95d140b509fe9",
+  "source": "80d97c553f1be35034083d994c266ae859797cc7",
+  "workflow": 49424327513,
+  "dev_recovery": "PASS; Casa disabled and no active DAGs/runs",
+  "credentials": {
+    "passwords_rotated": 6,
+    "production_inputs_and_certificates_installed": 6,
+    "dev_business_entries_withdrawn": 6,
+    "native_postgres_connectivity_pass": 6,
+    "old_password_negative_probe": "NOT_EXECUTED",
+    "rollback_retained_privately": true,
+    "grants_changed": false,
+    "source_data_changed": false
+  },
+  "resources_verified": 17,
+  "deployment_status": "ROLLED_BACK_PAUSED",
+  "checks": [
+    {
+      "id": "PRE-01",
+      "status": "PASS",
+      "evidence": "registration + Git"
+    },
+    {
+      "id": "PRE-02",
+      "status": "PASS",
+      "evidence": "template, STRUCT-01/02"
+    },
+    {
+      "id": "PRE-03",
+      "status": "PASS",
+      "evidence": "deployment.schema.json, CONTRACT-01/CONN-01"
+    },
+    {
+      "id": "PRE-04",
+      "status": "PASS",
+      "evidence": "Git blobs, EXEC-01, isolated parse"
+    },
+    {
+      "id": "PRE-05",
+      "status": "PASS",
+      "evidence": "DEPS-01, checked_runtime, SDK hooks 25e291b7dd28c4419144ddcd09c0e01b387334c0e63623420e987b531e02e508"
+    },
+    {
+      "id": "PRE-06",
+      "status": "PASS",
+      "evidence": "gitleaks, runtime-images.json"
+    },
+    {
+      "id": "PRE-07",
+      "status": "PASS",
+      "evidence": "AST, validation.json, Airflow policies 25e291b7dd28c4419144ddcd09c0e01b387334c0e63623420e987b531e02e508"
+    },
+    {
+      "id": "PRE-08",
+      "status": "NOT_VERIFIED",
+      "evidence": "incremental"
+    },
+    {
+      "id": "PRE-09",
+      "status": "NOT_VERIFIED",
+      "evidence": "dbt_quality"
+    },
+    {
+      "id": "PRE-10",
+      "status": "NOT_VERIFIED",
+      "evidence": "integration, regression, quality"
+    },
+    {
+      "id": "PRE-11",
+      "status": "PASS",
+      "evidence": "approval registry, resources.json, scoped native worker controls"
+    },
+    {
+      "id": "PRE-12",
+      "status": "PASS",
+      "evidence": "protected PR, previous/compose.json, Airflow API; compatible native bundles or drained affected profiles"
+    },
+    {
+      "id": "POST-01",
+      "status": "PENDING",
+      "evidence": "rollout"
+    },
+    {
+      "id": "POST-02",
+      "status": "PENDING",
+      "evidence": "rollout"
+    },
+    {
+      "id": "POST-03",
+      "status": "PENDING",
+      "evidence": "rollout"
+    },
+    {
+      "id": "POST-04",
+      "status": "PENDING",
+      "evidence": "rollout"
+    },
+    {
+      "id": "POST-05",
+      "status": "PENDING",
+      "evidence": "rollout"
+    }
+  ],
+  "missing_pre_checks": [
+    {
+      "id": "PRE-08",
+      "status": "NOT_VERIFIED",
+      "evidence": "incremental"
+    },
+    {
+      "id": "PRE-09",
+      "status": "NOT_VERIFIED",
+      "evidence": "dbt_quality"
+    },
+    {
+      "id": "PRE-10",
+      "status": "NOT_VERIFIED",
+      "evidence": "integration, regression, quality"
+    }
+  ],
+  "qualification": {
+    "native_requirement": "Successful development runs of the same immutable source, runtime and validation policy, with real native dlt/dbt artifacts",
+    "existing_casa_environment": "conformance disabled; business DAGs guard production only",
+    "artifact_layout_gap": "Manager reader assumes all components in every DAG and UUIDv5(run_id)/dbt or dlt; Casa uses separate workflows and per-DAG/run/task/attempt directories",
+    "consumer_changes_needed": "Development isolation and qualification of actual modules; preserve production guards",
+    "manager_coordination": "Existing issue #20; do not waive mandatory gates or ingest consumer PASS reports"
+  },
+  "oauth_profile_transferred": false,
+  "business_dags_executed": false,
+  "postgres_vm_cloud_preserved": true
+}
