@@ -106,3 +106,12 @@ tasks, expiração/revogação e worker autorizado. Ver execution-gate-validatio
 Ver [recorder-projection.md](recorder-projection.md): bootstrap das referências
 atuais por reconciliação, recuperação e rollback. A projeção de observações
 permanece desativada por defeito e fora dos selectors dos DAGs existentes.
+
+## Qualificação DEV em preparação
+
+Ver [plano DEV](development-qualification-plan.md) para registo, isolamento,
+produtores e sequência nativa. O incremento de artefactos preserva o LoadInfo
+oficial por DAG/run/task/tentativa e usa o diretório de pipeline nativo na raiz
+de estado do ambiente. [Evidência isolada](native-load-artifacts-validation-2026-12-15.json)
+cobre PostgreSQL real descartável, jobs/pacotes, replay/recuperação e testes de
+isolamento de ficheiros; não substitui runs DEV observados pelo manager.

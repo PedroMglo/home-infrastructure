@@ -7,6 +7,7 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
+import uuid
 
 from airflow.dag_processing.dagbag import DagBag
 from airflow.sdk.exceptions import AirflowSkipException
@@ -152,6 +153,11 @@ class TaskGuardTests(unittest.TestCase):
                     dag.get_task('transformation.build_models').python_callable('fixture', 'fixture.task', 'fixture-run')
                 process.assert_called_once()
                 arguments = process.call_args.args[0]
+                target = Path(arguments[arguments.index('--target-path') + 1])
+                parts = target.relative_to(output).parts
+                self.assertEqual(parts[1:], ('transformation.build_models', '1', 'dbt'))
+                self.assertEqual(str(uuid.UUID(parts[0])), parts[0])
+                self.assertEqual(uuid.UUID(parts[0]).version, 5)
                 profiles = Path(arguments[arguments.index('--profiles-dir') + 1])
                 content = (profiles / 'profiles.yml').read_text()
                 self.assertEqual(content, (ROOT / 'dbt/profiles.example.yml').read_text())
@@ -267,6 +273,7 @@ class TaskGuardTests(unittest.TestCase):
                            'eredes_raw_schema': 'casa_migration_eredes_raw',
                            'source_generation': 'fixture_v1', 'catalog_generation': 'fixture_v1',
                            'legacy_freeze_id': 'fixture_v1', 'state_dir': '/fixture/state',
+                           'artifact_root': '/fixture/artifacts',
                            'dlt_python': '/fixture/python', 'onedrive_config': '/fixture/oauth',
                            'onedrive_client_id': 'fixture-client', 'rclone_binary': '/fixture/rclone'}
                 with patch('airflow.sdk.get_current_context', return_value=context), \
@@ -276,7 +283,7 @@ class TaskGuardTests(unittest.TestCase):
                             ['/fixture/python'], 0, stdout='{"status":"PASS","load_ids":["synthetic"]}', stderr='')) as process:
                     arguments = ['fixture', 'fixture.task', 'fixture-run']
                     if task_id == 'ingestion.load_recorder':
-                        arguments = [{'bundle_root': str(ROOT)}, dag_id.endswith('reconcile_recorder')] + arguments
+                        arguments = [{'bundle_root': str(ROOT), 'artifacts': '/fixture/artifacts/run'}, dag_id.endswith('reconcile_recorder')] + arguments
                     BAG.dags[dag_id].get_task(task_id).python_callable(*arguments)
                 process.assert_called_once()
                 self.assertNotIn('synthetic-only', ' '.join(process.call_args.args[0]))
@@ -285,6 +292,28 @@ class TaskGuardTests(unittest.TestCase):
                 self.assertEqual(target['database'], database)
                 self.assertEqual(target['host'], 'postgres')
                 self.assertEqual(target['password'], 'synthetic-only')
+                self.assertEqual(cfg['state_dir'], runtime['state_dir'])
+                self.assertTrue(cfg['artifact_dir'].startswith('/fixture/artifacts/'))
+                self.assertTrue(cfg['artifact_dir'].endswith('/' + task_id + '/1/dlt'))
+
+    def test_ingestion_retries_and_dags_do_not_share_native_artifacts(self):
+        outputs = []
+        for dag_id, task_id in [('casa-inteligente.iot.archive_legacy', 'ingestion.load_archive'),
+                                ('casa-inteligente.iot.ingest_catalog', 'ingestion.load_catalog')]:
+            for attempt in (1, 2):
+                context = {**self.context, 'dag': BAG.dags[dag_id],
+                           'ti': SimpleNamespace(try_number=attempt),
+                           'params': {'execute_migration': True, **GENERATIONS}}
+                runtime = {'environment': 'production', 'raw_schema': 'casa_migration_raw',
+                           'state_dir': '/fixture/state', 'artifact_root': '/fixture/artifacts',
+                           'dlt_python': '/fixture/python'}
+                with patch('airflow.sdk.get_current_context', return_value=context), \
+                        patch('airflow.sdk.Variable.get', return_value=runtime), \
+                        patch('airflow.sdk.Connection.get', return_value=dbt_connection()), \
+                        patch('subprocess.run') as process:
+                    BAG.dags[dag_id].get_task(task_id).python_callable('fixture', 'fixture.task', 'fixture-run')
+                    outputs.append(json.loads(process.call_args.kwargs['input'])['artifact_dir'])
+        self.assertEqual(len(set(outputs)), 4)
 
     def test_archive_opt_out_does_not_read_connections(self):
         call = BAG.dags['casa-inteligente.iot.archive_legacy'].get_task('ingestion.load_archive').python_callable

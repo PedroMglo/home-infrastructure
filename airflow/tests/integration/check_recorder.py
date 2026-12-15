@@ -47,9 +47,23 @@ def count():
 
 
 def run(state, reconcile=False):
-    return load_recorder(source_credentials=source, destination_credentials=credentials,
+    artifact = Path(state) / 'attempts' / str(run.number) / 'dlt'
+    run.number += 1
+    info = load_recorder(source_credentials=source, destination_credentials=credentials,
                          generation="fixture_v1", dataset_name=dataset, state_dir=state,
-                         reconcile=reconcile)
+                         reconcile=reconcile, artifact_dir=artifact)
+    native = json.loads((artifact / 'load_info.json').read_text())
+    assert native['pipeline']['pipeline_name'] == info.pipeline.pipeline_name
+    assert native['loads_ids'] == info.loads_ids
+    assert all(package['state'] == 'loaded' for package in native['load_packages'])
+    assert all(job['state'] == 'completed_jobs' and not job.get('failed_message')
+               for package in native['load_packages'] for job in package['jobs'])
+    assert fixture['password'] not in (artifact / 'load_info.json').read_text()
+    assert (artifact / 'load_info.json').stat().st_mode & 0o077 == 0
+    return info
+
+
+run.number = 1
 
 
 def current_payload(statistic=False):
@@ -160,4 +174,4 @@ with tempfile.TemporaryDirectory(prefix="casa-recorder-state-") as state:
 source.dispose()
 print(json.dumps({"status": "PASS", "raw_revisions": 5, "source_events": 4,
                   "checks": ["empty_schema", "exact_numeric_precision", "full_load", "incremental", "replay", "late_id_reconciliation",
-                             "immutable_revision", "reconcile_replay", "state_reversion", "state_recovery", "watermark_regression", "aggregate_revisions", "aggregate_reversion", "negative_permissions"]}))
+                             "immutable_revision", "reconcile_replay", "state_reversion", "state_recovery", "watermark_regression", "aggregate_revisions", "aggregate_reversion", "negative_permissions", "native_load_artifacts", "private_artifacts_without_passwords"]}))

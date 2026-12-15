@@ -37,6 +37,7 @@ def ingest_originals():
             import os
             from pathlib import Path
             import subprocess
+            import uuid
 
             from airflow.sdk import Connection,Variable,get_current_context
             from airflow.sdk.exceptions import AirflowSkipException
@@ -56,13 +57,16 @@ def ingest_originals():
             if (connection.conn_type!='postgres' or connection.host!='postgres'
                     or connection.port!=5432 or connection.schema!='acounting'):
                 raise ValueError('Original Connection must match the declared PostgreSQL Assets')
+            run_key = str(uuid.uuid5(uuid.NAMESPACE_URL, context['dag'].dag_id + context['run_id']))
+            artifacts = Path(runtime['artifact_root']) / run_key / 'ingestion.load_originals' / str(context['ti'].try_number) / 'dlt'
             cfg={'credentials':{'host':connection.host,'port':connection.port,'database':connection.schema,
                                 'username':connection.login,'password':connection.password,'query':connection.extra_dejson},
                  'rclone_config':runtime.get('onedrive_config',str(Path(runtime['state_dir']).parent/'onedrive-auth'/'rclone.conf')),
                  'expected_client':runtime.get('onedrive_client_id','f9bd87e8-2a3c-4a46-8657-99bef2ad872b'),
                  'rclone_binary':runtime.get('rclone_binary',str(Path(runtime['dlt_python']).parent.parent.parent/'casa-inteligente-tools'/'rclone')),
                  'months':months,'dataset_name':runtime['eredes_raw_schema'],
-                 'state_dir':str(Path(runtime['state_dir'])/'eredes-originals')}
+                 'state_dir':runtime['state_dir'],
+                 'artifact_dir':str(artifacts)}
             env=os.environ.copy()
             env['OPENLINEAGE_CONTEXT'] = json.dumps({'parent': {'run': {'runId': parent_run},
                 'job': {'namespace': parent_namespace, 'name': parent_job}}})

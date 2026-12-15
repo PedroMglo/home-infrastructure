@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "scope": "Candidate Casa code, offline/isolated acceptance only; not DEV Airflow promotion proof",
+  "dlt_version_verified": "1.33.0",
+  "official_api": "LoadInfo.asdict and dlt.common.json.dumps; installed pinned runtime source and real PostgreSQL integration checked",
+  "unit_tests": {
+    "count": 71,
+    "status": "PASS"
+  },
+  "airflow": {
+    "production_dags_parsed": 9,
+    "synthetic_reference_explicit": true,
+    "task_body_tests": 13,
+    "status": "PASS",
+    "network": "none",
+    "limitations": "Task-body tests use mocks; no DagRun or production metadata accessed"
+  },
+  "postgres_integration": {
+    "status": "PASS",
+    "raw_revisions": 5,
+    "source_events": 4,
+    "checks": [
+      "empty_schema",
+      "exact_numeric_precision",
+      "full_load",
+      "incremental",
+      "replay",
+      "late_id_reconciliation",
+      "immutable_revision",
+      "reconcile_replay",
+      "state_reversion",
+      "state_recovery",
+      "watermark_regression",
+      "aggregate_revisions",
+      "aggregate_reversion",
+      "negative_permissions",
+      "native_load_artifacts",
+      "private_artifacts_without_passwords"
+    ],
+    "scope": "Real Recorder pipeline and native LoadInfo export; other source-specific DEV flows are not certified by this test"
+  },
+  "fixture": {
+    "owner": "Casa Inteligente",
+    "tier": "T2",
+    "created_for_this_task": true,
+    "network": "none",
+    "exposed_ports": 0,
+    "postgres_data": "256MiB tmpfs",
+    "final_status": "STOPPED",
+    "production_services_changed": false
+  },
+  "artifact_checks": [
+    "Native pipeline/load/package/job identity and states",
+    "Passwords absent from real LoadInfo serialization",
+    "Private output mode",
+    "Failed load and symlink publication rejected",
+    "Separate outputs for DAGs and attempts",
+    "Canonical UUID formatting for every dbt producer"
+  ],
+  "tested_files_sha256": {
+    "airflow/dlt/pipelines/load_artifacts.py": "b3242b10cd17b1ef7aa973085120b58b58738fed6b46f6a9d6e9c6d2b72c51eb",
+    "airflow/tests/integration/check_recorder.py": "b3a03fedbeb15bb730b7f2ecb0e58a719304ed4ae8c99355b1e11aaf269a918a",
+    "airflow/tests/dags/check_task_guards.py": "2743a724c4b0a0c6bfb4b70b662bacd53026e8ac92a0417f123c5c81ded271e8",
+    "airflow/dags/ingestion/recorder.py": "0b1b2e56c19479fcde69bf9b0813028d554130140e5aa923324c8dd7d719ae0f",
+    "airflow/dags/ingestion/legacy_iot.py": "a56a7c1bc6f1f758fb0ff1b6e62a592fff18c9a69bef58f6b1e8a82351d69b20",
+    "airflow/dags/ingestion/catalog.py": "aef61cf632da64a1655f60075051341d8ed476dc4e60a5bda296788678109a96",
+    "airflow/dags/ingestion/eredes_originals.py": "1c873f0c5ed9b4aaacb0aaeb3c85f81dba4e361a2fc554f40c86b77f5fdaab31",
+    "airflow/dags/transformation/eredes_archive.py": "0a23a8baac081f5d0c83d14cfabd4df1d40cb51fb0d290f950d79f534d65eee7",
+    "airflow/dlt/pipelines/eredes_originals.py": "e33b7a1d57546b939b06c07cbb78a37d14b8da404edd09f029da1fa4d65b21df",
+    "airflow/dlt/pipelines/recorder.py": "46cabaafd4ea79745a519a28b624ae20dfc6b2ea70e99454aa5782cfa55bc6a2",
+    "airflow/dlt/pipelines/synthetic_energy.py": "315a93c802f28cf761321f6889281dce8cf5ef8e740416e9e5d5c02f5f1d5374",
+    "airflow/dlt/pipelines/legacy_iot.py": "24d174742da7d2676ffbc7f1372c8e72df667cb5a6ef8b90bb4e8e7a101c68ad",
+    "airflow/dlt/pipelines/tapo_history.py": "1bb55baae3bf51c77fa7eb7b86f9c71dea70b8fef5ea6a4a4a4eda5e00f45df9",
+    "airflow/dlt/pipelines/matter.py": "49a9b42705061c72774f931ca1fd0a28bc231f5963648d2cda96868d6d9f090d",
+    "airflow/dlt/pipelines/catalog.py": "543c24d039592078bb5ffa0972301b9665a3ba1398f12ed40f08127c9b6207be",
+    "airflow/dlt/pipelines/materialize_schema.py": "eec1a13d2f2a615bbbb7b4f6b7925d6ea2400d1228015efeeaced203541d3efd",
+    "airflow/dlt/pipelines/casa_migration_json.py": "144dd9a8a2654ac67370c0de03db173dcbc0ec47ee3a1e6b363ec7b05f1a0e92",
+    "airflow/tests/unit/test_load_artifacts.py": "765b6df458a663d225fa54da0dd57716f292304956d905e2fc5f94c632c1533f"
+  },
+  "not_verified": [
+    "Real development DAG runs at candidate SHA",
+    "PRE-08/09/10 production promotion",
+    "Production data/lineage/alerts/OAuth/rollback acceptance"
+  ],
+  "published_manager_static_contract": {
+    "commit": "be979dff5a9e00e0897022c5ca0afcf650d1723a",
+    "checks": 56,
+    "failures": 0
+  }
+}

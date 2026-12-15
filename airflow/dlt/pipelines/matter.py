@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 
-def load_matter(document, *, credentials, generation, expected_nodes, dataset_name, state_dir):
+def load_matter(document, *, credentials, generation, expected_nodes, dataset_name, state_dir, artifact_dir=None):
     from casa_migration_json import require_simplejson
 
     require_simplejson()
@@ -23,6 +23,8 @@ def load_matter(document, *, credentials, generation, expected_nodes, dataset_na
     info.raise_on_failed_jobs()
     from dlt_lineage import emit_load
     emit_load(pipeline, info)
+    from load_artifacts import write_load_info
+    write_load_info(info, artifact_dir)
     return info
 
 

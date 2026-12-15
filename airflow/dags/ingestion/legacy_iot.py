@@ -39,6 +39,7 @@ def archive_legacy():
             import re
             from pathlib import Path
             import subprocess
+            import uuid
 
             from airflow.sdk.exceptions import AirflowSkipException
             from airflow.sdk import Connection, Variable, get_current_context
@@ -65,11 +66,15 @@ def archive_legacy():
                         'database': connection.schema, 'username': connection.login,
                         'password': connection.password, 'query': connection.extra_dejson}
 
+            attempt_context = get_current_context()
+            run_key = str(uuid.uuid5(uuid.NAMESPACE_URL, attempt_context['dag'].dag_id + attempt_context['run_id']))
+            artifacts = Path(runtime['artifact_root']) / run_key / 'ingestion.load_archive' / str(attempt_context['ti'].try_number) / 'dlt'
             configuration = {
                 'source_credentials': credentials(source),
                 'destination_credentials': credentials(destination),
                 'freeze_id': freeze_id, 'dataset_name': runtime['raw_schema'],
-                'state_dir': str(Path(runtime['state_dir']) / 'legacy-iot'),
+                'state_dir': runtime['state_dir'],
+                'artifact_dir': str(artifacts),
             }
             env = os.environ.copy()
             env['OPENLINEAGE_CONTEXT'] = json.dumps({'parent': {'run': {'runId': parent_run},

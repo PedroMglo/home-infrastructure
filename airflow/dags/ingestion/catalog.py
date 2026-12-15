@@ -71,12 +71,15 @@ def ingest_catalog():
             context = get_current_context()
             capture_id = uuid.uuid5(uuid.NAMESPACE_URL, context['dag'].dag_id + context['run_id']
                                     + '/' + str(context['ti'].try_number)).hex
+            run_key = str(uuid.uuid5(uuid.NAMESPACE_URL, context['dag'].dag_id + context['run_id']))
+            artifacts = Path(runtime['artifact_root']) / run_key / 'ingestion.load_catalog' / str(context['ti'].try_number) / 'dlt'
             configuration = {
                 'source_credentials': credentials(source),
                 'destination_credentials': credentials(destination),
                 'source_generation': generation, 'capture_id': capture_id,
                 'dataset_name': runtime['raw_schema'],
-                'state_dir': str(Path(runtime['state_dir']) / 'catalog'),
+                'state_dir': runtime['state_dir'],
+                'artifact_dir': str(artifacts),
             }
             env = os.environ.copy()
             env['OPENLINEAGE_CONTEXT'] = json.dumps({'parent': {'run': {'runId': parent_run},

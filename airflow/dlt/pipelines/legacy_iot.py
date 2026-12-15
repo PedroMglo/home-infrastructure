@@ -5,7 +5,7 @@ import re
 
 
 def load_legacy_iot(*, source_credentials, destination_credentials, freeze_id,
-                    dataset_name, state_dir):
+                    dataset_name, state_dir, artifact_dir=None):
     from casa_migration_json import require_simplejson
 
     require_simplejson()
@@ -26,6 +26,8 @@ def load_legacy_iot(*, source_credentials, destination_credentials, freeze_id,
     info.raise_on_failed_jobs()
     from dlt_lineage import emit_load
     emit_load(pipeline, info)
+    from load_artifacts import write_load_info
+    write_load_info(info, artifact_dir)
     return info
 
 

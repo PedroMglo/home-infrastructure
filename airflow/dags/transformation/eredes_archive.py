@@ -59,7 +59,7 @@ def build_archive():
                            for key in ('sslrootcert','sslcert','sslkey'))):
                 raise ValueError('Archive dbt requires the approved bounded mTLS Connection')
             root=Path(__file__).resolve().parents[2]
-            key=uuid.uuid5(uuid.NAMESPACE_URL,context['dag'].dag_id+context['run_id']).hex
+            key=str(uuid.uuid5(uuid.NAMESPACE_URL,context['dag'].dag_id+context['run_id']))
             output=Path(runtime['artifact_root'])/key/'transformation.build_models'/str(context['ti'].try_number)/'dbt'
             profiles=output.parent/'profiles'
             profiles.mkdir(mode=0o700,parents=True,exist_ok=True)

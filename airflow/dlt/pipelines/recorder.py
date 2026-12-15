@@ -5,7 +5,7 @@ import re
 
 
 def load_recorder(*, source_credentials, destination_credentials, generation,
-                  dataset_name, state_dir, reconcile=False):
+                  dataset_name, state_dir, reconcile=False, artifact_dir=None):
     from casa_migration_json import require_simplejson
 
     require_simplejson()
@@ -32,6 +32,8 @@ def load_recorder(*, source_credentials, destination_credentials, generation,
     materialize_declared_schema(pipeline, source)
     from dlt_lineage import emit_load
     emit_load(pipeline, info)
+    from load_artifacts import write_load_info
+    write_load_info(info, artifact_dir)
     return info
 
 

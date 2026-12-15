@@ -3,7 +3,7 @@
 from pathlib import Path
 
 
-def load_reviewed_originals(items, *, credentials, dataset_name, state_dir):
+def load_reviewed_originals(items, *, credentials, dataset_name, state_dir, artifact_dir=None):
     """No refresh/reset; callers must provide manager-authorized private resources."""
     from casa_migration_json import require_simplejson
 
@@ -28,6 +28,8 @@ def load_reviewed_originals(items, *, credentials, dataset_name, state_dir):
     materialize_declared_schema(pipeline, source)
     from dlt_lineage import emit_load
     emit_load(pipeline, info)
+    from load_artifacts import write_load_info
+    write_load_info(info, artifact_dir)
     return info
 
 

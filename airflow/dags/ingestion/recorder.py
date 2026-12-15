@@ -100,8 +100,10 @@ Schedule/catchup changes require an approved cutover release; no parallel poller
                     "destination_credentials": credentials(destination),
                     "generation": generation,
                     "dataset_name": runtime["raw_schema"],
-                    "state_dir": str(Path(runtime["state_dir"]) / "recorder"),
+                    "state_dir": runtime["state_dir"],
                     "reconcile": reconcile,
+                    "artifact_dir": str(Path(prepared["artifacts"]) / "ingestion.load_recorder"
+                                             / str(get_current_context()["ti"].try_number) / "dlt"),
                 }
                 env = os.environ.copy()
                 env['OPENLINEAGE_CONTEXT'] = json.dumps({'parent': {'run': {'runId': parent_run},
