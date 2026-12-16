@@ -497,6 +497,14 @@
       "manager_sha": "69676959be2410746adb08c1cc169c4cfd30381e",
       "delivery": "NOT_VERIFIED"
     },
-    "runtime_policy_compatibility_proposal": "LOCAL_REVIEW_ONLY_SEPARATE_OWNER_DECISION_REQUIRED_NO_ISSUE_OR_POLICY_CHANGE"
+    "runtime_policy_compatibility_proposal": "ISSUE_481_OPENED_WITH_EXPLICIT_OWNER_APPROVAL_MANAGER_NOTIFIED",
+    "runtime_compatibility_issue": {
+      "url": "https://github.com/PedroMglo/Airflow-Management/issues/481",
+      "milestone": 2,
+      "owner_authorized_separate_task": true,
+      "manager_notified": true,
+      "implementation_verified": false,
+      "runtime_or_exception_approved": false
+    }
   }
 }

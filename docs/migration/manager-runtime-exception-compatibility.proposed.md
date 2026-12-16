@@ -1,6 +1,6 @@
 # Proposta para revisão — admissão por contratos de exceção de runtime
 
-**Não publicado como issue; não altera política nem concede exceções.**
+**Abertura aprovada pelo proprietário em 16/12/2026 e publicada como [Airflow-Management #481](https://github.com/PedroMglo/Airflow-Management/issues/481). A sessão do manager foi informada. Não concede exceções concretas, merge ou deployment.**
 
 ## Objetivo e prioridade
 
