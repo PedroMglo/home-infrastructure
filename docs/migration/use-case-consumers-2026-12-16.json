@@ -506,5 +506,28 @@
       "implementation_verified": false,
       "runtime_or_exception_approved": false
     }
+  },
+  "production_priority_agreement": {
+    "date": "2026-12-16",
+    "confirmed_by": "Airflow-Management session",
+    "scope": "TECHNICAL_PRIORITY_AGREEMENT_NOT_OPERATOR_AUTHORIZATION",
+    "reuse_other_session_request": true,
+    "ordered_work": [
+      "P0 manager #481 signed PR and qualified attested runtime",
+      "Parallel PG #30 bindings TLS roles leases, #480 actual delivery, VPS PRD runner availability",
+      "Authorized real DEV chain, publication/refs, parity security observability recovery rollback",
+      "Separate PRD admission and cutover",
+      "Authorized legacy retirement after parity/recovery"
+    ],
+    "runtime_work_in_progress": true,
+    "runtime_next_artifact": "SIGNED_PR",
+    "postgres_operator_nominally_confirmed": false,
+    "vps_operator_nominally_confirmed": false,
+    "other_operators_execution_confirmed": false,
+    "volume_delivery": "ABSENT_PRE03_SUCCESS_UNCHANGED",
+    "prd_runner_label": "airflow-production-vps",
+    "prd_runner_status_at_observation": "OFFLINE",
+    "new_prioritization_issue_or_workflow": false,
+    "new_consumer_deployment": false
   }
 }

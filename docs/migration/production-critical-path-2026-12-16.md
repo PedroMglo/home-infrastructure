@@ -5,6 +5,36 @@ Os cinco consumidores ainda não estão qualificados; um rollout do manager PASS
 não certifica execução/paridade dos consumidores. Não ativar condicionados sem
 cobertura real nem expandir o coletor cloud E-REDES.
 
+## Prioridade técnica acordada com Airflow-Management
+
+A pedido do proprietário, este acordo consolida a prioridade de produção com o
+pedido já apresentado por outra sessão; o manager foi solicitado a manter uma
+fila comum no acompanhamento existente. Nenhum novo issue/PR de priorização,
+workflow, alteração de routing ou cancelamento foi criado por esta coordenação.
+
+1. **P0 — manager:** concluir implementação/testes do #481 e entregar PR assinado;
+   depois qualificar/atestar o candidato e disponibilizar os metadados para os
+   contratos exatos. O #481 está em trabalho ativo, sem alteração da main.
+2. **P0 em paralelo:** PostgreSQL #30 (bindings/roles/TLS/leases), readback/entrega
+   dos volumes aprovados #480 e disponibilidade do runner VPS PRD. O job PRD pede
+   `airflow-production-vps` e permanece pending com runner offline na observação
+   conjunta. Não substituir o destino por fallback local sem decisão própria.
+3. **Qualificação:** primeira cadeia DEV existente e autorizada, Telemetry e
+   depois Electricity quando as dependências permitirem; interfaces/publicação
+   estável/refs, paridade e segurança, lineage/alertas, recuperação e rollback.
+4. **Entrega:** admissão PRD e recursos próprios, validação/cutover, depois retirada
+   legacy por inventário e autorização. Melhorias gerais e condicionados só entram
+   nesta fila se forem pré-requisitos demonstrados de produção.
+
+O manager confirmou o acordo técnico e o trabalho no #481. A execução pelos
+operadores PostgreSQL e VPS/Actions ainda não foi confirmada e não existe owner
+nominal desses dois blocos comunicado a esta sessão. O acordo não concede acessos
+nem comprova entrega. O GitOps DEV do #480 devolveu SUCCESS/UNCHANGED: os volumes
+continuam ausentes e retidos no PRE-03. Casa PR #4 mantém-se independente, verde,
+sem nova seleção de deployment nesta coordenação.
+
+## Estado por dependência
+
 | Passo | Estado/evidência | Próxima ação/owner |
 | --- | --- | --- |
 | Manifestos DEV | #416/#436/#438/#439/#440 integrados | Preservar os SHAs admitidos até nova candidata nativa |
