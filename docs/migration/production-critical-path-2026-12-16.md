@@ -9,7 +9,7 @@ cobertura real nem expandir o coletor cloud E-REDES.
 | --- | --- | --- |
 | Manifestos DEV | #416/#436/#438/#439/#440 integrados | Preservar os SHAs admitidos até nova candidata nativa |
 | Metadados/perfil/volumes Telemetry | #441/#449/#463 integrados | Manager acompanha os runs existentes, sem dispatch duplicado |
-| Volumes físicos | Pedidos nativos #477/#478, novos fingerprints exatos do #463 | Decisão administrativa e PR nativo; entrega/readback depois |
+| Volumes físicos | Decisões dos pedidos #477/#478 integradas no PR #480 / 6967695 | Aprovação concluída; manager verifica entrega/readback, sem a inferir do merge |
 | PostgreSQL/mTLS | #422–#425 sem identidade registada/entrega comprovada | Operador PG comprova instâncias/bindings/leases e emite pela CA custodiada. Coordenação em PG #30 |
 | Fontes SQL | Contratos pedem origem legada casa_tapo, export/views restritas; nenhum snapshot DEV comprovado | Casa/PG qualificam endpoint, seleção e grants live pelo binding, sem presumir réplica ou novos acessos |
 | Runtime Telemetry | #428 PENDING_CONTROL; imagem local/lock conhecidos, quatro alertas, sem atestação central. Owner informa que a política não oferece admissão DEV deste resultado | Resolver elegibilidade central pelo pedido existente; findings continuam visíveis e remediação adiada pelo proprietário. Não fabricar exceção, mudar política ou herdar #163 |

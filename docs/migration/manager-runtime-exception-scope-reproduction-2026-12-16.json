@@ -1,0 +1,10 @@
+{
+  "scope": "OFFLINE_NATIVE_RUNTIME_POLICY_ONLY",
+  "manager_sha": "69676959be2410746adb08c1cc169c4cfd30381e",
+  "development_with_matching_exception": "Uncovered runtime audit finding",
+  "conformance_same_synthetic_finding": "ACCEPTED_BY_THIS_FUNCTION",
+  "development_without_findings": "ACCEPTED_BY_THIS_FUNCTION",
+  "full_admission_tested": false,
+  "real_runtime_or_approval": false,
+  "manager_or_policy_modified": false
+}
