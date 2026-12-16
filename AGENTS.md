@@ -7,7 +7,8 @@ blueprints, ferramentas operacionais, documentação e testes fora do bundle de
 dados. Testes acompanham as fontes também numa futura main; a antiga restrição
 de os manter exclusivamente em dev não se aplica a esta consolidação.
 Não promover/renomear branches nem mudar a branch por defeito nesta etapa.
-Novo código de dados pertence a airflow/. Não alterar serviços, branches ou
+Novo código de dados permanente pertence aos consumidores PedroMglo-Labs. Esta
+branch conserva a baseline e registos/ajustes de retirada. Não alterar serviços, branches ou
 dados operacionais para testar. Preservar a referência sintética, desativada por defeito em produção.
 O Airflow-Management em construção é o owner
 do contrato, runtimes, Connections, Pools e promoção; não o modificar daqui.
@@ -62,16 +63,26 @@ caso. O restante projeto, serviços e coletor E-REDES cloud ficam neste repo. Es
 orientação substitui o objetivo anterior de fazer do bundle Casa consolidado o
 único consumidor permanente; a consolidação existente é baseline preservada.
 
-A fase atual é análise/proposta, em airflow/docs/use-case-repositories.proposed.*.
-Não criar repos, mover dados/código, alterar visibility/plano ou reaproveitar
-grants Casa para novos project_ids apenas por existir a proposta. Na execução
-autorizada, usar Bootstrap Consumer do manager para criação remota; o CLI
-airflow-manager só prepara/valida ficheiros locais. Cada novo consumidor passa
-pelo registo, contratos, recursos e gates nativos próprios. Preservar o repo
-atual e os serviços durante a qualificação e transição.
+A criação foi autorizada e executada em 16/12/2026. Os cinco repos privados têm
+main com scaffold oficial e air-dev com código candidato, contratos e validação
+offline. Consultar docs/migration/use-case-consumers-2026-12-16.md. Não reaproveitar
+grants Casa para os novos project_ids nem apresentar source CI como qualificação.
+Cada consumidor passa pelo registo, contratos, recursos e gates nativos próprios.
+Preservar o repo atual e os serviços durante a qualificação e transição.
 
 O proprietário escolheu consumidores privados. CONSUMER_ORG=PedroMglo-Labs já
 foi definido no environment consumer-bootstrap e os cinco planos nativos passaram.
-A App dedicada está instalada na organização. O plano Free observado não suporta
-os rulesets exigidos em repos privados: resolver esta dependência antes de apply,
-sem tornar repos públicos, contratar planos pagos ou reduzir proteções por inferência.
+A App dedicada está instalada na organização. O proprietário recusou custos e
+autorizou explicitamente os cinco privados no Free sem os rulesets indisponíveis.
+Usou-se onboarding manual privado documentado em docs/CONSUMER-WORKFLOWS.md do
+manager e o CLI oficial 1.1.2; não foi feito apply parcial do bootstrap automático.
+CI não equivale a PR/review, assinatura ou proteção contra force-push/apagamento.
+Não contratar planos pagos ou tornar repos públicos. A dispensa da YubiKey foi
+reconfirmada; usar apenas a opção de assinatura por comando já descrita acima.
+
+O proprietário autorizou retirar a componente Airflow deste repo ao terminar a
+migração, pois deixará de ser consumidor. O inventário concreto está em
+docs/migration/airflow-consumer-retirement.json. A autorização não dispensa a
+paridade/recuperação e retirada administrativa dos bindings antes da remoção.
+Não apagar dados, estado, secrets, histórico Git, worktrees ou serviços. Preservar
+energy/eredes/ e os workflows/runner cloud, mesmo quando mencionem a branch airflow.

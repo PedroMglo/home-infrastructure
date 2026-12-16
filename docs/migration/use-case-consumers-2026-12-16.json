@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-16",
+  "status": "CONSUMERS_CREATED_SOURCE_CANDIDATES_NOT_DEPLOYED",
+  "manager_source": "e4558a8c077fe7e5a30a840131d4ad55c5646286",
+  "manager_cli_version": "1.1.2",
+  "organization": "PedroMglo-Labs",
+  "plan": "free",
+  "paid_changes": false,
+  "native_ruleset_limitation": "EXPLICITLY_ACCEPTED_BY_OWNER",
+  "bootstrap": "DOCUMENTED_MANUAL_PRIVATE_ONBOARDING_AND_OFFICIAL_LOCAL_CLI",
+  "repositories": [
+    {
+      "repository": "PedroMglo-Labs/home-telemetry",
+      "private": true,
+      "development_branch": "air-dev",
+      "source_sha": "99f6cd6f4178d34be3e4439e2394d6a592f13857",
+      "main_sha": "f299983f20e47a6498276ed688240825d4e2c01e",
+      "dag_candidates": 5,
+      "source_ci": {
+        "main": {
+          "status": "PASS",
+          "url": "https://github.com/PedroMglo-Labs/home-telemetry/actions/runs/49791715465"
+        },
+        "air-dev": {
+          "status": "PASS",
+          "url": "https://github.com/PedroMglo-Labs/home-telemetry/actions/runs/49795476483"
+        }
+      }
+    },
+    {
+      "repository": "PedroMglo-Labs/home-electricity",
+      "private": true,
+      "development_branch": "air-dev",
+      "source_sha": "ad7c6a19e6b4656a7123ee77afacc85e64b1762d",
+      "main_sha": "6aaf054a8c2704b1674aa2e786a97997a5ee7397",
+      "dag_candidates": 3,
+      "source_ci": {
+        "main": {
+          "status": "PASS",
+          "url": "https://github.com/PedroMglo-Labs/home-electricity/actions/runs/49791720642"
+        },
+        "air-dev": {
+          "status": "PASS",
+          "url": "https://github.com/PedroMglo-Labs/home-electricity/actions/runs/49795486594"
+        }
+      }
+    },
+    {
+      "repository": "PedroMglo-Labs/home-climate",
+      "private": true,
+      "development_branch": "air-dev",
+      "source_sha": "db4fba35a427b3b9c3184bb50d48a791d8d357df",
+      "main_sha": "095c1ad023e0fdd2f76b46835f770d1e69ac86af",
+      "dag_candidates": 1,
+      "source_ci": {
+        "main": {
+          "status": "PASS",
+          "url": "https://github.com/PedroMglo-Labs/home-climate/actions/runs/49791726737"
+        },
+        "air-dev": {
+          "status": "PASS",
+          "url": "https://github.com/PedroMglo-Labs/home-climate/actions/runs/49795492068"
+        }
+      }
+    },
+    {
+      "repository": "PedroMglo-Labs/home-water",
+      "private": true,
+      "development_branch": "air-dev",
+      "source_sha": "c47d856012a075b76042538cec57d0001de8388b",
+      "main_sha": "dc4d49f5ab0d430c3eca7aee1aabccd76d79fbc1",
+      "dag_candidates": 1,
+      "source_ci": {
+        "main": {
+          "status": "PASS",
+          "url": "https://github.com/PedroMglo-Labs/home-water/actions/runs/49791731684"
+        },
+        "air-dev": {
+          "status": "PASS",
+          "url": "https://github.com/PedroMglo-Labs/home-water/actions/runs/49795497150"
+        }
+      }
+    },
+    {
+      "repository": "PedroMglo-Labs/home-device-health",
+      "private": true,
+      "development_branch": "air-dev",
+      "source_sha": "fc6b6d22cd109033341d701f1cea09ba5f98948b",
+      "main_sha": "12374506b1377851d00a62e3145f68ad46cadeb2",
+      "dag_candidates": 1,
+      "source_ci": {
+        "main": {
+          "status": "PASS",
+          "url": "https://github.com/PedroMglo-Labs/home-device-health/actions/runs/49791738269"
+        },
+        "air-dev": {
+          "status": "PASS",
+          "url": "https://github.com/PedroMglo-Labs/home-device-health/actions/runs/49795502289"
+        }
+      }
+    }
+  ],
+  "totals": {
+    "repos": 5,
+    "models_ported": 121,
+    "candidate_dags": 11,
+    "target_permanent_dags": 12,
+    "target_temporary_dags": 1,
+    "pending_acquisition_dags": 2,
+    "native_connection_requests": 10,
+    "native_resource_requests": 7,
+    "unit_tests_passed": 81
+  },
+  "checks": {
+    "all_source_ci_main_and_air_dev": "PASS",
+    "all_manager_cli_local": "PASS",
+    "all_dbt_parse": "PASS",
+    "all_airflow_parse_with_synthetic_catalog": "PASS",
+    "missing_registration_guard_rejected": "PASS",
+    "dbt_mocked_failure_optout_attempt_isolation": "PASS"
+  },
+  "not_proven": [
+    "New project registration and source read identities",
+    "Approved runtimes/locks, secrets, volumes and network for each environment",
+    "DEV qualification and real SQL/data security parity",
+    "Matter/Tapo operational acquisition wiring",
+    "dlt state recovery/cutover for new namespaces",
+    "E-REDES archive reconciliation from old acounting to proposed casa_tapo destination",
+    "Data quality tests for climate/water/device health",
+    "Real alerts and connected lineage per new project",
+    "Production promotion and rollback",
+    "Removal of old Casa administrative bindings and code"
+  ],
+  "old_airflow_component_removed": false,
+  "cloud_eredes_collector_moved": false,
+  "private_data_or_secrets_copied": false
+}

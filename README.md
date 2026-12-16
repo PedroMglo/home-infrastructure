@@ -1,15 +1,17 @@
 # Casa Inteligente
 
-Esta branch `airflow` prepara o sucessor completo do projeto: aplicação da casa,
-configuração pública, testes e arquitetura de dados. A consolidação ainda não
-promove a branch para `main`, não instala serviços nem migra dados reais.
+Este repositório conserva a aplicação da casa, configuração pública, testes,
+ferramentas operacionais e coletor E-REDES cloud. A arquitetura de dados está a
+ser separada em cinco consumidores privados na organização PedroMglo-Labs.
+A branch `airflow` preserva a baseline até à qualificação e transição; a criação
+dos novos repos não promove branches, instala serviços ou migra dados reais.
 
 | Área | Conteúdo e responsabilidade |
 |---|---|
 | `seeds/`, `blueprints/` | Configuração inicial pública, dashboards e automações Home Assistant |
 | `home.py`, `lab.py`, `deploy.py`, `home.json` | Ferramentas existentes do HA Container, preservadas para compatibilidade e recuperação histórica |
 | `tests/`, `tools/`, `ci.py` | Regressão da aplicação e diagnóstico de desenvolvimento |
-| [`airflow/`](airflow/README.md) | Orquestração Airflow 3, ingestão dlt, transformação dbt e contratos de recursos |
+| [`airflow/`](airflow/README.md) | Baseline do consumidor Casa em retirada, preservada até ao cutover validado |
 | [`docs/`](docs/succession.md) | Consolidação, operação, inventário das fontes e critérios de promoção |
 
 A instalação Home Assistant em VM continua no seu ambiente atual. As ferramentas
@@ -20,7 +22,21 @@ Não executar arranque, deployment ou restauro destas ferramentas na VM.
 As automações domésticas pertencem ao Home Assistant; o Airflow orquestra a
 arquitetura de dados. Host, serviços globais, rede e gestão da VM pertencem ao
 sysworkspace. Airflow-Management autoriza recursos e deployments de dados pelo
-contrato vigente, com `branch: airflow` e `bundle_path: airflow`.
+contrato vigente. Os novos consumidores usam `air-dev`/development e
+`main`/production, sem herdar grants do consumidor Casa.
+
+| Consumidor | Código candidato |
+| --- | --- |
+| Telemetria | [home-telemetry](https://github.com/PedroMglo-Labs/home-telemetry/tree/air-dev) |
+| Eletricidade | [home-electricity](https://github.com/PedroMglo-Labs/home-electricity/tree/air-dev) |
+| Ambiente interior | [home-climate](https://github.com/PedroMglo-Labs/home-climate/tree/air-dev) |
+| Fugas de água | [home-water](https://github.com/PedroMglo-Labs/home-water/tree/air-dev) |
+| Disponibilidade | [home-device-health](https://github.com/PedroMglo-Labs/home-device-health/tree/air-dev) |
+
+O [registo da separação](docs/migration/use-case-consumers-2026-12-16.md) distingue
+código portado, testes offline e gates pendentes. A componente Airflow deste repo
+será removida após paridade, recuperação e retirada administrativa comprovadas.
+O coletor e o runner E-REDES continuam aqui.
 
 ## Desenvolvimento
 

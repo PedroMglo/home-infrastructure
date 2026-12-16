@@ -3,7 +3,10 @@
 Orientação do proprietário: separar a arquitetura de dados em consumidores na
 organização criada para Airflow, um repositório por caso de uso. O restante
 projeto Casa, serviços e coletor cloud permanecem no repositório atual. Esta
-proposta não cria repositórios, transfere código/dados ou altera deployments.
+análise original não criou repositórios ou alterou deployments. A continuação
+autorizada criou os cinco privados e portou fontes para air-dev; consultar
+docs/migration/use-case-consumers-2026-12-16.md na raiz. Não há deployment ou
+paridade real comprovada por essa criação. O mapa original é preservado abaixo.
 
 ## Divisão recomendada
 
