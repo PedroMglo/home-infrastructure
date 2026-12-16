@@ -58,7 +58,7 @@
       "candidate_models": 15,
       "local_refs_sql_adapted": true,
       "native_deployment_pr": "https://github.com/PedroMglo/Airflow-Management/pull/438",
-      "native_manifest_status": "OPEN_CI_PASS_APPROVED",
+      "native_manifest_status": "MERGED_BY_OWNER",
       "review": {
         "id": 6378691548,
         "executor": "assistant",
@@ -93,7 +93,7 @@
       "candidate_models": 18,
       "local_refs_sql_adapted": true,
       "native_deployment_pr": "https://github.com/PedroMglo/Airflow-Management/pull/439",
-      "native_manifest_status": "OPEN_CI_PASS_APPROVED",
+      "native_manifest_status": "MERGED_BY_OWNER",
       "review": {
         "id": 6378692569,
         "executor": "assistant",
@@ -155,7 +155,7 @@
       "candidate_models": 2,
       "local_refs_sql_adapted": true,
       "native_deployment_pr": "https://github.com/PedroMglo/Airflow-Management/pull/440",
-      "native_manifest_status": "OPEN_CI_PASS_APPROVED",
+      "native_manifest_status": "MERGED_BY_OWNER",
       "review": {
         "id": 6378693604,
         "executor": "assistant",
@@ -444,5 +444,51 @@
     },
     "owned_fixture_containers_and_networks": "REMOVED",
     "host_global_changes": false
+  },
+  "production_path_update": {
+    "date": "2026-12-16",
+    "manager_main": "ba0f9206fd57a36e00d028100a307a08ed3ee9f7",
+    "merged_prs": [
+      438,
+      439,
+      440,
+      449,
+      463
+    ],
+    "last_completed_rollout": {
+      "run_id": 49890770644,
+      "sha": "a7274bf1328b3a608e99a14797b22fc7439feb6e",
+      "dev": "SUCCESS",
+      "prd": "SUCCESS",
+      "qualifies_new_consumer_execution": false
+    },
+    "physical_volume_requests": [
+      477,
+      478
+    ],
+    "telemetry_missing_tls_identities_confirmed": [
+      422,
+      423,
+      424,
+      425
+    ],
+    "runtime_428": "PENDING_CONTROL_NO_ELIGIBLE_DEV_PATH_REPORTED_BY_MANAGER",
+    "runtime_remediation_deferred_by_owner": true,
+    "consumer_fix": {
+      "repository": "PedroMglo-Labs/home-telemetry",
+      "pr": 4,
+      "sha": "3ea229424ecf630bd08bf015488f0e3d8e253e39",
+      "status": "OPEN_SOURCE_CI_PASS_NOT_SELECTED_FOR_DEPLOYMENT",
+      "lock_changed": false,
+      "native_dlt_integration_checks": 10,
+      "python_unit_tests": 38,
+      "native_dbt_builds": 2,
+      "models_per_build": 99,
+      "data_tests_per_build": 161,
+      "unit_tests_per_build": 1,
+      "incomplete_load_regression_reproduced_and_fixed": true,
+      "real_data_or_airflow_live": false
+    },
+    "production_qualified": false
   }
 }

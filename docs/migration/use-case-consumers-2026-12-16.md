@@ -19,13 +19,21 @@ a faturação, a visibilidade do repo antigo ou qualquer serviço.
 - Telemetry mantém air-dev ffa0f2c. #416 e #429 foram integrados pelo proprietário,
   aprovando manifesto DEV e dez pedidos lógicos; #441 publicou o perfil DEV em a7.
   Entrega/verificação não inferidas. PRE-03 continua bloqueado por metadados
-  administrativos em project-bindings e runtime #428 PENDING_CONTROL. A correção
-  de metadados está no draft manager #449; o binding físico dos volumes é separado.
-- Manifesto Water #436 integrado. Eletricidade #438, Clima #439 e Device Health
-  #440 têm deployment/platform-required verdes e aprovação registada pelo
-  assistente via ligação PedroMglo, sob autorização expressa e divulgação no corpo.
-  Estão por integrar; a revisão não foi apresentada como análise humana manual.
-  Source/runtime/recursos/aplicação/produção mantêm os gates próprios.
+  administrativos em project-bindings e runtime #428 PENDING_CONTROL. Os metadados #449 e o binding físico #463 foram integrados; faltam os restantes
+  gates de entrega, mTLS e runtime.
+- Os manifestos Water #436, Eletricidade #438, Clima #439 e Device Health #440
+  foram integrados pelo proprietário. #449 (metadados Telemetry) e #463 (bindings
+  físicos dos volumes DEV) também integrados. Os novos pedidos #477/#478 ainda
+  precisam da decisão nativa; não equivalem a volumes entregues. Quatro identidades
+  mTLS #422–#425 continuam sem registo/entrega comprovados. Runtime #428 sem caminho
+  DEV elegível pela política vigente, segundo o owner do manager.
+- Correções para produção em PR Telemetry #4, SHA 3ea2294, CI verde: no-op antes do
+  replace; recuperação de pacotes pendentes e de artefactos após commit sem
+  recarregar; falha explícita sem trace; dbt exclui catálogo de loads incompletos.
+  Dez checks SQL/dlt reais, 38 testes Python e parser 5 DAGs passaram. A regressão
+  de Recorder incompleto falhou antes da correção; dois builds completos passaram
+  depois (99 modelos +161 data tests +1 unit test cada). Candidato ffa0f2c/lock
+  inalterados. Sem paridade real, execução live ou publicação DP atómica demonstrada.
 - CI: quota API esgotada (reposição 19:02:28 UTC), depois bases/provas obsoletas
   por mudanças na main. Corrigido com refresh nativo das branches e Request
   Deployment forward focado, reutilizando issues #433/#434/#435. Não se alteraram
