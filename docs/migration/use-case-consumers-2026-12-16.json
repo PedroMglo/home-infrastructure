@@ -13,7 +13,7 @@
       "repository": "PedroMglo-Labs/home-telemetry",
       "private": true,
       "development_branch": "air-dev",
-      "source_sha": "9da818c892b67a1e522ce2b6aefe2d86988b975e",
+      "source_sha": "537cc736ebbd16c890c89fd601aa33096cf18c33",
       "main_sha": "f299983f20e47a6498276ed688240825d4e2c01e",
       "dag_candidates": 5,
       "source_ci": {
@@ -23,9 +23,9 @@
         },
         "air-dev": {
           "status": "PASS",
-          "url": "https://github.com/PedroMglo-Labs/home-telemetry/actions/runs/49841588419",
-          "run_id": 49841588419,
-          "sha": "9da818c892b67a1e522ce2b6aefe2d86988b975e"
+          "url": "https://github.com/PedroMglo-Labs/home-telemetry/actions/runs/49844717568",
+          "run_id": 49844717568,
+          "sha": "537cc736ebbd16c890c89fd601aa33096cf18c33"
         }
       },
       "initial_source_sha": "99f6cd6f4178d34be3e4439e2394d6a592f13857"
@@ -173,6 +173,18 @@
       "forbidden_writes_rejected": 4,
       "cross_database_isolation": "NOT_TESTED_SINGLE_DATABASE",
       "unit_and_data_quality_failure_exit": "NONZERO_VERIFIED"
+    },
+    "telemetry_empty_projection": {
+      "status": "PASS_EMPTY_SOURCE_BOOTSTRAP_ONLY",
+      "models_built_twice": 84,
+      "data_tests_per_build": 135,
+      "unit_tests_per_build": 1,
+      "zero_count_legacy_censuses": 23,
+      "zero_count_catalog_censuses": 15,
+      "real_data_parity": false,
+      "airflow_execution": false,
+      "recorder_created_metadata_preserved": true,
+      "numeric_precision_on_nonempty_data": "NOT_PROVEN_BY_EMPTY_TEST"
     }
   },
   "not_proven": [

@@ -14,7 +14,7 @@ main contém a estrutura oficial inicial; air-dev contém a portabilidade candid
 
 | Repo | SHA air-dev | Modelos | DAGs candidatos |
 | --- | --- | ---: | ---: |
-| [PedroMglo-Labs/home-telemetry](https://github.com/PedroMglo-Labs/home-telemetry/tree/air-dev) | `9da818c892b67a1e522ce2b6aefe2d86988b975e` | 84 | 5 |
+| [PedroMglo-Labs/home-telemetry](https://github.com/PedroMglo-Labs/home-telemetry/tree/air-dev) | `537cc736ebbd16c890c89fd601aa33096cf18c33` | 84 | 5 |
 | [PedroMglo-Labs/home-electricity](https://github.com/PedroMglo-Labs/home-electricity/tree/air-dev) | `d2eb6d49c423c327d7cf82b7546027646bc60b3e` | 15 | 3 |
 | [PedroMglo-Labs/home-climate](https://github.com/PedroMglo-Labs/home-climate/tree/air-dev) | `a59f59802f78205768b067a34ae5a9b05afede1f` | 18 | 1 |
 | [PedroMglo-Labs/home-water](https://github.com/PedroMglo-Labs/home-water/tree/air-dev) | `482c6fbfc75c4f852b45549e922829c1d76580bc` | 2 | 1 |
@@ -121,6 +121,24 @@ O proprietário aprovou e foi aberto o pedido administrativo
 para qualificar leitura Matter e secrets Tapo pelo mecanismo existente. O #21
 implementou a generalização de Connections mas não habilitou esses acessos;
 o #357 não concede recursos nem substitui o registo #355.
+
+### Bootstrap completo de Telemetria
+
+Os 84 modelos de home-telemetry executaram dois dbt build reais, com 135 data tests
+e um unit test por build, numa fonte vazia com censos explícitos. Foram corrigidos
+os ramos incompatíveis do UNION Recorder: a projeção atual tinha quatro colunas e
+a histórica cinco; ambas preservam agora created, com contrato dbt enforced do
+catálogo alinhado. O unit test verifica revisão mais recente, fallback e nulos.
+
+Relatório: home-telemetry/airflow/docs/empty-projection-validation-2026-12-16.json,
+com hashes e artefactos nativos privados. A fixture foi removida após validação de
+ownership. Este ensaio prova bootstrap/SQL; não substitui paridade com valores,
+histórico real, ID allocation populado, desempenho ou precisão numérica. Os avisos
+do adapter sobre numeric sem precisão/escala permanecem visíveis nos logs.
+
+Assim, os 121 modelos foram executados em fixtures separadas, com âmbitos diferentes:
+84 em bootstrap vazio e 37 com os casos sintéticos de domínio documentados acima.
+Não comprova integração cross-project, execução Airflow, entrega Marquez ou produção.
 
 ## Sequência que permanece necessária
 
