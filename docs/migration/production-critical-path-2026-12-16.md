@@ -126,3 +126,17 @@ O diff altera apenas projects/dev/home-telemetry.json, selecionando a65469b em
 vez de ffa0f2c. Checks e revisão humana nativos ainda pendentes nesta observação.
 A seleção do manifesto não concede runtime, exceção, Connections, volumes ou
 produção; esses gates e a entrega física continuam independentes.
+
+
+## Manifesto integrado e pedidos específicos v2
+
+O proprietário integrou #491 em 819882f, às 22:16:20 UTC, com deployment e
+platform-required verdes. Manager confirmou DEV PASS nessa revisão. Descoberta
+nativa criou #492 (runtime v2, fingerprint 07053a4245ef...) e #493 (DEPS,
+40a95cc125e5...), vinculados a a65469b, imagem/lock/relatório, cinco DAGs e expiração
+15/01/2027 23:59 UTC. A sessão do manager assume o pedido da decisão administrativa
+exata ao proprietário; a Casa não duplica aprovações, perguntas ou dispatches.
+
+Telemetry #490 continua retida em PRE-03, sem recursos entregues; publicação do
+recibo ainda em curso no último readback. DEV PASS da plataforma não significa
+Telemetry instalada ou validada. Manter a source estável durante reconciliação.

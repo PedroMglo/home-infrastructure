@@ -39,7 +39,7 @@
         "attestation_pr": 487,
         "source_pr": 4,
         "resource_or_exception_approved": false,
-        "native_deployment_request": "ISSUE_490_PR_491_PENDING_NATIVE_ADMISSION"
+        "native_deployment_request": "ISSUE_490_MANIFEST_PR_491_MERGED_RUNTIME_492_DEPS_493_PENDING_DECISION"
       },
       "native_forward_attempt": {
         "run_id": 49911997736,
@@ -57,16 +57,22 @@
         "run_id": 49918229905,
         "manager_sha": "36343fa5374618fbce43422a7100ec883f883054",
         "source_sha": "a65469b1958d83062616a888fc947702eef17c0f",
-        "status": "SUCCESS_NATIVE_REQUEST_AND_PR_CREATED",
+        "status": "MANIFEST_MERGED_NATIVE_RESOURCES_REQUESTED_PREFLIGHT_BLOCKED",
         "prior_dev_recovery": "PASS_CONFIRMED_BY_MANAGER",
         "duplicate_dispatch": false,
         "issue": 490,
         "pull_request": 491,
         "pr_head": "abee037ccda7ab603ffc76d8a83ecc8d15c6d101",
         "source_ci": "PASS",
-        "admission_ci": "PENDING",
-        "human_review": "PENDING",
-        "deployment_effective": false
+        "admission_ci": "PASS",
+        "human_review": "OWNER_MERGED",
+        "deployment_effective": false,
+        "merge_sha": "819882f2cd36738f49f16050caf13efc79984ad0",
+        "merged_at": "2026-12-16T22:16:20Z",
+        "runtime_request": 492,
+        "security_exception_request": 493,
+        "resources_delivered": false,
+        "preflight": "PRE-03_FAIL_NOT_EFFECTIVE"
       }
     },
     {
@@ -463,7 +469,7 @@
     "status": "OPEN_APPROVED_ADMINISTRATIVE_REQUEST_ONLY",
     "access_grants": false
   },
-  "native_runtime_binding_status": "ATTESTED_V2_SOURCE_AND_NATIVE_REQUEST_PUBLISHED_DECISIONS_AND_DELIVERY_PENDING",
+  "native_runtime_binding_status": "RUNTIME_492_AND_DEPS_493_NATIVE_DECISIONS_PENDING_TELEMETRY_PRE03",
   "mesh_architecture": {
     "adr": "https://github.com/PedroMglo/PostgresSQL-Manager/issues/26",
     "mapping": "https://github.com/PedroMglo/PostgresSQL-Manager/issues/27",
@@ -558,7 +564,7 @@
         "attestation_pr": 487,
         "source_pr": 4,
         "resource_or_exception_approved": false,
-        "native_deployment_request": "ISSUE_490_PR_491_PENDING_NATIVE_ADMISSION"
+        "native_deployment_request": "ISSUE_490_MANIFEST_PR_491_MERGED_RUNTIME_492_DEPS_493_PENDING_DECISION"
       }
     },
     "production_qualified": false,
@@ -598,7 +604,9 @@
       "owner_authorized_preparation": true,
       "decision_or_grant_approved": false,
       "status": "PROPOSAL_MERGED_NATIVE_DECISION_PENDING",
-      "merged_at": "2026-12-16T21:55:31Z"
+      "merged_at": "2026-12-16T21:55:31Z",
+      "native_request": 493,
+      "request_fingerprint_prefix": "40a95cc125e5"
     },
     "forward_v2": {
       "run_id": 49911997736,
@@ -610,26 +618,40 @@
       "duplicate_dispatch": false
     },
     "effective_dev_at_last_readback": {
-      "revision": "36343fa5374618fbce43422a7100ec883f883054",
+      "revision": "819882f2cd36738f49f16050caf13efc79984ad0",
       "state": "PASS",
       "target": "36343fa5374618fbce43422a7100ec883f883054",
       "recovery_owner": "Airflow-Management session",
-      "publication_complete": true
+      "publication_complete": false,
+      "publication_status": "IN_PROGRESS_AT_MANAGER_READBACK"
     },
     "forward_v2_retry": {
       "run_id": 49918229905,
       "manager_sha": "36343fa5374618fbce43422a7100ec883f883054",
       "source_sha": "a65469b1958d83062616a888fc947702eef17c0f",
-      "status": "SUCCESS_NATIVE_REQUEST_AND_PR_CREATED",
+      "status": "MANIFEST_MERGED_NATIVE_RESOURCES_REQUESTED_PREFLIGHT_BLOCKED",
       "prior_dev_recovery": "PASS_CONFIRMED_BY_MANAGER",
       "duplicate_dispatch": false,
       "issue": 490,
       "pull_request": 491,
       "pr_head": "abee037ccda7ab603ffc76d8a83ecc8d15c6d101",
       "source_ci": "PASS",
-      "admission_ci": "PENDING",
-      "human_review": "PENDING",
-      "deployment_effective": false
+      "admission_ci": "PASS",
+      "human_review": "OWNER_MERGED",
+      "deployment_effective": false,
+      "merge_sha": "819882f2cd36738f49f16050caf13efc79984ad0",
+      "merged_at": "2026-12-16T22:16:20Z",
+      "runtime_request": 492,
+      "security_exception_request": 493,
+      "resources_delivered": false,
+      "preflight": "PRE-03_FAIL_NOT_EFFECTIVE"
+    },
+    "runtime_v2_request": {
+      "issue": 492,
+      "fingerprint_prefix": "07053a4245ef",
+      "environment": "development",
+      "owner_decision": "REQUESTED_BY_MANAGER_SESSION",
+      "delivered": false
     }
   },
   "production_priority_agreement": {
