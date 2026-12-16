@@ -14,11 +14,11 @@ main contém a estrutura oficial inicial; air-dev contém a portabilidade candid
 
 | Repo | SHA air-dev | Modelos | DAGs candidatos |
 | --- | --- | ---: | ---: |
-| [PedroMglo-Labs/home-telemetry](https://github.com/PedroMglo-Labs/home-telemetry/tree/air-dev) | `99f6cd6f4178d34be3e4439e2394d6a592f13857` | 84 | 5 |
-| [PedroMglo-Labs/home-electricity](https://github.com/PedroMglo-Labs/home-electricity/tree/air-dev) | `ad7c6a19e6b4656a7123ee77afacc85e64b1762d` | 15 | 3 |
-| [PedroMglo-Labs/home-climate](https://github.com/PedroMglo-Labs/home-climate/tree/air-dev) | `db4fba35a427b3b9c3184bb50d48a791d8d357df` | 18 | 1 |
-| [PedroMglo-Labs/home-water](https://github.com/PedroMglo-Labs/home-water/tree/air-dev) | `c47d856012a075b76042538cec57d0001de8388b` | 2 | 1 |
-| [PedroMglo-Labs/home-device-health](https://github.com/PedroMglo-Labs/home-device-health/tree/air-dev) | `fc6b6d22cd109033341d701f1cea09ba5f98948b` | 2 | 1 |
+| [PedroMglo-Labs/home-telemetry](https://github.com/PedroMglo-Labs/home-telemetry/tree/air-dev) | `8724aefbd35fd6f12859ae6aa3e0febbd874f281` | 84 | 5 |
+| [PedroMglo-Labs/home-electricity](https://github.com/PedroMglo-Labs/home-electricity/tree/air-dev) | `a1dd312a5775d039724cf79897da2c6f520d57cf` | 15 | 3 |
+| [PedroMglo-Labs/home-climate](https://github.com/PedroMglo-Labs/home-climate/tree/air-dev) | `7052a5b470e2517a93462493e66201018eb6ea5c` | 18 | 1 |
+| [PedroMglo-Labs/home-water](https://github.com/PedroMglo-Labs/home-water/tree/air-dev) | `296a0e17dfd9630b0af0226437b8e9327e2ca57b` | 2 | 1 |
+| [PedroMglo-Labs/home-device-health](https://github.com/PedroMglo-Labs/home-device-health/tree/air-dev) | `9284c4fc42935663452e28883eeee865ade17d84` | 2 | 1 |
 
 Os 121 modelos incluem variantes históricas de paridade, não apenas os outputs
 finais a manter. As três SQL fixtures do exemplo sintético permanecem recuperáveis
@@ -42,8 +42,8 @@ Os guards de produção da baseline permanecem; DEV e cutover não estão qualif
 - CLI do manager: PASS nos cinco consumidores, incluindo 17 contratos nativos
   preparados (dez Connections e sete recursos worker/Pool), sem aprovações herdadas.
 - Parsing dbt de todos os 121 modelos: PASS, dbt 1.12.8/postgres 1.11.0, container
-  existente de validação, sem rede, secrets ou acesso à base de dados. Testes SQL
-  foram analisados, não executados contra dados.
+  existente de validação, sem rede, secrets ou acesso à base de dados. A análise inicial foi seguida pelos ensaios sintéticos descritos abaixo;
+  não houve acesso a dados reais.
 - Parsing Airflow 3.4.1 com as políticas oficiais: PASS nos 11 DAGs, com catálogo
   administrativo exclusivamente sintético no container; IDs globalmente distintos.
 - Guard oficial rejeitou ausência de registo; mocks dos seis builds provaram
@@ -58,8 +58,61 @@ foi ativado. Novos project_ids exigem registo e identidade read-only de origem,
 runtimes compatíveis, recursos, credenciais e gates por ambiente. A topologia
 proposta usa casa_tapo com schemas próprios; o arquivo antigo E-REDES em acounting
 permanece intacto e precisa de reconciliação/transferência validada antes do cutover.
-Clima/Água/Disponibilidade têm lacunas de data tests próprias a resolver; parsing
-não prova granularidade, resultados ou qualidade.
+Clima/Água/Disponibilidade têm agora testes nativos e builds sintéticos descritos
+abaixo; continuam pendentes paridade e qualidade sobre dados reais.
+
+## Ensaios adicionais executados nesta continuação
+
+- Clima, Água e Disponibilidade: 22 modelos construídos duas vezes com dbt build,
+  dez unit tests e 14 data tests por build, com replay idêntico. Comparação nativa
+  EXCEPT ALL de 11 pares sobre inputs sintéticos: zero diferenças.
+- Quatro escritas proibidas rejeitadas e CONNECT negado aos outros dois fixtures
+  por role, sem superuser nas execuções dbt. Isto só prova as roles sintéticas.
+- dbt test deliberadamente errado terminou com código não zero em cada projeto.
+- Recorder: recuperação nativa dlt após remoção apenas do diretório descartável
+  da pipeline de teste, cursor restaurado em 4 e cinco revisões de quatro eventos.
+  Replay, correções/reversões, precisão, atrasos, watermark regressivo e permissões
+  foram exercitados. Não foi transferido estado antigo da Casa.
+- OpenLineage: processador oficial sobre artefactos reais dos builds sintéticos,
+  60 eventos recolhidos em memória; identidade física dos datasets, parent sintético
+  e filtragem de facets SQL/código verificados. Nenhum evento enviado ao Marquez.
+- Limitação reproduzida: OpenLineage 1.55.0 no modo de artefactos ignora resultados
+  isolados de unit_test. Os cinco helpers passaram a registar WARNING quando não
+  há eventos. Não fabricar eventos nem repetir escritas para remediar observabilidade.
+- A execução SQL detetou aliases lógicos longos que excediam o limite de nomes CTE
+  do PostgreSQL. Os aliases source() foram abreviados nos quatro consumidores
+  derivados; os identifiers físicos permaneceram iguais.
+
+Relatórios sanitizados e hashes estão em airflow/docs/domain-validation-2026-12-16.json
+nos três consumidores de domínio, recorder-validation-2026-12-16.json na Telemetria e
+lineage-validation-2026-12-16.json nos três consumidores de domínio. Os artefactos
+nativos dbt e logs de teste ficam em .private/ dos respetivos projetos. Os containers
+PostgreSQL e redes exclusivos das fixtures foram removidos; nenhum serviço existente
+foi parado ou alterado. Source CI apenas compila/scaneia fontes, não executa estes
+ensaios de integração nem qualifica o deployment.
+
+## Sequência que permanece necessária
+
+1. Registo DEV e checkout privado read-only dos cinco IDs: pedido administrativo
+   [Airflow-Management #355](https://github.com/PedroMglo/Airflow-Management/issues/355),
+   aprovado pelo proprietário para abertura. Não aprova recursos ou produção.
+2. Confirmar topologia e isolamento DEV: base/schemas/roles/Assets, runtimes imutáveis,
+   volumes, rede e secrets. Os DAGs ainda conservam o guard de produção da baseline;
+   adaptar e testar a qualificação DEV após definição do destino autorizado.
+3. Submeter/decidir/entregar os contratos nativos de cada identidade, sem herdar grants
+   Casa; o CLI local PASS não representa aprovação nem entrega.
+4. Concluir aquisição Matter/Tapo através de interface oficial/limitada autorizada;
+   limites em home-telemetry/airflow/docs/acquisition-boundaries.md. Não montar a
+   configuração HA completa nos workers, não criar scheduler/runner alternativo.
+5. DEV real: full/incremental/backfill, concorrência/recuperação, reconciliação de
+   dados antigos, permissões negativas, estado operacional de falhas dbt, alertas,
+   Assets e grafo/privacidade/resiliência OpenLineage no Marquez.
+6. Promoção por contratos e revisão, cutover e rollback comprovados; retirar bindings
+   antigos e só então remover os ficheiros inventariados do consumidor Casa.
+
+Não estamos dependentes apenas de aprovações: os pontos 2, 4 e 5 incluem trabalho
+nos consumidores e testes que ainda não foram realizados. E-REDES permanece limitado
+à funcionalidade existente; o runner/coletor cloud fica no repositório original.
 
 ## Retirada autorizada do consumidor antigo
 

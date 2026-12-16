@@ -1,0 +1,37 @@
+{
+  "home-telemetry": {
+    "conclusion": "success",
+    "databaseId": 49834317413,
+    "headSha": "8724aefbd35fd6f12859ae6aa3e0febbd874f281",
+    "status": "completed",
+    "url": "https://github.com/PedroMglo-Labs/home-telemetry/actions/runs/49834317413"
+  },
+  "home-electricity": {
+    "conclusion": "success",
+    "databaseId": 49834323524,
+    "headSha": "a1dd312a5775d039724cf79897da2c6f520d57cf",
+    "status": "completed",
+    "url": "https://github.com/PedroMglo-Labs/home-electricity/actions/runs/49834323524"
+  },
+  "home-climate": {
+    "conclusion": "success",
+    "databaseId": 49834327170,
+    "headSha": "7052a5b470e2517a93462493e66201018eb6ea5c",
+    "status": "completed",
+    "url": "https://github.com/PedroMglo-Labs/home-climate/actions/runs/49834327170"
+  },
+  "home-water": {
+    "conclusion": "success",
+    "databaseId": 49834332661,
+    "headSha": "296a0e17dfd9630b0af0226437b8e9327e2ca57b",
+    "status": "completed",
+    "url": "https://github.com/PedroMglo-Labs/home-water/actions/runs/49834332661"
+  },
+  "home-device-health": {
+    "conclusion": "success",
+    "databaseId": 49834338651,
+    "headSha": "9284c4fc42935663452e28883eeee865ade17d84",
+    "status": "completed",
+    "url": "https://github.com/PedroMglo-Labs/home-device-health/actions/runs/49834338651"
+  }
+}
