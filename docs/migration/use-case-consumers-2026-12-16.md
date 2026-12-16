@@ -194,6 +194,21 @@ Este segundo run também falhou, agora no POST de criação do issue
 pedido/sucessor novo foi criado. A sessão responsável recebeu este erro distinto;
 esta sessão não fez um novo dispatch nem criou o issue à margem do fluxo nativo.
 
+### Recuperação confirmada do fluxo nativo
+
+A única repetição controlada da sessão do manager, [run 49867074479](https://github.com/PedroMglo/Airflow-Management/actions/runs/49867074479),
+passou na main protegida 2e506f3 sem alterar permissões ou gates. A causa do POST
+403 anterior não ficou estabelecida; não atribuir retroativamente uma causa.
+Foi criado o [pedido #415](https://github.com/PedroMglo/Airflow-Management/issues/415)
+e o [PR #416](https://github.com/PedroMglo/Airflow-Management/pull/416), somente
+projects/dev/home-telemetry.json, air-dev no SHA ffa0f2c5a1177c376e96ed4e205410c70dd115bc.
+Origem/estrutura/contratos/dependências/secrets PASS; route/deployment/platform-required
+verdes no head 970be93. Revisão administrativa humana nativa pendente, pedida ao
+proprietário. Nenhum recurso, runtime ou execução PRD aprovado por esta evidência.
+O merge-only/v1 autoriza só o manifesto; parsing/runtime/autorizações/aplicação
+seguem os gates próprios. #395/#398 continuam vinculados à versão anterior;
+a reconciliação cabe ao fluxo nativo, sem fechar/superseder manualmente.
+
 ## Sequência que permanece necessária
 
 1. Consumidores: completar no-op/hash/revisões/remoções/ACL e processamento seletivo;
