@@ -250,7 +250,26 @@
       "home-device-health": 403,
       "home-electricity": 404
     },
-    "old_prs_require_source_revision_and_revalidation": true
+    "old_prs_require_source_revision_and_revalidation": true,
+    "telemetry_revision_request": {
+      "source_sha": "ffa0f2c5a1177c376e96ed4e205410c70dd115bc",
+      "run": "https://github.com/PedroMglo/Airflow-Management/actions/runs/49865627994",
+      "status": "FAILED_MANAGER_HTTP_403",
+      "plan_and_app_source_checkout": "PASS",
+      "failure": "deployment_requests.py:651 GET collaborator administrator permission returned 403",
+      "issue_created": false,
+      "retried": false,
+      "manager_session_notified": true,
+      "pinned_dispatch_parameter": "commit_sha is reserved for explicit rollback/reactivation selection; forward must discover the authorized branch head",
+      "forward_run": {
+        "url": "https://github.com/PedroMglo/Airflow-Management/actions/runs/49866225459",
+        "dispatched_by": "manager_session",
+        "status": "FAILED_MANAGER_HTTP_403",
+        "failure": "deployment_requests.py:519 POST repos/<manager>/issues returned 403",
+        "issue_created": false,
+        "manager_session_notified": true
+      }
+    }
   },
   "source_capabilities_request": {
     "issue": "https://github.com/PedroMglo/Airflow-Management/issues/357",

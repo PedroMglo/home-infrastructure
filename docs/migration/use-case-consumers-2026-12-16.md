@@ -174,6 +174,26 @@ Aliases nativos não resolvidos substituem URIs fixas da Casa; nenhum Asset foi
 emitido. Não equivale a publicação, lineage ligado, no-op ou execução live.
 Artefactos e limitações: home-telemetry/airflow/docs/mesh-validation-2026-12-16.json.
 
+### Pedido nativo da revisão Telemetry
+
+A única submissão [run 49865627994](https://github.com/PedroMglo/Airflow-Management/actions/runs/49865627994)
+passou planeamento, App token e checkout privado read-only. Falhou no manager,
+`deployment_requests.py:651`, ao consultar a permissão administrativa do ator
+(HTTP 403). Nenhum issue/sucessor foi criado para o SHA ffa0f2c; os pedidos antigos
+mantêm as identidades anteriores. A sessão do manager recebeu a evidência; não
+se repetiu a Action nem se contornou o gate com credenciais pessoais. O problema
+não é falta de minutos ou falha da source CI. Os bindings reais continuam pendentes.
+O PR PostgreSQL #36 é prova de instâncias/restauro em fixtures, não entrega DEV/PRD;
+#29/PR #35 tem COPY/FDW sintéticos em revisão, sem decisão operacional de transporte.
+
+A sessão do manager esclareceu que a seleção explícita `commit_sha` é reservada a
+rollback/reativação. Iniciou a descoberta forward normal, sem esse parâmetro:
+[run 49866225459](https://github.com/PedroMglo/Airflow-Management/actions/runs/49866225459).
+Este segundo run também falhou, agora no POST de criação do issue
+(`deployment_requests.py:519`, HTTP403), não no teste de administrador. Nenhum
+pedido/sucessor novo foi criado. A sessão responsável recebeu este erro distinto;
+esta sessão não fez um novo dispatch nem criou o issue à margem do fluxo nativo.
+
 ## Sequência que permanece necessária
 
 1. Consumidores: completar no-op/hash/revisões/remoções/ACL e processamento seletivo;
