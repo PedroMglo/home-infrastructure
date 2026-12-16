@@ -93,23 +93,32 @@ CLI não é o bloqueio atual. O conector GitHub desta sessão não listou organi
 a via CLI permanece disponível para o fluxo autorizado.
 
 O environment consumer-bootstrap do manager já tem CONSUMER_APP_CLIENT_ID e
-CONSUMER_APP_PRIVATE_KEY configurados. CONSUMER_ORG não foi encontrado no
-repositório nem nesse environment; o workflow atual cairia no owner PedroMglo.
+CONSUMER_APP_PRIVATE_KEY configurados. Na análise inicial faltava CONSUMER_ORG;
+na continuação autorizada foi definido e verificado como PedroMglo-Labs nesse
+environment. A App airflow-consumer-bootstrap foi confirmada na organização,
+ativa, com Contents/Workflows/Administration write e acesso a todos os repos.
+O proprietário escolheu repositórios privados; o bootstrap já impõe private=true.
 
 Antes de aplicar bootstrap:
 
-1. Instalar/autorizar a GitHub App dedicada de consumidores em PedroMglo-Labs,
-   com o âmbito de repositórios necessário ao bootstrap. O manager tem de ficar
-   fora dessa instalação. A Action pede Contents/Workflows/Administration write.
-2. Definir CONSUMER_ORG=PedroMglo-Labs no environment consumer-bootstrap.
+1. Manter a instalação da App e CONSUMER_ORG=PedroMglo-Labs já verificados.
    Reutilizar a credencial da App existente; não transportar private keys para
-   consumidores nem partilhar tokens no chat.
-3. Rever visibilidade/plano: o workflow atual obriga privado e rulesets ativos.
+   consumidores nem partilhar tokens no chat. O manager fica fora da instalação
+   da organização, pois pertence à conta pessoal.
+2. Resolver o plano: o workflow atual obriga privado e rulesets ativos.
    GitHub Free não disponibiliza rulesets para repos privados da organização.
    Privados exigem Team/plano compatível; públicos requerem adaptação explícita
-   do bootstrap, que hoje não expõe essa opção. Nenhuma escolha foi aplicada.
-4. Executar primeiro Bootstrap Consumer com apply=false para cada nome/ID.
-   Só aplicar após revisar destino, visibilidade e proteções.
+   do bootstrap, que hoje não expõe essa opção. O pedido atual é manter privado;
+   não foi contratado um plano pago nem foram reduzidas as proteções.
+3. Os cinco Bootstrap Consumer com apply=false passaram, com destino à organização:
+   [Telemetria](https://github.com/PedroMglo/Airflow-Management/actions/runs/49789672754),
+   [Eletricidade](https://github.com/PedroMglo/Airflow-Management/actions/runs/49789725846),
+   [Clima](https://github.com/PedroMglo/Airflow-Management/actions/runs/49789730636),
+   [Água](https://github.com/PedroMglo/Airflow-Management/actions/runs/49789735810),
+   [Disponibilidade](https://github.com/PedroMglo/Airflow-Management/actions/runs/49789740745).
+   São planos do template, não testes de emissão de token da App, criação ou
+   rulesets privados. A organização continuava sem repos após os planos.
+   apply=true não foi executado devido à incompatibilidade conhecida do plano.
 
 Fontes: docs/CONSUMER-CLI.md, .github/workflows/bootstrap-consumer.yml e
 scripts/consumer_workflow.py do manager; verificações GitHub read-only.

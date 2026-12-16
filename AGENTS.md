@@ -69,3 +69,9 @@ autorizada, usar Bootstrap Consumer do manager para criação remota; o CLI
 airflow-manager só prepara/valida ficheiros locais. Cada novo consumidor passa
 pelo registo, contratos, recursos e gates nativos próprios. Preservar o repo
 atual e os serviços durante a qualificação e transição.
+
+O proprietário escolheu consumidores privados. CONSUMER_ORG=PedroMglo-Labs já
+foi definido no environment consumer-bootstrap e os cinco planos nativos passaram.
+A App dedicada está instalada na organização. O plano Free observado não suporta
+os rulesets exigidos em repos privados: resolver esta dependência antes de apply,
+sem tornar repos públicos, contratar planos pagos ou reduzir proteções por inferência.
