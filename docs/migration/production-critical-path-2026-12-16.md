@@ -140,3 +140,26 @@ exata ao proprietário; a Casa não duplica aprovações, perguntas ou dispatche
 Telemetry #490 continua retida em PRE-03, sem recursos entregues; publicação do
 recibo ainda em curso no último readback. DEV PASS da plataforma não significa
 Telemetry instalada ou validada. Manter a source estável durante reconciliação.
+
+
+## Decisões v2 aprovadas e causa concreta do PRE-03
+
+O proprietário publicou os dois /approve nativos. O bot agrupou só #492/#493
+no PR #494, head 4fee29b, com authorization/platform-required verdes. A revisão
+do diff confirmou dois JSON administrativos, hashes e ambientes exatos. O owner
+integrou #494 em 285131a, às 22:30:15 UTC. Isto aprova runtime e exceção DEV;
+não comprova entrega, aplicação efetiva ou autorização PRD. A sessão do manager
+acompanha os workflows/recibos, sem novo dispatch da Casa.
+
+O PRE-03 foi reproduzido em manager 819882f/source a65469b: índice e contratos
+PASS, render do workload FAIL em Unregistered certificate identity. Faltam no
+credential_refs DEV as quatro identidades #422–#425. Evidência em #490,
+comentário 7787779853; não requer alterar a source.
+
+A evidência operacional PG #12 de 21:00 já confirma CA existente e TLS servidor
+Mesh DEV PASS, mantendo todos os logins TCP bloqueados. CLIENT-PKI continua
+BLOCKED: ledger OpenSSL/seriais/revogação e autoridade/canal do job privado antes
+dos CSR. #47 prepara o binding da CA existente, mas o ensaio sintético não emite
+os certificados Casa. Não confundir TLS servidor com entrega das identidades
+cliente ou prova CONNECT. Nenhuma chave, DDL, dado ou configuração real foi
+acedida/modificada pela Casa nesta verificação.

@@ -38,8 +38,12 @@
         "image": "sha256:079967d254a38c8a5de88fec2fd677eda552d6b57e6b1ca81f698f2482aaf7a7",
         "attestation_pr": 487,
         "source_pr": 4,
-        "resource_or_exception_approved": false,
-        "native_deployment_request": "ISSUE_490_MANIFEST_PR_491_MERGED_RUNTIME_492_DEPS_493_PENDING_DECISION"
+        "resource_or_exception_approved": true,
+        "native_deployment_request": "ISSUE_490_MANIFEST_PR_491_MERGED_RUNTIME_492_DEPS_493_PENDING_DECISION",
+        "approval_scope": "DEVELOPMENT_EXACT_RUNTIME_AND_SECURITY_EXCEPTION",
+        "approval_pr": 494,
+        "approved_manager_sha": "285131a6e0de0916de239daa9d46808326965106",
+        "delivery": "NOT_VERIFIED"
       },
       "native_forward_attempt": {
         "run_id": 49911997736,
@@ -469,7 +473,7 @@
     "status": "OPEN_APPROVED_ADMINISTRATIVE_REQUEST_ONLY",
     "access_grants": false
   },
-  "native_runtime_binding_status": "RUNTIME_492_AND_DEPS_493_NATIVE_DECISIONS_PENDING_TELEMETRY_PRE03",
+  "native_runtime_binding_status": "DEV_RUNTIME_AND_SECURITY_DECISIONS_APPROVED_BY_494_DELIVERY_PENDING_PRE03_MTLS",
   "mesh_architecture": {
     "adr": "https://github.com/PedroMglo/PostgresSQL-Manager/issues/26",
     "mapping": "https://github.com/PedroMglo/PostgresSQL-Manager/issues/27",
@@ -563,8 +567,10 @@
         "image": "sha256:079967d254a38c8a5de88fec2fd677eda552d6b57e6b1ca81f698f2482aaf7a7",
         "attestation_pr": 487,
         "source_pr": 4,
-        "resource_or_exception_approved": false,
-        "native_deployment_request": "ISSUE_490_MANIFEST_PR_491_MERGED_RUNTIME_492_DEPS_493_PENDING_DECISION"
+        "resource_or_exception_approved": true,
+        "native_deployment_request": "ISSUE_490_MANIFEST_PR_491_MERGED_RUNTIME_492_DEPS_493_PENDING_DECISION",
+        "approval_pr": 494,
+        "delivery": "NOT_VERIFIED"
       }
     },
     "production_qualified": false,
@@ -602,11 +608,13 @@
       "runtime_id": "home-telemetry-py312-v2",
       "expires_proposed_utc": "2027-01-15T23:59:00Z",
       "owner_authorized_preparation": true,
-      "decision_or_grant_approved": false,
+      "decision_or_grant_approved": true,
       "status": "PROPOSAL_MERGED_NATIVE_DECISION_PENDING",
       "merged_at": "2026-12-16T21:55:31Z",
       "native_request": 493,
-      "request_fingerprint_prefix": "40a95cc125e5"
+      "request_fingerprint_prefix": "40a95cc125e5",
+      "decision_scope": "EXACT_DEVELOPMENT_ONLY_NOT_DELIVERY_OR_PRODUCTION",
+      "approval_pr": 494
     },
     "forward_v2": {
       "run_id": 49911997736,
@@ -650,8 +658,32 @@
       "issue": 492,
       "fingerprint_prefix": "07053a4245ef",
       "environment": "development",
-      "owner_decision": "REQUESTED_BY_MANAGER_SESSION",
-      "delivered": false
+      "owner_decision": "NATIVE_APPROVAL_BATCH_MERGED",
+      "delivered": false,
+      "approval_pr": 494,
+      "approved_manager_sha": "285131a6e0de0916de239daa9d46808326965106"
+    },
+    "telemetry_pre03_cause": {
+      "manager_sha": "819882f2cd36738f49f16050caf13efc79984ad0",
+      "source_sha": "a65469b1958d83062616a888fc947702eef17c0f",
+      "index_and_contracts": "PASS",
+      "workload_render": "FAIL_UNREGISTERED_CERTIFICATE_IDENTITY",
+      "connection_requests": [
+        422,
+        423,
+        424,
+        425
+      ],
+      "issue_comment": "https://github.com/PedroMglo/Airflow-Management/issues/490#issuecomment-7787779853",
+      "postgres_client_pki": "https://github.com/PedroMglo/PostgresSQL-Manager/issues/12",
+      "source_change_required": false
+    },
+    "postgres_pki_last_public_evidence": {
+      "server_tls": "PASS_LOGINS_TCP_BLOCKED",
+      "client_pki": "BLOCKED_LEDGER_AUTHORITY_PRIVATE_JOB_CHANNEL",
+      "evidence": "https://github.com/PedroMglo/PostgresSQL-Manager/issues/12#issuecomment-7785638677",
+      "existing_issuer_binding_pr": 47,
+      "client_certificate_delivery_confirmed": false
     }
   },
   "production_priority_agreement": {
