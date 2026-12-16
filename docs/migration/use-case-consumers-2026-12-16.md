@@ -8,6 +8,38 @@ alternativa de onboarding manual privado documentada no manager, com CLI oficial
 1.1.2 do commit e4558a8c077fe7e5a30a840131d4ad55c5646286. Não se alterou o manager,
 a faturação, a visibilidade do repo antigo ou qualquer serviço.
 
+## Estado consolidado — após recuperação da CI
+
+- Cinco source CIs verdes. Os quatro derivados usam refs locais e a sua BD canónica;
+  os 37 modelos mantêm SQL compilado idêntico após a substituição declarada de schemas.
+  Duas builds povoadas por domínio, 16 pares EXCEPT ALL/replay sem diferenças,
+  falhas de qualidade e quatro escritas indevidas por role rejeitadas. Não houve
+  transporte real: refs foram semeadas sinteticamente. Ver o JSON e os relatórios
+  mesh-validation-2026-12-16.json de cada consumidor.
+- Telemetry mantém air-dev ffa0f2c. #416 e #429 foram integrados pelo proprietário,
+  aprovando manifesto DEV e dez pedidos lógicos; #441 publicou o perfil DEV em a7.
+  Entrega/verificação não inferidas. PRE-03 continua bloqueado por metadados
+  administrativos em project-bindings e runtime #428 PENDING_CONTROL. A correção
+  de metadados está no draft manager #449; o binding físico dos volumes é separado.
+- Manifesto Water #436 integrado. Eletricidade #438, Clima #439 e Device Health
+  #440 têm deployment/platform-required verdes e aprovação registada pelo
+  assistente via ligação PedroMglo, sob autorização expressa e divulgação no corpo.
+  Estão por integrar; a revisão não foi apresentada como análise humana manual.
+  Source/runtime/recursos/aplicação/produção mantêm os gates próprios.
+- CI: quota API esgotada (reposição 19:02:28 UTC), depois bases/provas obsoletas
+  por mudanças na main. Corrigido com refresh nativo das branches e Request
+  Deployment forward focado, reutilizando issues #433/#434/#435. Não se alteraram
+  checks, credenciais, visibilidade ou permissões. #442 corrigiu no manager um
+  dispatch de publicação vazio. A sessão respetiva executa o rollout e os locks.
+- Teste dlt reproduzível em branch separada test/catalog-state-recovery (d599c6e):
+  filtro de fonte vazia dentro de replace rejeitado porque esvaziou a fixture;
+  preflight antes de pipeline.run preservou dados/zero pacotes. Falha SQL real e
+  perda apenas do diretório local recuperaram o último estado nativo concluído.
+  Não foi implementado no-op de produção nem alterado o candidato air-dev.
+
+O registo detalhado abaixo conserva a evidência histórica, com âmbitos/datas.
+O estado consolidado prevalece sobre pendências históricas entretanto resolvidas.
+
 ## Código publicado
 
 main contém a estrutura oficial inicial; air-dev contém a portabilidade candidata.
@@ -15,10 +47,10 @@ main contém a estrutura oficial inicial; air-dev contém a portabilidade candid
 | Repo | SHA air-dev | Modelos | DAGs candidatos |
 | --- | --- | ---: | ---: |
 | [PedroMglo-Labs/home-telemetry](https://github.com/PedroMglo-Labs/home-telemetry/tree/air-dev) | `ffa0f2c5a1177c376e96ed4e205410c70dd115bc` | 99 | 5 |
-| [PedroMglo-Labs/home-electricity](https://github.com/PedroMglo-Labs/home-electricity/tree/air-dev) | `3dd757f92e0c956b3a88c1b3602a7c02ddf9f21b` | 15 | 3 |
-| [PedroMglo-Labs/home-climate](https://github.com/PedroMglo-Labs/home-climate/tree/air-dev) | `4eda44312065b6ad3c0cd820d11f8e21f27dd2aa` | 18 | 1 |
-| [PedroMglo-Labs/home-water](https://github.com/PedroMglo-Labs/home-water/tree/air-dev) | `28952f29c7f72c6993ced5e8ac4276caa3579065` | 2 | 1 |
-| [PedroMglo-Labs/home-device-health](https://github.com/PedroMglo-Labs/home-device-health/tree/air-dev) | `13e34cb5b95c1780ccb0807915d0627ac5f337ae` | 2 | 1 |
+| [PedroMglo-Labs/home-electricity](https://github.com/PedroMglo-Labs/home-electricity/tree/air-dev) | `57665aca1f81ac6416ef3a701f77f6f6c14d477a` | 15 | 3 |
+| [PedroMglo-Labs/home-climate](https://github.com/PedroMglo-Labs/home-climate/tree/air-dev) | `aa0926c4c834d08b5a4e48cffe2bef0f94e27eb2` | 18 | 1 |
+| [PedroMglo-Labs/home-water](https://github.com/PedroMglo-Labs/home-water/tree/air-dev) | `774a8c9eed04f7adc890044714606ec624c63132` | 2 | 1 |
+| [PedroMglo-Labs/home-device-health](https://github.com/PedroMglo-Labs/home-device-health/tree/air-dev) | `ddc853e3d03551587c451acd6e9810b667736f57` | 2 | 1 |
 
 Os 121 modelos originais incluem variantes históricas de paridade. A revisão mesh
 acrescenta 15 views candidatas de interface em Telemetry, totalizando 136 modelos.
@@ -51,15 +83,17 @@ Os guards de produção da baseline permanecem; DEV e cutover não estão qualif
 - Guard oficial rejeitou ausência de registo; mocks dos seis builds provaram
   opt-out sem credenciais, falha dbt propagada, artefactos por tentativa e ausência
   de password nos argumentos. Isso não constitui execução end-to-end.
-- Testes unitários: 32 Telemetria e 49 Eletricidade PASS; lint/scanner de secrets PASS.
+- Testes unitários iniciais: 32 Telemetria e 49 Eletricidade PASS; a revisão mesh
+  acrescentou dois testes Telemetry (34 no candidato atual); lint/scanner de secrets PASS.
 - Source CI no GitHub: PASS nas main e air-dev dos cinco repos. Os runs e SHAs
   estão registados no JSON e no histórico dos consumidores.
 
 Nenhum dado real foi migrado, nenhum secret/checkpoint copiado e nenhum deployment
 foi ativado. Novos project_ids exigem registo e identidade read-only de origem,
-runtimes compatíveis, recursos, credenciais e gates por ambiente. A topologia
-proposta usa casa_tapo com schemas próprios; o arquivo antigo E-REDES em acounting
-permanece intacto e precisa de reconciliação/transferência validada antes do cutover.
+runtimes compatíveis, recursos, credenciais e gates por ambiente. A proposta inicial de schemas em casa_tapo foi substituída pelo ADR PostgreSQL:
+BDs canónicas por domínio em instâncias DEV/PRD independentes. casa_tapo e o arquivo
+E-REDES em acounting são origens legadas preservadas, ainda sujeitas a reconciliação
+e transferência validada antes do cutover.
 Clima/Água/Disponibilidade têm agora testes nativos e builds sintéticos descritos
 abaixo; continuam pendentes paridade e qualidade sobre dados reais.
 
@@ -231,8 +265,8 @@ O inventário não concede acessos, cria projeções, escolhe transporte ou alte
 1. Consumidores: completar no-op/hash/revisões/remoções/ACL e processamento seletivo;
    validar dados povoados, histórico, precisão e recuperação sem reset de checkpoints.
 2. Fechar interfaces publicadas e o transporte incremental versionado do
-   [PoC #29](https://github.com/PedroMglo/PostgresSQL-Manager/issues/29). Adaptar os
-   quatro derivados para projeções locais em refs; sem ler schemas internos de
+   [PoC #29](https://github.com/PedroMglo/PostgresSQL-Manager/issues/29). Provisionar e ligar o transporte das
+   projeções locais refs já adaptadas nos quatro derivados; sem ler schemas internos de
    Telemetry, SQL cross-database ou FDW nos domínios. Manter modelos de paridade.
 3. Plataforma/PostgreSQL: provisão e verificação por contratos de instâncias,
    Connections/roles, runtimes imutáveis, Pools, volumes e rede de cada ambiente.

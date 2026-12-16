@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-16",
+  "results": [
+    {
+      "project_id": "home-electricity",
+      "source_sha": "57665aca1f81ac6416ef3a701f77f6f6c14d477a",
+      "models_checked": 15,
+      "compiled_sql_differences_after_declared_schema_mapping": [],
+      "schema_mapping": {
+        "home_electricity_raw": "raw",
+        "home_electricity_staging": "staging",
+        "home_electricity_intermediate": "intermediate",
+        "home_electricity_marts": "intermediate",
+        "home_telemetry_staging": "refs",
+        "home_telemetry_intermediate": "refs",
+        "home_telemetry_marts": "refs"
+      },
+      "baseline_manifest_sha256": "39550b2e78943b2bacb942dba095b8d388560da23b3892d34598e8e9973babf8",
+      "new_manifest_sha256": "a4eb38232c2246edf0490777dcb795979ae43a75d826fc503a3e18f79979ee93",
+      "status": "PASS",
+      "scope": "NATIVE_COMPILED_SQL_EQUIVALENCE_EXCEPT_DECLARED_PHYSICAL_SCHEMA_CHANGES"
+    },
+    {
+      "project_id": "home-water",
+      "source_sha": "774a8c9eed04f7adc890044714606ec624c63132",
+      "models_checked": 2,
+      "compiled_sql_differences_after_declared_schema_mapping": [],
+      "schema_mapping": {
+        "home_water_raw": "raw",
+        "home_water_staging": "staging",
+        "home_water_intermediate": "intermediate",
+        "home_water_marts": "intermediate",
+        "home_telemetry_staging": "refs",
+        "home_telemetry_intermediate": "refs",
+        "home_telemetry_marts": "refs"
+      },
+      "baseline_manifest_sha256": "c2945a128d6a9c4350c7aed0fa6a0cffac45de1919d526bf16998913c762fc6b",
+      "new_manifest_sha256": "d9b4d791d49cdb38ca99488735d21b400b42f6b686aead750af0410a3a045e97",
+      "status": "PASS",
+      "scope": "NATIVE_COMPILED_SQL_EQUIVALENCE_EXCEPT_DECLARED_PHYSICAL_SCHEMA_CHANGES"
+    },
+    {
+      "project_id": "home-climate",
+      "source_sha": "aa0926c4c834d08b5a4e48cffe2bef0f94e27eb2",
+      "models_checked": 18,
+      "compiled_sql_differences_after_declared_schema_mapping": [],
+      "schema_mapping": {
+        "home_climate_raw": "raw",
+        "home_climate_staging": "staging",
+        "home_climate_intermediate": "intermediate",
+        "home_climate_marts": "intermediate",
+        "home_telemetry_staging": "refs",
+        "home_telemetry_intermediate": "refs",
+        "home_telemetry_marts": "refs"
+      },
+      "baseline_manifest_sha256": "8e5d6349a5e4d96d951b99998cdd5e95656347194b00d3224fe599c089ec2d9a",
+      "new_manifest_sha256": "c78c3688ce134da941a041cac4aef6794689703aaacbc0f84bbdac733f00176b",
+      "status": "PASS",
+      "scope": "NATIVE_COMPILED_SQL_EQUIVALENCE_EXCEPT_DECLARED_PHYSICAL_SCHEMA_CHANGES"
+    },
+    {
+      "project_id": "home-device-health",
+      "source_sha": "ddc853e3d03551587c451acd6e9810b667736f57",
+      "models_checked": 2,
+      "compiled_sql_differences_after_declared_schema_mapping": [],
+      "schema_mapping": {
+        "home_device_health_raw": "raw",
+        "home_device_health_staging": "staging",
+        "home_device_health_intermediate": "intermediate",
+        "home_device_health_marts": "intermediate",
+        "home_telemetry_staging": "refs",
+        "home_telemetry_intermediate": "refs",
+        "home_telemetry_marts": "refs"
+      },
+      "baseline_manifest_sha256": "49a900107f8fcf5090146ddd3304dbfaf0e4d45d869b9b4586912028e5da39e8",
+      "new_manifest_sha256": "60fac6286ff37692dd49d9d1824d1a69c7549fea34a5f3cd41588b526fa5ba92",
+      "status": "PASS",
+      "scope": "NATIVE_COMPILED_SQL_EQUIVALENCE_EXCEPT_DECLARED_PHYSICAL_SCHEMA_CHANGES"
+    }
+  ],
+  "production_qualification": false,
+  "transport_tested": false,
+  "real_data_parity": false
+}

@@ -10,19 +10,19 @@
   "consumers": [
     {
       "repository": "PedroMglo-Labs/home-electricity",
-      "source_sha": "3dd757f92e0c956b3a88c1b3602a7c02ddf9f21b"
+      "source_sha": "57665aca1f81ac6416ef3a701f77f6f6c14d477a"
     },
     {
       "repository": "PedroMglo-Labs/home-water",
-      "source_sha": "28952f29c7f72c6993ced5e8ac4276caa3579065"
+      "source_sha": "774a8c9eed04f7adc890044714606ec624c63132"
     },
     {
       "repository": "PedroMglo-Labs/home-climate",
-      "source_sha": "4eda44312065b6ad3c0cd820d11f8e21f27dd2aa"
+      "source_sha": "aa0926c4c834d08b5a4e48cffe2bef0f94e27eb2"
     },
     {
       "repository": "PedroMglo-Labs/home-device-health",
-      "source_sha": "13e34cb5b95c1780ccb0807915d0627ac5f337ae"
+      "source_sha": "ddc853e3d03551587c451acd6e9810b667736f57"
     }
   ],
   "declared_consumer_bindings": 32,
@@ -38,7 +38,7 @@
       "source_name": "telemetry_intermediate",
       "source_table": "recorder_restarts",
       "baseline_identifier": "int_iot_recorder_restart_windows",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_INTERMEDIATE_SCHEMA', 'home_telemetry_intermediate') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "iot_energy_outage_balances"
       ],
@@ -60,7 +60,7 @@
       "source_name": "telemetry_intermediate",
       "source_table": "legacy_recorder_restarts",
       "baseline_identifier": "int_legacy_recorder_restart_windows",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_INTERMEDIATE_SCHEMA', 'home_telemetry_intermediate') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "legacy_iot_energy_outage_balances"
       ],
@@ -76,7 +76,7 @@
       "source_name": "telemetry_marts",
       "source_table": "canonical_observations",
       "baseline_identifier": "iot_canonical_observations",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_MARTS_SCHEMA', 'home_telemetry_marts') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "iot_energy_counter_deltas"
       ],
@@ -98,7 +98,7 @@
       "source_name": "telemetry_marts",
       "source_table": "legacy_observations",
       "baseline_identifier": "legacy_iot_canonical_observations",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_MARTS_SCHEMA', 'home_telemetry_marts') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "legacy_iot_energy_counter_deltas"
       ],
@@ -114,7 +114,7 @@
       "source_name": "telemetry_staging",
       "source_table": "channel_sources",
       "baseline_identifier": "stg_catalog_iot_channel_sources",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "iot_energy_outage_balances"
       ],
@@ -136,7 +136,7 @@
       "source_name": "telemetry_staging",
       "source_table": "channels",
       "baseline_identifier": "stg_catalog_iot_channels",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "iot_energy_outage_balances",
         "iot_p410m_hourly_history"
@@ -159,7 +159,7 @@
       "source_name": "telemetry_staging",
       "source_table": "device_models",
       "baseline_identifier": "stg_catalog_iot_device_models",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "iot_p410m_hourly_history"
       ],
@@ -181,7 +181,7 @@
       "source_name": "telemetry_staging",
       "source_table": "devices",
       "baseline_identifier": "stg_catalog_iot_devices",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "iot_energy_outage_balances",
         "iot_p410m_hourly_history"
@@ -204,7 +204,7 @@
       "source_name": "telemetry_staging",
       "source_table": "observations",
       "baseline_identifier": "stg_iot_observations",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "iot_energy_outage_balances"
       ],
@@ -226,7 +226,7 @@
       "source_name": "telemetry_staging",
       "source_table": "tapo_history_receipts",
       "baseline_identifier": "stg_iot_tapo_history_receipts",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "iot_p410m_hourly_history"
       ],
@@ -242,7 +242,7 @@
       "source_name": "telemetry_staging",
       "source_table": "legacy_channel_sources",
       "baseline_identifier": "stg_legacy_iot_channel_sources",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "legacy_iot_energy_outage_balances"
       ],
@@ -258,7 +258,7 @@
       "source_name": "telemetry_staging",
       "source_table": "legacy_channels",
       "baseline_identifier": "stg_legacy_iot_channels",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "legacy_iot_energy_outage_balances",
         "legacy_iot_p410m_hourly_history"
@@ -275,7 +275,7 @@
       "source_name": "telemetry_staging",
       "source_table": "legacy_device_models",
       "baseline_identifier": "stg_legacy_iot_device_models",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "legacy_iot_p410m_hourly_history"
       ],
@@ -291,7 +291,7 @@
       "source_name": "telemetry_staging",
       "source_table": "legacy_devices",
       "baseline_identifier": "stg_legacy_iot_devices",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "legacy_iot_energy_outage_balances",
         "legacy_iot_p410m_hourly_history"
@@ -308,7 +308,7 @@
       "source_name": "telemetry_staging",
       "source_table": "legacy_observations",
       "baseline_identifier": "stg_legacy_iot_observations",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "legacy_iot_energy_outage_balances"
       ],
@@ -324,7 +324,7 @@
       "source_name": "telemetry_staging",
       "source_table": "legacy_tapo_receipts",
       "baseline_identifier": "stg_legacy_iot_raw_tapo_history_receipts",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "legacy_iot_p410m_hourly_history"
       ],
@@ -340,7 +340,7 @@
       "source_name": "telemetry_marts",
       "source_table": "canonical_observations",
       "baseline_identifier": "iot_canonical_observations",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_MARTS_SCHEMA', 'home_telemetry_marts') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "iot_water_leak_events"
       ],
@@ -362,7 +362,7 @@
       "source_name": "telemetry_marts",
       "source_table": "legacy_observations",
       "baseline_identifier": "legacy_iot_canonical_observations",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_MARTS_SCHEMA', 'home_telemetry_marts') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "legacy_iot_water_leak_events"
       ],
@@ -378,7 +378,7 @@
       "source_name": "telemetry_marts",
       "source_table": "canonical_observations",
       "baseline_identifier": "iot_canonical_observations",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_MARTS_SCHEMA', 'home_telemetry_marts') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "iot_dehumidifier_sessions",
         "iot_environment_pairs",
@@ -403,7 +403,7 @@
       "source_name": "telemetry_marts",
       "source_table": "legacy_observations",
       "baseline_identifier": "legacy_iot_canonical_observations",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_MARTS_SCHEMA', 'home_telemetry_marts') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "legacy_iot_dehumidifier_sessions",
         "legacy_iot_environment_pairs",
@@ -422,7 +422,7 @@
       "source_name": "telemetry_staging",
       "source_table": "channel_sources",
       "baseline_identifier": "stg_catalog_iot_channel_sources",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "iot_environment_segments"
       ],
@@ -444,7 +444,7 @@
       "source_name": "telemetry_staging",
       "source_table": "device_locations",
       "baseline_identifier": "stg_catalog_iot_device_location_history",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "iot_environment_segments"
       ],
@@ -466,7 +466,7 @@
       "source_name": "telemetry_staging",
       "source_table": "devices",
       "baseline_identifier": "stg_catalog_iot_devices",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "iot_dehumidifier_sessions"
       ],
@@ -488,7 +488,7 @@
       "source_name": "telemetry_staging",
       "source_table": "locations",
       "baseline_identifier": "stg_catalog_iot_locations",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "iot_room_daily_environment",
         "iot_room_environment",
@@ -512,7 +512,7 @@
       "source_name": "telemetry_staging",
       "source_table": "legacy_channel_sources",
       "baseline_identifier": "stg_legacy_iot_channel_sources",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "legacy_iot_environment_segments"
       ],
@@ -528,7 +528,7 @@
       "source_name": "telemetry_staging",
       "source_table": "legacy_device_locations",
       "baseline_identifier": "stg_legacy_iot_device_location_history",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "legacy_iot_environment_segments"
       ],
@@ -544,7 +544,7 @@
       "source_name": "telemetry_staging",
       "source_table": "legacy_devices",
       "baseline_identifier": "stg_legacy_iot_devices",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "legacy_iot_dehumidifier_sessions"
       ],
@@ -560,7 +560,7 @@
       "source_name": "telemetry_staging",
       "source_table": "legacy_locations",
       "baseline_identifier": "stg_legacy_iot_locations",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "legacy_iot_room_daily_environment",
         "legacy_iot_room_environment",
@@ -578,7 +578,7 @@
       "source_name": "telemetry_marts",
       "source_table": "device_state",
       "baseline_identifier": "iot_device_current_state",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_MARTS_SCHEMA', 'home_telemetry_marts') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "iot_device_availability"
       ],
@@ -600,7 +600,7 @@
       "source_name": "telemetry_marts",
       "source_table": "legacy_device_state",
       "baseline_identifier": "legacy_iot_device_current_state",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_MARTS_SCHEMA', 'home_telemetry_marts') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "legacy_iot_device_availability"
       ],
@@ -616,7 +616,7 @@
       "source_name": "telemetry_staging",
       "source_table": "devices",
       "baseline_identifier": "stg_catalog_iot_devices",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "iot_device_availability"
       ],
@@ -638,7 +638,7 @@
       "source_name": "telemetry_staging",
       "source_table": "legacy_devices",
       "baseline_identifier": "stg_legacy_iot_devices",
-      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "baseline_schema_expression": "refs",
       "models_using_source": [
         "legacy_iot_device_availability"
       ],

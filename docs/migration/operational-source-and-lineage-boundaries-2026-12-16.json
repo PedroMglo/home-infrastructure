@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-16",
+  "scope": "SYNTHETIC_OPENLINEAGE_NAMING_AND_STATIC_SOURCE_AUDIT_ONLY",
+  "openlineage_client_version": "1.55.0",
+  "same_host_port_database_name_collision": true,
+  "ambiguous_identity": {
+    "namespace": "postgres://postgres:5432",
+    "name": "home_telemetry.dp_iot_observations.iot_canonical_observations"
+  },
+  "distinct_synthetic_canonical_hosts_separate_identities": true,
+  "real_bindings_tested": false,
+  "marquez_emission": false,
+  "required_before_production": [
+    "Distinct canonical physical instance identities in DEV/PRD while retaining approved database names",
+    "Convergence of Airflow/dlt/dbt names across hostname aliases",
+    "Negative cross-environment credential/role/network tests",
+    "Correct committed-publication and historical lineage"
+  ],
+  "static_source_views": [
+    "iot_raw.recorder_states -> recorder_live.states/states_meta/state_attributes + iot.source_addresses",
+    "iot_raw.recorder_statistics -> recorder_live.statistics/statistics_short_term/statistics_meta + iot.source_addresses",
+    "ingest_catalog -> iot_raw.migration_legacy_iot (legacy catalog metadata export)"
+  ],
+  "legacy_bridge_retired": false,
+  "operational_recorder_preserved": true,
+  "real_source_ddl_changed": false
+}

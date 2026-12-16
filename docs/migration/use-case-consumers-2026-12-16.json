@@ -23,9 +23,9 @@
         },
         "air-dev": {
           "status": "PASS",
-          "url": "https://github.com/PedroMglo-Labs/home-telemetry/actions/runs/49865051465",
           "run_id": 49865051465,
-          "sha": "ffa0f2c5a1177c376e96ed4e205410c70dd115bc"
+          "sha": "ffa0f2c5a1177c376e96ed4e205410c70dd115bc",
+          "url": "https://github.com/PedroMglo-Labs/home-telemetry/actions/runs/49865051465"
         }
       },
       "initial_source_sha": "99f6cd6f4178d34be3e4439e2394d6a592f13857",
@@ -37,7 +37,7 @@
       "repository": "PedroMglo-Labs/home-electricity",
       "private": true,
       "development_branch": "air-dev",
-      "source_sha": "3dd757f92e0c956b3a88c1b3602a7c02ddf9f21b",
+      "source_sha": "57665aca1f81ac6416ef3a701f77f6f6c14d477a",
       "main_sha": "6aaf054a8c2704b1674aa2e786a97997a5ee7397",
       "dag_candidates": 3,
       "source_ci": {
@@ -47,21 +47,32 @@
         },
         "air-dev": {
           "status": "PASS",
-          "url": "https://github.com/PedroMglo-Labs/home-electricity/actions/runs/49865220369",
-          "run_id": 49865220369,
-          "sha": "3dd757f92e0c956b3a88c1b3602a7c02ddf9f21b"
+          "run_id": 49871196274,
+          "sha": "57665aca1f81ac6416ef3a701f77f6f6c14d477a",
+          "url": "https://github.com/PedroMglo-Labs/home-electricity/actions/runs/49871196274"
         }
       },
       "initial_source_sha": "ad7c6a19e6b4656a7123ee77afacc85e64b1762d",
       "previous_source_sha": "d2eb6d49c423c327d7cf82b7546027646bc60b3e",
       "canonical_database": "home_electricity",
-      "candidate_models": 15
+      "candidate_models": 15,
+      "local_refs_sql_adapted": true,
+      "native_deployment_pr": "https://github.com/PedroMglo/Airflow-Management/pull/438",
+      "native_manifest_status": "OPEN_CI_PASS_APPROVED",
+      "review": {
+        "id": 6378691548,
+        "executor": "assistant",
+        "connection_account": "PedroMglo",
+        "explicit_owner_authorization": true,
+        "automation_disclosed_in_review": true,
+        "scope": "DEV_MANIFEST_ONLY"
+      }
     },
     {
       "repository": "PedroMglo-Labs/home-climate",
       "private": true,
       "development_branch": "air-dev",
-      "source_sha": "4eda44312065b6ad3c0cd820d11f8e21f27dd2aa",
+      "source_sha": "aa0926c4c834d08b5a4e48cffe2bef0f94e27eb2",
       "main_sha": "095c1ad023e0fdd2f76b46835f770d1e69ac86af",
       "dag_candidates": 1,
       "source_ci": {
@@ -71,21 +82,32 @@
         },
         "air-dev": {
           "status": "PASS",
-          "url": "https://github.com/PedroMglo-Labs/home-climate/actions/runs/49865229662",
-          "run_id": 49865229662,
-          "sha": "4eda44312065b6ad3c0cd820d11f8e21f27dd2aa"
+          "run_id": 49871209827,
+          "sha": "aa0926c4c834d08b5a4e48cffe2bef0f94e27eb2",
+          "url": "https://github.com/PedroMglo-Labs/home-climate/actions/runs/49871209827"
         }
       },
       "initial_source_sha": "db4fba35a427b3b9c3184bb50d48a791d8d357df",
       "previous_source_sha": "a59f59802f78205768b067a34ae5a9b05afede1f",
       "canonical_database": "home_climate",
-      "candidate_models": 18
+      "candidate_models": 18,
+      "local_refs_sql_adapted": true,
+      "native_deployment_pr": "https://github.com/PedroMglo/Airflow-Management/pull/439",
+      "native_manifest_status": "OPEN_CI_PASS_APPROVED",
+      "review": {
+        "id": 6378692569,
+        "executor": "assistant",
+        "connection_account": "PedroMglo",
+        "explicit_owner_authorization": true,
+        "automation_disclosed_in_review": true,
+        "scope": "DEV_MANIFEST_ONLY"
+      }
     },
     {
       "repository": "PedroMglo-Labs/home-water",
       "private": true,
       "development_branch": "air-dev",
-      "source_sha": "28952f29c7f72c6993ced5e8ac4276caa3579065",
+      "source_sha": "774a8c9eed04f7adc890044714606ec624c63132",
       "main_sha": "dc4d49f5ab0d430c3eca7aee1aabccd76d79fbc1",
       "dag_candidates": 1,
       "source_ci": {
@@ -95,21 +117,24 @@
         },
         "air-dev": {
           "status": "PASS",
-          "url": "https://github.com/PedroMglo-Labs/home-water/actions/runs/49865225836",
-          "run_id": 49865225836,
-          "sha": "28952f29c7f72c6993ced5e8ac4276caa3579065"
+          "run_id": 49871207121,
+          "sha": "774a8c9eed04f7adc890044714606ec624c63132",
+          "url": "https://github.com/PedroMglo-Labs/home-water/actions/runs/49871207121"
         }
       },
       "initial_source_sha": "c47d856012a075b76042538cec57d0001de8388b",
       "previous_source_sha": "482c6fbfc75c4f852b45549e922829c1d76580bc",
       "canonical_database": "home_water",
-      "candidate_models": 2
+      "candidate_models": 2,
+      "local_refs_sql_adapted": true,
+      "native_deployment_pr": "https://github.com/PedroMglo/Airflow-Management/pull/436",
+      "native_manifest_status": "MERGED"
     },
     {
       "repository": "PedroMglo-Labs/home-device-health",
       "private": true,
       "development_branch": "air-dev",
-      "source_sha": "13e34cb5b95c1780ccb0807915d0627ac5f337ae",
+      "source_sha": "ddc853e3d03551587c451acd6e9810b667736f57",
       "main_sha": "12374506b1377851d00a62e3145f68ad46cadeb2",
       "dag_candidates": 1,
       "source_ci": {
@@ -119,15 +144,26 @@
         },
         "air-dev": {
           "status": "PASS",
-          "url": "https://github.com/PedroMglo-Labs/home-device-health/actions/runs/49865236137",
-          "run_id": 49865236137,
-          "sha": "13e34cb5b95c1780ccb0807915d0627ac5f337ae"
+          "run_id": 49871215472,
+          "sha": "ddc853e3d03551587c451acd6e9810b667736f57",
+          "url": "https://github.com/PedroMglo-Labs/home-device-health/actions/runs/49871215472"
         }
       },
       "initial_source_sha": "fc6b6d22cd109033341d701f1cea09ba5f98948b",
       "previous_source_sha": "6ea4a26a0c8013aff84b1f7341e4f17305b3d552",
       "canonical_database": "home_device_health",
-      "candidate_models": 2
+      "candidate_models": 2,
+      "local_refs_sql_adapted": true,
+      "native_deployment_pr": "https://github.com/PedroMglo/Airflow-Management/pull/440",
+      "native_manifest_status": "OPEN_CI_PASS_APPROVED",
+      "review": {
+        "id": 6378693604,
+        "executor": "assistant",
+        "connection_account": "PedroMglo",
+        "explicit_owner_authorization": true,
+        "automation_disclosed_in_review": true,
+        "scope": "DEV_MANIFEST_ONLY"
+      }
     }
   ],
   "totals": {
@@ -228,6 +264,62 @@
       "missing_restricted_receipt_bindings": 2,
       "transport_or_access_approved": false,
       "publication_atomicity_qualified": false
+    },
+    "four_domain_local_refs": {
+      "status": "PASS_POPULATED_SYNTHETIC_ONLY",
+      "models_built_twice": 37,
+      "unit_tests_per_aggregate_build": 18,
+      "data_tests_per_aggregate_build": 42,
+      "parity_pairs": 16,
+      "except_all_differences": 0,
+      "replay_identical": true,
+      "forbidden_writes_rejected_per_role": 4,
+      "cross_instance_isolation": "NOT_TESTED",
+      "compiled_sql_equivalent_after_schema_mapping": 37,
+      "real_transport_tested": false,
+      "native_dags_parsed": 6,
+      "conditional_products_reject_production_before_credentials": 3
+    },
+    "ci_recovery": {
+      "status": "PASS_ON_CURRENT_HEADS",
+      "scope": "THREE_DEV_MANIFEST_PRS",
+      "api_quota_reset": "2026-12-16T19:02:28+00:00",
+      "causes": [
+        "Workflow GitHub API quota exhausted",
+        "Branches behind current protected main",
+        "Candidate proof stale after changes to scripts/policy inputs"
+      ],
+      "resolution": [
+        "Waited for reset and retried failed jobs once",
+        "Updated only three PR branches via native API with expected head SHA",
+        "Renewed candidate proofs through targeted forward Request Deployment and reused existing issues/PRs",
+        "Reran failed jobs only after current proof; deployment and platform-required passed"
+      ],
+      "runs": {
+        "home-electricity": 49883248924,
+        "home-climate": 49883270825,
+        "home-device-health": 49883280247
+      },
+      "approvals": {
+        "home-electricity": 6378691548,
+        "home-climate": 6378692569,
+        "home-device-health": 6378693604
+      },
+      "gates_relaxed": false,
+      "credentials_changed": false,
+      "merge_performed_by_this_session": false
+    },
+    "catalog_state_poc": {
+      "status": "PASS_WITH_UNSAFE_OPTION_REJECTED",
+      "branch": "test/catalog-state-recovery",
+      "commit": "d599c6e",
+      "production_no_op_implemented": false,
+      "native_state_recovery_after_terminal_sql_failure": true,
+      "local_pipeline_dir_removed_only_in_fixture": true,
+      "replace_resource_empty_filter_emptied_fixture_table": true,
+      "guard_before_pipeline_run_preserved_data": true,
+      "custom_checkpoint_table": false,
+      "current_air_dev_changed": false
     }
   },
   "not_proven": [
@@ -236,13 +328,13 @@
     "Populated Telemetry historical parity/precision and preservation of old checkpoints",
     "Incremental no-op, selective dbt processing and post-commit changed-publication Assets",
     "Authorized published interfaces, local refs projections and transfer PoC decision #29",
-    "Adapt remaining four consumers DAGs/dbt to canonical domain layers and local refs",
     "Matter/Tapo operational acquisition wiring and qualified source access #357",
     "E-REDES reconciliation from legacy acounting to home_electricity, preserving existing collector",
     "DEV live end-to-end including negative security, recovery, alerts and connected Marquez lineage",
     "Coverage evidence before activating conditional Climate, Water Leakage and Device Reliability",
     "Production admission/promotion, parity cutover and code/data/schema/checkpoint rollback",
-    "Retire old Casa bindings and remove old consumer code/local PIF after gates"
+    "Retire old Casa bindings and remove old consumer code/local PIF after gates",
+    "Wire and provision the refs transport; SQL now uses local refs but fixtures were preseeded"
   ],
   "old_airflow_component_removed": false,
   "cloud_eredes_collector_moved": false,
@@ -264,7 +356,7 @@
     "telemetry_revision_request": {
       "source_sha": "ffa0f2c5a1177c376e96ed4e205410c70dd115bc",
       "run": "https://github.com/PedroMglo/Airflow-Management/actions/runs/49867074479",
-      "status": "DEV_MANIFEST_MERGED_RUNTIME_RESOURCES_AND_APPLICATION_PENDING",
+      "status": "DEV_MANIFEST_AND_LOGICAL_RESOURCE_REQUESTS_MERGED_PREFLIGHT_BLOCKED",
       "plan_and_app_source_checkout": "PASS",
       "failure": "deployment_requests.py:651 GET collaborator administrator permission returned 403",
       "issue_created": true,
@@ -285,12 +377,30 @@
       "admission_checks": "PASS",
       "administrative_review": "NATIVE_HUMAN_REVIEW_AND_MERGE_COMPLETED",
       "manifest_only": true,
-      "resources_approved": false,
+      "resources_approved": true,
       "production_approved": false,
       "recovery": "Manager session performed one controlled forward discovery on protected main 2e506f3; no permissions/gates changed; POST 403 cause not conclusively established.",
       "merged_at": "2026-12-16T18:08:15Z",
       "manifest_approved": true,
-      "downstream_interface_inventory": "telemetry-consumer-interface-gap-2026-12-16.json"
+      "downstream_interface_inventory": "telemetry-consumer-interface-gap-2026-12-16.json",
+      "resources_delivered": false,
+      "resource_approval_pr": "https://github.com/PedroMglo/Airflow-Management/pull/429",
+      "resource_approval_merged_at": "2026-12-16T18:23:40Z",
+      "execution_profile_pr": "https://github.com/PedroMglo/Airflow-Management/pull/441",
+      "execution_profile_status": "MERGED_IN_A7A79B5",
+      "current_preflight_blockers": [
+        "Missing administrative components/dbt/volume metadata in project-bindings (manager draft PR449)",
+        "Runtime #428 remains PENDING_CONTROL; no central attested Docker binding",
+        "Physical database/roles/secrets/network/storage not verified"
+      ],
+      "manager_metadata_pr": "https://github.com/PedroMglo/Airflow-Management/pull/449",
+      "runtime_issue": "https://github.com/PedroMglo/Airflow-Management/issues/428"
+    },
+    "derived_manifest_prs": {
+      "home-water": 436,
+      "home-electricity": 438,
+      "home-climate": 439,
+      "home-device-health": 440
     }
   },
   "source_capabilities_request": {
@@ -318,5 +428,21 @@
     "federation": "VIRTUAL_READ_ONLY_ONLY",
     "no_op_qualified": false,
     "operational_authorization_inherited": false
+  },
+  "storage_records": {
+    "test_worktree": {
+      "repository": "PedroMglo-Labs/home-telemetry",
+      "branch": "test/catalog-state-recovery",
+      "tier": "T1",
+      "owner": "home-telemetry",
+      "retention": "Until test review/migration rollback decision; no automatic removal"
+    },
+    "fixture_artifacts": {
+      "tier": "T2",
+      "owner": "respective consumer",
+      "retention": "Review after 14 days; retain native evidence until migration/rollback review; no automatic deletion"
+    },
+    "owned_fixture_containers_and_networks": "REMOVED",
+    "host_global_changes": false
   }
 }
