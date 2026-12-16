@@ -13,7 +13,7 @@
       "repository": "PedroMglo-Labs/home-telemetry",
       "private": true,
       "development_branch": "air-dev",
-      "source_sha": "537cc736ebbd16c890c89fd601aa33096cf18c33",
+      "source_sha": "ffa0f2c5a1177c376e96ed4e205410c70dd115bc",
       "main_sha": "f299983f20e47a6498276ed688240825d4e2c01e",
       "dag_candidates": 5,
       "source_ci": {
@@ -23,18 +23,21 @@
         },
         "air-dev": {
           "status": "PASS",
-          "url": "https://github.com/PedroMglo-Labs/home-telemetry/actions/runs/49844717568",
-          "run_id": 49844717568,
-          "sha": "537cc736ebbd16c890c89fd601aa33096cf18c33"
+          "url": "https://github.com/PedroMglo-Labs/home-telemetry/actions/runs/49865051465",
+          "run_id": 49865051465,
+          "sha": "ffa0f2c5a1177c376e96ed4e205410c70dd115bc"
         }
       },
-      "initial_source_sha": "99f6cd6f4178d34be3e4439e2394d6a592f13857"
+      "initial_source_sha": "99f6cd6f4178d34be3e4439e2394d6a592f13857",
+      "previous_source_sha": "537cc736ebbd16c890c89fd601aa33096cf18c33",
+      "canonical_database": "home_telemetry",
+      "candidate_models": 99
     },
     {
       "repository": "PedroMglo-Labs/home-electricity",
       "private": true,
       "development_branch": "air-dev",
-      "source_sha": "d2eb6d49c423c327d7cf82b7546027646bc60b3e",
+      "source_sha": "3dd757f92e0c956b3a88c1b3602a7c02ddf9f21b",
       "main_sha": "6aaf054a8c2704b1674aa2e786a97997a5ee7397",
       "dag_candidates": 3,
       "source_ci": {
@@ -44,18 +47,21 @@
         },
         "air-dev": {
           "status": "PASS",
-          "url": "https://github.com/PedroMglo-Labs/home-electricity/actions/runs/49841876331",
-          "run_id": 49841876331,
-          "sha": "d2eb6d49c423c327d7cf82b7546027646bc60b3e"
+          "url": "https://github.com/PedroMglo-Labs/home-electricity/actions/runs/49865220369",
+          "run_id": 49865220369,
+          "sha": "3dd757f92e0c956b3a88c1b3602a7c02ddf9f21b"
         }
       },
-      "initial_source_sha": "ad7c6a19e6b4656a7123ee77afacc85e64b1762d"
+      "initial_source_sha": "ad7c6a19e6b4656a7123ee77afacc85e64b1762d",
+      "previous_source_sha": "d2eb6d49c423c327d7cf82b7546027646bc60b3e",
+      "canonical_database": "home_electricity",
+      "candidate_models": 15
     },
     {
       "repository": "PedroMglo-Labs/home-climate",
       "private": true,
       "development_branch": "air-dev",
-      "source_sha": "a59f59802f78205768b067a34ae5a9b05afede1f",
+      "source_sha": "4eda44312065b6ad3c0cd820d11f8e21f27dd2aa",
       "main_sha": "095c1ad023e0fdd2f76b46835f770d1e69ac86af",
       "dag_candidates": 1,
       "source_ci": {
@@ -65,18 +71,21 @@
         },
         "air-dev": {
           "status": "PASS",
-          "url": "https://github.com/PedroMglo-Labs/home-climate/actions/runs/49841595493",
-          "run_id": 49841595493,
-          "sha": "a59f59802f78205768b067a34ae5a9b05afede1f"
+          "url": "https://github.com/PedroMglo-Labs/home-climate/actions/runs/49865229662",
+          "run_id": 49865229662,
+          "sha": "4eda44312065b6ad3c0cd820d11f8e21f27dd2aa"
         }
       },
-      "initial_source_sha": "db4fba35a427b3b9c3184bb50d48a791d8d357df"
+      "initial_source_sha": "db4fba35a427b3b9c3184bb50d48a791d8d357df",
+      "previous_source_sha": "a59f59802f78205768b067a34ae5a9b05afede1f",
+      "canonical_database": "home_climate",
+      "candidate_models": 18
     },
     {
       "repository": "PedroMglo-Labs/home-water",
       "private": true,
       "development_branch": "air-dev",
-      "source_sha": "482c6fbfc75c4f852b45549e922829c1d76580bc",
+      "source_sha": "28952f29c7f72c6993ced5e8ac4276caa3579065",
       "main_sha": "dc4d49f5ab0d430c3eca7aee1aabccd76d79fbc1",
       "dag_candidates": 1,
       "source_ci": {
@@ -86,18 +95,21 @@
         },
         "air-dev": {
           "status": "PASS",
-          "url": "https://github.com/PedroMglo-Labs/home-water/actions/runs/49841600384",
-          "run_id": 49841600384,
-          "sha": "482c6fbfc75c4f852b45549e922829c1d76580bc"
+          "url": "https://github.com/PedroMglo-Labs/home-water/actions/runs/49865225836",
+          "run_id": 49865225836,
+          "sha": "28952f29c7f72c6993ced5e8ac4276caa3579065"
         }
       },
-      "initial_source_sha": "c47d856012a075b76042538cec57d0001de8388b"
+      "initial_source_sha": "c47d856012a075b76042538cec57d0001de8388b",
+      "previous_source_sha": "482c6fbfc75c4f852b45549e922829c1d76580bc",
+      "canonical_database": "home_water",
+      "candidate_models": 2
     },
     {
       "repository": "PedroMglo-Labs/home-device-health",
       "private": true,
       "development_branch": "air-dev",
-      "source_sha": "6ea4a26a0c8013aff84b1f7341e4f17305b3d552",
+      "source_sha": "13e34cb5b95c1780ccb0807915d0627ac5f337ae",
       "main_sha": "12374506b1377851d00a62e3145f68ad46cadeb2",
       "dag_candidates": 1,
       "source_ci": {
@@ -107,12 +119,15 @@
         },
         "air-dev": {
           "status": "PASS",
-          "url": "https://github.com/PedroMglo-Labs/home-device-health/actions/runs/49841607128",
-          "run_id": 49841607128,
-          "sha": "6ea4a26a0c8013aff84b1f7341e4f17305b3d552"
+          "url": "https://github.com/PedroMglo-Labs/home-device-health/actions/runs/49865236137",
+          "run_id": 49865236137,
+          "sha": "13e34cb5b95c1780ccb0807915d0627ac5f337ae"
         }
       },
-      "initial_source_sha": "fc6b6d22cd109033341d701f1cea09ba5f98948b"
+      "initial_source_sha": "fc6b6d22cd109033341d701f1cea09ba5f98948b",
+      "previous_source_sha": "6ea4a26a0c8013aff84b1f7341e4f17305b3d552",
+      "canonical_database": "home_device_health",
+      "candidate_models": 2
     }
   ],
   "totals": {
@@ -124,10 +139,13 @@
     "pending_acquisition_dags": 2,
     "native_connection_requests": 10,
     "native_resource_requests": 7,
-    "unit_tests_passed": 81,
+    "unit_tests_passed": 83,
     "native_runtime_requests": 5,
     "native_access_requests": 16,
-    "native_contract_requests": 38
+    "native_contract_requests": 38,
+    "models_preserved": 121,
+    "new_dp_interface_views": 15,
+    "candidate_models_total": 136
   },
   "checks": {
     "all_source_ci_main_and_air_dev": "PASS",
@@ -185,34 +203,79 @@
       "airflow_execution": false,
       "recorder_created_metadata_preserved": true,
       "numeric_precision_on_nonempty_data": "NOT_PROVEN_BY_EMPTY_TEST"
+    },
+    "telemetry_mesh_candidate": {
+      "status": "PASS_SYNTHETIC_EMPTY_AND_OFFLINE_ONLY",
+      "original_models_preserved": 84,
+      "new_interface_views": 15,
+      "models_built_twice": 99,
+      "native_data_tests_per_build": 161,
+      "native_unit_tests_per_build": 1,
+      "native_airflow_dags_parsed": 5,
+      "python_tests_passed": 34,
+      "candidate_data_products": 2,
+      "default_dp_models": 0,
+      "physical_asset_events_emitted": 0,
+      "real_data_parity": false,
+      "production_qualified": false
     }
   },
   "not_proven": [
-    "New project registration and source read identities",
-    "Approved runtimes/locks, secrets, volumes and network for each environment",
-    "DEV qualification and real SQL/data security parity",
-    "Matter/Tapo operational acquisition wiring",
-    "E-REDES archive reconciliation from old acounting to proposed casa_tapo destination",
-    "Real alerts and connected lineage per new project",
-    "Production promotion and rollback",
-    "Removal of old Casa administrative bindings and code",
-    "Real-data quality/parity and cutover of old Casa checkpoint identities (Recorder synthetic recovery proved)",
-    "Canonical DEV database/schema/role and Assets identity; current DAGs retain production guard",
-    "Actual Airflow quality-failure lineage, delivery/alerts and Marquez persistence; isolated unit_test artifact has no events"
+    "Per-project runtime qualification, resource approval/delivery/verification and environment bindings",
+    "Domain PostgreSQL instances, roles, schemas and real isolation/least privilege",
+    "Populated Telemetry historical parity/precision and preservation of old checkpoints",
+    "Incremental no-op, selective dbt processing and post-commit changed-publication Assets",
+    "Authorized published interfaces, local refs projections and transfer PoC decision #29",
+    "Adapt remaining four consumers DAGs/dbt to canonical domain layers and local refs",
+    "Matter/Tapo operational acquisition wiring and qualified source access #357",
+    "E-REDES reconciliation from legacy acounting to home_electricity, preserving existing collector",
+    "DEV live end-to-end including negative security, recovery, alerts and connected Marquez lineage",
+    "Coverage evidence before activating conditional Climate, Water Leakage and Device Reliability",
+    "Production admission/promotion, parity cutover and code/data/schema/checkpoint rollback",
+    "Retire old Casa bindings and remove old consumer code/local PIF after gates"
   ],
   "old_airflow_component_removed": false,
   "cloud_eredes_collector_moved": false,
   "private_data_or_secrets_copied": false,
   "manager_registration": {
     "issue": "https://github.com/PedroMglo/Airflow-Management/issues/355",
-    "status": "OPEN_ADMINISTRATIVE_REQUEST_ONLY",
+    "status": "DEV_REGISTERED_READ_ONLY_SOURCE_VERIFIED",
     "resources_approved": false,
-    "production_approved": false
+    "production_approved": false,
+    "effective_deployments": false,
+    "pending_native_deployment_prs": {
+      "home-telemetry": 398,
+      "home-climate": 399,
+      "home-water": 400,
+      "home-device-health": 403,
+      "home-electricity": 404
+    },
+    "old_prs_require_source_revision_and_revalidation": true
   },
   "source_capabilities_request": {
     "issue": "https://github.com/PedroMglo/Airflow-Management/issues/357",
     "status": "OPEN_APPROVED_ADMINISTRATIVE_REQUEST_ONLY",
     "access_grants": false
   },
-  "native_runtime_binding_status": "PROPOSED_PYTHON_PENDING_CONTROL_NOT_DELIVERED"
+  "native_runtime_binding_status": "PROPOSED_PYTHON_PENDING_CONTROL_NOT_DELIVERED",
+  "mesh_architecture": {
+    "adr": "https://github.com/PedroMglo/PostgresSQL-Manager/issues/26",
+    "mapping": "https://github.com/PedroMglo/PostgresSQL-Manager/issues/27",
+    "transfer_poc": "https://github.com/PedroMglo/PostgresSQL-Manager/issues/29",
+    "parity_cutover": "https://github.com/PedroMglo/PostgresSQL-Manager/issues/30",
+    "approved_dp_catalog": 16,
+    "priority_products": 13,
+    "conditional_products": 3,
+    "one_database_per_domain": true,
+    "separate_dev_prd_instances": true,
+    "environment_from_binding": true,
+    "legacy_sources_preserved": [
+      "casa_tapo",
+      "acounting"
+    ],
+    "domain_fdw": false,
+    "federation": "VIRTUAL_READ_ONLY_ONLY",
+    "no_op_qualified": false,
+    "operational_authorization_inherited": false
+  }
 }

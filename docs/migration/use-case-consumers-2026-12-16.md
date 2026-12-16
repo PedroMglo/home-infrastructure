@@ -14,13 +14,15 @@ main contém a estrutura oficial inicial; air-dev contém a portabilidade candid
 
 | Repo | SHA air-dev | Modelos | DAGs candidatos |
 | --- | --- | ---: | ---: |
-| [PedroMglo-Labs/home-telemetry](https://github.com/PedroMglo-Labs/home-telemetry/tree/air-dev) | `537cc736ebbd16c890c89fd601aa33096cf18c33` | 84 | 5 |
-| [PedroMglo-Labs/home-electricity](https://github.com/PedroMglo-Labs/home-electricity/tree/air-dev) | `d2eb6d49c423c327d7cf82b7546027646bc60b3e` | 15 | 3 |
-| [PedroMglo-Labs/home-climate](https://github.com/PedroMglo-Labs/home-climate/tree/air-dev) | `a59f59802f78205768b067a34ae5a9b05afede1f` | 18 | 1 |
-| [PedroMglo-Labs/home-water](https://github.com/PedroMglo-Labs/home-water/tree/air-dev) | `482c6fbfc75c4f852b45549e922829c1d76580bc` | 2 | 1 |
-| [PedroMglo-Labs/home-device-health](https://github.com/PedroMglo-Labs/home-device-health/tree/air-dev) | `6ea4a26a0c8013aff84b1f7341e4f17305b3d552` | 2 | 1 |
+| [PedroMglo-Labs/home-telemetry](https://github.com/PedroMglo-Labs/home-telemetry/tree/air-dev) | `ffa0f2c5a1177c376e96ed4e205410c70dd115bc` | 99 | 5 |
+| [PedroMglo-Labs/home-electricity](https://github.com/PedroMglo-Labs/home-electricity/tree/air-dev) | `3dd757f92e0c956b3a88c1b3602a7c02ddf9f21b` | 15 | 3 |
+| [PedroMglo-Labs/home-climate](https://github.com/PedroMglo-Labs/home-climate/tree/air-dev) | `4eda44312065b6ad3c0cd820d11f8e21f27dd2aa` | 18 | 1 |
+| [PedroMglo-Labs/home-water](https://github.com/PedroMglo-Labs/home-water/tree/air-dev) | `28952f29c7f72c6993ced5e8ac4276caa3579065` | 2 | 1 |
+| [PedroMglo-Labs/home-device-health](https://github.com/PedroMglo-Labs/home-device-health/tree/air-dev) | `13e34cb5b95c1780ccb0807915d0627ac5f337ae` | 2 | 1 |
 
-Os 121 modelos incluem variantes históricas de paridade, não apenas os outputs
+Os 121 modelos originais incluem variantes históricas de paridade. A revisão mesh
+acrescenta 15 views candidatas de interface em Telemetry, totalizando 136 modelos.
+As views pertencem a dois DPs; não são 15 produtos novos. Os modelos não são apenas os outputs
 finais a manter. As três SQL fixtures do exemplo sintético permanecem recuperáveis
 na baseline Git; não viraram um novo caso de uso ou modelos de negócio. Fontes
 e testes de ingestão foram separados em Telemetria/Eletricidade; os restantes
@@ -140,28 +142,60 @@ Assim, os 121 modelos foram executados em fixtures separadas, com âmbitos difer
 84 em bootstrap vazio e 37 com os casos sintéticos de domínio documentados acima.
 Não comprova integração cross-project, execução Airflow, entrega Marquez ou produção.
 
+## Atualização normativa mesh — 16/12/2026
+
+O [registo DEV #355](https://github.com/PedroMglo/Airflow-Management/issues/355)
+foi concluído com source App read-only verificado para os cinco consumidores.
+Não há manifestos efetivos, runtimes aprovados ou bindings PostgreSQL entregues
+para estes IDs. Os PRs DEV #398/#399/#400/#403/#404 referem versões anteriores e
+ficam por promover até revisão de fonte/base e gates. A CLI local antiga continua
+sem evidência remota, pelo que o seu onboarding UNVERIFIED não contradiz o registo.
+
+O [ADR PostgreSQL #26](https://github.com/PedroMglo/PostgresSQL-Manager/issues/26)
+e [mapping #27](https://github.com/PedroMglo/PostgresSQL-Manager/issues/27) aprovam
+DEV/PRD em instâncias independentes, nomes canónicos idênticos por domínio e
+ambiente determinado pelo binding: home_telemetry, home_electricity, home_water,
+home_climate e home_device_health para estes consumidores. casa_tapo e acounting
+são origens legadas preservadas, não destinos do mesh. Os oito pedidos de destino
+PostgreSQL foram corrigidos; os dois reads legacy mantêm o âmbito de origem.
+
+O catálogo aprovado totaliza 16 DPs (13 prioritários e três condicionados),
+incluindo Core e Knowledge coordenados pelos respetivos owners. Não confundir
+repositórios, DAGs, modelos e Data Products. Climate, Water Leakage e Device
+Reliability só ativam com cobertura real comprovada. A primeira implementação
+usa apenas fontes existentes/autorizadas; não desenvolve nova recolha E-REDES.
+
+Telemetry preserva os 84 modelos/lógica e adota raw/staging/intermediate, com 15
+views candidatas em dp_iot_device_registry e dp_iot_observations. Dois manifestos
+JSON Schema locais, default deny e publicação desativada por defeito. Duas builds
+PG18.4/dbt1.12.8 passam 99 modelos, 161 data tests e um unit test cada; 34 testes
+Python e parse dos cinco DAGs com políticas d64 do manager também passam.
+Aliases nativos não resolvidos substituem URIs fixas da Casa; nenhum Asset foi
+emitido. Não equivale a publicação, lineage ligado, no-op ou execução live.
+Artefactos e limitações: home-telemetry/airflow/docs/mesh-validation-2026-12-16.json.
+
 ## Sequência que permanece necessária
 
-1. Registo DEV e checkout privado read-only dos cinco IDs: pedido administrativo
-   [Airflow-Management #355](https://github.com/PedroMglo/Airflow-Management/issues/355),
-   aprovado pelo proprietário para abertura. Não aprova recursos ou produção.
-2. Confirmar topologia e isolamento DEV: base/schemas/roles/Assets, runtimes imutáveis,
-   volumes, rede e secrets. Os DAGs ainda conservam o guard de produção da baseline;
-   adaptar e testar a qualificação DEV após definição do destino autorizado.
-3. Submeter/decidir/entregar os contratos nativos de cada identidade, sem herdar grants
-   Casa; o CLI local PASS não representa aprovação nem entrega.
-4. Concluir aquisição Matter/Tapo através de interface oficial/limitada autorizada;
-   limites em home-telemetry/airflow/docs/acquisition-boundaries.md. Não montar a
-   configuração HA completa nos workers, não criar scheduler/runner alternativo.
-5. DEV real: full/incremental/backfill, concorrência/recuperação, reconciliação de
-   dados antigos, permissões negativas, estado operacional de falhas dbt, alertas,
-   Assets e grafo/privacidade/resiliência OpenLineage no Marquez.
-6. Promoção por contratos e revisão, cutover e rollback comprovados; retirar bindings
-   antigos e só então remover os ficheiros inventariados do consumidor Casa.
+1. Consumidores: completar no-op/hash/revisões/remoções/ACL e processamento seletivo;
+   validar dados povoados, histórico, precisão e recuperação sem reset de checkpoints.
+2. Fechar interfaces publicadas e o transporte incremental versionado do
+   [PoC #29](https://github.com/PedroMglo/PostgresSQL-Manager/issues/29). Adaptar os
+   quatro derivados para projeções locais em refs; sem ler schemas internos de
+   Telemetry, SQL cross-database ou FDW nos domínios. Manter modelos de paridade.
+3. Plataforma/PostgreSQL: provisão e verificação por contratos de instâncias,
+   Connections/roles, runtimes imutáveis, Pools, volumes e rede de cada ambiente.
+   #357 mantém a qualificação de acesso restrito Matter/Tapo. Sem herdar grants Casa.
+4. DEV real: full/incremental/backfill, concorrência/recuperação, reconciliação,
+   permissões negativas, estado operacional de falhas dbt, alertas, publicação de
+   Assets apenas após alteração/commit/qualidade e grafo/privacidade/resiliência
+   OpenLineage no Marquez. Provar cobertura antes de ativar os três condicionados.
+5. Promoção por contratos e revisão PRD separados; cutover e rollback comprovados
+   segundo [#30](https://github.com/PedroMglo/PostgresSQL-Manager/issues/30). Retirar
+   bindings antigos e só então remover os ficheiros inventariados do consumidor Casa.
 
-Não estamos dependentes apenas de aprovações: os pontos 2, 4 e 5 incluem trabalho
-nos consumidores e testes que ainda não foram realizados. E-REDES permanece limitado
-à funcionalidade existente; o runner/coletor cloud fica no repositório original.
+Há trabalho nos consumidores e dependências externas; não estamos apenas à espera
+de aprovações. As correções de contratos ainda não entregam recursos. E-REDES mantém
+somente a funcionalidade existente, no runner/coletor cloud e repositório original.
 
 ## Retirada autorizada do consumidor antigo
 
