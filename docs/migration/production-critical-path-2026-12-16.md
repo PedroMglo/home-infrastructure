@@ -163,3 +163,10 @@ dos CSR. #47 prepara o binding da CA existente, mas o ensaio sintético não emi
 os certificados Casa. Não confundir TLS servidor com entrega das identidades
 cliente ou prova CONNECT. Nenhuma chave, DDL, dado ou configuração real foi
 acedida/modificada pela Casa nesta verificação.
+
+
+Readback do #494: GitOps 49921493596 DEV SUCCESS, resultado nativo UNCHANGED,
+services_changed=false. Autorizações em main 285131a; recibo efetivo DEV PASS em
+819882f, sem publicação pendente. Telemetry #490 continua PRE-03 pelas quatro
+identidades PostgreSQL; nada foi instalado/executado por inferência das aprovações.
+PRD permanece pendente no runner VPS offline. Sem novo dispatch da Casa.

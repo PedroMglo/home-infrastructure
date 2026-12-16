@@ -473,7 +473,7 @@
     "status": "OPEN_APPROVED_ADMINISTRATIVE_REQUEST_ONLY",
     "access_grants": false
   },
-  "native_runtime_binding_status": "DEV_RUNTIME_AND_SECURITY_DECISIONS_APPROVED_BY_494_DELIVERY_PENDING_PRE03_MTLS",
+  "native_runtime_binding_status": "DEV_APPROVALS_REGISTERED_GITOPS_UNCHANGED_TELEMETRY_PRE03_MTLS",
   "mesh_architecture": {
     "adr": "https://github.com/PedroMglo/PostgresSQL-Manager/issues/26",
     "mapping": "https://github.com/PedroMglo/PostgresSQL-Manager/issues/27",
@@ -628,10 +628,13 @@
     "effective_dev_at_last_readback": {
       "revision": "819882f2cd36738f49f16050caf13efc79984ad0",
       "state": "PASS",
-      "target": "36343fa5374618fbce43422a7100ec883f883054",
-      "recovery_owner": "Airflow-Management session",
-      "publication_complete": false,
-      "publication_status": "IN_PROGRESS_AT_MANAGER_READBACK"
+      "publication_complete": true,
+      "desired_main": "285131a6e0de0916de239daa9d46808326965106",
+      "reconcile_run": 49921493596,
+      "reconcile_conclusion": "SUCCESS",
+      "result": "UNCHANGED",
+      "services_changed": false,
+      "telemetry_effective": false
     },
     "forward_v2_retry": {
       "run_id": 49918229905,
@@ -661,7 +664,8 @@
       "owner_decision": "NATIVE_APPROVAL_BATCH_MERGED",
       "delivered": false,
       "approval_pr": 494,
-      "approved_manager_sha": "285131a6e0de0916de239daa9d46808326965106"
+      "approved_manager_sha": "285131a6e0de0916de239daa9d46808326965106",
+      "delivery": "NOT_VERIFIED_PRE03"
     },
     "telemetry_pre03_cause": {
       "manager_sha": "819882f2cd36738f49f16050caf13efc79984ad0",
