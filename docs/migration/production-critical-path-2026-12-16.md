@@ -33,6 +33,29 @@ nem comprova entrega. O GitOps DEV do #480 devolveu SUCCESS/UNCHANGED: os volume
 continuam ausentes e retidos no PRE-03. Casa PR #4 mantém-se independente, verde,
 sem nova seleção de deployment nesta coordenação.
 
+## Atualização — sucessor e nova candidata Telemetry
+
+Atestação sucessora #487 integrada em d4f0a8. O candidato 49f foi retirado pelo
+#485 após a divergência de distribuição; não será usado em contratos. O sucessor
+079967d importa dlt oficial 1.33.0 no venv dedicado e o hash do wheel pertence ao
+lock 2a1fcdda inalterado. Dez casos de loader, dois builds dbt de 99 modelos/161
+data tests/um unit test, parsing dos cinco DAGs com políticas d4f0a8 e CLI local
+1.1.2 passaram em fixtures isoladas. Os quatro findings continuam registados.
+
+Casa PR #4 integrado em air-dev/cf34a4d; source CI 49911233425 PASS. O manifesto
+pede home-telemetry-py312-v2 do tipo Docker, digest 079967d completo no contrato.
+O pedido Python v1 sai da nova source, mas os seus históricos/aprovações não são
+apagados manualmente. Pipelines, gerações, checkpoints e lock não mudam.
+
+O único forward DEV 49911997736 falhou por quota API: HTTP403 ao criar issue,
+remaining=0, reset 22:04:15 UTC; nenhuma issue/PR foi criada manualmente. Fazer
+uma retoma controlada após reset e recuperação DEV PASS confirmada pelo manager,
+verificando SHA/main/concorrência e pedidos existentes. Saturação recorrente registada no #78 do manager.
+
+No workflow existente, os novos manifesto, runtime, exceção manager-only e recursos têm
+as próprias decisões. A atestação não concede a exceção ou produção. Estado
+mais recente dos pedidos e do forward será registado pelo fluxo nativo.
+
 ## Estado por dependência
 
 | Passo | Estado/evidência | Próxima ação/owner |
@@ -64,3 +87,19 @@ Links: [runtime #428](https://github.com/PedroMglo/Airflow-Management/issues/428
 Mains/worktrees de outras sessões, serviços e dados reais não foram alterados.
 Code commits sem assinatura usam só a dispensa por comando já autorizada; hooks,
 configuração global e gates de assinatura administrativa continuam ativos.
+
+## Atualização — decisões separadas e recuperação da plataforma
+
+O proprietário integrou #488 (proposta manager-only, decisão nativa ainda pendente)
+e #489 (ETag em dois GETs autenticados). O #489 mantém falha em 403; a redução de
+quota real ainda não foi medida. A main passou a 36343fa. O manager confirmou DEV
+ROLLED_BACK_PAUSED, revisão retida d4f0a85, e assumiu recuperação nativa exclusiva.
+Não retomar o forward apenas por ter passado o reset: aguardar DEV PASS e janela
+livre confirmada. Nenhum dispatch/merge concorrente será feito pela Casa.
+
+Interfaces históricas independentes passaram em dois builds de 109 modelos,
+179 data tests e um unit test, mais parsing com zero publicações por defeito.
+A branch feat/historical-product-interfaces, commit 2a4a66a, acrescenta dez views
+históricas aos mesmos dois DPs (25 relações candidatas). Não foi integrada em
+air-dev; cf34a4d permanece estável para a admissão. Não concede acesso nem prova
+paridade povoada, transporte refs ou publicação SQL estável.

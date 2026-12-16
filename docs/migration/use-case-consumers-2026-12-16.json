@@ -13,7 +13,7 @@
       "repository": "PedroMglo-Labs/home-telemetry",
       "private": true,
       "development_branch": "air-dev",
-      "source_sha": "ffa0f2c5a1177c376e96ed4e205410c70dd115bc",
+      "source_sha": "cf34a4d0a872b9992cf8672d6c2ad99f14e39d18",
       "main_sha": "f299983f20e47a6498276ed688240825d4e2c01e",
       "dag_candidates": 5,
       "source_ci": {
@@ -23,15 +23,36 @@
         },
         "air-dev": {
           "status": "PASS",
-          "run_id": 49865051465,
-          "sha": "ffa0f2c5a1177c376e96ed4e205410c70dd115bc",
-          "url": "https://github.com/PedroMglo-Labs/home-telemetry/actions/runs/49865051465"
+          "run_id": 49911233425,
+          "sha": "cf34a4d0a872b9992cf8672d6c2ad99f14e39d18",
+          "url": "https://github.com/PedroMglo-Labs/home-telemetry/actions/runs/49911233425"
         }
       },
       "initial_source_sha": "99f6cd6f4178d34be3e4439e2394d6a592f13857",
-      "previous_source_sha": "537cc736ebbd16c890c89fd601aa33096cf18c33",
+      "previous_source_sha": "ffa0f2c5a1177c376e96ed4e205410c70dd115bc",
       "canonical_database": "home_telemetry",
-      "candidate_models": 99
+      "candidate_models": 99,
+      "runtime_requested": {
+        "id": "home-telemetry-py312-v2",
+        "type": "docker",
+        "image": "sha256:079967d254a38c8a5de88fec2fd677eda552d6b57e6b1ca81f698f2482aaf7a7",
+        "attestation_pr": 487,
+        "source_pr": 4,
+        "resource_or_exception_approved": false,
+        "native_deployment_request": "FORWARD_FAILED_API_QUOTA_BEFORE_ISSUE_CREATION"
+      },
+      "native_forward_attempt": {
+        "run_id": 49911997736,
+        "manager_sha": "e7e206309b558e43fdbf48633890f5fea0237ac0",
+        "source_sha": "cf34a4d0a872b9992cf8672d6c2ad99f14e39d18",
+        "status": "FAIL_HTTP403_RATE_LIMIT_ZERO",
+        "endpoint": "POST manager /issues",
+        "trace": "deployment_requests.py:519",
+        "remaining": 0,
+        "reset_utc": "2026-12-16T22:04:15Z",
+        "manual_issue_or_gate_bypass": false,
+        "retry_before_reset": false
+      }
     },
     {
       "repository": "PedroMglo-Labs/home-electricity",
@@ -320,6 +341,22 @@
       "guard_before_pipeline_run_preserved_data": true,
       "custom_checkpoint_table": false,
       "current_air_dev_changed": false
+    },
+    "historical_interfaces_feature": {
+      "status": "PASS_SYNTHETIC_ISOLATED_BRANCH_ONLY",
+      "branch": "feat/historical-product-interfaces",
+      "sha": "2a4a66a893bf6dd7525f9fbf7aab920aaa695c9c",
+      "new_views": 10,
+      "candidate_products": 2,
+      "candidate_relations": 25,
+      "models_per_build": 109,
+      "data_tests_per_build": 179,
+      "unit_tests_per_build": 1,
+      "builds": 2,
+      "default_publications": 0,
+      "air_dev_changed": false,
+      "real_data_parity": false,
+      "transport_or_grants": false
     }
   },
   "not_proven": [
@@ -408,7 +445,7 @@
     "status": "OPEN_APPROVED_ADMINISTRATIVE_REQUEST_ONLY",
     "access_grants": false
   },
-  "native_runtime_binding_status": "PROPOSED_PYTHON_PENDING_CONTROL_NOT_DELIVERED",
+  "native_runtime_binding_status": "ATTESTED_DOCKER_V2_SOURCE_PUBLISHED_NATIVE_ADMISSION_PENDING",
   "mesh_architecture": {
     "adr": "https://github.com/PedroMglo/PostgresSQL-Manager/issues/26",
     "mapping": "https://github.com/PedroMglo/PostgresSQL-Manager/issues/27",
@@ -447,14 +484,20 @@
   },
   "production_path_update": {
     "date": "2026-12-16",
-    "manager_main": "ba0f9206fd57a36e00d028100a307a08ed3ee9f7",
+    "manager_main": "36343fa5374618fbce43422a7100ec883f883054",
     "merged_prs": [
       438,
       439,
       440,
       449,
       463,
-      480
+      480,
+      482,
+      483,
+      485,
+      487,
+      488,
+      489
     ],
     "last_completed_rollout": {
       "run_id": 49890770644,
@@ -473,13 +516,13 @@
       424,
       425
     ],
-    "runtime_428": "PENDING_CONTROL_NO_ELIGIBLE_DEV_PATH_REPORTED_BY_MANAGER",
+    "runtime_428": "V1_HISTORICAL_BLOCKED_V2_ATTESTED_AWAITING_NATIVE_FORWARD_AND_DECISIONS",
     "runtime_remediation_deferred_by_owner": true,
     "consumer_fix": {
       "repository": "PedroMglo-Labs/home-telemetry",
       "pr": 4,
       "sha": "3ea229424ecf630bd08bf015488f0e3d8e253e39",
-      "status": "OPEN_SOURCE_CI_PASS_NOT_SELECTED_FOR_DEPLOYMENT",
+      "status": "MERGED_AIR_DEV_SOURCE_CI_PASS_NOT_DEPLOYED",
       "lock_changed": false,
       "native_dlt_integration_checks": 10,
       "python_unit_tests": 38,
@@ -488,7 +531,17 @@
       "data_tests_per_build": 161,
       "unit_tests_per_build": 1,
       "incomplete_load_regression_reproduced_and_fixed": true,
-      "real_data_or_airflow_live": false
+      "real_data_or_airflow_live": false,
+      "air_dev_sha": "cf34a4d0a872b9992cf8672d6c2ad99f14e39d18",
+      "runtime_v2": {
+        "id": "home-telemetry-py312-v2",
+        "type": "docker",
+        "image": "sha256:079967d254a38c8a5de88fec2fd677eda552d6b57e6b1ca81f698f2482aaf7a7",
+        "attestation_pr": 487,
+        "source_pr": 4,
+        "resource_or_exception_approved": false,
+        "native_deployment_request": "WAITING_MANAGER_DEV_RECOVERY_BEFORE_SINGLE_FORWARD_RETRY"
+      }
     },
     "production_qualified": false,
     "physical_volume_decisions": {
@@ -497,14 +550,52 @@
       "manager_sha": "69676959be2410746adb08c1cc169c4cfd30381e",
       "delivery": "NOT_VERIFIED"
     },
-    "runtime_policy_compatibility_proposal": "ISSUE_481_OPENED_WITH_EXPLICIT_OWNER_APPROVAL_MANAGER_NOTIFIED",
+    "runtime_policy_compatibility_proposal": "ISSUE_481_IMPLEMENTED_BY_MERGED_PR_482",
     "runtime_compatibility_issue": {
       "url": "https://github.com/PedroMglo/Airflow-Management/issues/481",
       "milestone": 2,
       "owner_authorized_separate_task": true,
       "manager_notified": true,
-      "implementation_verified": false,
-      "runtime_or_exception_approved": false
+      "implementation_verified": true,
+      "runtime_or_exception_approved": false,
+      "implementation_pr": 482
+    },
+    "runtime_successor_qualification": {
+      "module_and_distribution_version": "1.33.0",
+      "native_dlt_checks": 10,
+      "dbt_builds": 2,
+      "models_per_build": 99,
+      "data_tests_per_build": 161,
+      "unit_tests_per_build": 1,
+      "native_airflow_dags_parsed": 5,
+      "manager_policy_sha": "d4f0a852b1fc3734eae78b0a76c5b685598a2dc6",
+      "official_cli_local": "1.1.2_PASS",
+      "findings_retained": 4,
+      "live_execution": false
+    },
+    "manager_only_exception_proposal": {
+      "pr": 488,
+      "runtime_id": "home-telemetry-py312-v2",
+      "expires_proposed_utc": "2027-01-15T23:59:00Z",
+      "owner_authorized_preparation": true,
+      "decision_or_grant_approved": false,
+      "status": "PROPOSAL_MERGED_NATIVE_DECISION_PENDING",
+      "merged_at": "2026-12-16T21:55:31Z"
+    },
+    "forward_v2": {
+      "run_id": 49911997736,
+      "source_sha": "cf34a4d0a872b9992cf8672d6c2ad99f14e39d18",
+      "manager_sha": "e7e206309b558e43fdbf48633890f5fea0237ac0",
+      "status": "FAILED_API_QUOTA_BEFORE_ISSUE_CREATION",
+      "reset_utc": "2026-12-16T22:04:15Z",
+      "retry": "HELD_UNTIL_MANAGER_DEV_PASS_AND_EXCLUSIVE_WINDOW",
+      "duplicate_dispatch": false
+    },
+    "effective_dev_at_last_readback": {
+      "revision": "d4f0a852b1fc3734eae78b0a76c5b685598a2dc6",
+      "state": "ROLLED_BACK_PAUSED",
+      "target": "36343fa5374618fbce43422a7100ec883f883054",
+      "recovery_owner": "Airflow-Management session"
     }
   },
   "production_priority_agreement": {
@@ -520,7 +611,7 @@
       "Authorized legacy retirement after parity/recovery"
     ],
     "runtime_work_in_progress": true,
-    "runtime_next_artifact": "SIGNED_PR",
+    "runtime_next_artifact": "V2_NATIVE_REQUEST_AND_EXACT_SECURITY_RESOURCE_DECISIONS",
     "postgres_operator_nominally_confirmed": false,
     "vps_operator_nominally_confirmed": false,
     "other_operators_execution_confirmed": false,
