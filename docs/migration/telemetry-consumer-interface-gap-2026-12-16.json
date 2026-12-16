@@ -3,9 +3,9 @@
   "scope": "DECLARED_DBT_SOURCE_DEPENDENCIES_ONLY_NOT_ACCESS_OR_TRANSPORT_PROOF",
   "upstream": {
     "repository": "PedroMglo-Labs/home-telemetry",
-    "source_sha": "ffa0f2c5a1177c376e96ed4e205410c70dd115bc",
+    "source_sha": "a65469b1958d83062616a888fc947702eef17c0f",
     "candidate_products": 2,
-    "candidate_interfaces": 15
+    "candidate_interfaces": 25
   },
   "consumers": [
     {
@@ -28,8 +28,7 @@
   "declared_consumer_bindings": 32,
   "unique_upstream_relations": 22,
   "status_counts": {
-    "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED": 15,
-    "MISSING_HISTORICAL_PARITY_INTERFACE": 15,
+    "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED": 30,
     "MISSING_RESTRICTED_RECEIPT_INTERFACE": 2
   },
   "bindings": [
@@ -47,7 +46,7 @@
         "product_id": "iot_observations",
         "schema": "dp_iot_observations",
         "relation": "iot_recorder_restart_windows",
-        "interface_version": "1.0.0",
+        "interface_version": "1.1.0",
         "lifecycle": "candidate"
       },
       "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
@@ -65,8 +64,14 @@
         "legacy_iot_energy_outage_balances"
       ],
       "candidate_product": "iot_observations",
-      "candidate_publication": null,
-      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "candidate_publication": {
+        "product_id": "iot_observations",
+        "schema": "dp_iot_observations",
+        "relation": "legacy_iot_recorder_restart_windows",
+        "interface_version": "1.1.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
       "proposed_local_layer": "refs",
       "local_projection_provisioned": false,
       "transport_and_access_approved": false
@@ -85,7 +90,7 @@
         "product_id": "iot_observations",
         "schema": "dp_iot_observations",
         "relation": "iot_canonical_observations",
-        "interface_version": "1.0.0",
+        "interface_version": "1.1.0",
         "lifecycle": "candidate"
       },
       "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
@@ -103,8 +108,14 @@
         "legacy_iot_energy_counter_deltas"
       ],
       "candidate_product": "iot_observations",
-      "candidate_publication": null,
-      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "candidate_publication": {
+        "product_id": "iot_observations",
+        "schema": "dp_iot_observations",
+        "relation": "legacy_iot_canonical_observations",
+        "interface_version": "1.1.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
       "proposed_local_layer": "refs",
       "local_projection_provisioned": false,
       "transport_and_access_approved": false
@@ -123,7 +134,7 @@
         "product_id": "iot_device_registry",
         "schema": "dp_iot_device_registry",
         "relation": "iot_channel_sources",
-        "interface_version": "1.0.0",
+        "interface_version": "1.1.0",
         "lifecycle": "candidate"
       },
       "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
@@ -146,7 +157,7 @@
         "product_id": "iot_device_registry",
         "schema": "dp_iot_device_registry",
         "relation": "iot_channels",
-        "interface_version": "1.0.0",
+        "interface_version": "1.1.0",
         "lifecycle": "candidate"
       },
       "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
@@ -168,7 +179,7 @@
         "product_id": "iot_device_registry",
         "schema": "dp_iot_device_registry",
         "relation": "iot_device_models",
-        "interface_version": "1.0.0",
+        "interface_version": "1.1.0",
         "lifecycle": "candidate"
       },
       "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
@@ -191,7 +202,7 @@
         "product_id": "iot_device_registry",
         "schema": "dp_iot_device_registry",
         "relation": "iot_devices",
-        "interface_version": "1.0.0",
+        "interface_version": "1.1.0",
         "lifecycle": "candidate"
       },
       "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
@@ -213,7 +224,7 @@
         "product_id": "iot_observations",
         "schema": "dp_iot_observations",
         "relation": "iot_observations",
-        "interface_version": "1.0.0",
+        "interface_version": "1.1.0",
         "lifecycle": "candidate"
       },
       "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
@@ -247,8 +258,14 @@
         "legacy_iot_energy_outage_balances"
       ],
       "candidate_product": "iot_device_registry",
-      "candidate_publication": null,
-      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "candidate_publication": {
+        "product_id": "iot_device_registry",
+        "schema": "dp_iot_device_registry",
+        "relation": "legacy_iot_channel_sources",
+        "interface_version": "1.1.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
       "proposed_local_layer": "refs",
       "local_projection_provisioned": false,
       "transport_and_access_approved": false
@@ -264,8 +281,14 @@
         "legacy_iot_p410m_hourly_history"
       ],
       "candidate_product": "iot_device_registry",
-      "candidate_publication": null,
-      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "candidate_publication": {
+        "product_id": "iot_device_registry",
+        "schema": "dp_iot_device_registry",
+        "relation": "legacy_iot_channels",
+        "interface_version": "1.1.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
       "proposed_local_layer": "refs",
       "local_projection_provisioned": false,
       "transport_and_access_approved": false
@@ -280,8 +303,14 @@
         "legacy_iot_p410m_hourly_history"
       ],
       "candidate_product": "iot_device_registry",
-      "candidate_publication": null,
-      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "candidate_publication": {
+        "product_id": "iot_device_registry",
+        "schema": "dp_iot_device_registry",
+        "relation": "legacy_iot_device_models",
+        "interface_version": "1.1.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
       "proposed_local_layer": "refs",
       "local_projection_provisioned": false,
       "transport_and_access_approved": false
@@ -297,8 +326,14 @@
         "legacy_iot_p410m_hourly_history"
       ],
       "candidate_product": "iot_device_registry",
-      "candidate_publication": null,
-      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "candidate_publication": {
+        "product_id": "iot_device_registry",
+        "schema": "dp_iot_device_registry",
+        "relation": "legacy_iot_devices",
+        "interface_version": "1.1.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
       "proposed_local_layer": "refs",
       "local_projection_provisioned": false,
       "transport_and_access_approved": false
@@ -313,8 +348,14 @@
         "legacy_iot_energy_outage_balances"
       ],
       "candidate_product": "iot_observations",
-      "candidate_publication": null,
-      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "candidate_publication": {
+        "product_id": "iot_observations",
+        "schema": "dp_iot_observations",
+        "relation": "legacy_iot_observations",
+        "interface_version": "1.1.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
       "proposed_local_layer": "refs",
       "local_projection_provisioned": false,
       "transport_and_access_approved": false
@@ -349,7 +390,7 @@
         "product_id": "iot_observations",
         "schema": "dp_iot_observations",
         "relation": "iot_canonical_observations",
-        "interface_version": "1.0.0",
+        "interface_version": "1.1.0",
         "lifecycle": "candidate"
       },
       "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
@@ -367,8 +408,14 @@
         "legacy_iot_water_leak_events"
       ],
       "candidate_product": "iot_observations",
-      "candidate_publication": null,
-      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "candidate_publication": {
+        "product_id": "iot_observations",
+        "schema": "dp_iot_observations",
+        "relation": "legacy_iot_canonical_observations",
+        "interface_version": "1.1.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
       "proposed_local_layer": "refs",
       "local_projection_provisioned": false,
       "transport_and_access_approved": false
@@ -390,7 +437,7 @@
         "product_id": "iot_observations",
         "schema": "dp_iot_observations",
         "relation": "iot_canonical_observations",
-        "interface_version": "1.0.0",
+        "interface_version": "1.1.0",
         "lifecycle": "candidate"
       },
       "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
@@ -411,8 +458,14 @@
         "legacy_iot_room_environment"
       ],
       "candidate_product": "iot_observations",
-      "candidate_publication": null,
-      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "candidate_publication": {
+        "product_id": "iot_observations",
+        "schema": "dp_iot_observations",
+        "relation": "legacy_iot_canonical_observations",
+        "interface_version": "1.1.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
       "proposed_local_layer": "refs",
       "local_projection_provisioned": false,
       "transport_and_access_approved": false
@@ -431,7 +484,7 @@
         "product_id": "iot_device_registry",
         "schema": "dp_iot_device_registry",
         "relation": "iot_channel_sources",
-        "interface_version": "1.0.0",
+        "interface_version": "1.1.0",
         "lifecycle": "candidate"
       },
       "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
@@ -453,7 +506,7 @@
         "product_id": "iot_device_registry",
         "schema": "dp_iot_device_registry",
         "relation": "iot_device_locations",
-        "interface_version": "1.0.0",
+        "interface_version": "1.1.0",
         "lifecycle": "candidate"
       },
       "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
@@ -475,7 +528,7 @@
         "product_id": "iot_device_registry",
         "schema": "dp_iot_device_registry",
         "relation": "iot_devices",
-        "interface_version": "1.0.0",
+        "interface_version": "1.1.0",
         "lifecycle": "candidate"
       },
       "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
@@ -499,7 +552,7 @@
         "product_id": "iot_device_registry",
         "schema": "dp_iot_device_registry",
         "relation": "iot_locations",
-        "interface_version": "1.0.0",
+        "interface_version": "1.1.0",
         "lifecycle": "candidate"
       },
       "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
@@ -517,8 +570,14 @@
         "legacy_iot_environment_segments"
       ],
       "candidate_product": "iot_device_registry",
-      "candidate_publication": null,
-      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "candidate_publication": {
+        "product_id": "iot_device_registry",
+        "schema": "dp_iot_device_registry",
+        "relation": "legacy_iot_channel_sources",
+        "interface_version": "1.1.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
       "proposed_local_layer": "refs",
       "local_projection_provisioned": false,
       "transport_and_access_approved": false
@@ -532,9 +591,15 @@
       "models_using_source": [
         "legacy_iot_environment_segments"
       ],
-      "candidate_product": "iot_observations",
-      "candidate_publication": null,
-      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "candidate_product": "iot_device_registry",
+      "candidate_publication": {
+        "product_id": "iot_device_registry",
+        "schema": "dp_iot_device_registry",
+        "relation": "legacy_iot_device_locations",
+        "interface_version": "1.1.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
       "proposed_local_layer": "refs",
       "local_projection_provisioned": false,
       "transport_and_access_approved": false
@@ -549,8 +614,14 @@
         "legacy_iot_dehumidifier_sessions"
       ],
       "candidate_product": "iot_device_registry",
-      "candidate_publication": null,
-      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "candidate_publication": {
+        "product_id": "iot_device_registry",
+        "schema": "dp_iot_device_registry",
+        "relation": "legacy_iot_devices",
+        "interface_version": "1.1.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
       "proposed_local_layer": "refs",
       "local_projection_provisioned": false,
       "transport_and_access_approved": false
@@ -567,8 +638,14 @@
         "legacy_iot_room_hourly_environment"
       ],
       "candidate_product": "iot_device_registry",
-      "candidate_publication": null,
-      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "candidate_publication": {
+        "product_id": "iot_device_registry",
+        "schema": "dp_iot_device_registry",
+        "relation": "legacy_iot_locations",
+        "interface_version": "1.1.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
       "proposed_local_layer": "refs",
       "local_projection_provisioned": false,
       "transport_and_access_approved": false
@@ -587,7 +664,7 @@
         "product_id": "iot_device_registry",
         "schema": "dp_iot_device_registry",
         "relation": "iot_device_current_state",
-        "interface_version": "1.0.0",
+        "interface_version": "1.1.0",
         "lifecycle": "candidate"
       },
       "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
@@ -605,8 +682,14 @@
         "legacy_iot_device_availability"
       ],
       "candidate_product": "iot_device_registry",
-      "candidate_publication": null,
-      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "candidate_publication": {
+        "product_id": "iot_device_registry",
+        "schema": "dp_iot_device_registry",
+        "relation": "legacy_iot_device_current_state",
+        "interface_version": "1.1.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
       "proposed_local_layer": "refs",
       "local_projection_provisioned": false,
       "transport_and_access_approved": false
@@ -625,7 +708,7 @@
         "product_id": "iot_device_registry",
         "schema": "dp_iot_device_registry",
         "relation": "iot_devices",
-        "interface_version": "1.0.0",
+        "interface_version": "1.1.0",
         "lifecycle": "candidate"
       },
       "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
@@ -643,8 +726,14 @@
         "legacy_iot_device_availability"
       ],
       "candidate_product": "iot_device_registry",
-      "candidate_publication": null,
-      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "candidate_publication": {
+        "product_id": "iot_device_registry",
+        "schema": "dp_iot_device_registry",
+        "relation": "legacy_iot_devices",
+        "interface_version": "1.1.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
       "proposed_local_layer": "refs",
       "local_projection_provisioned": false,
       "transport_and_access_approved": false

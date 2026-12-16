@@ -103,3 +103,26 @@ A branch feat/historical-product-interfaces, commit 2a4a66a, acrescenta dez view
 históricas aos mesmos dois DPs (25 relações candidatas). Não foi integrada em
 air-dev; cf34a4d permanece estável para a admissão. Não concede acesso nem prova
 paridade povoada, transporte refs ou publicação SQL estável.
+
+## Retoma após recuperação e integração histórica pelo proprietário
+
+O manager confirmou DEV PASS em 36343fa, publicação concluída e dois DAGs
+sintéticos pausados, sem DagRuns ativos. Na verificação anterior ao dispatch,
+air-dev já continha o merge do PR #5 pelo proprietário: a65469b, source CI
+49917969749 SUCCESS. O conteúdo é idêntico à branch histórica qualificada 2a4a66a;
+lock, imagem, contratos e cinco DAG IDs não mudaram. CLI local 1.1.2 PASS.
+
+Foi lançada uma única retoma forward normal em 49918229905, sem commit_sha ou
+reactivate, após verificar ausência de pedidos/execuções concorrentes. A identidade
+nativa resultante será registada abaixo. O PR #5 acrescentou dez relações candidatas
+históricas aos mesmos dois DPs: agora 30 dos 32 bindings consumidores têm uma
+interface candidata correspondente. Permanecem duas interfaces de receipts
+restritas por definir. Não há transportes, grants ou refs provisionadas por este
+mapeamento. Os testes vazios não comprovam paridade povoada.
+
+
+Retoma 49918229905 SUCCESS: bot criou pedido #490 e PR #491 (head abee037).
+O diff altera apenas projects/dev/home-telemetry.json, selecionando a65469b em
+vez de ffa0f2c. Checks e revisão humana nativos ainda pendentes nesta observação.
+A seleção do manifesto não concede runtime, exceção, Connections, volumes ou
+produção; esses gates e a entrega física continuam independentes.

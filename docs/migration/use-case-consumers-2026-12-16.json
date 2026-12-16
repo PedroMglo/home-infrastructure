@@ -13,7 +13,7 @@
       "repository": "PedroMglo-Labs/home-telemetry",
       "private": true,
       "development_branch": "air-dev",
-      "source_sha": "cf34a4d0a872b9992cf8672d6c2ad99f14e39d18",
+      "source_sha": "a65469b1958d83062616a888fc947702eef17c0f",
       "main_sha": "f299983f20e47a6498276ed688240825d4e2c01e",
       "dag_candidates": 5,
       "source_ci": {
@@ -23,15 +23,15 @@
         },
         "air-dev": {
           "status": "PASS",
-          "run_id": 49911233425,
-          "sha": "cf34a4d0a872b9992cf8672d6c2ad99f14e39d18",
-          "url": "https://github.com/PedroMglo-Labs/home-telemetry/actions/runs/49911233425"
+          "run_id": 49917969749,
+          "sha": "a65469b1958d83062616a888fc947702eef17c0f",
+          "url": "https://github.com/PedroMglo-Labs/home-telemetry/actions/runs/49917969749"
         }
       },
       "initial_source_sha": "99f6cd6f4178d34be3e4439e2394d6a592f13857",
-      "previous_source_sha": "ffa0f2c5a1177c376e96ed4e205410c70dd115bc",
+      "previous_source_sha": "cf34a4d0a872b9992cf8672d6c2ad99f14e39d18",
       "canonical_database": "home_telemetry",
-      "candidate_models": 99,
+      "candidate_models": 109,
       "runtime_requested": {
         "id": "home-telemetry-py312-v2",
         "type": "docker",
@@ -39,19 +39,34 @@
         "attestation_pr": 487,
         "source_pr": 4,
         "resource_or_exception_approved": false,
-        "native_deployment_request": "FORWARD_FAILED_API_QUOTA_BEFORE_ISSUE_CREATION"
+        "native_deployment_request": "ISSUE_490_PR_491_PENDING_NATIVE_ADMISSION"
       },
       "native_forward_attempt": {
         "run_id": 49911997736,
         "manager_sha": "e7e206309b558e43fdbf48633890f5fea0237ac0",
         "source_sha": "cf34a4d0a872b9992cf8672d6c2ad99f14e39d18",
-        "status": "FAIL_HTTP403_RATE_LIMIT_ZERO",
+        "status": "HISTORICAL_FAILED_API_QUOTA",
         "endpoint": "POST manager /issues",
         "trace": "deployment_requests.py:519",
         "remaining": 0,
         "reset_utc": "2026-12-16T22:04:15Z",
         "manual_issue_or_gate_bypass": false,
         "retry_before_reset": false
+      },
+      "native_forward_retry": {
+        "run_id": 49918229905,
+        "manager_sha": "36343fa5374618fbce43422a7100ec883f883054",
+        "source_sha": "a65469b1958d83062616a888fc947702eef17c0f",
+        "status": "SUCCESS_NATIVE_REQUEST_AND_PR_CREATED",
+        "prior_dev_recovery": "PASS_CONFIRMED_BY_MANAGER",
+        "duplicate_dispatch": false,
+        "issue": 490,
+        "pull_request": 491,
+        "pr_head": "abee037ccda7ab603ffc76d8a83ecc8d15c6d101",
+        "source_ci": "PASS",
+        "admission_ci": "PENDING",
+        "human_review": "PENDING",
+        "deployment_effective": false
       }
     },
     {
@@ -201,8 +216,8 @@
     "native_access_requests": 16,
     "native_contract_requests": 38,
     "models_preserved": 121,
-    "new_dp_interface_views": 15,
-    "candidate_models_total": 136
+    "new_dp_interface_views": 25,
+    "candidate_models_total": 146
   },
   "checks": {
     "all_source_ci_main_and_air_dev": "PASS",
@@ -280,8 +295,8 @@
       "scope": "DECLARED_REFERENCES_ONLY",
       "bindings": 32,
       "unique_upstream_relations": 22,
-      "mapped_candidate_bindings": 15,
-      "missing_historical_bindings": 15,
+      "mapped_candidate_bindings": 30,
+      "missing_historical_bindings": 0,
       "missing_restricted_receipt_bindings": 2,
       "transport_or_access_approved": false,
       "publication_atomicity_qualified": false
@@ -343,7 +358,7 @@
       "current_air_dev_changed": false
     },
     "historical_interfaces_feature": {
-      "status": "PASS_SYNTHETIC_ISOLATED_BRANCH_ONLY",
+      "status": "MERGED_BY_OWNER_SOURCE_CI_PASS_NOT_DEPLOYED",
       "branch": "feat/historical-product-interfaces",
       "sha": "2a4a66a893bf6dd7525f9fbf7aab920aaa695c9c",
       "new_views": 10,
@@ -354,9 +369,12 @@
       "unit_tests_per_build": 1,
       "builds": 2,
       "default_publications": 0,
-      "air_dev_changed": false,
+      "air_dev_changed": true,
       "real_data_parity": false,
-      "transport_or_grants": false
+      "transport_or_grants": false,
+      "merge_sha": "a65469b1958d83062616a888fc947702eef17c0f",
+      "pr": 5,
+      "source_ci": 49917969749
     }
   },
   "not_proven": [
@@ -445,7 +463,7 @@
     "status": "OPEN_APPROVED_ADMINISTRATIVE_REQUEST_ONLY",
     "access_grants": false
   },
-  "native_runtime_binding_status": "ATTESTED_DOCKER_V2_SOURCE_PUBLISHED_NATIVE_ADMISSION_PENDING",
+  "native_runtime_binding_status": "ATTESTED_V2_SOURCE_AND_NATIVE_REQUEST_PUBLISHED_DECISIONS_AND_DELIVERY_PENDING",
   "mesh_architecture": {
     "adr": "https://github.com/PedroMglo/PostgresSQL-Manager/issues/26",
     "mapping": "https://github.com/PedroMglo/PostgresSQL-Manager/issues/27",
@@ -540,7 +558,7 @@
         "attestation_pr": 487,
         "source_pr": 4,
         "resource_or_exception_approved": false,
-        "native_deployment_request": "WAITING_MANAGER_DEV_RECOVERY_BEFORE_SINGLE_FORWARD_RETRY"
+        "native_deployment_request": "ISSUE_490_PR_491_PENDING_NATIVE_ADMISSION"
       }
     },
     "production_qualified": false,
@@ -588,14 +606,30 @@
       "manager_sha": "e7e206309b558e43fdbf48633890f5fea0237ac0",
       "status": "FAILED_API_QUOTA_BEFORE_ISSUE_CREATION",
       "reset_utc": "2026-12-16T22:04:15Z",
-      "retry": "HELD_UNTIL_MANAGER_DEV_PASS_AND_EXCLUSIVE_WINDOW",
+      "retry": "RUN_49918229905_AFTER_CONFIRMED_RECOVERY_AND_HEAD_REVALIDATION",
       "duplicate_dispatch": false
     },
     "effective_dev_at_last_readback": {
-      "revision": "d4f0a852b1fc3734eae78b0a76c5b685598a2dc6",
-      "state": "ROLLED_BACK_PAUSED",
+      "revision": "36343fa5374618fbce43422a7100ec883f883054",
+      "state": "PASS",
       "target": "36343fa5374618fbce43422a7100ec883f883054",
-      "recovery_owner": "Airflow-Management session"
+      "recovery_owner": "Airflow-Management session",
+      "publication_complete": true
+    },
+    "forward_v2_retry": {
+      "run_id": 49918229905,
+      "manager_sha": "36343fa5374618fbce43422a7100ec883f883054",
+      "source_sha": "a65469b1958d83062616a888fc947702eef17c0f",
+      "status": "SUCCESS_NATIVE_REQUEST_AND_PR_CREATED",
+      "prior_dev_recovery": "PASS_CONFIRMED_BY_MANAGER",
+      "duplicate_dispatch": false,
+      "issue": 490,
+      "pull_request": 491,
+      "pr_head": "abee037ccda7ab603ffc76d8a83ecc8d15c6d101",
+      "source_ci": "PASS",
+      "admission_ci": "PENDING",
+      "human_review": "PENDING",
+      "deployment_effective": false
     }
   },
   "production_priority_agreement": {
