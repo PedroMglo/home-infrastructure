@@ -209,6 +209,23 @@ O merge-only/v1 autoriza só o manifesto; parsing/runtime/autorizações/aplica�
 seguem os gates próprios. #395/#398 continuam vinculados à versão anterior;
 a reconciliação cabe ao fluxo nativo, sem fechar/superseder manualmente.
 
+### Manifesto DEV integrado e interfaces ainda pendentes
+
+O proprietário reviu/integrou o PR #416 nativamente em 16/12/2026 às 18:08:15Z.
+Apenas o manifesto DEV/ffa0f2c está aprovado; runtime, recursos e aplicação ainda
+precisam de qualificação/entrega/verificação próprias. Não é admissão PRD.
+A sessão do manager foi notificada, sem dispatch paralelo desta sessão.
+
+O [inventário de interfaces](telemetry-consumer-interface-gap-2026-12-16.md) e o
+[JSON](telemetry-consumer-interface-gap-2026-12-16.json) identificam 32 referências
+nos quatro derivados para 22 relações únicas upstream. Quinze referências têm
+interface candidata; quinze referências históricas e duas de recibos Tapo não
+têm interface governada. Não mapear versões congeladas para atuais, eliminar
+modelos de paridade, publicar blobs raw ou abrir schemas privados por conveniência.
+Falta provar a última publicação SQL validada e estável; views sobre intermediates
+mutáveis e emissão de Assets pós-run não garantem isoladamente essa propriedade.
+O inventário não concede acessos, cria projeções, escolhe transporte ou altera dados.
+
 ## Sequência que permanece necessária
 
 1. Consumidores: completar no-op/hash/revisões/remoções/ACL e processamento seletivo;

@@ -218,6 +218,16 @@
       "physical_asset_events_emitted": 0,
       "real_data_parity": false,
       "production_qualified": false
+    },
+    "downstream_interface_inventory": {
+      "scope": "DECLARED_REFERENCES_ONLY",
+      "bindings": 32,
+      "unique_upstream_relations": 22,
+      "mapped_candidate_bindings": 15,
+      "missing_historical_bindings": 15,
+      "missing_restricted_receipt_bindings": 2,
+      "transport_or_access_approved": false,
+      "publication_atomicity_qualified": false
     }
   },
   "not_proven": [
@@ -254,7 +264,7 @@
     "telemetry_revision_request": {
       "source_sha": "ffa0f2c5a1177c376e96ed4e205410c70dd115bc",
       "run": "https://github.com/PedroMglo/Airflow-Management/actions/runs/49867074479",
-      "status": "NATIVE_REQUEST_OPEN_REQUIRED_CHECKS_PASS",
+      "status": "DEV_MANIFEST_MERGED_RUNTIME_RESOURCES_AND_APPLICATION_PENDING",
       "plan_and_app_source_checkout": "PASS",
       "failure": "deployment_requests.py:651 GET collaborator administrator permission returned 403",
       "issue_created": true,
@@ -273,11 +283,14 @@
       "issue": "https://github.com/PedroMglo/Airflow-Management/issues/415",
       "pull_request": "https://github.com/PedroMglo/Airflow-Management/pull/416",
       "admission_checks": "PASS",
-      "administrative_review": "AWAITING_REGISTERED_HUMAN_NATIVE_REVIEW",
+      "administrative_review": "NATIVE_HUMAN_REVIEW_AND_MERGE_COMPLETED",
       "manifest_only": true,
       "resources_approved": false,
       "production_approved": false,
-      "recovery": "Manager session performed one controlled forward discovery on protected main 2e506f3; no permissions/gates changed; POST 403 cause not conclusively established."
+      "recovery": "Manager session performed one controlled forward discovery on protected main 2e506f3; no permissions/gates changed; POST 403 cause not conclusively established.",
+      "merged_at": "2026-12-16T18:08:15Z",
+      "manifest_approved": true,
+      "downstream_interface_inventory": "telemetry-consumer-interface-gap-2026-12-16.json"
     }
   },
   "source_capabilities_request": {

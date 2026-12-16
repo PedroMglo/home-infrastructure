@@ -1,0 +1,667 @@
+{
+  "date": "2026-12-16",
+  "scope": "DECLARED_DBT_SOURCE_DEPENDENCIES_ONLY_NOT_ACCESS_OR_TRANSPORT_PROOF",
+  "upstream": {
+    "repository": "PedroMglo-Labs/home-telemetry",
+    "source_sha": "ffa0f2c5a1177c376e96ed4e205410c70dd115bc",
+    "candidate_products": 2,
+    "candidate_interfaces": 15
+  },
+  "consumers": [
+    {
+      "repository": "PedroMglo-Labs/home-electricity",
+      "source_sha": "3dd757f92e0c956b3a88c1b3602a7c02ddf9f21b"
+    },
+    {
+      "repository": "PedroMglo-Labs/home-water",
+      "source_sha": "28952f29c7f72c6993ced5e8ac4276caa3579065"
+    },
+    {
+      "repository": "PedroMglo-Labs/home-climate",
+      "source_sha": "4eda44312065b6ad3c0cd820d11f8e21f27dd2aa"
+    },
+    {
+      "repository": "PedroMglo-Labs/home-device-health",
+      "source_sha": "13e34cb5b95c1780ccb0807915d0627ac5f337ae"
+    }
+  ],
+  "declared_consumer_bindings": 32,
+  "unique_upstream_relations": 22,
+  "status_counts": {
+    "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED": 15,
+    "MISSING_HISTORICAL_PARITY_INTERFACE": 15,
+    "MISSING_RESTRICTED_RECEIPT_INTERFACE": 2
+  },
+  "bindings": [
+    {
+      "consumer": "home-electricity",
+      "source_name": "telemetry_intermediate",
+      "source_table": "recorder_restarts",
+      "baseline_identifier": "int_iot_recorder_restart_windows",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_INTERMEDIATE_SCHEMA', 'home_telemetry_intermediate') }}",
+      "models_using_source": [
+        "iot_energy_outage_balances"
+      ],
+      "candidate_product": "iot_observations",
+      "candidate_publication": {
+        "product_id": "iot_observations",
+        "schema": "dp_iot_observations",
+        "relation": "iot_recorder_restart_windows",
+        "interface_version": "1.0.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-electricity",
+      "source_name": "telemetry_intermediate",
+      "source_table": "legacy_recorder_restarts",
+      "baseline_identifier": "int_legacy_recorder_restart_windows",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_INTERMEDIATE_SCHEMA', 'home_telemetry_intermediate') }}",
+      "models_using_source": [
+        "legacy_iot_energy_outage_balances"
+      ],
+      "candidate_product": "iot_observations",
+      "candidate_publication": null,
+      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-electricity",
+      "source_name": "telemetry_marts",
+      "source_table": "canonical_observations",
+      "baseline_identifier": "iot_canonical_observations",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_MARTS_SCHEMA', 'home_telemetry_marts') }}",
+      "models_using_source": [
+        "iot_energy_counter_deltas"
+      ],
+      "candidate_product": "iot_observations",
+      "candidate_publication": {
+        "product_id": "iot_observations",
+        "schema": "dp_iot_observations",
+        "relation": "iot_canonical_observations",
+        "interface_version": "1.0.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-electricity",
+      "source_name": "telemetry_marts",
+      "source_table": "legacy_observations",
+      "baseline_identifier": "legacy_iot_canonical_observations",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_MARTS_SCHEMA', 'home_telemetry_marts') }}",
+      "models_using_source": [
+        "legacy_iot_energy_counter_deltas"
+      ],
+      "candidate_product": "iot_observations",
+      "candidate_publication": null,
+      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-electricity",
+      "source_name": "telemetry_staging",
+      "source_table": "channel_sources",
+      "baseline_identifier": "stg_catalog_iot_channel_sources",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "iot_energy_outage_balances"
+      ],
+      "candidate_product": "iot_device_registry",
+      "candidate_publication": {
+        "product_id": "iot_device_registry",
+        "schema": "dp_iot_device_registry",
+        "relation": "iot_channel_sources",
+        "interface_version": "1.0.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-electricity",
+      "source_name": "telemetry_staging",
+      "source_table": "channels",
+      "baseline_identifier": "stg_catalog_iot_channels",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "iot_energy_outage_balances",
+        "iot_p410m_hourly_history"
+      ],
+      "candidate_product": "iot_device_registry",
+      "candidate_publication": {
+        "product_id": "iot_device_registry",
+        "schema": "dp_iot_device_registry",
+        "relation": "iot_channels",
+        "interface_version": "1.0.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-electricity",
+      "source_name": "telemetry_staging",
+      "source_table": "device_models",
+      "baseline_identifier": "stg_catalog_iot_device_models",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "iot_p410m_hourly_history"
+      ],
+      "candidate_product": "iot_device_registry",
+      "candidate_publication": {
+        "product_id": "iot_device_registry",
+        "schema": "dp_iot_device_registry",
+        "relation": "iot_device_models",
+        "interface_version": "1.0.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-electricity",
+      "source_name": "telemetry_staging",
+      "source_table": "devices",
+      "baseline_identifier": "stg_catalog_iot_devices",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "iot_energy_outage_balances",
+        "iot_p410m_hourly_history"
+      ],
+      "candidate_product": "iot_device_registry",
+      "candidate_publication": {
+        "product_id": "iot_device_registry",
+        "schema": "dp_iot_device_registry",
+        "relation": "iot_devices",
+        "interface_version": "1.0.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-electricity",
+      "source_name": "telemetry_staging",
+      "source_table": "observations",
+      "baseline_identifier": "stg_iot_observations",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "iot_energy_outage_balances"
+      ],
+      "candidate_product": "iot_observations",
+      "candidate_publication": {
+        "product_id": "iot_observations",
+        "schema": "dp_iot_observations",
+        "relation": "iot_observations",
+        "interface_version": "1.0.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-electricity",
+      "source_name": "telemetry_staging",
+      "source_table": "tapo_history_receipts",
+      "baseline_identifier": "stg_iot_tapo_history_receipts",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "iot_p410m_hourly_history"
+      ],
+      "candidate_product": "iot_observations",
+      "candidate_publication": null,
+      "status": "MISSING_RESTRICTED_RECEIPT_INTERFACE",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-electricity",
+      "source_name": "telemetry_staging",
+      "source_table": "legacy_channel_sources",
+      "baseline_identifier": "stg_legacy_iot_channel_sources",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "legacy_iot_energy_outage_balances"
+      ],
+      "candidate_product": "iot_device_registry",
+      "candidate_publication": null,
+      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-electricity",
+      "source_name": "telemetry_staging",
+      "source_table": "legacy_channels",
+      "baseline_identifier": "stg_legacy_iot_channels",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "legacy_iot_energy_outage_balances",
+        "legacy_iot_p410m_hourly_history"
+      ],
+      "candidate_product": "iot_device_registry",
+      "candidate_publication": null,
+      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-electricity",
+      "source_name": "telemetry_staging",
+      "source_table": "legacy_device_models",
+      "baseline_identifier": "stg_legacy_iot_device_models",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "legacy_iot_p410m_hourly_history"
+      ],
+      "candidate_product": "iot_device_registry",
+      "candidate_publication": null,
+      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-electricity",
+      "source_name": "telemetry_staging",
+      "source_table": "legacy_devices",
+      "baseline_identifier": "stg_legacy_iot_devices",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "legacy_iot_energy_outage_balances",
+        "legacy_iot_p410m_hourly_history"
+      ],
+      "candidate_product": "iot_device_registry",
+      "candidate_publication": null,
+      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-electricity",
+      "source_name": "telemetry_staging",
+      "source_table": "legacy_observations",
+      "baseline_identifier": "stg_legacy_iot_observations",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "legacy_iot_energy_outage_balances"
+      ],
+      "candidate_product": "iot_observations",
+      "candidate_publication": null,
+      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-electricity",
+      "source_name": "telemetry_staging",
+      "source_table": "legacy_tapo_receipts",
+      "baseline_identifier": "stg_legacy_iot_raw_tapo_history_receipts",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "legacy_iot_p410m_hourly_history"
+      ],
+      "candidate_product": "iot_observations",
+      "candidate_publication": null,
+      "status": "MISSING_RESTRICTED_RECEIPT_INTERFACE",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-water",
+      "source_name": "telemetry_marts",
+      "source_table": "canonical_observations",
+      "baseline_identifier": "iot_canonical_observations",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_MARTS_SCHEMA', 'home_telemetry_marts') }}",
+      "models_using_source": [
+        "iot_water_leak_events"
+      ],
+      "candidate_product": "iot_observations",
+      "candidate_publication": {
+        "product_id": "iot_observations",
+        "schema": "dp_iot_observations",
+        "relation": "iot_canonical_observations",
+        "interface_version": "1.0.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-water",
+      "source_name": "telemetry_marts",
+      "source_table": "legacy_observations",
+      "baseline_identifier": "legacy_iot_canonical_observations",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_MARTS_SCHEMA', 'home_telemetry_marts') }}",
+      "models_using_source": [
+        "legacy_iot_water_leak_events"
+      ],
+      "candidate_product": "iot_observations",
+      "candidate_publication": null,
+      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-climate",
+      "source_name": "telemetry_marts",
+      "source_table": "canonical_observations",
+      "baseline_identifier": "iot_canonical_observations",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_MARTS_SCHEMA', 'home_telemetry_marts') }}",
+      "models_using_source": [
+        "iot_dehumidifier_sessions",
+        "iot_environment_pairs",
+        "iot_environment_segments",
+        "iot_room_environment"
+      ],
+      "candidate_product": "iot_observations",
+      "candidate_publication": {
+        "product_id": "iot_observations",
+        "schema": "dp_iot_observations",
+        "relation": "iot_canonical_observations",
+        "interface_version": "1.0.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-climate",
+      "source_name": "telemetry_marts",
+      "source_table": "legacy_observations",
+      "baseline_identifier": "legacy_iot_canonical_observations",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_MARTS_SCHEMA', 'home_telemetry_marts') }}",
+      "models_using_source": [
+        "legacy_iot_dehumidifier_sessions",
+        "legacy_iot_environment_pairs",
+        "legacy_iot_environment_segments",
+        "legacy_iot_room_environment"
+      ],
+      "candidate_product": "iot_observations",
+      "candidate_publication": null,
+      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-climate",
+      "source_name": "telemetry_staging",
+      "source_table": "channel_sources",
+      "baseline_identifier": "stg_catalog_iot_channel_sources",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "iot_environment_segments"
+      ],
+      "candidate_product": "iot_device_registry",
+      "candidate_publication": {
+        "product_id": "iot_device_registry",
+        "schema": "dp_iot_device_registry",
+        "relation": "iot_channel_sources",
+        "interface_version": "1.0.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-climate",
+      "source_name": "telemetry_staging",
+      "source_table": "device_locations",
+      "baseline_identifier": "stg_catalog_iot_device_location_history",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "iot_environment_segments"
+      ],
+      "candidate_product": "iot_device_registry",
+      "candidate_publication": {
+        "product_id": "iot_device_registry",
+        "schema": "dp_iot_device_registry",
+        "relation": "iot_device_locations",
+        "interface_version": "1.0.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-climate",
+      "source_name": "telemetry_staging",
+      "source_table": "devices",
+      "baseline_identifier": "stg_catalog_iot_devices",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "iot_dehumidifier_sessions"
+      ],
+      "candidate_product": "iot_device_registry",
+      "candidate_publication": {
+        "product_id": "iot_device_registry",
+        "schema": "dp_iot_device_registry",
+        "relation": "iot_devices",
+        "interface_version": "1.0.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-climate",
+      "source_name": "telemetry_staging",
+      "source_table": "locations",
+      "baseline_identifier": "stg_catalog_iot_locations",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "iot_room_daily_environment",
+        "iot_room_environment",
+        "iot_room_hourly_environment"
+      ],
+      "candidate_product": "iot_device_registry",
+      "candidate_publication": {
+        "product_id": "iot_device_registry",
+        "schema": "dp_iot_device_registry",
+        "relation": "iot_locations",
+        "interface_version": "1.0.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-climate",
+      "source_name": "telemetry_staging",
+      "source_table": "legacy_channel_sources",
+      "baseline_identifier": "stg_legacy_iot_channel_sources",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "legacy_iot_environment_segments"
+      ],
+      "candidate_product": "iot_device_registry",
+      "candidate_publication": null,
+      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-climate",
+      "source_name": "telemetry_staging",
+      "source_table": "legacy_device_locations",
+      "baseline_identifier": "stg_legacy_iot_device_location_history",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "legacy_iot_environment_segments"
+      ],
+      "candidate_product": "iot_observations",
+      "candidate_publication": null,
+      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-climate",
+      "source_name": "telemetry_staging",
+      "source_table": "legacy_devices",
+      "baseline_identifier": "stg_legacy_iot_devices",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "legacy_iot_dehumidifier_sessions"
+      ],
+      "candidate_product": "iot_device_registry",
+      "candidate_publication": null,
+      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-climate",
+      "source_name": "telemetry_staging",
+      "source_table": "legacy_locations",
+      "baseline_identifier": "stg_legacy_iot_locations",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "legacy_iot_room_daily_environment",
+        "legacy_iot_room_environment",
+        "legacy_iot_room_hourly_environment"
+      ],
+      "candidate_product": "iot_device_registry",
+      "candidate_publication": null,
+      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-device-health",
+      "source_name": "telemetry_marts",
+      "source_table": "device_state",
+      "baseline_identifier": "iot_device_current_state",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_MARTS_SCHEMA', 'home_telemetry_marts') }}",
+      "models_using_source": [
+        "iot_device_availability"
+      ],
+      "candidate_product": "iot_device_registry",
+      "candidate_publication": {
+        "product_id": "iot_device_registry",
+        "schema": "dp_iot_device_registry",
+        "relation": "iot_device_current_state",
+        "interface_version": "1.0.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-device-health",
+      "source_name": "telemetry_marts",
+      "source_table": "legacy_device_state",
+      "baseline_identifier": "legacy_iot_device_current_state",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_MARTS_SCHEMA', 'home_telemetry_marts') }}",
+      "models_using_source": [
+        "legacy_iot_device_availability"
+      ],
+      "candidate_product": "iot_device_registry",
+      "candidate_publication": null,
+      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-device-health",
+      "source_name": "telemetry_staging",
+      "source_table": "devices",
+      "baseline_identifier": "stg_catalog_iot_devices",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "iot_device_availability"
+      ],
+      "candidate_product": "iot_device_registry",
+      "candidate_publication": {
+        "product_id": "iot_device_registry",
+        "schema": "dp_iot_device_registry",
+        "relation": "iot_devices",
+        "interface_version": "1.0.0",
+        "lifecycle": "candidate"
+      },
+      "status": "CANDIDATE_INTERFACE_EXISTS_NOT_AUTHORIZED",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    },
+    {
+      "consumer": "home-device-health",
+      "source_name": "telemetry_staging",
+      "source_table": "legacy_devices",
+      "baseline_identifier": "stg_legacy_iot_devices",
+      "baseline_schema_expression": "{{ env_var('HOME_TELEMETRY_STAGING_SCHEMA', 'home_telemetry_staging') }}",
+      "models_using_source": [
+        "legacy_iot_device_availability"
+      ],
+      "candidate_product": "iot_device_registry",
+      "candidate_publication": null,
+      "status": "MISSING_HISTORICAL_PARITY_INTERFACE",
+      "proposed_local_layer": "refs",
+      "local_projection_provisioned": false,
+      "transport_and_access_approved": false
+    }
+  ],
+  "constraints": [
+    "Do not point consumers at private raw/staging/intermediate in another database.",
+    "Do not map frozen historical variants to current interfaces or silently drop parity models.",
+    "refs are selective local versioned projections; no domain FDW or dbt cross-database SQL.",
+    "Candidate metadata does not grant access or prove transport, no-op or atomic validated publication.",
+    "Review receipt field minimization and retain required original provenance without publishing raw archive blobs.",
+    "Transport choice/recovery/versions/removals/ACL remain under PostgreSQL Manager #29.",
+    "Conditional products stay inactive without real data coverage."
+  ],
+  "references": [
+    "https://github.com/PedroMglo/PostgresSQL-Manager/issues/26",
+    "https://github.com/PedroMglo/PostgresSQL-Manager/issues/27",
+    "https://github.com/PedroMglo/PostgresSQL-Manager/issues/29"
+  ]
+}
