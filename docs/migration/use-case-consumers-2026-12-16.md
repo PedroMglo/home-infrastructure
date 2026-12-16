@@ -14,11 +14,11 @@ main contém a estrutura oficial inicial; air-dev contém a portabilidade candid
 
 | Repo | SHA air-dev | Modelos | DAGs candidatos |
 | --- | --- | ---: | ---: |
-| [PedroMglo-Labs/home-telemetry](https://github.com/PedroMglo-Labs/home-telemetry/tree/air-dev) | `8724aefbd35fd6f12859ae6aa3e0febbd874f281` | 84 | 5 |
-| [PedroMglo-Labs/home-electricity](https://github.com/PedroMglo-Labs/home-electricity/tree/air-dev) | `a1dd312a5775d039724cf79897da2c6f520d57cf` | 15 | 3 |
-| [PedroMglo-Labs/home-climate](https://github.com/PedroMglo-Labs/home-climate/tree/air-dev) | `7052a5b470e2517a93462493e66201018eb6ea5c` | 18 | 1 |
-| [PedroMglo-Labs/home-water](https://github.com/PedroMglo-Labs/home-water/tree/air-dev) | `296a0e17dfd9630b0af0226437b8e9327e2ca57b` | 2 | 1 |
-| [PedroMglo-Labs/home-device-health](https://github.com/PedroMglo-Labs/home-device-health/tree/air-dev) | `9284c4fc42935663452e28883eeee865ade17d84` | 2 | 1 |
+| [PedroMglo-Labs/home-telemetry](https://github.com/PedroMglo-Labs/home-telemetry/tree/air-dev) | `9da818c892b67a1e522ce2b6aefe2d86988b975e` | 84 | 5 |
+| [PedroMglo-Labs/home-electricity](https://github.com/PedroMglo-Labs/home-electricity/tree/air-dev) | `d2eb6d49c423c327d7cf82b7546027646bc60b3e` | 15 | 3 |
+| [PedroMglo-Labs/home-climate](https://github.com/PedroMglo-Labs/home-climate/tree/air-dev) | `a59f59802f78205768b067a34ae5a9b05afede1f` | 18 | 1 |
+| [PedroMglo-Labs/home-water](https://github.com/PedroMglo-Labs/home-water/tree/air-dev) | `482c6fbfc75c4f852b45549e922829c1d76580bc` | 2 | 1 |
+| [PedroMglo-Labs/home-device-health](https://github.com/PedroMglo-Labs/home-device-health/tree/air-dev) | `6ea4a26a0c8013aff84b1f7341e4f17305b3d552` | 2 | 1 |
 
 Os 121 modelos incluem variantes históricas de paridade, não apenas os outputs
 finais a manter. As três SQL fixtures do exemplo sintético permanecem recuperáveis
@@ -39,8 +39,8 @@ Os guards de produção da baseline permanecem; DEV e cutover não estão qualif
 
 ## Validação comprovada e limites
 
-- CLI do manager: PASS nos cinco consumidores, incluindo 17 contratos nativos
-  preparados (dez Connections e sete recursos worker/Pool), sem aprovações herdadas.
+- CLI do manager: PASS nos cinco consumidores, incluindo 38 contratos nativos
+  preparados (dez Connections, sete worker/Pool, cinco runtimes e 16 acessos), sem aprovações herdadas.
 - Parsing dbt de todos os 121 modelos: PASS, dbt 1.12.8/postgres 1.11.0, container
   existente de validação, sem rede, secrets ou acesso à base de dados. A análise inicial foi seguida pelos ensaios sintéticos descritos abaixo;
   não houve acesso a dados reais.
@@ -91,6 +91,37 @@ PostgreSQL e redes exclusivos das fixtures foram removidos; nenhum serviço exis
 foi parado ou alterado. Source CI apenas compila/scaneia fontes, não executa estes
 ensaios de integração nem qualifica o deployment.
 
+### Eletricidade e contratos adicionais
+
+O consumidor home-electricity executou dois dbt build com 15 modelos, oito unit
+tests e 28 data tests por build. Replay idêntico, cinco pares EXCEPT ALL com zero
+diferenças, quatro escritas negadas e duas falhas deliberadas (unit/data test)
+rejeitadas pelo dbt. As fixtures cobrem resets/gaps/mudança de origem/tempo
+ambíguo, DST, energia não alocada, unidades/proveniência P410M, âncoras de
+interrupção e capturas distintas do mesmo binário. JSON conserva zero linhas
+posicionais. Nenhuma lógica E-REDES nova, ingestão real ou autenticação P410M.
+
+No ensaio offline, OpenLineage produziu 58 eventos sobre o build e quatro sobre
+a falha de data test, incluindo FAIL no dataset correto. Isto complementa a
+limitação de unit_test, não a resolve. Não houve transporte nem acesso ao Marquez.
+Relatórios em home-electricity/airflow/docs/domain-validation-2026-12-16.json e
+lineage-validation-2026-12-16.json. As duas fixtures PostgreSQL exclusivas desta
+continuação foram removidas após verificar ownership/IDs; artefactos conservados.
+
+Os cinco contratos runtime usam type=python e requirements.lock, sem inventar uma
+imagem aprovada. O manager mantém PENDING_CONTROL até rever o binding central
+imutável; dbt/Airflow continuam nos ambientes da plataforma e Eletricidade exige
+rclone oficial verificado. Os 16 acessos pedem oito volumes (cinco artefactos,
+dois estado e um OAuth) e oito redes (cinco PostgreSQL e três Microsoft).
+Não foram aprovados, provisionados ou submetidos como issues de recurso antes do
+registo. Volumes são lógicos e precisam de binding físico isolado por ambiente.
+
+O proprietário aprovou e foi aberto o pedido administrativo
+[Airflow-Management #357](https://github.com/PedroMglo/Airflow-Management/issues/357)
+para qualificar leitura Matter e secrets Tapo pelo mecanismo existente. O #21
+implementou a generalização de Connections mas não habilitou esses acessos;
+o #357 não concede recursos nem substitui o registo #355.
+
 ## Sequência que permanece necessária
 
 1. Registo DEV e checkout privado read-only dos cinco IDs: pedido administrativo
@@ -136,3 +167,12 @@ Locks foram resolvidos offline com constraints da baseline, sem atualização de
 versões ou instalação global. Commits locais usaram a dispensa expressa de
 assinatura por comando; hooks/configuração global não foram desativados e esses
 commits não são apresentados como assinados. Gates de release continuam próprios.
+
+## Organização GitHub revista
+
+A milestone original [Migration — Airflow 3 + dlt + dbt](https://github.com/PedroMglo/home-infrastructure/milestone/1)
+foi atualizada para os cinco consumidores. O [issue #37](https://github.com/PedroMglo/home-infrastructure/issues/37)
+passa a acompanhar a separação por caso de uso e a retirada condicionada do bundle
+antigo; o seu registo histórico foi preservado. Mantêm-se 29 issues abertos e um
+concluído: testes sintéticos não justificam encerrar paridade/cutover/retirada.
+A conclusão histórica #12 diz respeito à baseline Casa, não ao onboarding dos novos IDs.

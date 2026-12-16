@@ -13,7 +13,7 @@
       "repository": "PedroMglo-Labs/home-telemetry",
       "private": true,
       "development_branch": "air-dev",
-      "source_sha": "8724aefbd35fd6f12859ae6aa3e0febbd874f281",
+      "source_sha": "9da818c892b67a1e522ce2b6aefe2d86988b975e",
       "main_sha": "f299983f20e47a6498276ed688240825d4e2c01e",
       "dag_candidates": 5,
       "source_ci": {
@@ -23,9 +23,9 @@
         },
         "air-dev": {
           "status": "PASS",
-          "url": "https://github.com/PedroMglo-Labs/home-telemetry/actions/runs/49834317413",
-          "run_id": 49834317413,
-          "sha": "8724aefbd35fd6f12859ae6aa3e0febbd874f281"
+          "url": "https://github.com/PedroMglo-Labs/home-telemetry/actions/runs/49841588419",
+          "run_id": 49841588419,
+          "sha": "9da818c892b67a1e522ce2b6aefe2d86988b975e"
         }
       },
       "initial_source_sha": "99f6cd6f4178d34be3e4439e2394d6a592f13857"
@@ -34,7 +34,7 @@
       "repository": "PedroMglo-Labs/home-electricity",
       "private": true,
       "development_branch": "air-dev",
-      "source_sha": "a1dd312a5775d039724cf79897da2c6f520d57cf",
+      "source_sha": "d2eb6d49c423c327d7cf82b7546027646bc60b3e",
       "main_sha": "6aaf054a8c2704b1674aa2e786a97997a5ee7397",
       "dag_candidates": 3,
       "source_ci": {
@@ -44,9 +44,9 @@
         },
         "air-dev": {
           "status": "PASS",
-          "url": "https://github.com/PedroMglo-Labs/home-electricity/actions/runs/49834323524",
-          "run_id": 49834323524,
-          "sha": "a1dd312a5775d039724cf79897da2c6f520d57cf"
+          "url": "https://github.com/PedroMglo-Labs/home-electricity/actions/runs/49841876331",
+          "run_id": 49841876331,
+          "sha": "d2eb6d49c423c327d7cf82b7546027646bc60b3e"
         }
       },
       "initial_source_sha": "ad7c6a19e6b4656a7123ee77afacc85e64b1762d"
@@ -55,7 +55,7 @@
       "repository": "PedroMglo-Labs/home-climate",
       "private": true,
       "development_branch": "air-dev",
-      "source_sha": "7052a5b470e2517a93462493e66201018eb6ea5c",
+      "source_sha": "a59f59802f78205768b067a34ae5a9b05afede1f",
       "main_sha": "095c1ad023e0fdd2f76b46835f770d1e69ac86af",
       "dag_candidates": 1,
       "source_ci": {
@@ -65,9 +65,9 @@
         },
         "air-dev": {
           "status": "PASS",
-          "url": "https://github.com/PedroMglo-Labs/home-climate/actions/runs/49834327170",
-          "run_id": 49834327170,
-          "sha": "7052a5b470e2517a93462493e66201018eb6ea5c"
+          "url": "https://github.com/PedroMglo-Labs/home-climate/actions/runs/49841595493",
+          "run_id": 49841595493,
+          "sha": "a59f59802f78205768b067a34ae5a9b05afede1f"
         }
       },
       "initial_source_sha": "db4fba35a427b3b9c3184bb50d48a791d8d357df"
@@ -76,7 +76,7 @@
       "repository": "PedroMglo-Labs/home-water",
       "private": true,
       "development_branch": "air-dev",
-      "source_sha": "296a0e17dfd9630b0af0226437b8e9327e2ca57b",
+      "source_sha": "482c6fbfc75c4f852b45549e922829c1d76580bc",
       "main_sha": "dc4d49f5ab0d430c3eca7aee1aabccd76d79fbc1",
       "dag_candidates": 1,
       "source_ci": {
@@ -86,9 +86,9 @@
         },
         "air-dev": {
           "status": "PASS",
-          "url": "https://github.com/PedroMglo-Labs/home-water/actions/runs/49834332661",
-          "run_id": 49834332661,
-          "sha": "296a0e17dfd9630b0af0226437b8e9327e2ca57b"
+          "url": "https://github.com/PedroMglo-Labs/home-water/actions/runs/49841600384",
+          "run_id": 49841600384,
+          "sha": "482c6fbfc75c4f852b45549e922829c1d76580bc"
         }
       },
       "initial_source_sha": "c47d856012a075b76042538cec57d0001de8388b"
@@ -97,7 +97,7 @@
       "repository": "PedroMglo-Labs/home-device-health",
       "private": true,
       "development_branch": "air-dev",
-      "source_sha": "9284c4fc42935663452e28883eeee865ade17d84",
+      "source_sha": "6ea4a26a0c8013aff84b1f7341e4f17305b3d552",
       "main_sha": "12374506b1377851d00a62e3145f68ad46cadeb2",
       "dag_candidates": 1,
       "source_ci": {
@@ -107,9 +107,9 @@
         },
         "air-dev": {
           "status": "PASS",
-          "url": "https://github.com/PedroMglo-Labs/home-device-health/actions/runs/49834338651",
-          "run_id": 49834338651,
-          "sha": "9284c4fc42935663452e28883eeee865ade17d84"
+          "url": "https://github.com/PedroMglo-Labs/home-device-health/actions/runs/49841607128",
+          "run_id": 49841607128,
+          "sha": "6ea4a26a0c8013aff84b1f7341e4f17305b3d552"
         }
       },
       "initial_source_sha": "fc6b6d22cd109033341d701f1cea09ba5f98948b"
@@ -124,7 +124,10 @@
     "pending_acquisition_dags": 2,
     "native_connection_requests": 10,
     "native_resource_requests": 7,
-    "unit_tests_passed": 81
+    "unit_tests_passed": 81,
+    "native_runtime_requests": 5,
+    "native_access_requests": 16,
+    "native_contract_requests": 38
   },
   "checks": {
     "all_source_ci_main_and_air_dev": "PASS",
@@ -152,11 +155,24 @@
     },
     "dbt_lineage_artifacts": {
       "status": "PASS_WITH_DOCUMENTED_LIMITATION",
-      "official_events_collected": 60,
       "transport": "MOCK_COLLECTOR_NO_EMISSION",
       "unit_test_failure_lineage": "UNSUPPORTED_BY_INSTALLED_ARTIFACT_PROCESSOR",
       "empty_events_status": "WARNING_NOT_PASS",
-      "marquez_graph_verified": false
+      "marquez_graph_verified": false,
+      "positive_events_collected": 118,
+      "data_quality_failure_events": 4,
+      "data_quality_failure_state": "FAIL_VERIFIED_OFFLINE"
+    },
+    "electricity_sql_fixture": {
+      "status": "PASS_SYNTHETIC_ONLY",
+      "models_built_twice": 15,
+      "native_unit_tests_per_build": 8,
+      "native_data_tests_per_build": 28,
+      "parity_pairs": 5,
+      "except_all_differences": 0,
+      "forbidden_writes_rejected": 4,
+      "cross_database_isolation": "NOT_TESTED_SINGLE_DATABASE",
+      "unit_and_data_quality_failure_exit": "NONZERO_VERIFIED"
     }
   },
   "not_proven": [
@@ -180,5 +196,11 @@
     "status": "OPEN_ADMINISTRATIVE_REQUEST_ONLY",
     "resources_approved": false,
     "production_approved": false
-  }
+  },
+  "source_capabilities_request": {
+    "issue": "https://github.com/PedroMglo/Airflow-Management/issues/357",
+    "status": "OPEN_APPROVED_ADMINISTRATIVE_REQUEST_ONLY",
+    "access_grants": false
+  },
+  "native_runtime_binding_status": "PROPOSED_PYTHON_PENDING_CONTROL_NOT_DELIVERED"
 }
