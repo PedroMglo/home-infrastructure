@@ -1,0 +1,1235 @@
+{
+  "schema": 1,
+  "status": "PROPOSAL_ONLY_NO_REPOSITORIES_CREATED",
+  "source_commit": "ed4ace4ea1d9682463979482e3e0812b72da9358",
+  "manager_commit_reviewed": "e4558a8c077fe7e5a30a840131d4ad55c5646286",
+  "organization": "PedroMglo-Labs",
+  "repositories": [
+    {
+      "name": "home-telemetry",
+      "use_case": "Recolha, catálogo e histórico canónico dos sensores",
+      "components": [
+        "airflow",
+        "dlt",
+        "dbt",
+        "openlineage"
+      ],
+      "permanent_dags": [
+        "home-telemetry.iot.ingest_recorder",
+        "home-telemetry.iot.reconcile_recorder",
+        "home-telemetry.iot.ingest_catalog",
+        "home-telemetry.iot.ingest_matter",
+        "home-telemetry.iot.ingest_tapo_history",
+        "home-telemetry.iot.build_canonical_telemetry"
+      ],
+      "temporary_dags": [
+        "home-telemetry.iot.migrate_historical_baseline"
+      ]
+    },
+    {
+      "name": "home-electricity",
+      "use_case": "Eletricidade doméstica e arquivo E-REDES existente",
+      "components": [
+        "airflow",
+        "dlt",
+        "dbt",
+        "openlineage"
+      ],
+      "permanent_dags": [
+        "home-electricity.energy.ingest_onedrive_originals",
+        "home-electricity.energy.build_eredes_archive",
+        "home-electricity.energy.build_electricity_consumption"
+      ],
+      "temporary_dags": []
+    },
+    {
+      "name": "home-climate",
+      "use_case": "Ambiente, conforto e desumidificação",
+      "components": [
+        "airflow",
+        "dbt",
+        "openlineage"
+      ],
+      "permanent_dags": [
+        "home-climate.environment.build_climate_metrics"
+      ],
+      "temporary_dags": []
+    },
+    {
+      "name": "home-water",
+      "use_case": "Fugas de água já desenvolvidas",
+      "components": [
+        "airflow",
+        "dbt",
+        "openlineage"
+      ],
+      "permanent_dags": [
+        "home-water.water.build_water_leak_events"
+      ],
+      "temporary_dags": []
+    },
+    {
+      "name": "home-device-health",
+      "use_case": "Disponibilidade e fiabilidade dos dispositivos domésticos",
+      "components": [
+        "airflow",
+        "dbt",
+        "openlineage"
+      ],
+      "permanent_dags": [
+        "home-device-health.health.build_device_availability"
+      ],
+      "temporary_dags": []
+    }
+  ],
+  "totals": {
+    "repositories": 5,
+    "permanent_dags": 12,
+    "temporary_dags": 1,
+    "sql_model_files_reviewed": 124,
+    "model_files_by_owner": {
+      "conformance_fixture": 3,
+      "home-electricity": 15,
+      "home-telemetry": 84,
+      "home-climate": 18,
+      "home-device-health": 2,
+      "home-water": 2
+    }
+  },
+  "data_dependency_edges": [
+    {
+      "producer": "home-telemetry",
+      "consumer": "home-climate"
+    },
+    {
+      "producer": "home-telemetry",
+      "consumer": "home-device-health"
+    },
+    {
+      "producer": "home-telemetry",
+      "consumer": "home-electricity"
+    },
+    {
+      "producer": "home-telemetry",
+      "consumer": "home-water"
+    }
+  ],
+  "models": [
+    {
+      "model": "energy_daily",
+      "path": "airflow/dbt/models/marts/energy_daily.sql",
+      "proposed_repository": "conformance_fixture",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "eredes_archive_inventory",
+      "path": "airflow/dbt/models/marts/eredes_archive_inventory.sql",
+      "proposed_repository": "home-electricity",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "int_energy_intervals",
+      "path": "airflow/dbt/models/intermediate/int_energy_intervals.sql",
+      "proposed_repository": "conformance_fixture",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "int_eredes_archive",
+      "path": "airflow/dbt/models/intermediate/int_eredes_archive.sql",
+      "proposed_repository": "home-electricity",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "int_iot_capability_events",
+      "path": "airflow/dbt/models/intermediate/int_iot_capability_events.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "int_iot_capability_history",
+      "path": "airflow/dbt/models/intermediate/int_iot_capability_history.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "int_iot_connectivity_candidates",
+      "path": "airflow/dbt/models/intermediate/int_iot_connectivity_candidates.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "int_iot_observation_aggregate_fact",
+      "path": "airflow/dbt/models/intermediate/int_iot_observation_aggregate_fact.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "int_iot_observation_candidates",
+      "path": "airflow/dbt/models/intermediate/int_iot_observation_candidates.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "int_iot_property_events",
+      "path": "airflow/dbt/models/intermediate/int_iot_property_events.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "int_iot_property_history",
+      "path": "airflow/dbt/models/intermediate/int_iot_property_history.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "int_iot_record_candidates",
+      "path": "airflow/dbt/models/intermediate/int_iot_record_candidates.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "int_iot_recorder_restart_windows",
+      "path": "airflow/dbt/models/intermediate/int_iot_recorder_restart_windows.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "int_iot_tapo_connectivity_windows",
+      "path": "airflow/dbt/models/intermediate/int_iot_tapo_connectivity_windows.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "int_iot_tapo_history_reconciliation",
+      "path": "airflow/dbt/models/intermediate/int_iot_tapo_history_reconciliation.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "int_legacy_recorder_restart_windows",
+      "path": "airflow/dbt/models/intermediate/int_legacy_recorder_restart_windows.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "int_legacy_tapo_connectivity_windows",
+      "path": "airflow/dbt/models/intermediate/int_legacy_tapo_connectivity_windows.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "int_legacy_tapo_history_reconciliation",
+      "path": "airflow/dbt/models/intermediate/int_legacy_tapo_history_reconciliation.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "int_matter_observation_candidates",
+      "path": "airflow/dbt/models/intermediate/int_matter_observation_candidates.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "int_recorder_events",
+      "path": "airflow/dbt/models/intermediate/int_recorder_events.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "int_recorder_observation_candidates",
+      "path": "airflow/dbt/models/intermediate/int_recorder_observation_candidates.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "iot_canonical_observations",
+      "path": "airflow/dbt/models/marts/iot_canonical_observations.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "iot_connectivity_outages",
+      "path": "airflow/dbt/models/intermediate/iot_connectivity_outages.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "iot_dehumidifier_sessions",
+      "path": "airflow/dbt/models/marts/iot_dehumidifier_sessions.sql",
+      "proposed_repository": "home-climate",
+      "historical_parity_variant": false,
+      "external_model_dependencies": [
+        {
+          "model": "iot_canonical_observations",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_catalog_iot_devices",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "iot_canonical_observations",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "iot_device_availability",
+      "path": "airflow/dbt/models/marts/iot_device_availability.sql",
+      "proposed_repository": "home-device-health",
+      "historical_parity_variant": false,
+      "external_model_dependencies": [
+        {
+          "model": "stg_catalog_iot_devices",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "iot_device_current_state",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "iot_device_current_state",
+      "path": "airflow/dbt/models/marts/iot_device_current_state.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "iot_energy_consumption_daily",
+      "path": "airflow/dbt/models/marts/iot_energy_consumption_daily.sql",
+      "proposed_repository": "home-electricity",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "iot_energy_consumption_hourly",
+      "path": "airflow/dbt/models/marts/iot_energy_consumption_hourly.sql",
+      "proposed_repository": "home-electricity",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "iot_energy_counter_deltas",
+      "path": "airflow/dbt/models/marts/iot_energy_counter_deltas.sql",
+      "proposed_repository": "home-electricity",
+      "historical_parity_variant": false,
+      "external_model_dependencies": [
+        {
+          "model": "iot_canonical_observations",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "iot_energy_outage_balances",
+      "path": "airflow/dbt/models/marts/iot_energy_outage_balances.sql",
+      "proposed_repository": "home-electricity",
+      "historical_parity_variant": false,
+      "external_model_dependencies": [
+        {
+          "model": "int_iot_recorder_restart_windows",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_catalog_iot_channels",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_catalog_iot_devices",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_catalog_iot_channel_sources",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_iot_observations",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_iot_observations",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_iot_observations",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "iot_environment_hour_segments",
+      "path": "airflow/dbt/models/marts/iot_environment_hour_segments.sql",
+      "proposed_repository": "home-climate",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "iot_environment_pairs",
+      "path": "airflow/dbt/models/marts/iot_environment_pairs.sql",
+      "proposed_repository": "home-climate",
+      "historical_parity_variant": false,
+      "external_model_dependencies": [
+        {
+          "model": "iot_canonical_observations",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "iot_canonical_observations",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "iot_environment_segments",
+      "path": "airflow/dbt/models/marts/iot_environment_segments.sql",
+      "proposed_repository": "home-climate",
+      "historical_parity_variant": false,
+      "external_model_dependencies": [
+        {
+          "model": "iot_canonical_observations",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_catalog_iot_channel_sources",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_catalog_iot_device_location_history",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "iot_observation_aggregates",
+      "path": "airflow/dbt/models/marts/iot_observation_aggregates.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "iot_observations",
+      "path": "airflow/dbt/models/intermediate/iot_observations.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "iot_p410m_hourly_history",
+      "path": "airflow/dbt/models/marts/iot_p410m_hourly_history.sql",
+      "proposed_repository": "home-electricity",
+      "historical_parity_variant": false,
+      "external_model_dependencies": [
+        {
+          "model": "stg_iot_tapo_history_receipts",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_catalog_iot_devices",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_catalog_iot_device_models",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_catalog_iot_channels",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "iot_records",
+      "path": "airflow/dbt/models/intermediate/iot_records.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "iot_room_absolute_humidity",
+      "path": "airflow/dbt/models/marts/iot_room_absolute_humidity.sql",
+      "proposed_repository": "home-climate",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "iot_room_daily_environment",
+      "path": "airflow/dbt/models/marts/iot_room_daily_environment.sql",
+      "proposed_repository": "home-climate",
+      "historical_parity_variant": false,
+      "external_model_dependencies": [
+        {
+          "model": "stg_catalog_iot_locations",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "iot_room_dew_point",
+      "path": "airflow/dbt/models/marts/iot_room_dew_point.sql",
+      "proposed_repository": "home-climate",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "iot_room_environment",
+      "path": "airflow/dbt/models/marts/iot_room_environment.sql",
+      "proposed_repository": "home-climate",
+      "historical_parity_variant": false,
+      "external_model_dependencies": [
+        {
+          "model": "iot_canonical_observations",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_catalog_iot_locations",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "iot_room_hourly_environment",
+      "path": "airflow/dbt/models/marts/iot_room_hourly_environment.sql",
+      "proposed_repository": "home-climate",
+      "historical_parity_variant": false,
+      "external_model_dependencies": [
+        {
+          "model": "stg_catalog_iot_locations",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "iot_tapo_history_gap_means",
+      "path": "airflow/dbt/models/marts/iot_tapo_history_gap_means.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "iot_water_leak_events",
+      "path": "airflow/dbt/models/marts/iot_water_leak_events.sql",
+      "proposed_repository": "home-water",
+      "historical_parity_variant": false,
+      "external_model_dependencies": [
+        {
+          "model": "iot_canonical_observations",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "legacy_iot_canonical_observations",
+      "path": "airflow/dbt/models/marts/legacy_iot_canonical_observations.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "legacy_iot_dehumidifier_sessions",
+      "path": "airflow/dbt/models/marts/legacy_iot_dehumidifier_sessions.sql",
+      "proposed_repository": "home-climate",
+      "historical_parity_variant": true,
+      "external_model_dependencies": [
+        {
+          "model": "legacy_iot_canonical_observations",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_legacy_iot_devices",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "legacy_iot_canonical_observations",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "legacy_iot_device_availability",
+      "path": "airflow/dbt/models/marts/legacy_iot_device_availability.sql",
+      "proposed_repository": "home-device-health",
+      "historical_parity_variant": true,
+      "external_model_dependencies": [
+        {
+          "model": "stg_legacy_iot_devices",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "legacy_iot_device_current_state",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "legacy_iot_device_current_state",
+      "path": "airflow/dbt/models/marts/legacy_iot_device_current_state.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "legacy_iot_energy_consumption_daily",
+      "path": "airflow/dbt/models/marts/legacy_iot_energy_consumption_daily.sql",
+      "proposed_repository": "home-electricity",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "legacy_iot_energy_consumption_hourly",
+      "path": "airflow/dbt/models/marts/legacy_iot_energy_consumption_hourly.sql",
+      "proposed_repository": "home-electricity",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "legacy_iot_energy_counter_deltas",
+      "path": "airflow/dbt/models/marts/legacy_iot_energy_counter_deltas.sql",
+      "proposed_repository": "home-electricity",
+      "historical_parity_variant": true,
+      "external_model_dependencies": [
+        {
+          "model": "legacy_iot_canonical_observations",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "legacy_iot_energy_outage_balances",
+      "path": "airflow/dbt/models/marts/legacy_iot_energy_outage_balances.sql",
+      "proposed_repository": "home-electricity",
+      "historical_parity_variant": true,
+      "external_model_dependencies": [
+        {
+          "model": "int_legacy_recorder_restart_windows",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_legacy_iot_channels",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_legacy_iot_devices",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_legacy_iot_channel_sources",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_legacy_iot_observations",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_legacy_iot_observations",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_legacy_iot_observations",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "legacy_iot_environment_hour_segments",
+      "path": "airflow/dbt/models/marts/legacy_iot_environment_hour_segments.sql",
+      "proposed_repository": "home-climate",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "legacy_iot_environment_pairs",
+      "path": "airflow/dbt/models/marts/legacy_iot_environment_pairs.sql",
+      "proposed_repository": "home-climate",
+      "historical_parity_variant": true,
+      "external_model_dependencies": [
+        {
+          "model": "legacy_iot_canonical_observations",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "legacy_iot_canonical_observations",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "legacy_iot_environment_segments",
+      "path": "airflow/dbt/models/marts/legacy_iot_environment_segments.sql",
+      "proposed_repository": "home-climate",
+      "historical_parity_variant": true,
+      "external_model_dependencies": [
+        {
+          "model": "legacy_iot_canonical_observations",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_legacy_iot_channel_sources",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_legacy_iot_device_location_history",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "legacy_iot_observation_aggregates",
+      "path": "airflow/dbt/models/marts/legacy_iot_observation_aggregates.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "legacy_iot_p410m_hourly_history",
+      "path": "airflow/dbt/models/marts/legacy_iot_p410m_hourly_history.sql",
+      "proposed_repository": "home-electricity",
+      "historical_parity_variant": true,
+      "external_model_dependencies": [
+        {
+          "model": "stg_legacy_iot_raw_tapo_history_receipts",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_legacy_iot_devices",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_legacy_iot_device_models",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_legacy_iot_channels",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "legacy_iot_room_absolute_humidity",
+      "path": "airflow/dbt/models/marts/legacy_iot_room_absolute_humidity.sql",
+      "proposed_repository": "home-climate",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "legacy_iot_room_daily_environment",
+      "path": "airflow/dbt/models/marts/legacy_iot_room_daily_environment.sql",
+      "proposed_repository": "home-climate",
+      "historical_parity_variant": true,
+      "external_model_dependencies": [
+        {
+          "model": "stg_legacy_iot_locations",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "legacy_iot_room_dew_point",
+      "path": "airflow/dbt/models/marts/legacy_iot_room_dew_point.sql",
+      "proposed_repository": "home-climate",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "legacy_iot_room_environment",
+      "path": "airflow/dbt/models/marts/legacy_iot_room_environment.sql",
+      "proposed_repository": "home-climate",
+      "historical_parity_variant": true,
+      "external_model_dependencies": [
+        {
+          "model": "legacy_iot_canonical_observations",
+          "owner": "home-telemetry"
+        },
+        {
+          "model": "stg_legacy_iot_locations",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "legacy_iot_room_hourly_environment",
+      "path": "airflow/dbt/models/marts/legacy_iot_room_hourly_environment.sql",
+      "proposed_repository": "home-climate",
+      "historical_parity_variant": true,
+      "external_model_dependencies": [
+        {
+          "model": "stg_legacy_iot_locations",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "legacy_iot_tapo_history_gap_means",
+      "path": "airflow/dbt/models/marts/legacy_iot_tapo_history_gap_means.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "legacy_iot_water_leak_events",
+      "path": "airflow/dbt/models/marts/legacy_iot_water_leak_events.sql",
+      "proposed_repository": "home-water",
+      "historical_parity_variant": true,
+      "external_model_dependencies": [
+        {
+          "model": "legacy_iot_canonical_observations",
+          "owner": "home-telemetry"
+        }
+      ]
+    },
+    {
+      "model": "matter_observation_errors",
+      "path": "airflow/dbt/models/marts/matter_observation_errors.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "matter_observations",
+      "path": "airflow/dbt/models/marts/matter_observations.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "recorder_archive_inventory",
+      "path": "airflow/dbt/models/marts/recorder_archive_inventory.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "recorder_observation_errors",
+      "path": "airflow/dbt/models/marts/recorder_observation_errors.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "recorder_observations",
+      "path": "airflow/dbt/models/marts/recorder_observations.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_catalog_current",
+      "path": "airflow/dbt/models/staging/stg_catalog_current.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_catalog_iot_channel_capabilities",
+      "path": "airflow/dbt/models/staging/stg_catalog_iot_channel_capabilities.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_catalog_iot_channel_sources",
+      "path": "airflow/dbt/models/staging/stg_catalog_iot_channel_sources.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_catalog_iot_channels",
+      "path": "airflow/dbt/models/staging/stg_catalog_iot_channels.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_catalog_iot_device_config_history",
+      "path": "airflow/dbt/models/staging/stg_catalog_iot_device_config_history.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_catalog_iot_device_identifiers",
+      "path": "airflow/dbt/models/staging/stg_catalog_iot_device_identifiers.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_catalog_iot_device_location_history",
+      "path": "airflow/dbt/models/staging/stg_catalog_iot_device_location_history.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_catalog_iot_device_models",
+      "path": "airflow/dbt/models/staging/stg_catalog_iot_device_models.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_catalog_iot_device_properties",
+      "path": "airflow/dbt/models/staging/stg_catalog_iot_device_properties.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_catalog_iot_devices",
+      "path": "airflow/dbt/models/staging/stg_catalog_iot_devices.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_catalog_iot_locations",
+      "path": "airflow/dbt/models/staging/stg_catalog_iot_locations.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_catalog_iot_metric_types",
+      "path": "airflow/dbt/models/staging/stg_catalog_iot_metric_types.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_catalog_iot_raw_recorder_restart_reviews",
+      "path": "airflow/dbt/models/staging/stg_catalog_iot_raw_recorder_restart_reviews.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_catalog_iot_raw_sources",
+      "path": "airflow/dbt/models/staging/stg_catalog_iot_raw_sources.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_catalog_iot_source_addresses",
+      "path": "airflow/dbt/models/staging/stg_catalog_iot_source_addresses.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_catalog_recorder_live_recorder_runs",
+      "path": "airflow/dbt/models/staging/stg_catalog_recorder_live_recorder_runs.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_energy_readings",
+      "path": "airflow/dbt/models/staging/stg_energy_readings.sql",
+      "proposed_repository": "conformance_fixture",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_eredes_captures",
+      "path": "airflow/dbt/models/staging/stg_eredes_captures.sql",
+      "proposed_repository": "home-electricity",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_eredes_original_rows",
+      "path": "airflow/dbt/models/staging/stg_eredes_original_rows.sql",
+      "proposed_repository": "home-electricity",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_eredes_originals",
+      "path": "airflow/dbt/models/staging/stg_eredes_originals.sql",
+      "proposed_repository": "home-electricity",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_iot_observation_aggregates",
+      "path": "airflow/dbt/models/staging/stg_iot_observation_aggregates.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_iot_observations",
+      "path": "airflow/dbt/models/staging/stg_iot_observations.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_iot_recorder_runs",
+      "path": "airflow/dbt/models/staging/stg_iot_recorder_runs.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_iot_records",
+      "path": "airflow/dbt/models/staging/stg_iot_records.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_iot_tapo_history_receipts",
+      "path": "airflow/dbt/models/staging/stg_iot_tapo_history_receipts.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_archive",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_archive.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_channel_capabilities",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_channel_capabilities.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_channel_sources",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_channel_sources.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_channels",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_channels.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_device_config_history",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_device_config_history.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_device_identifiers",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_device_identifiers.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_device_location_history",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_device_location_history.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_device_models",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_device_models.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_device_properties",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_device_properties.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_devices",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_devices.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_locations",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_locations.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_metric_types",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_metric_types.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_observation_aggregates",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_observation_aggregates.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_observations",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_observations.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_raw_ingestion_runs",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_raw_ingestion_runs.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_raw_record_revisions",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_raw_record_revisions.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_raw_recorder_restart_reviews",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_raw_recorder_restart_reviews.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_raw_records",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_raw_records.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_raw_sources",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_raw_sources.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_raw_tapo_connectivity_outages",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_raw_tapo_connectivity_outages.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_raw_tapo_history_receipts",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_raw_tapo_history_receipts.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_raw_transformation_errors",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_raw_transformation_errors.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_iot_source_addresses",
+      "path": "airflow/dbt/models/staging/stg_legacy_iot_source_addresses.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_legacy_recorder_live_recorder_runs",
+      "path": "airflow/dbt/models/staging/stg_legacy_recorder_live_recorder_runs.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": true,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_matter_snapshots",
+      "path": "airflow/dbt/models/staging/stg_matter_snapshots.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_recorder_events",
+      "path": "airflow/dbt/models/staging/stg_recorder_events.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_recorder_revisions",
+      "path": "airflow/dbt/models/staging/stg_recorder_revisions.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_recorder_statistics",
+      "path": "airflow/dbt/models/staging/stg_recorder_statistics.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_recorder_statistics_revisions",
+      "path": "airflow/dbt/models/staging/stg_recorder_statistics_revisions.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    },
+    {
+      "model": "stg_tapo_history_current",
+      "path": "airflow/dbt/models/staging/stg_tapo_history_current.sql",
+      "proposed_repository": "home-telemetry",
+      "historical_parity_variant": false,
+      "external_model_dependencies": []
+    }
+  ],
+  "constraints": [
+    "Repository names and DAG counts are recommendations, not created or deployed workloads.",
+    "Matter/Tapo adapters exist but the proposed DAG wiring still requires approved operational interfaces.",
+    "Water means current leak events, not a new metering/consumption pipeline.",
+    "E-REDES cloud collector and all non-data operational code stay in the current repository.",
+    "Historical parity models are assigned for analysis; final live/test retention must be reviewed, not copied blindly.",
+    "Cross-repository dbt refs become versioned PostgreSQL published sources with restricted access.",
+    "The synthetic fixture is not a production use-case repository."
+  ],
+  "analysis_scope": "Inventory of existing literal ref() dependencies and business scopes; macros, tests, physical source contracts and final lineage must also be validated during the split."
+}

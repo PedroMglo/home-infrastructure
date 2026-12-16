@@ -53,3 +53,19 @@ alterar nem mudar default branch, trust OIDC ou credenciais durante testes locai
 Consultar energy/eredes/docs/cloud-branch-transition.md antes de qualquer ativação.
 Não reativar os jobs antigos de promoção/release HA Container. A fonte operacional
 cloud continua nas branches atuais até uma transição separada e autorizada.
+
+## Orientação atual — consumidores por caso de uso (16/12/2026)
+
+O proprietário decidiu separar os consumidores de dados em repositórios por caso
+de uso na organização PedroMglo-Labs. Cada repo pode ter vários DAGs do mesmo
+caso. O restante projeto, serviços e coletor E-REDES cloud ficam neste repo. Esta
+orientação substitui o objetivo anterior de fazer do bundle Casa consolidado o
+único consumidor permanente; a consolidação existente é baseline preservada.
+
+A fase atual é análise/proposta, em airflow/docs/use-case-repositories.proposed.*.
+Não criar repos, mover dados/código, alterar visibility/plano ou reaproveitar
+grants Casa para novos project_ids apenas por existir a proposta. Na execução
+autorizada, usar Bootstrap Consumer do manager para criação remota; o CLI
+airflow-manager só prepara/valida ficheiros locais. Cada novo consumidor passa
+pelo registo, contratos, recursos e gates nativos próprios. Preservar o repo
+atual e os serviços durante a qualificação e transição.
