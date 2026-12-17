@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "kind": "access",
+  "id": "raw_connect",
+  "project": "hometelemetry",
+  "operation": "grant",
+  "depends_on": [
+    "55439d3638f25c252793c075a755760f0e24a0cf4a756d00bdb9385f7b7a46df",
+    "bd457d41b500793059b7a14133cfa51a5616b487caa3833a5fc2060b151738a4"
+  ],
+  "spec": {
+    "target": "database",
+    "database": "home_telemetry",
+    "grantee": "home_telemetry_postgres_raw",
+    "privilege": "CONNECT"
+  }
+}

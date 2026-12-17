@@ -1,0 +1,81 @@
+{
+  "status": "OFFICIAL_VALIDATOR_OFFLINE_PASS_PROPOSED_SCOPE_ONLY",
+  "postgres_manager_revision": "bbb371ad2c97bfd1b275e25f65d3af719e5d5a54",
+  "requests": 5,
+  "native_plan_order": [
+    "55439d3638f25c252793c075a755760f0e24a0cf4a756d00bdb9385f7b7a46df",
+    "bd457d41b500793059b7a14133cfa51a5616b487caa3833a5fc2060b151738a4",
+    "ec2f04c0b86c15483fdfaee7bd2bf20c858f3902459a95660c56a495e36a2e61",
+    "17b8f9a7b14d9e3cedf5763fef556f5d3dfd95250441abfab2ac3de3f44582d9",
+    "0068e9323c5b6873b08aab9e04b77bfd1b9d9a525282d8391bdf81c9942f3748"
+  ],
+  "checks": [
+    {
+      "check": "hyphenated_pg_project_rejected",
+      "result": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "check": "legacy_database_out_of_proposed_scope_rejected",
+      "result": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "check": "role_out_of_proposed_scope_rejected",
+      "result": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "check": "canonical_names_without_catalog_scope_rejected",
+      "result": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "check": "missing_physical_dependencies_rejected",
+      "result": "REJECTED_AS_EXPECTED"
+    }
+  ],
+  "schema_and_semantic_validation": true,
+  "scope_is_proposed_not_authorized": true,
+  "approved_dependencies_or_receipts_verified": false,
+  "physical_catalog_or_credentials_accessed": false,
+  "source_modified": false,
+  "requests_submitted": false,
+  "ddl_or_connections_executed": false,
+  "cached_public_files_sha256": [
+    {
+      "path": "contracts/v1/access.schema.json",
+      "sha256": "b31ac95e207708e6621e7304be5797265eda8813f9aa8d8af6d56c3b5b9dd833"
+    },
+    {
+      "path": "contracts/v1/binding.schema.json",
+      "sha256": "726cdf56ab8842a1318b111220655bc59380da160919a3dcf5d265877eb6f77f"
+    },
+    {
+      "path": "contracts/v1/common.schema.json",
+      "sha256": "44ba6390a06231d67a724c83bee26e97bf13627bc8137e5c1f9702afe71e1331"
+    },
+    {
+      "path": "contracts/v1/control-plane-common.schema.json",
+      "sha256": "e9c0ef9a6e62c74cf90c6b2c34da9d3363826b4b62b5cedddd1eeb33280ec961"
+    },
+    {
+      "path": "contracts/v1/database.schema.json",
+      "sha256": "7915b1728786783bb0326c6e5b5160cf02777a37d30e491dcd5459ebae0cd9d4"
+    },
+    {
+      "path": "contracts/v1/policy.schema.json",
+      "sha256": "9c606de6959dc0d6898850852b78787ebfa4689251d88fb06ccb51b17c55cb97"
+    },
+    {
+      "path": "contracts/v1/role.schema.json",
+      "sha256": "1033f5d8013fded1bd2e08b990f6665e454e81ff8ab9ae5144b5884085b19d86"
+    },
+    {
+      "path": "src/postgres_manager/administration/contracts.py",
+      "sha256": "91380d41d7a0bf183659ea8081d9b4e58f6957de92575ebbec7067efd1b9f8ca"
+    },
+    {
+      "path": "src/postgres_manager/settings.py",
+      "sha256": "b55ddd567b49a9dbbebf5c6479921a0e74f4f7e18725ad9b44415e70c506dd63"
+    }
+  ],
+  "validated_at_utc": "2026-12-17T00:00:16Z",
+  "native_validator_loaded_from_pinned_cache": true
+}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "kind": "role",
+  "id": "raw_role",
+  "project": "hometelemetry",
+  "operation": "create",
+  "depends_on": [],
+  "spec": {
+    "name": "home_telemetry_postgres_raw",
+    "login": true,
+    "connection_limit": 4
+  }
+}
