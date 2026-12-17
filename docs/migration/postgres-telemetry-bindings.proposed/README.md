@@ -1,9 +1,10 @@
 # Proposta Telemetry — bindings PostgreSQL DEV
 
 Preparada em 17/12/2026 a pedido da sessão responsável pelo mTLS DEV. É uma
-proposta para revisão; não foi registada, submetida ou integrada nos consumidores.
+proposta para revisão; os pedidos não foram submetidos ao fluxo PostgreSQL nem
+integrados em air-dev.
 Não contém instâncias/endpoints privados, recibos fictícios, secrets, certificados
-ou SQL executável. Source efetiva preservada: air-dev/a65469b.
+ou SQL executável. Seleção Airflow preservada: a65469b.
 
 ## Identidades e âmbito
 
@@ -90,3 +91,18 @@ proposta deixa essa qualificação explícita e não altera configuração dlt.
 
 Cache T2 interno: owner Casa, revisão após 14 dias, sem eliminação automática.
 Proposta em Git preservada para revisão/rollback. Alterações do host: nenhuma.
+
+
+## Publicação para revisão, sem ativação
+
+Após o parecer técnico da sessão do manager, foi aberto o PR consumidor #6 em
+rascunho, head 58a19d8, baseado em air-dev/9aa5baf. O proprietário tinha integrado
+o PR #2 de interfaces/energy feed; esse trabalho é preservado e não é revalidado
+por esta alteração. O diff do #6 contém apenas os cinco JSON, com os mesmos hashes
+canónicos da proposta. Source CI 49937935023 PASS; validação oficial offline PASS.
+
+Não foi feito merge, avanço de air-dev, submissão PostgreSQL ou dispatch de
+admissão/descoberta. A candidata selecionada pelo Airflow-Management permanece
+a65469b até ao seu fluxo próprio. O registo privado #4 da autoridade, a PKI e as
+aprovações/entregas mantêm revisão e gates separados. A sessão do manager coordena
+os runners; esta sessão não altera labels, tokens ou secrets.

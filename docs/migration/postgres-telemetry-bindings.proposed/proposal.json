@@ -1,5 +1,5 @@
 {
-  "status": "PROPOSAL_ONLY_NOT_REGISTERED_OR_SUBMITTED",
+  "status": "DRAFT_CONSUMER_PR_OPEN_NOT_MERGED_OR_SUBMITTED",
   "environment": "dev",
   "consumer_repository": "PedroMglo-Labs/home-telemetry",
   "consumer_branch": "air-dev",
@@ -101,5 +101,19 @@
       "id": "dbt_connect",
       "request_sha256": "0068e9323c5b6873b08aab9e04b77bfd1b9d9a525282d8391bdf81c9942f3748"
     }
-  ]
+  ],
+  "consumer_sha_scope": "AIRFLOW_SELECTED_CANDIDATE_AT_ORIGINAL_PROPOSAL",
+  "consumer_draft": {
+    "pr": 6,
+    "url": "https://github.com/PedroMglo-Labs/home-telemetry/pull/6",
+    "head_sha": "58a19d8d860f3660f071c7d0bd5b15f7c86adfe7",
+    "base_sha": "9aa5baf08b2217247c8d31928191497fefc5dc40",
+    "files": 5,
+    "is_draft": true,
+    "source_ci_run": 49937935023,
+    "source_ci": "PASS",
+    "air_dev_changed_by_this_work": false,
+    "manager_discovery_dispatched": false,
+    "postgres_native_requests_submitted": false
+  }
 }

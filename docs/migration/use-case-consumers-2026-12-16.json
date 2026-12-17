@@ -688,6 +688,32 @@
       "evidence": "https://github.com/PedroMglo/PostgresSQL-Manager/issues/12#issuecomment-7785638677",
       "existing_issuer_binding_pr": 47,
       "client_certificate_delivery_confirmed": false
+    },
+    "pg_native_request_proposal": {
+      "tracking_commit": "5086930cf9c0bbb43c962089f39bc203df5158a1",
+      "path": "postgres-telemetry-bindings.proposed",
+      "request_project": "hometelemetry",
+      "catalog_project_proposed": "home-telemetry-dev",
+      "scope": "DEV_DESTINATION_ONLY_DATABASE_TWO_ROLES_TWO_CONNECT",
+      "native_requests": 5,
+      "official_validator_revision": "bbb371ad2c97bfd1b275e25f65d3af719e5d5a54",
+      "official_plan": "PASS_PROPOSED_CATALOG_SCOPE_ONLY",
+      "negative_cases_rejected": 5,
+      "consumer_pr": 6,
+      "consumer_pr_draft": true,
+      "consumer_pr_head": "58a19d8d860f3660f071c7d0bd5b15f7c86adfe7",
+      "source_ci_run": 49937935023,
+      "source_ci": "PASS",
+      "branch_head_observed": "9aa5baf08b2217247c8d31928191497fefc5dc40",
+      "airflow_selected_candidate": "a65469b1958d83062616a888fc947702eef17c0f",
+      "other_source_work_preserved": true,
+      "merge_or_dispatch_by_this_session": false,
+      "postgres_requests_submitted": false,
+      "grants_or_certificates_delivered": false,
+      "legacy_source_requests_excluded": [
+        422,
+        425
+      ]
     }
   },
   "production_priority_agreement": {
