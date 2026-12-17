@@ -834,7 +834,7 @@
       "Climate",
       "Device Health"
     ],
-    "next_action": "Manager prepares phased PRD registration PR; resource/risk/runtime and deployment gates remain independent",
+    "next_action": "Manager follows native post-merge workflows; finish DEV qualification and publish final source SHA before production selection; PG execution needs its concrete authorization",
     "required_dev_revision_update": {
       "source_sha": "07358c0e17a30083ca66a0ff36b48671d5c32306",
       "workflow_run": 49953609368,
@@ -903,6 +903,24 @@
     "explicit_owner_prior_approval": true,
     "manager_session_notified": true,
     "prd_forward_or_apply_dispatched": false,
-    "main_or_authority_mutated_by_this_session": false
+    "main_or_authority_mutated_by_this_session": false,
+    "telemetry_registration_readback": {
+      "scope": "HOME_TELEMETRY_PRODUCTION_SOURCE_REGISTRATION_ONLY",
+      "pull_request": "https://github.com/PedroMglo/Airflow-Management/pull/516",
+      "state": "MERGED",
+      "merged_at": "2026-12-17T09:52:39Z",
+      "merge_commit": "c0b0bf3be920cc63bba8778dfe52906555f9dae0",
+      "reviewed_head": "cd44545597a55e488eecdd04fba7412c2b07edc5",
+      "platform_required": "SUCCESS",
+      "consumer_main": "f299983f20e47a6498276ed688240825d4e2c01e",
+      "consumer_release_pull_request": 8,
+      "consumer_release_state": "OPEN_DRAFT",
+      "consumer_release_head": "07358c0e17a30083ca66a0ff36b48671d5c32306",
+      "production_source_promoted": false,
+      "production_deployment_verified": false,
+      "production_resource_or_runtime_approval_inferred": false,
+      "manager_notified_of_scaffold_selection_risk": true,
+      "additional_dispatch_by_casa": false
+    }
   }
 }

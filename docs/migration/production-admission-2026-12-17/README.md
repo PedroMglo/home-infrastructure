@@ -99,3 +99,21 @@ seis recursos é coordenado pela sessão responsável, sem operações concorren
 Casa/PRD desta sessão. A seleção DEV073 foi publicada pelo PR#510 para que os
 pedidos corrigidos fossem reconciliados. Nenhuma descoberta ou execução PRD
 foi disparada para abrir este pedido administrativo.
+
+## Registo Telemetry PRD integrado
+
+O proprietário integrou o PR #516 em 17/12 às 09:52:39 UTC, commit
+c0b0bf3be920cc63bba8778dfe52906555f9dae0, com platform-required PASS no head
+cd44545. O âmbito é apenas o registo da origem Telemetry em production;
+os outros quatro consumidores continuam DEV-only nesta alteração.
+
+O readback após o merge confirmou main do consumidor ainda em f299983
+(scaffold) e PR #8 OPEN/DRAFT, head 07358c0. A source ainda não foi promovida.
+A sessão do manager foi avisada para acompanhar a descoberta automática e não
+tratar uma seleção do scaffold como qualificação ou promoção válida. Nenhum
+novo dispatch foi feito pela Casa. Este merge não concede recursos, runtime,
+risco, DDL, execução ou prova de deployment PRD.
+
+O preflight nativo PostgreSQL dos seis pedidos DEV passou; a execução concreta
+continua sujeita à autorização solicitada pela sessão operadora. Não foram
+inferidos recibos CONNECT, emissão mTLS ou acesso às origens a partir desse teste.

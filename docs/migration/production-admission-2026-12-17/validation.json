@@ -13,7 +13,26 @@
   "deployment_or_dag_run_dispatched": false,
   "registration_issue": 512,
   "explicit_owner_approval_to_open_issue": true,
-  "registration_or_resource_decision_approved": false,
   "prod_runtime_or_risk_decision_approved": false,
-  "registration_proposal_sha256": "f473bd77cde6a123079bc5aca6c057dda8e83d4cb31c5cb9ede2db33a57bf2da"
+  "registration_proposal_sha256": "f473bd77cde6a123079bc5aca6c057dda8e83d4cb31c5cb9ede2db33a57bf2da",
+  "production_registration_readback": {
+    "scope": "HOME_TELEMETRY_PRODUCTION_SOURCE_REGISTRATION_ONLY",
+    "pull_request": "https://github.com/PedroMglo/Airflow-Management/pull/516",
+    "state": "MERGED",
+    "merged_at": "2026-12-17T09:52:39Z",
+    "merge_commit": "c0b0bf3be920cc63bba8778dfe52906555f9dae0",
+    "reviewed_head": "cd44545597a55e488eecdd04fba7412c2b07edc5",
+    "platform_required": "SUCCESS",
+    "consumer_main": "f299983f20e47a6498276ed688240825d4e2c01e",
+    "consumer_release_pull_request": 8,
+    "consumer_release_state": "OPEN_DRAFT",
+    "consumer_release_head": "07358c0e17a30083ca66a0ff36b48671d5c32306",
+    "production_source_promoted": false,
+    "production_deployment_verified": false,
+    "production_resource_or_runtime_approval_inferred": false,
+    "manager_notified_of_scaffold_selection_risk": true,
+    "additional_dispatch_by_casa": false
+  },
+  "all_five_production_registrations_approved": false,
+  "production_resources_approved": false
 }
