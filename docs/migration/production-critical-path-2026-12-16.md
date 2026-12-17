@@ -1,3 +1,7 @@
+> Atualização de prioridade em17/12: infraestrutura PRD online; preparar promoção
+> pelos contratos em production-admission-2026-12-17/README.md. Este ficheiro
+> conserva a cronologia técnica; registo e runtime dos consumidores ainda têm gates próprios.
+
 # Caminho crítico para produção — 16/12/2026
 
 Prioridade expressa do proprietário: concluir produção e depois retirar legacy.

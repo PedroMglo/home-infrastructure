@@ -1,0 +1,14 @@
+{
+  "scope": "OFFLINE_NATIVE_SCHEMA_SHAPE_CHECK_ONLY",
+  "manager_schema_revision": "3976fab919fcbb4f54ee604e3e68e7f91dc3d99d",
+  "security_exception_schema": "PASS",
+  "proposed_environment": "production",
+  "proposal_file_sha256": "b0c8e29fe82ac409baa63a814647ddb5dd9122111253c61b2b2dd447dea94355",
+  "native_request_fingerprint_generated": false,
+  "runtime_production_eligibility": false,
+  "native_risk_decision_approved": false,
+  "source_contract_references": 11,
+  "registration_issue_created": false,
+  "manifest_or_binding_changed": false,
+  "deployment_or_dag_run_dispatched": false
+}

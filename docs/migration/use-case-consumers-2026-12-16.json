@@ -795,5 +795,47 @@
     "prd_runner_status_at_observation": "OFFLINE",
     "new_prioritization_issue_or_workflow": false,
     "new_consumer_deployment": false
+  },
+  "production_priority_2026_12_17": {
+    "owner_requested": "Prioritise production transfer; PRD infrastructure ready",
+    "prd_runner_api_readback": {
+      "name": "pedrolabs-prd-airflow",
+      "status": "online",
+      "busy": true,
+      "label": "airflow-production-vps",
+      "qualifies_new_consumer": false
+    },
+    "manager_policy_observed": "3976fab919fcbb4f54ee604e3e68e7f91dc3d99d",
+    "manager_later_reported_revision": "1222826",
+    "existing_production_registry_for_five_consumers": false,
+    "registration_proposal": "manager-production-registration.proposed.md",
+    "registration_issue_created": false,
+    "release_preparation": {
+      "repository": "PedroMglo-Labs/home-telemetry",
+      "pr": 8,
+      "is_draft": true,
+      "base": "main",
+      "frozen_branch": "release/production-07358c0",
+      "sha": "07358c0e17a30083ca66a0ff36b48671d5c32306",
+      "ci_run": 49950821302,
+      "ci": "PASS",
+      "merged": false,
+      "same_sha_dev_gate_satisfied": false
+    },
+    "runtime_prd_eligibility_observed": false,
+    "native_prd_exception_proposal": "production-admission-2026-12-17/home-telemetry-prd-security-exception.proposed.yml",
+    "native_prd_risk_approved": false,
+    "source_reader_secret_reference_present_at_repo_level": true,
+    "source_reader_key_accessed": false,
+    "phases": [
+      "Telemetry",
+      "Electricity",
+      "Water",
+      "Climate",
+      "Device Health"
+    ],
+    "new_forward_or_apply_dispatched": false,
+    "main_or_authority_mutation": false,
+    "next_action": "Owner review of single administrative production registration proposal; manager reserves next safe Telemetry window after active Knowledge batch"
   }
 }

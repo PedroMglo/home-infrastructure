@@ -1,0 +1,85 @@
+{
+  "scope": "REVIEW_REFERENCES_NOT_RESOURCE_REQUESTS_OR_AUTHORIZATION",
+  "source_sha": "07358c0e17a30083ca66a0ff36b48671d5c32306",
+  "source_tree_equivalence_commit": "be8a344dd681be10beac48617a28ae21d1663f38",
+  "target_environment": "production",
+  "contracts": [
+    {
+      "source_path": "airflow/contracts/access/home_telemetry_artifacts.yml",
+      "kind": "access",
+      "source_file_sha256": "fb73b2f3e1e20442df44574141e830c6574e643fbbd4bdd9ad1059b0dd400a07",
+      "project_id": "home-telemetry",
+      "native_production_fingerprint": "TO_BE_RESOLVED_BY_NATIVE_FLOW_NOT_THIS_FILE"
+    },
+    {
+      "source_path": "airflow/contracts/access/home_telemetry_dlt_state.yml",
+      "kind": "access",
+      "source_file_sha256": "06c6b0500cb3c82612c977bfe91b41ca61d9c7147e7bd5ec9570483a04fb7c10",
+      "project_id": "home-telemetry",
+      "native_production_fingerprint": "TO_BE_RESOLVED_BY_NATIVE_FLOW_NOT_THIS_FILE"
+    },
+    {
+      "source_path": "airflow/contracts/access/home_telemetry_postgres_network.yml",
+      "kind": "access",
+      "source_file_sha256": "7e8f41012c3c6a89483e87ffd8f9114a812a22f5f5ac5ab183f9470de521fa11",
+      "project_id": "home-telemetry",
+      "native_production_fingerprint": "TO_BE_RESOLVED_BY_NATIVE_FLOW_NOT_THIS_FILE"
+    },
+    {
+      "source_path": "airflow/contracts/connections/home_telemetry_energy_feed.yml",
+      "kind": "connection",
+      "source_file_sha256": "f9ddeb585120c7b887d98c81aec6fd1cd1312b35cb467f72e441bb48481391ad",
+      "project_id": "home-telemetry",
+      "native_production_fingerprint": "TO_BE_RESOLVED_BY_NATIVE_FLOW_NOT_THIS_FILE"
+    },
+    {
+      "source_path": "airflow/contracts/connections/home_telemetry_legacy_iot_read.yml",
+      "kind": "connection",
+      "source_file_sha256": "7b71391cac048d51e078034119f1447ab4f8981524c76432a1aaf528b6c633c4",
+      "project_id": "home-telemetry",
+      "native_production_fingerprint": "TO_BE_RESOLVED_BY_NATIVE_FLOW_NOT_THIS_FILE"
+    },
+    {
+      "source_path": "airflow/contracts/connections/home_telemetry_postgres_dbt.yml",
+      "kind": "connection",
+      "source_file_sha256": "4b25e8e886891fa74a8edcbd57b5fa22601c50c7b9f3c0dae22cd41182d4bb58",
+      "project_id": "home-telemetry",
+      "native_production_fingerprint": "TO_BE_RESOLVED_BY_NATIVE_FLOW_NOT_THIS_FILE"
+    },
+    {
+      "source_path": "airflow/contracts/connections/home_telemetry_postgres_raw.yml",
+      "kind": "connection",
+      "source_file_sha256": "fca102665bfa9007433deea4944359b5831ab0aa5f2e191cf1132dd1b9a95057",
+      "project_id": "home-telemetry",
+      "native_production_fingerprint": "TO_BE_RESOLVED_BY_NATIVE_FLOW_NOT_THIS_FILE"
+    },
+    {
+      "source_path": "airflow/contracts/connections/home_telemetry_recorder_read.yml",
+      "kind": "connection",
+      "source_file_sha256": "52b8621a44240f24d5c1ed3753f0dcf00de5d405557ba7c59c5d868f08c0574a",
+      "project_id": "home-telemetry",
+      "native_production_fingerprint": "TO_BE_RESOLVED_BY_NATIVE_FLOW_NOT_THIS_FILE"
+    },
+    {
+      "source_path": "airflow/contracts/resources/home_telemetry_dlt.yml",
+      "kind": "resource",
+      "source_file_sha256": "dc70a85d73436b12d6d22f0eb69242a93d72cfcaf10138c563e10c32f5420864",
+      "project_id": "home-telemetry",
+      "native_production_fingerprint": "TO_BE_RESOLVED_BY_NATIVE_FLOW_NOT_THIS_FILE"
+    },
+    {
+      "source_path": "airflow/contracts/resources/home_telemetry_worker.yml",
+      "kind": "resource",
+      "source_file_sha256": "81e0c74d6993b01008bc5eddd7cc9f4937c1e73410849e5011ad3a455277e8f0",
+      "project_id": "home-telemetry",
+      "native_production_fingerprint": "TO_BE_RESOLVED_BY_NATIVE_FLOW_NOT_THIS_FILE"
+    },
+    {
+      "source_path": "airflow/contracts/runtimes/home-telemetry-py312-v2.yml",
+      "kind": "runtime",
+      "source_file_sha256": "eda3cbb3a854074224e1ac3e4e7e07166d97af9d293f05a0cbeef694fede85ad",
+      "project_id": "home-telemetry",
+      "native_production_fingerprint": "TO_BE_RESOLVED_BY_NATIVE_FLOW_NOT_THIS_FILE"
+    }
+  ]
+}
