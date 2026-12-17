@@ -1,5 +1,5 @@
 {
-  "status": "DRAFT_CONSUMER_PR_OPEN_NOT_MERGED_OR_SUBMITTED",
+  "status": "CONSUMER_REQUESTS_MERGED_NATIVE_DISCOVERY_AND_AUTHORITY_DECISIONS_PENDING",
   "environment": "dev",
   "consumer_repository": "PedroMglo-Labs/home-telemetry",
   "consumer_branch": "air-dev",
@@ -109,11 +109,16 @@
     "head_sha": "58a19d8d860f3660f071c7d0bd5b15f7c86adfe7",
     "base_sha": "9aa5baf08b2217247c8d31928191497fefc5dc40",
     "files": 5,
-    "is_draft": true,
+    "is_draft": false,
     "source_ci_run": 49937935023,
     "source_ci": "PASS",
-    "air_dev_changed_by_this_work": false,
+    "air_dev_changed_by_this_work": "OWNER_MERGED_REQUESTS_ONLY",
     "manager_discovery_dispatched": false,
-    "postgres_native_requests_submitted": false
+    "postgres_native_requests_submitted": false,
+    "state": "MERGED_BY_OWNER",
+    "merged_at": "2026-12-17T00:19:34Z",
+    "merge_sha": "244e71d687765d745b799f87e531723b30fb1e48",
+    "merged_source_ci_run": 49940217974,
+    "merged_source_ci": "PASS"
   }
 }

@@ -77,7 +77,9 @@
         "security_exception_request": 493,
         "resources_delivered": false,
         "preflight": "PRE-03_FAIL_NOT_EFFECTIVE"
-      }
+      },
+      "branch_head_observed": "244e71d687765d745b799f87e531723b30fb1e48",
+      "branch_head_scope": "OWNER_MERGED_PR2_THEN_PG_REQUESTS_PR6_NOT_NEW_AIRFLOW_ADMISSION"
     },
     {
       "repository": "PedroMglo-Labs/home-electricity",
@@ -700,11 +702,11 @@
       "official_plan": "PASS_PROPOSED_CATALOG_SCOPE_ONLY",
       "negative_cases_rejected": 5,
       "consumer_pr": 6,
-      "consumer_pr_draft": true,
+      "consumer_pr_draft": false,
       "consumer_pr_head": "58a19d8d860f3660f071c7d0bd5b15f7c86adfe7",
-      "source_ci_run": 49937935023,
+      "source_ci_run": 49940217974,
       "source_ci": "PASS",
-      "branch_head_observed": "9aa5baf08b2217247c8d31928191497fefc5dc40",
+      "branch_head_observed": "244e71d687765d745b799f87e531723b30fb1e48",
       "airflow_selected_candidate": "a65469b1958d83062616a888fc947702eef17c0f",
       "other_source_work_preserved": true,
       "merge_or_dispatch_by_this_session": false,
@@ -713,7 +715,12 @@
       "legacy_source_requests_excluded": [
         422,
         425
-      ]
+      ],
+      "consumer_pr_status": "MERGED_BY_OWNER",
+      "consumer_merge_sha": "244e71d687765d745b799f87e531723b30fb1e48",
+      "consumer_merged_at": "2026-12-17T00:19:34Z",
+      "native_discovery_status": "AWAITING_AUTHORITY_AND_READER_CONFIRMATION",
+      "manager_notified": true
     }
   },
   "production_priority_agreement": {

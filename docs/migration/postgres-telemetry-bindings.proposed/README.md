@@ -106,3 +106,15 @@ admissão/descoberta. A candidata selecionada pelo Airflow-Management permanece
 a65469b até ao seu fluxo próprio. O registo privado #4 da autoridade, a PKI e as
 aprovações/entregas mantêm revisão e gates separados. A sessão do manager coordena
 os runners; esta sessão não altera labels, tokens ou secrets.
+
+
+## Integração pelo proprietário
+
+O owner integrou o PR #6 em 244e71d687765d745b799f87e531723b30fb1e48, a
+17/12/2026 às 00:19:34 UTC. A API confirmou apenas os cinco JSON no merge e
+source CI 49940217974 SUCCESS; air-dev está nessa revisão. Isto publica pedidos,
+não concede recursos ou prova descoberta/aprovação/recibos/entrega. As notas
+anteriores de rascunho descrevem a fase de revisão, agora concluída pelo owner.
+A sessão do manager recebeu o SHA e confirma os pré-requisitos da autoridade e
+do leitor antes do próximo passo nativo. Nenhum dispatch/DDL/grant/secret ou
+alteração de Airflow foi executado pela Casa.
