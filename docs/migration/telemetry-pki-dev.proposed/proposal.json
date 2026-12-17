@@ -1,0 +1,57 @@
+{
+  "status": "DECLARATIVE_PROPOSAL_NOT_SUBMITTABLE",
+  "manager_revision": "736144278dda1c21b1cdd11db9ae88f72e5589d8",
+  "project_alias": "hometelemetrypki",
+  "source_repository": "PedroMglo-Labs/home-telemetry",
+  "proposed_administrative_branch": "postgresql-pki/dev",
+  "planned_path": "requests/hometelemetrypki/<id>.json",
+  "source_mode": "PRIVATE_DIRECT_WITHOUT_AIRFLOW_DEPLOYMENT",
+  "environment": "dev",
+  "native_kind": "security-operation",
+  "native_operation": "stage",
+  "proposed_action": "issue",
+  "connections": [
+    {
+      "connection_id": "home_telemetry_postgres_raw",
+      "role": "home_telemetry_postgres_raw",
+      "database": "home_telemetry",
+      "binding_kind": "connect",
+      "catalog_grant_id": "raw-connect",
+      "request_sha256": "7c1a5683d5762433690d439a98ca655e43b6c4d161e50b893243408af08a6c97",
+      "receipt_sha256": "1cfe6e7c9b280b434c10472a7a68b7a3750ff47ad82f86fac2bcfdcb215d74b4",
+      "verified_at": "2026-12-17T11:08:04Z",
+      "issue": 45
+    },
+    {
+      "connection_id": "home_telemetry_postgres_dbt",
+      "role": "home_telemetry_postgres_dbt",
+      "database": "home_telemetry",
+      "binding_kind": "connect",
+      "catalog_grant_id": "dbt-connect",
+      "request_sha256": "d37daec2dfe3af398f2821a4fd38e153a4691ff5c98ebfe8ec2fbc95610d1f04",
+      "receipt_sha256": "312b0177479e4de42fb913e375e3c0a469e432437be178f30f0e5c17286735e9",
+      "verified_at": "2026-12-17T11:08:13Z",
+      "issue": 43
+    }
+  ],
+  "owner_role_certificate_requested": false,
+  "native_requests_materialized": false,
+  "csr_generated": false,
+  "issuance_authorized": false,
+  "submitted_or_dispatched": false,
+  "required_before_materialization": [
+    "CA custody and complete issuance/revocation history confirmed",
+    "Private authority alias, branch, project scope and catalog reviewed",
+    "Real approved catalog_sha256, ca_sha256 and csr_sha256 available for each request",
+    "Native schema and binding validation at the approved manager pin"
+  ],
+  "receipt_checks": {
+    "canonical_envelope_hash_and_scope": "PASS",
+    "signatures_verified_by_operator": true,
+    "independent_signature_verification_by_casa": "PASS",
+    "current_freshness_or_admission": "FRESHNESS_PASS_AT_CHECK_ONLY_NOT_AIRFLOW_OR_NETWORK_ADMISSION",
+    "native_verifier_pin": "16438ea52b9347f92d8aa7899430ee9e663ccd59",
+    "expected_receipt_manager_revision": "736144278dda1c21b1cdd11db9ae88f72e5589d8",
+    "verified_at": "2026-12-17T11:13:09+00:00"
+  }
+}

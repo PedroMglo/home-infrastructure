@@ -131,3 +131,16 @@ A Casa não executa DDL em paralelo. A autorização não foi interpretada como
 DDL PRD, emissão PKI ou dispensa de gates. O resultado e os recibos ainda não
 foram verificados por esta sessão. O transporte suportado das provas DEV para
 a VPS continua a ser uma dependência central, separada desta operação.
+
+## Lote DEV concluído e recibos conferidos
+
+O run PG 50038207759 terminou SUCCESS; o operador confirmou os seis pedidos
+VERIFIED/fechados e os recursos criados. A Casa verificou independentemente
+os dois recibos CONNECT com a função nativa do pin 16438ea, revisão esperada
+7361442, chave pública confiada e ambiente dev: assinaturas, scope e freshness
+PASS na hora real, sem alargar o limite de duas horas. Isto não prova acesso
+TCP/TLS pelo worker ou grants nas camadas de dados.
+
+A proposta seguinte está em ../telemetry-pki-dev.proposed/. A política do alias
+PKI e a prova completa da CA ainda faltam; não foram materializados contratos
+ou pedidos de emissão, e a source do consumidor não foi alterada.

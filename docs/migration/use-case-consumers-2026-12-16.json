@@ -942,6 +942,48 @@
       "production_ddl_authorized_by_this_decision": false,
       "certificate_issuance_authorized_by_this_decision": false,
       "deployment_gates_waived": false
+    },
+    "postgres_dev_batch_result": {
+      "run": "50038207759",
+      "status": "SUCCESS",
+      "verified_requests": 6,
+      "connect_receipts": [
+        {
+          "connection_id": "home_telemetry_postgres_raw",
+          "role": "home_telemetry_postgres_raw",
+          "database": "home_telemetry",
+          "binding_kind": "connect",
+          "catalog_grant_id": "raw-connect",
+          "request_sha256": "7c1a5683d5762433690d439a98ca655e43b6c4d161e50b893243408af08a6c97",
+          "receipt_sha256": "1cfe6e7c9b280b434c10472a7a68b7a3750ff47ad82f86fac2bcfdcb215d74b4",
+          "verified_at": "2026-12-17T11:08:04Z",
+          "issue": 45
+        },
+        {
+          "connection_id": "home_telemetry_postgres_dbt",
+          "role": "home_telemetry_postgres_dbt",
+          "database": "home_telemetry",
+          "binding_kind": "connect",
+          "catalog_grant_id": "dbt-connect",
+          "request_sha256": "d37daec2dfe3af398f2821a4fd38e153a4691ff5c98ebfe8ec2fbc95610d1f04",
+          "receipt_sha256": "312b0177479e4de42fb913e375e3c0a469e432437be178f30f0e5c17286735e9",
+          "verified_at": "2026-12-17T11:08:13Z",
+          "issue": 43
+        }
+      ],
+      "operator_signature_verification": "PASS",
+      "casa_envelope_hash_and_scope": "PASS",
+      "casa_independent_signature_verification": "PASS",
+      "pki_proposal": "telemetry-pki-dev.proposed/proposal.json",
+      "certificate_issuance_authorized": false,
+      "production_deployment_inferred": false,
+      "native_receipt_verification": {
+        "pin": "16438ea52b9347f92d8aa7899430ee9e663ccd59",
+        "signature_scope_freshness": "PASS",
+        "environment": "dev",
+        "checked_at": "2026-12-17T11:13:09+00:00",
+        "tcp_tls_or_airflow_admission_tested": false
+      }
     }
   }
 }
