@@ -1,5 +1,5 @@
 {
-  "status": "DRAFT_OWNER_FIX_PENDING_AUTHORITY_SCOPE_PIN_REVIEW",
+  "status": "OWNER_FIX_REQUESTS_MERGED_AUTHORITY_SCOPE_PIN_WINDOW_PENDING",
   "environment": "dev",
   "consumer_repository": "PedroMglo-Labs/home-telemetry",
   "consumer_branch": "air-dev",
@@ -116,14 +116,30 @@
     "head_sha": "be8a344dd681be10beac48617a28ae21d1663f38",
     "base_sha": "244e71d687765d745b799f87e531723b30fb1e48",
     "changed_files": 4,
-    "is_draft": true,
+    "is_draft": false,
     "catalog_compilation": "SIX_DOCUMENTS_AND_HASHES_EXACT_SYNTHETIC_MATCH",
     "air_dev_changed_by_this_work": false,
     "manager_discovery_dispatched": false,
-    "postgres_native_requests_submitted": false
+    "postgres_native_requests_submitted": false,
+    "state": "MERGED_BY_OWNER",
+    "merged_at": "2026-12-17T00:53:08Z",
+    "merge_sha": "07358c0e17a30083ca66a0ff36b48671d5c32306",
+    "merged_source_ci_run": 49945530497,
+    "merged_source_ci": "PASS"
   },
   "replaces_request_proposal": "postgres-telemetry-bindings.proposed",
   "previous_consumer_request_pr": 6,
   "revalidated_postgres_manager_revision": "7035fe32fdb37efeaf0e0d403a6c4394e0b4a5c3",
-  "native_new_pin_validation": "PASS_ALL_SIX_DOCUMENTS_AND_HASHES_IDENTICAL_SYNTHETIC_ONLY"
+  "native_new_pin_validation": "PASS_ALL_SIX_DOCUMENTS_AND_HASHES_IDENTICAL_SYNTHETIC_ONLY",
+  "authority_pin_code_equivalence": {
+    "revision": "05564a12e39d9fc66efdc78308e446714653df07",
+    "validated_revision": "7035fe32fdb37efeaf0e0d403a6c4394e0b4a5c3",
+    "paths": [
+      "src",
+      "scripts",
+      "contracts"
+    ],
+    "git_diff_exit": 0,
+    "authority_or_operation_approved": false
+  }
 }

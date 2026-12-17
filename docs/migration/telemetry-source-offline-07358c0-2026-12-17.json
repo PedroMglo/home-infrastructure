@@ -1,0 +1,134 @@
+{
+  "scope": "OFFLINE_PARSING_MOCKED_GUARDS_AND_EMPTY_SOURCE_SYNTHETIC_SQL_BUILDS",
+  "source_merge_sha": "07358c0e17a30083ca66a0ff36b48671d5c32306",
+  "tested_tree_commit": "be8a344dd681be10beac48617a28ae21d1663f38",
+  "tree_identity_verified_by_git_diff_exit_zero": true,
+  "source_ci_run": 49945530497,
+  "source_ci": "PASS",
+  "runtime_image": "sha256:079967d254a38c8a5de88fec2fd677eda552d6b57e6b1ca81f698f2482aaf7a7",
+  "airflow_policy_fixture_revision": "d4f0a852b1fc3734eae78b0a76c5b685598a2dc6",
+  "current_platform_policy_or_admission_verified": false,
+  "checks": {
+    "airflow": {
+      "result": {
+        "status": "PASS",
+        "dags": [
+          "home-telemetry.iot.build_canonical_telemetry",
+          "home-telemetry.iot.ingest_catalog",
+          "home-telemetry.iot.ingest_recorder",
+          "home-telemetry.iot.migrate_historical_baseline",
+          "home-telemetry.iot.reconcile_recorder"
+        ],
+        "execution": "NOT_RUN",
+        "resource_guard": "REJECTED_MISSING_APPROVALS",
+        "catalog_fixture_only": true,
+        "mocked_dbt_failure_checks": [
+          "home-telemetry.iot.build_canonical_telemetry"
+        ],
+        "mocked_recorder_assets": [
+          "home-telemetry.iot.ingest_recorder",
+          "home-telemetry.iot.reconcile_recorder"
+        ],
+        "database_access": false,
+        "catalog_task_summary_cases": 3
+      },
+      "artifact_sha256": "eb6da4576d750a9c34a6f43bb5ff67cd86a69efca0057ad31b1c046bb085b6af"
+    },
+    "dbt": {
+      "result": {
+        "database_access": false,
+        "dbt_version": "1.12.8",
+        "default_publications": 0,
+        "models": 110,
+        "project_id": "home-telemetry",
+        "scope": "Parsing/schema/dependency checks only; not SQL execution or production qualification",
+        "sources": 12,
+        "status": "PASS",
+        "tests_parsed": 183
+      },
+      "artifact_sha256": "79c2763421a0b90c85b0208a9121e5fb7280462b6bb41cfd22d7440eeb7a3075"
+    }
+  },
+  "live_dag_or_asset_execution": false,
+  "real_approvals_or_resources_verified": false,
+  "postgres_native_request_count": 6,
+  "postgres_native_compiler_revision": "7035fe32fdb37efeaf0e0d403a6c4394e0b4a5c3",
+  "airflow_selected_candidate_at_last_readback": "a65469b1958d83062616a888fc947702eef17c0f",
+  "additional_source_contract_to_reconcile": "home_telemetry_energy_feed",
+  "legacy_connections_still_required_by_ingestion": [
+    "home_telemetry_legacy_iot_read",
+    "home_telemetry_recorder_read"
+  ],
+  "legacy_source_dev_binding_authorized": false,
+  "containers": "EPHEMERAL_TEST_CONTAINERS_REMOVED_BY_RM",
+  "manager_cli_local": {
+    "version": "1.1.2",
+    "status": "PASS",
+    "rules": 6,
+    "remote": "NOT_RUN",
+    "runtime": "NOT_RUN",
+    "onboarding": "UNVERIFIED"
+  },
+  "sql_builds": {
+    "summary": {
+      "status": "PASS",
+      "scope": "EMPTY_SOURCE_BOOTSTRAP_ONLY",
+      "builds": [
+        {
+          "attempt": 1,
+          "models": 110,
+          "data_tests": 183,
+          "results": 294,
+          "unit_tests": 1,
+          "status": "PASS"
+        },
+        {
+          "attempt": 2,
+          "models": 110,
+          "data_tests": 183,
+          "results": 294,
+          "unit_tests": 1,
+          "status": "PASS"
+        }
+      ],
+      "database": "home_telemetry",
+      "candidate_products": 2,
+      "candidate_relations": 26,
+      "zero_count_legacy_censuses": 23,
+      "zero_count_catalog_censuses": 15,
+      "empty_business_outputs": true,
+      "real_data_parity": false,
+      "production_access": false,
+      "airflow_execution": false
+    },
+    "postgres_image": "sha256:42e7f6b4e1eceb02ff14e3e6bc6108bbe259abbe83879dc1845d0da1ddeb555d",
+    "postgres_version": "18.4 (Debian 18.4-1.pgdg12+1)",
+    "runtime_image": "sha256:079967d254a38c8a5de88fec2fd677eda552d6b57e6b1ca81f698f2482aaf7a7",
+    "catalog_incomplete_load_visibility": "REJECTED_AND_COMMITTED_ROWS_RESTORED",
+    "fixture_role": "home_telemetry_NOSUPERUSER_WITH_RAW_SELECT_ONLY",
+    "connection_limit_capacity_tested": false,
+    "cleanup": "TESTS_PASSED_FIXTURE_REMOVED",
+    "artifacts_sha256": [
+      {
+        "path": "summary.json",
+        "sha256": "4677e6ebc28f7ed078159dfe8f64f754b3e793785cb33145272e2bb592d72eb8"
+      },
+      {
+        "path": "fixture.json",
+        "sha256": "fad87fa0ee7f862cd2311fab251ffb619a4db78a3ddadf21c8d64975ab3472d1"
+      },
+      {
+        "path": "build-1/run_results.json",
+        "sha256": "5c6747fb3300e7b765ec05ff06b33e686941f59f6e789562329a8e54172dc250"
+      },
+      {
+        "path": "build-2/run_results.json",
+        "sha256": "aff4ef299bbb06115f9374ded20a627cbf8fff65c2311f0928a99cb077868ef2"
+      }
+    ]
+  },
+  "sql_execution_scope": "OWNED_SYNTHETIC_EMPTY_SOURCE_ONLY_NOT_MESH_DEV",
+  "parsing_database_or_network_access": false,
+  "synthetic_sql_database_access": true,
+  "real_environment_database_or_network_access": false
+}

@@ -70,3 +70,12 @@ Relatório em validation-7035fe3.json. A sessão do manager prepara o scope #39 
 o pin #40 na autoridade privada; source e PR consumidor continuam inalterados e
 em rascunho até revisão/janela. A execução antiga 49942325291 foi cancelada sem
 runner ou steps, conforme readback dessa sessão. Não houve novo dispatch da Casa.
+
+## Merge do consumidor e verificação posterior
+
+O owner integrou #7 em 07358c0, CI49945530497 SUCCESS. O merge publica os seis
+pedidos corrigidos; não os aprova nem entrega recursos. O pin público 05564a12
+foi comparado com7035fe3 e tem src/scripts/contracts idênticos (git diff exit0).
+A autoridade#39 e a janela Knowledge continuam separadas, sem novo dispatch da Casa.
+Ver também ../telemetry-source-offline-07358c0-2026-12-17.md para parsing, mocks e
+dois builds SQL sintéticos da source atual, com limitações explícitas de paridade.

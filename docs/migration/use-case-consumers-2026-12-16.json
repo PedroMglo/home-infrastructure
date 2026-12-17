@@ -78,8 +78,9 @@
         "resources_delivered": false,
         "preflight": "PRE-03_FAIL_NOT_EFFECTIVE"
       },
-      "branch_head_observed": "244e71d687765d745b799f87e531723b30fb1e48",
-      "branch_head_scope": "OWNER_MERGED_PR2_THEN_PG_REQUESTS_PR6_NOT_NEW_AIRFLOW_ADMISSION"
+      "branch_head_observed": "07358c0e17a30083ca66a0ff36b48671d5c32306",
+      "branch_head_scope": "OWNER_MERGED_PR2_THEN_PG_REQUESTS_PR6_NOT_NEW_AIRFLOW_ADMISSION",
+      "source_sha_scope": "AIRFLOW_SELECTED_CANDIDATE_NOT_CURRENT_SOURCE_BRANCH_HEAD"
     },
     {
       "repository": "PedroMglo-Labs/home-electricity",
@@ -387,6 +388,25 @@
       "merge_sha": "a65469b1958d83062616a888fc947702eef17c0f",
       "pr": 5,
       "source_ci": 49917969749
+    },
+    "telemetry_source_07358c0_offline": {
+      "status": "PASS_OFFLINE_AND_SYNTHETIC_EMPTY_SQL_ONLY",
+      "report": "telemetry-source-offline-07358c0-2026-12-17.json",
+      "models_parsed": 110,
+      "data_tests_declared": 183,
+      "native_airflow_dags_parsed": 5,
+      "default_publications": 0,
+      "candidate_product_relations": 26,
+      "manager_cli_local": "1.1.2_PASS",
+      "current_platform_policy_verified": false,
+      "sql_builds": 2,
+      "models_per_build": 110,
+      "data_tests_per_build": 183,
+      "unit_tests_per_build": 1,
+      "sql_execution": "SYNTHETIC_ONLY",
+      "real_data_parity": false,
+      "real_data_access": false,
+      "real_environment_sql_execution": false
     }
   },
   "not_proven": [
@@ -723,7 +743,7 @@
       "manager_notified": true
     },
     "pg_owner_correction": {
-      "status": "DRAFT_CONSUMER_FIX_PREPARED_NATIVE_COMPILATION_PASS_NOT_EFFECTIVE",
+      "status": "OWNER_MERGED_REQUESTS_AUTHORITY_WINDOW_PENDING",
       "consumer_pr": 7,
       "consumer_pr_head": "be8a344dd681be10beac48617a28ae21d1663f38",
       "base_sha": "244e71d687765d745b799f87e531723b30fb1e48",
@@ -736,7 +756,7 @@
       "original_five_request_mismatch_reproduced": true,
       "raw_dbt_roles_unchanged": true,
       "authority_scope_pin_review": "PENDING_MANAGER",
-      "air_dev_advanced": false,
+      "air_dev_advanced": "OWNER_MERGED_PR7_REQUESTS_ONLY",
       "native_discovery_or_apply_dispatched": false,
       "revalidated_postgres_manager_revision": "7035fe32fdb37efeaf0e0d403a6c4394e0b4a5c3",
       "native_new_pin_roundtrip": "PASS_SIX_DOCUMENTS_AND_HASHES_IDENTICAL_SYNTHETIC_ONLY",
@@ -744,7 +764,13 @@
       "authority_scope_pr": 39,
       "authority_pin_pr": 40,
       "old_discovery_run": 49942325291,
-      "old_discovery_run_result": "CANCELLED_WITHOUT_RUNNER_OR_STEPS_REPORTED_BY_MANAGER"
+      "old_discovery_run_result": "CANCELLED_WITHOUT_RUNNER_OR_STEPS_REPORTED_BY_MANAGER",
+      "consumer_merge_sha": "07358c0e17a30083ca66a0ff36b48671d5c32306",
+      "source_ci_run": 49945530497,
+      "source_ci": "PASS",
+      "authority_scope_pr_status": "DRAFT_REBASED_BY_MANAGER",
+      "authority_current_pin": "05564a12e39d9fc66efdc78308e446714653df07",
+      "validated_code_equivalence_to_7035fe3": true
     }
   },
   "production_priority_agreement": {
