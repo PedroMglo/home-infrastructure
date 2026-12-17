@@ -737,7 +737,14 @@
       "raw_dbt_roles_unchanged": true,
       "authority_scope_pin_review": "PENDING_MANAGER",
       "air_dev_advanced": false,
-      "native_discovery_or_apply_dispatched": false
+      "native_discovery_or_apply_dispatched": false,
+      "revalidated_postgres_manager_revision": "7035fe32fdb37efeaf0e0d403a6c4394e0b4a5c3",
+      "native_new_pin_roundtrip": "PASS_SIX_DOCUMENTS_AND_HASHES_IDENTICAL_SYNTHETIC_ONLY",
+      "native_synthetic_authorization_guard": "PASS_NOT_REAL_AUTHORIZATION",
+      "authority_scope_pr": 39,
+      "authority_pin_pr": 40,
+      "old_discovery_run": 49942325291,
+      "old_discovery_run_result": "CANCELLED_WITHOUT_RUNNER_OR_STEPS_REPORTED_BY_MANAGER"
     }
   },
   "production_priority_agreement": {

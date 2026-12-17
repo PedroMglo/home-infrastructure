@@ -1,0 +1,32 @@
+{
+  "status": "NATIVE_NEW_PIN_ROUND_TRIP_AND_AUTHORIZATION_GUARD_PASS_SYNTHETIC_ONLY",
+  "postgres_manager_revision": "7035fe32fdb37efeaf0e0d403a6c4394e0b4a5c3",
+  "previous_revision": "baf3029ebe1828bc650883c80da5d3b42c4f3bab",
+  "consumer_pr": 7,
+  "consumer_head": "be8a344dd681be10beac48617a28ae21d1663f38",
+  "request_count": 6,
+  "all_six_compiled_documents_and_digests_identical": true,
+  "hashes_unchanged_from_previous_owner_proposal": true,
+  "synthetic_authorization_scope_check": "PASS_NOT_REAL_APPROVALS",
+  "negative_checks": [
+    {
+      "check": "missing_database_owner",
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "check": "login_owner_rejected",
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "check": "wrong_synthetic_physical_identity",
+      "status": "REJECTED_AS_EXPECTED"
+    }
+  ],
+  "fixture_system_identifier": "2001_SYNTHETIC_ONLY",
+  "fixture_instance": "mesh-dev_SYNTHETIC_ONLY",
+  "compiler_sha256": "4da4a5a5ce401d0fa9176d051e7cce6e5a41e7a862e19a903b561c3ab8e9b892",
+  "private_authority_or_catalog_read": false,
+  "real_approvals_or_receipts_verified": false,
+  "ddl_or_connections_executed": false,
+  "merge_discovery_or_apply_dispatched": false
+}

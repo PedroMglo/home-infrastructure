@@ -123,5 +123,7 @@
     "postgres_native_requests_submitted": false
   },
   "replaces_request_proposal": "postgres-telemetry-bindings.proposed",
-  "previous_consumer_request_pr": 6
+  "previous_consumer_request_pr": 6,
+  "revalidated_postgres_manager_revision": "7035fe32fdb37efeaf0e0d403a6c4394e0b4a5c3",
+  "native_new_pin_validation": "PASS_ALL_SIX_DOCUMENTS_AND_HASHES_IDENTICAL_SYNTHETIC_ONLY"
 }

@@ -54,3 +54,19 @@ legada continuam separados deste conjunto mínimo de CONNECT.
 
 Cache público T2 interno: .state/pg-contract-proposal-baf3029e, owner Casa,
 revisão após 14 dias sem eliminação automática. Nenhuma alteração ao host.
+
+
+## Replay no novo pin 7035fe3
+
+A prova foi repetida com a revisão pública
+7035fe32fdb37efeaf0e0d403a6c4394e0b4a5c3, após o merge do PostgreSQL Manager #55.
+Os seis documentos e hashes continuam idênticos ao consumidor #7/be8a344 e ao
+ensaio anterior. Catalog(new-only), compile_project e plan passaram. O guard de
+authorize_provisioning passou com decisões exclusivamente sintéticas do ensaio;
+identidade física sintética errada foi rejeitada, assim como owner ausente/LOGIN.
+Isto não valida decisões, instâncias, certificados ou catálogos reais.
+
+Relatório em validation-7035fe3.json. A sessão do manager prepara o scope #39 e
+o pin #40 na autoridade privada; source e PR consumidor continuam inalterados e
+em rascunho até revisão/janela. A execução antiga 49942325291 foi cancelada sem
+runner ou steps, conforme readback dessa sessão. Não houve novo dispatch da Casa.
