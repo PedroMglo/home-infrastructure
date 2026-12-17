@@ -836,6 +836,38 @@
     ],
     "new_forward_or_apply_dispatched": false,
     "main_or_authority_mutation": false,
-    "next_action": "Owner review of single administrative production registration proposal; manager reserves next safe Telemetry window after active Knowledge batch"
+    "next_action": "Owner review of single administrative production registration proposal; manager reserves next safe Telemetry window after active Knowledge batch",
+    "required_dev_revision_update": {
+      "source_sha": "07358c0e17a30083ca66a0ff36b48671d5c32306",
+      "workflow_run": 49953609368,
+      "workflow_status": "SUCCESS",
+      "issue": 509,
+      "pr": 510,
+      "pr_native_ci_run": 49953730575,
+      "pr_native_ci": "PASS",
+      "review": "OWNER_MERGED",
+      "manager_merge_sha": "1205eb2f8d4cad971a8b4a4daed536a5b83714bf",
+      "merged_at": "2026-12-17T01:51:07Z",
+      "purpose": "Align selected_airflow_revision with six corrected PG requests; deployment not yet proven"
+    },
+    "postgres_discovery_after_selection": {
+      "run": 49954473842,
+      "owner": "Airflow-Management session",
+      "status": "IN_PROGRESS_AT_MANAGER_READBACK",
+      "additional_dispatch_by_this_session": false,
+      "decisions_or_provisioning_assumed": false
+    },
+    "source_snapshot_interface_proposal": {
+      "path": "source-snapshot-interface.proposed",
+      "contract_sha256": "c627830d182d0f29c07099ab90285b72a3cb9c6027d562da6fa3ffa144474e93",
+      "views": 3,
+      "readers": 2,
+      "historical_collections": 23,
+      "routine_catalog_collections": 15,
+      "fixture": "PASS_SYNTHETIC_INTERFACE_AND_READER_ACL_ONLY",
+      "negative_acl_checks": 8,
+      "capture_copy_or_grants_approved": false,
+      "physical_source_binding": null
+    }
   }
 }

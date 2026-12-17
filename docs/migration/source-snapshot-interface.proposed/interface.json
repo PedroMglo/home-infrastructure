@@ -1,0 +1,899 @@
+{
+  "scope": "DECLARATIVE_REVIEW_ONLY_NOT_A_POSTGRES_MANAGER_REQUEST_OR_APPROVAL",
+  "consumer_source_sha": "07358c0e17a30083ca66a0ff36b48671d5c32306",
+  "legacy_export_compatibility": "v2_recorder_created_key_required",
+  "definition_source_file": "airflow/scripts/sql/002_legacy_iot_export.proposed.sql",
+  "definition_source_file_sha256": "4bef2479fc7232aea5d8f43a9e632c507803543f6e05f22b0e8d573ee5e7a918",
+  "legacy_view_definition_sha256": "0a89fd67e3377c01697f6f6ec0c55bc58eb1ca4c795a3979de3fcbab524713f1",
+  "preferred_mode": "OWNER_AUTHORIZED_ISOLATED_DEV_EXPORT_OR_SNAPSHOT",
+  "direct_legacy_read_approved": false,
+  "snapshot_copy_approved": false,
+  "physical_binding": null,
+  "live_view_definition_verified": false,
+  "readers": [
+    {
+      "connection_id": "home_telemetry_legacy_iot_read",
+      "airflow_issue": 422,
+      "role_proposed": "home_telemetry_legacy_iot_read",
+      "views": [
+        {
+          "schema": "iot_raw",
+          "relation": "migration_legacy_iot",
+          "columns": [
+            {
+              "name": "collection",
+              "postgres_type": "text"
+            },
+            {
+              "name": "record_kind",
+              "postgres_type": "text"
+            },
+            {
+              "name": "record_key",
+              "postgres_type": "text"
+            },
+            {
+              "name": "payload_text",
+              "postgres_type": "text"
+            }
+          ],
+          "migration_collections": [
+            "iot.channel_capabilities",
+            "iot.channel_sources",
+            "iot.channels",
+            "iot.device_config_history",
+            "iot.device_identifiers",
+            "iot.device_location_history",
+            "iot.device_models",
+            "iot.device_properties",
+            "iot.devices",
+            "iot.locations",
+            "iot.metric_types",
+            "iot.observation_aggregates",
+            "iot.observations",
+            "iot.source_addresses",
+            "iot_raw.ingestion_runs",
+            "iot_raw.record_revisions",
+            "iot_raw.recorder_restart_reviews",
+            "iot_raw.records",
+            "iot_raw.sources",
+            "iot_raw.tapo_connectivity_outages",
+            "iot_raw.tapo_history_receipts",
+            "iot_raw.transformation_errors",
+            "recorder_live.recorder_runs"
+          ],
+          "routine_catalog_subset": [
+            "iot.channel_capabilities",
+            "iot.channel_sources",
+            "iot.channels",
+            "iot.device_config_history",
+            "iot.device_identifiers",
+            "iot.device_location_history",
+            "iot.device_models",
+            "iot.device_properties",
+            "iot.devices",
+            "iot.locations",
+            "iot.metric_types",
+            "iot.source_addresses",
+            "iot_raw.recorder_restart_reviews",
+            "iot_raw.sources",
+            "recorder_live.recorder_runs"
+          ],
+          "nested_fields_by_collection": {
+            "iot.channel_capabilities": {
+              "fields": [
+                {
+                  "name": "id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "channel_source_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "valid_during",
+                  "postgres_type": "tstzrange"
+                },
+                {
+                  "name": "minimum",
+                  "postgres_type": "numeric"
+                },
+                {
+                  "name": "maximum",
+                  "postgres_type": "numeric"
+                },
+                {
+                  "name": "details",
+                  "postgres_type": "jsonb"
+                },
+                {
+                  "name": "source_record_id",
+                  "postgres_type": "bigint"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_channel_capabilities.sql",
+              "opaque_fields_requiring_owner_review": [
+                "details"
+              ]
+            },
+            "iot.channel_sources": {
+              "fields": [
+                {
+                  "name": "id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "channel_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "address_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "source_code",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "valid_during",
+                  "postgres_type": "tstzrange"
+                },
+                {
+                  "name": "raw_unit",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "factor",
+                  "postgres_type": "numeric"
+                },
+                {
+                  "name": "conversion",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "canonical",
+                  "postgres_type": "boolean"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_channel_sources.sql",
+              "opaque_fields_requiring_owner_review": []
+            },
+            "iot.channels": {
+              "fields": [
+                {
+                  "name": "id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "device_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "metric_code",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "label",
+                  "postgres_type": "text"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_channels.sql",
+              "opaque_fields_requiring_owner_review": []
+            },
+            "iot.device_config_history": {
+              "fields": [
+                {
+                  "name": "id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "property_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "value",
+                  "postgres_type": "jsonb"
+                },
+                {
+                  "name": "valid_during",
+                  "postgres_type": "tstzrange"
+                },
+                {
+                  "name": "source_record_id",
+                  "postgres_type": "bigint"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_device_config_history.sql",
+              "opaque_fields_requiring_owner_review": [
+                "value"
+              ]
+            },
+            "iot.device_identifiers": {
+              "fields": [
+                {
+                  "name": "device_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "authority",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "kind",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "identifier",
+                  "postgres_type": "text"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_device_identifiers.sql",
+              "opaque_fields_requiring_owner_review": []
+            },
+            "iot.device_location_history": {
+              "fields": [
+                {
+                  "name": "id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "device_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "location_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "valid_during",
+                  "postgres_type": "tstzrange"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_device_location_history.sql",
+              "opaque_fields_requiring_owner_review": []
+            },
+            "iot.device_models": {
+              "fields": [
+                {
+                  "name": "id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "manufacturer",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "model",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "category",
+                  "postgres_type": "text"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_device_models.sql",
+              "opaque_fields_requiring_owner_review": []
+            },
+            "iot.device_properties": {
+              "fields": [
+                {
+                  "name": "id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "device_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "code",
+                  "postgres_type": "text"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_device_properties.sql",
+              "opaque_fields_requiring_owner_review": []
+            },
+            "iot.devices": {
+              "fields": [
+                {
+                  "name": "id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "inventory_key",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "model_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "name",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "parent_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "hardware_version",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "usage_role",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "installed_at",
+                  "postgres_type": "timestamp with time zone"
+                },
+                {
+                  "name": "retired_at",
+                  "postgres_type": "timestamp with time zone"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_devices.sql",
+              "opaque_fields_requiring_owner_review": []
+            },
+            "iot.locations": {
+              "fields": [
+                {
+                  "name": "id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "parent_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "name",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "kind",
+                  "postgres_type": "text"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_locations.sql",
+              "opaque_fields_requiring_owner_review": []
+            },
+            "iot.metric_types": {
+              "fields": [
+                {
+                  "name": "code",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "description",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "value_kind",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "unit",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "aggregation",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "minimum",
+                  "postgres_type": "numeric"
+                },
+                {
+                  "name": "maximum",
+                  "postgres_type": "numeric"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_metric_types.sql",
+              "opaque_fields_requiring_owner_review": []
+            },
+            "iot.observation_aggregates": {
+              "fields": [
+                {
+                  "name": "id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "channel_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "channel_source_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "source_code",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "source_record_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "statistic",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "period_start",
+                  "postgres_type": "timestamp with time zone"
+                },
+                {
+                  "name": "period_end",
+                  "postgres_type": "timestamp with time zone"
+                },
+                {
+                  "name": "value_numeric",
+                  "postgres_type": "numeric"
+                },
+                {
+                  "name": "quality",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "ingested_at",
+                  "postgres_type": "timestamp with time zone"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_observation_aggregates.sql",
+              "opaque_fields_requiring_owner_review": []
+            },
+            "iot.observations": {
+              "fields": [
+                {
+                  "name": "id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "channel_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "channel_source_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "source_code",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "metric_code",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "value_kind",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "aggregation",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "source_record_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "observed_at",
+                  "postgres_type": "timestamp with time zone"
+                },
+                {
+                  "name": "measured_at",
+                  "postgres_type": "timestamp with time zone"
+                },
+                {
+                  "name": "source_event_at",
+                  "postgres_type": "timestamp with time zone"
+                },
+                {
+                  "name": "ingested_at",
+                  "postgres_type": "timestamp with time zone"
+                },
+                {
+                  "name": "time_basis",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "value_numeric",
+                  "postgres_type": "numeric"
+                },
+                {
+                  "name": "value_boolean",
+                  "postgres_type": "boolean"
+                },
+                {
+                  "name": "value_text",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "quality",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "period_start",
+                  "postgres_type": "timestamp with time zone"
+                },
+                {
+                  "name": "period_end",
+                  "postgres_type": "timestamp with time zone"
+                },
+                {
+                  "name": "source_clock",
+                  "postgres_type": "jsonb"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_observations.sql",
+              "opaque_fields_requiring_owner_review": [
+                "source_clock"
+              ]
+            },
+            "iot_raw.ingestion_runs": {
+              "fields": [
+                {
+                  "name": "id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "source_code",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "operation",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "started_at",
+                  "postgres_type": "timestamp with time zone"
+                },
+                {
+                  "name": "finished_at",
+                  "postgres_type": "timestamp with time zone"
+                },
+                {
+                  "name": "status",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "inserted",
+                  "postgres_type": "integer"
+                },
+                {
+                  "name": "detail",
+                  "postgres_type": "text"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_raw_ingestion_runs.sql",
+              "opaque_fields_requiring_owner_review": []
+            },
+            "iot_raw.record_revisions": {
+              "fields": [
+                {
+                  "name": "record_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "provenance",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "original_payload",
+                  "postgres_type": "jsonb"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_raw_record_revisions.sql",
+              "opaque_fields_requiring_owner_review": [
+                "original_payload"
+              ]
+            },
+            "iot_raw.recorder_restart_reviews": {
+              "fields": [
+                {
+                  "name": "prior_run_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "resumed_run_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "confirmed_window",
+                  "postgres_type": "tstzrange"
+                },
+                {
+                  "name": "review_reason",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "reviewed_at",
+                  "postgres_type": "timestamp with time zone"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_raw_recorder_restart_reviews.sql",
+              "opaque_fields_requiring_owner_review": []
+            },
+            "iot_raw.records": {
+              "fields": [
+                {
+                  "name": "id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "source_code",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "kind",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "event_key",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "event_at",
+                  "postgres_type": "timestamp with time zone"
+                },
+                {
+                  "name": "source_event_at",
+                  "postgres_type": "timestamp with time zone"
+                },
+                {
+                  "name": "ingested_at",
+                  "postgres_type": "timestamp with time zone"
+                },
+                {
+                  "name": "run_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "payload",
+                  "postgres_type": "jsonb"
+                },
+                {
+                  "name": "provenance",
+                  "postgres_type": "jsonb"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_raw_records.sql",
+              "opaque_fields_requiring_owner_review": [
+                "payload",
+                "provenance"
+              ]
+            },
+            "iot_raw.sources": {
+              "fields": [
+                {
+                  "name": "code",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "protocol",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "description",
+                  "postgres_type": "text"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_raw_sources.sql",
+              "opaque_fields_requiring_owner_review": []
+            },
+            "iot_raw.tapo_connectivity_outages": {
+              "fields": [
+                {
+                  "name": "window_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "device_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "recorder_run_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "unavailable_observation_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "resumed_observation_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "period_start",
+                  "postgres_type": "timestamp with time zone"
+                },
+                {
+                  "name": "period_end",
+                  "postgres_type": "timestamp with time zone"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_raw_tapo_connectivity_outages.sql",
+              "opaque_fields_requiring_owner_review": []
+            },
+            "iot_raw.tapo_history_receipts": {
+              "fields": [
+                {
+                  "name": "id",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "record",
+                  "postgres_type": "jsonb"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_raw_tapo_history_receipts.sql",
+              "opaque_fields_requiring_owner_review": [
+                "record"
+              ]
+            },
+            "iot_raw.transformation_errors": {
+              "fields": [
+                {
+                  "name": "record_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "technical_key",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "reason",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "detected_at",
+                  "postgres_type": "timestamp with time zone"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_raw_transformation_errors.sql",
+              "opaque_fields_requiring_owner_review": []
+            },
+            "iot.source_addresses": {
+              "fields": [
+                {
+                  "name": "id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "source_code",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "technical_key",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "ha_entity_id",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "ha_unique_id",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "matter_fabric",
+                  "postgres_type": "text"
+                },
+                {
+                  "name": "matter_node",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "matter_endpoint",
+                  "postgres_type": "integer"
+                },
+                {
+                  "name": "matter_cluster",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "matter_attribute",
+                  "postgres_type": "bigint"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_iot_source_addresses.sql",
+              "opaque_fields_requiring_owner_review": []
+            },
+            "recorder_live.recorder_runs": {
+              "fields": [
+                {
+                  "name": "run_id",
+                  "postgres_type": "bigint"
+                },
+                {
+                  "name": "start",
+                  "postgres_type": "timestamp with time zone"
+                },
+                {
+                  "name": "end",
+                  "postgres_type": "timestamp with time zone"
+                },
+                {
+                  "name": "closed_incorrect",
+                  "postgres_type": "boolean"
+                },
+                {
+                  "name": "created",
+                  "postgres_type": "timestamp with time zone"
+                }
+              ],
+              "model": "airflow/dbt/models/staging/stg_legacy_recorder_live_recorder_runs.sql",
+              "opaque_fields_requiring_owner_review": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "connection_id": "home_telemetry_recorder_read",
+      "airflow_issue": 425,
+      "role_proposed": "home_telemetry_recorder_read",
+      "views": [
+        {
+          "schema": "iot_raw",
+          "relation": "recorder_states",
+          "columns": [
+            {
+              "name": "state_id",
+              "postgres_type": "bigint"
+            },
+            {
+              "name": "entity_id",
+              "postgres_type": "text"
+            },
+            {
+              "name": "observed_at",
+              "postgres_type": "timestamp with time zone"
+            },
+            {
+              "name": "payload",
+              "postgres_type": "jsonb"
+            }
+          ],
+          "entity_selector_approved_ref": null
+        },
+        {
+          "schema": "iot_raw",
+          "relation": "recorder_statistics",
+          "columns": [
+            {
+              "name": "kind",
+              "postgres_type": "text"
+            },
+            {
+              "name": "id",
+              "postgres_type": "bigint"
+            },
+            {
+              "name": "statistic_id",
+              "postgres_type": "text"
+            },
+            {
+              "name": "event_at",
+              "postgres_type": "timestamp with time zone"
+            },
+            {
+              "name": "payload",
+              "postgres_type": "jsonb"
+            }
+          ],
+          "statistic_selector_approved_ref": null
+        }
+      ]
+    }
+  ],
+  "capture_requirements": [
+    "Approved physical source and approved destination fingerprint; no guessed endpoint/database",
+    "UTC/UTF8, bounded read-only consistent capture, no mixed independent snapshots",
+    "Complete census by permitted collection and explicit recorder_runs.created including documented null fallback",
+    "Preserve primary keys, original selected JSON text, numeric precision, revisions and retained history",
+    "Private manifest of counts/ranges/DDL/contract and content hashes, capture identity and source generation",
+    "Owner-reviewed opaque JSON contents; no silent redaction breaking parity",
+    "No grants outside CONNECT, schema USAGE, per-view column SELECT; no base table writes or control access",
+    "New native Connection request hashes if endpoint/database or scope changes"
+  ],
+  "real_snapshot_manifest_or_data_hash": null
+}

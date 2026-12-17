@@ -1,0 +1,55 @@
+{
+  "status": "PASS_SYNTHETIC_INTERFACE_AND_READER_ACL_ONLY",
+  "postgres_version": "18.4 (Debian 18.4-1.pgdg12+1)",
+  "image": "sha256:42e7f6b4e1eceb02ff14e3e6bc6108bbe259abbe83879dc1845d0da1ddeb555d",
+  "legacy_rows": 46,
+  "legacy_collections": 23,
+  "catalog_rows": 30,
+  "catalog_collections": 15,
+  "view_count": 3,
+  "reader_count": 2,
+  "negative_acl_checks": 8,
+  "write_privileges_on_views": false,
+  "foreign_entities_excluded_in_fixture": true,
+  "outer_unknown_columns_excluded": true,
+  "exact_numeric_text_preserved": true,
+  "bigint_above_binary_float_precision_preserved": true,
+  "recorder_created_present_retained": true,
+  "recorder_created_absent_emits_explicit_null": true,
+  "native_admission_negative_checks": [
+    {
+      "check": "partial_catalog_census",
+      "result": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "check": "foreign_collection",
+      "result": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "check": "missing_created_key",
+      "result": "REJECTED_AS_EXPECTED"
+    }
+  ],
+  "opaque_json_contents_or_real_selector_approved": false,
+  "tls_or_provider_connection_tested": false,
+  "real_source_or_snapshot_read": false,
+  "real_catalog_or_grants_changed": false,
+  "helper_sha256": "28fa8b62157260d1f612cfde7df3035aea9d25dc9e55d7463103ccecd70d4834",
+  "fixture_cleanup": "TESTS_PASSED_FIXTURE_REMOVED",
+  "contract_sha256": "c627830d182d0f29c07099ab90285b72a3cb9c6027d562da6fa3ffa144474e93",
+  "raw_fixture_outputs_retained_privately": true,
+  "artifacts_sha256": [
+    {
+      "path": "summary.json",
+      "sha256": "c7f22b4918c561825f32f08464f144fa1dbd59021efb0ded4f90db972b346ac2"
+    },
+    {
+      "path": "fixture.json",
+      "sha256": "7e9e2290fda712cf8dff751cd71297ccb7cd54d01d5775d63fbd64da59b0e82e"
+    },
+    {
+      "path": "legacy-export.synthetic.jsonl",
+      "sha256": "6677a70694f1816e85255b29e43c35ea40adbe683c76dc3bb3bbe4fa476c7a00"
+    }
+  ]
+}
