@@ -809,7 +809,7 @@
     "manager_later_reported_revision": "1222826",
     "existing_production_registry_for_five_consumers": false,
     "registration_proposal": "manager-production-registration.proposed.md",
-    "registration_issue_created": false,
+    "registration_issue_created": true,
     "release_preparation": {
       "repository": "PedroMglo-Labs/home-telemetry",
       "pr": 8,
@@ -834,9 +834,7 @@
       "Climate",
       "Device Health"
     ],
-    "new_forward_or_apply_dispatched": false,
-    "main_or_authority_mutation": false,
-    "next_action": "Owner review of single administrative production registration proposal; manager reserves next safe Telemetry window after active Knowledge batch",
+    "next_action": "Manager prepares phased PRD registration PR; resource/risk/runtime and deployment gates remain independent",
     "required_dev_revision_update": {
       "source_sha": "07358c0e17a30083ca66a0ff36b48671d5c32306",
       "workflow_run": 49953609368,
@@ -879,7 +877,12 @@
           47
         ]
       },
-      "ddl_or_provisioning": false
+      "ddl_or_provisioning": false,
+      "public_approval_pr": 58,
+      "public_approval_state": "OWNER_MERGED",
+      "public_approval_sha": "a46d5b75b83b50ea098eab18d0f99b0da59241a3",
+      "public_approval_merged_at": "2026-12-17T09:13:40Z",
+      "preflight": "IN_PROGRESS_REPORTED_BY_MANAGER"
     },
     "source_snapshot_interface_proposal": {
       "path": "source-snapshot-interface.proposed",
@@ -892,6 +895,14 @@
       "negative_acl_checks": 8,
       "capture_copy_or_grants_approved": false,
       "physical_source_binding": null
-    }
+    },
+    "registration_issue": 512,
+    "registration_issue_url": "https://github.com/PedroMglo/Airflow-Management/issues/512",
+    "registration_issue_created_at": "2026-12-17T09:25:20Z",
+    "registration_proposal_revision": "92ec63b98cf141384603d0740d8aeeeaee8dfaaf",
+    "explicit_owner_prior_approval": true,
+    "manager_session_notified": true,
+    "prd_forward_or_apply_dispatched": false,
+    "main_or_authority_mutated_by_this_session": false
   }
 }

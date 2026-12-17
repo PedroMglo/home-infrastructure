@@ -8,7 +8,12 @@
   "runtime_production_eligibility": false,
   "native_risk_decision_approved": false,
   "source_contract_references": 11,
-  "registration_issue_created": false,
+  "registration_issue_created": true,
   "manifest_or_binding_changed": false,
-  "deployment_or_dag_run_dispatched": false
+  "deployment_or_dag_run_dispatched": false,
+  "registration_issue": 512,
+  "explicit_owner_approval_to_open_issue": true,
+  "registration_or_resource_decision_approved": false,
+  "prod_runtime_or_risk_decision_approved": false,
+  "registration_proposal_sha256": "f473bd77cde6a123079bc5aca6c057dda8e83d4cb31c5cb9ede2db33a57bf2da"
 }

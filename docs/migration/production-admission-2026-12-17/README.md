@@ -84,3 +84,18 @@ A referência do leitor existe ao nível do repositório, atualizada em16/12 às
 15:50:30 UTC; não existe uma cópia no environment production na consulta feita.
 Isso não é bloqueio por si: GitHub Actions pode usar a referência do repositório.
 Validar o checkout efetivo no fluxo, sem ler/copiar chaves.
+
+
+## Pedido aberto após revisão prévia
+
+O proprietário aprovou explicitamente a abertura em17/12. Publicado o issue
+Airflow-Management #512 às09:25:20 UTC, engineering/milestone2, com o texto exato
+revisto em92ec63b. A sessão do manager recebeu o pedido para preparar o registo
+PRD faseado. Isto não é aprovação de risco, runtime, recursos, DDL, deployment
+ou execução. A source/release073 e PR consumidor#8 continuam estáveis.
+
+O PostgreSQL#58 foi integrado pelo owner em a46d5b7 às09:13:40; o preflight dos
+seis recursos é coordenado pela sessão responsável, sem operações concorrentes
+Casa/PRD desta sessão. A seleção DEV073 foi publicada pelo PR#510 para que os
+pedidos corrigidos fossem reconciliados. Nenhuma descoberta ou execução PRD
+foi disparada para abrir este pedido administrativo.
