@@ -853,9 +853,33 @@
     "postgres_discovery_after_selection": {
       "run": 49954473842,
       "owner": "Airflow-Management session",
-      "status": "IN_PROGRESS_AT_MANAGER_READBACK",
+      "status": "SIX_NATIVE_ISSUES_PUBLISHED_AWAITING_APPROVAL",
       "additional_dispatch_by_this_session": false,
-      "decisions_or_provisioning_assumed": false
+      "decisions_or_provisioning_assumed": false,
+      "private_authority_parent_issue": 42,
+      "private_authority_issues": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "verified_by": "Airflow-Management session: full hashes/source073/dependencies",
+      "dependency_graph": {
+        "47": [
+          48
+        ],
+        "45": [
+          46,
+          47
+        ],
+        "43": [
+          44,
+          47
+        ]
+      },
+      "ddl_or_provisioning": false
     },
     "source_snapshot_interface_proposal": {
       "path": "source-snapshot-interface.proposed",

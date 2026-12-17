@@ -100,3 +100,18 @@ Referências oficiais da semântica usada na fixture:
 https://www.postgresql.org/docs/18/sql-createview.html e
 https://www.postgresql.org/docs/18/ddl-priv.html . Os privilégios do owner da vista
 e os do reader são distintos; readonly de sessão complementa ACL, não a substitui.
+
+
+## Portabilidade confirmada, sem alteração da source
+
+A sessão do manager confirmou que o provider schema nativo admite host/port/schema
+null com secret_ref; public_connection preenche apenas campos null do
+credential_refs aprovado, do ambiente atual e com project_id/conn_id iguais.
+O gate PostgreSQL valida depois os campos resolvidos, fingerprint, ambiente e
+recibo. Egress e TLS verify-full continuam obrigatórios; um null não concede acesso.
+
+É possível preparar bindings de endpoints por ambiente sem os expor no Git.
+Alterar as Connections #422/#425 fixas muda os hashes e exige novas decisões.
+A source073 continua inalterada enquanto os seis pedidos destino são descobertos.
+Se a base escolhida para o snapshot diferir de casa_tapo, rever também a guarda
+atual do código; não presumir que a mudança de metadados basta.
