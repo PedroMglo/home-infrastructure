@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "kind": "role",
+  "id": "telemetry_owner",
+  "project": "hometelemetry",
+  "operation": "create",
+  "depends_on": [],
+  "spec": {
+    "name": "home_telemetry_owner",
+    "login": false
+  }
+}

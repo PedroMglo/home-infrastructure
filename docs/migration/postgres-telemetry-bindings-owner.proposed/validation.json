@@ -1,0 +1,75 @@
+{
+  "status": "OFFICIAL_CATALOG_ROUND_TRIP_PASS_SYNTHETIC_ONLY",
+  "postgres_manager_revision": "baf3029ebe1828bc650883c80da5d3b42c4f3bab",
+  "native_compiler": "postgres_manager.catalog.provisioning.compile_project",
+  "request_count": 6,
+  "all_six_compiled_documents_and_digests_identical": true,
+  "role_raw_and_dbt_unchanged": true,
+  "database_owner_login": false,
+  "original_five_request_regression": [
+    {
+      "check": "five_request_original_does_not_match_compiler",
+      "status": "MISMATCH_REPRODUCED"
+    },
+    {
+      "check": "missing_database_owner",
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "check": "login_owner_rejected",
+      "status": "REJECTED_AS_EXPECTED"
+    }
+  ],
+  "fixture_system_identifier": "2001_SYNTHETIC_NOT_PHYSICAL_EVIDENCE",
+  "fixture_instance_id": "mesh-dev_SYNTHETIC_NOT_AUTHORITY_BINDING",
+  "proposed_catalog_scope": {
+    "project": "home-telemetry-dev",
+    "databases": [
+      "home_telemetry"
+    ],
+    "roles": [
+      "home_telemetry_owner",
+      "home_telemetry_postgres_dbt",
+      "home_telemetry_postgres_raw"
+    ]
+  },
+  "request_hashes": [
+    {
+      "id": "raw_role",
+      "sha256": "bd457d41b500793059b7a14133cfa51a5616b487caa3833a5fc2060b151738a4"
+    },
+    {
+      "id": "telemetry_owner",
+      "sha256": "cb40fac99e08a47df363626d513534e6724a596481548852be05776e57caecb7"
+    },
+    {
+      "id": "dbt_role",
+      "sha256": "ec2f04c0b86c15483fdfaee7bd2bf20c858f3902459a95660c56a495e36a2e61"
+    },
+    {
+      "id": "telemetry_database",
+      "sha256": "3a81336522660c47cfa19bb7a3f0bbcea1759b68c78a0c3872c913a68e7f047d"
+    },
+    {
+      "id": "raw_connect",
+      "sha256": "7c1a5683d5762433690d439a98ca655e43b6c4d161e50b893243408af08a6c97"
+    },
+    {
+      "id": "dbt_connect",
+      "sha256": "d37daec2dfe3af398f2821a4fd38e153a4691ff5c98ebfe8ec2fbc95610d1f04"
+    }
+  ],
+  "native_plan_order": [
+    "bd457d41b500793059b7a14133cfa51a5616b487caa3833a5fc2060b151738a4",
+    "cb40fac99e08a47df363626d513534e6724a596481548852be05776e57caecb7",
+    "ec2f04c0b86c15483fdfaee7bd2bf20c858f3902459a95660c56a495e36a2e61",
+    "3a81336522660c47cfa19bb7a3f0bbcea1759b68c78a0c3872c913a68e7f047d",
+    "7c1a5683d5762433690d439a98ca655e43b6c4d161e50b893243408af08a6c97",
+    "d37daec2dfe3af398f2821a4fd38e153a4691ff5c98ebfe8ec2fbc95610d1f04"
+  ],
+  "compiler_sha256": "3c75644c284bafa88c137a2e9d98c89a7f15698ed770635c3fb28072bb679722",
+  "private_catalog_read": false,
+  "authority_registered_or_approved": false,
+  "physical_apply_or_secrets_access": false,
+  "source_air_dev_advanced": false
+}

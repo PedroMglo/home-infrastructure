@@ -1,0 +1,127 @@
+{
+  "status": "DRAFT_OWNER_FIX_PENDING_AUTHORITY_SCOPE_PIN_REVIEW",
+  "environment": "dev",
+  "consumer_repository": "PedroMglo-Labs/home-telemetry",
+  "consumer_branch": "air-dev",
+  "consumer_sha": "a65469b1958d83062616a888fc947702eef17c0f",
+  "airflow_project_id": "home-telemetry",
+  "pg_request_project": "hometelemetry",
+  "catalog_project_proposed": "home-telemetry-dev",
+  "catalog_scope_proposed": {
+    "project": "home-telemetry-dev",
+    "databases": [
+      "home_telemetry"
+    ],
+    "roles": [
+      "home_telemetry_owner",
+      "home_telemetry_postgres_dbt",
+      "home_telemetry_postgres_raw"
+    ]
+  },
+  "postgres_manager_revision": "baf3029ebe1828bc650883c80da5d3b42c4f3bab",
+  "minimal_connect_only": true,
+  "binding_candidates": [
+    {
+      "airflow_connection": "home_telemetry_postgres_dbt",
+      "airflow_connection_issue": 423,
+      "credential_ref": "home_telemetry_postgres_dbt",
+      "database": "home_telemetry",
+      "role": "home_telemetry_postgres_dbt",
+      "connect_request_sha256": "d37daec2dfe3af398f2821a4fd38e153a4691ff5c98ebfe8ec2fbc95610d1f04",
+      "role_request_sha256": "ec2f04c0b86c15483fdfaee7bd2bf20c858f3902459a95660c56a495e36a2e61",
+      "database_request_sha256": "3a81336522660c47cfa19bb7a3f0bbcea1759b68c78a0c3872c913a68e7f047d",
+      "instance_from_authority_catalog": null,
+      "receipt_sha256": null,
+      "verified_scope": null,
+      "submitted": false
+    },
+    {
+      "airflow_connection": "home_telemetry_postgres_raw",
+      "airflow_connection_issue": 424,
+      "credential_ref": "home_telemetry_postgres_raw",
+      "database": "home_telemetry",
+      "role": "home_telemetry_postgres_raw",
+      "connect_request_sha256": "7c1a5683d5762433690d439a98ca655e43b6c4d161e50b893243408af08a6c97",
+      "role_request_sha256": "bd457d41b500793059b7a14133cfa51a5616b487caa3833a5fc2060b151738a4",
+      "database_request_sha256": "3a81336522660c47cfa19bb7a3f0bbcea1759b68c78a0c3872c913a68e7f047d",
+      "instance_from_authority_catalog": null,
+      "receipt_sha256": null,
+      "verified_scope": null,
+      "submitted": false
+    }
+  ],
+  "excluded_pending_authorized_source_binding": [
+    {
+      "airflow_connection": "home_telemetry_legacy_iot_read",
+      "airflow_connection_issue": 422,
+      "database_proposed_by_airflow": "casa_tapo"
+    },
+    {
+      "airflow_connection": "home_telemetry_recorder_read",
+      "airflow_connection_issue": 425,
+      "database_proposed_by_airflow": "casa_tapo"
+    }
+  ],
+  "authority_to_complete": [
+    "actual_dev_instance_id",
+    "approved_catalog_scope_and_digest",
+    "actual_roles_database_existing_or_create_adopt_decisions",
+    "connect_receipt_and_environment_system_identifier_proof",
+    "ca_and_csr_digests_security_operation",
+    "lease_expiry_and_credential_refs_delivery",
+    "authorized_source_binding_or_snapshot_for_422_425"
+  ],
+  "requests": [
+    {
+      "path": "requests/hometelemetry/dbt_connect.json",
+      "kind": "access",
+      "id": "dbt_connect",
+      "request_sha256": "d37daec2dfe3af398f2821a4fd38e153a4691ff5c98ebfe8ec2fbc95610d1f04"
+    },
+    {
+      "path": "requests/hometelemetry/dbt_role.json",
+      "kind": "role",
+      "id": "dbt_role",
+      "request_sha256": "ec2f04c0b86c15483fdfaee7bd2bf20c858f3902459a95660c56a495e36a2e61"
+    },
+    {
+      "path": "requests/hometelemetry/raw_connect.json",
+      "kind": "access",
+      "id": "raw_connect",
+      "request_sha256": "7c1a5683d5762433690d439a98ca655e43b6c4d161e50b893243408af08a6c97"
+    },
+    {
+      "path": "requests/hometelemetry/raw_role.json",
+      "kind": "role",
+      "id": "raw_role",
+      "request_sha256": "bd457d41b500793059b7a14133cfa51a5616b487caa3833a5fc2060b151738a4"
+    },
+    {
+      "path": "requests/hometelemetry/telemetry_database.json",
+      "kind": "database",
+      "id": "telemetry_database",
+      "request_sha256": "3a81336522660c47cfa19bb7a3f0bbcea1759b68c78a0c3872c913a68e7f047d"
+    },
+    {
+      "path": "requests/hometelemetry/telemetry_owner.json",
+      "kind": "role",
+      "id": "telemetry_owner",
+      "request_sha256": "cb40fac99e08a47df363626d513534e6724a596481548852be05776e57caecb7"
+    }
+  ],
+  "consumer_sha_scope": "AIRFLOW_SELECTED_CANDIDATE_AT_ORIGINAL_PROPOSAL",
+  "consumer_draft": {
+    "pr": 7,
+    "url": "https://github.com/PedroMglo-Labs/home-telemetry/pull/7",
+    "head_sha": "be8a344dd681be10beac48617a28ae21d1663f38",
+    "base_sha": "244e71d687765d745b799f87e531723b30fb1e48",
+    "changed_files": 4,
+    "is_draft": true,
+    "catalog_compilation": "SIX_DOCUMENTS_AND_HASHES_EXACT_SYNTHETIC_MATCH",
+    "air_dev_changed_by_this_work": false,
+    "manager_discovery_dispatched": false,
+    "postgres_native_requests_submitted": false
+  },
+  "replaces_request_proposal": "postgres-telemetry-bindings.proposed",
+  "previous_consumer_request_pr": 6
+}

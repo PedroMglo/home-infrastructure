@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "kind": "database",
+  "id": "telemetry_database",
+  "project": "hometelemetry",
+  "operation": "create",
+  "depends_on": [
+    "cb40fac99e08a47df363626d513534e6724a596481548852be05776e57caecb7"
+  ],
+  "spec": {
+    "name": "home_telemetry",
+    "connection_limit": 20,
+    "owner": "home_telemetry_owner"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "kind": "access",
+  "id": "dbt_connect",
+  "project": "hometelemetry",
+  "operation": "grant",
+  "depends_on": [
+    "3a81336522660c47cfa19bb7a3f0bbcea1759b68c78a0c3872c913a68e7f047d",
+    "ec2f04c0b86c15483fdfaee7bd2bf20c858f3902459a95660c56a495e36a2e61"
+  ],
+  "spec": {
+    "target": "database",
+    "database": "home_telemetry",
+    "grantee": "home_telemetry_postgres_dbt",
+    "privilege": "CONNECT"
+  }
+}

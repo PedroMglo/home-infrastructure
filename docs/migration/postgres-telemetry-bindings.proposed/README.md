@@ -1,3 +1,7 @@
+> Proposta histórica de cinco pedidos: o compilador new-only revelou a falta de
+> owner explícito. Usar a correção em ../postgres-telemetry-bindings-owner.proposed/
+> após a revisão coordenada da autoridade; não aprovar os hashes antigos por pressuposição.
+
 # Proposta Telemetry — bindings PostgreSQL DEV
 
 Preparada em 17/12/2026 a pedido da sessão responsável pelo mTLS DEV. É uma
