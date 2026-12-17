@@ -117,3 +117,17 @@ risco, DDL, execução ou prova de deployment PRD.
 O preflight nativo PostgreSQL dos seis pedidos DEV passou; a execução concreta
 continua sujeita à autorização solicitada pela sessão operadora. Não foram
 inferidos recibos CONNECT, emissão mTLS ou acesso às origens a partir desse teste.
+
+## Execução PostgreSQL DEV autorizada pelo proprietário
+
+Em resposta à pendência concreta, o proprietário declarou «eu autorizo, temos
+ue avançar para prod». A autorização foi transmitida à sessão operadora para
+uma execução do lote DEV já revisto no PG #58: home_telemetry, owner NOLOGIN,
+duas roles LOGIN e dois grants CONNECT, vinculados aos seis pedidos da source
+07358c0. Antes de executar, o operador confirma preflight, janela e recibos
+existentes para evitar repetir uma operação concluída noutra sessão.
+
+A Casa não executa DDL em paralelo. A autorização não foi interpretada como
+DDL PRD, emissão PKI ou dispensa de gates. O resultado e os recibos ainda não
+foram verificados por esta sessão. O transporte suportado das provas DEV para
+a VPS continua a ser uma dependência central, separada desta operação.

@@ -34,5 +34,26 @@
     "additional_dispatch_by_casa": false
   },
   "all_five_production_registrations_approved": false,
-  "production_resources_approved": false
+  "production_resources_approved": false,
+  "postgres_dev_execution_authorization": {
+    "authorization": "EXPLICIT_OWNER_APPROVAL",
+    "owner_statement": "eu autorizo, temos ue avançar para prod",
+    "scope": "ONE_PREVALIDATED_POSTGRESQL_DEV_BATCH",
+    "approval_pull_request": "https://github.com/PedroMglo/PostgresSQL-Manager/pull/58",
+    "consumer_source": "07358c0e17a30083ca66a0ff36b48671d5c32306",
+    "database": "home_telemetry",
+    "roles": [
+      "home_telemetry_owner",
+      "home_telemetry_postgres_raw",
+      "home_telemetry_postgres_dbt"
+    ],
+    "connect_grants": 2,
+    "execution_owner": "PostgreSQL operator coordinated by Airflow-Management session",
+    "forwarded_to_execution_owner": true,
+    "must_check_existing_receipts_before_execution": true,
+    "execution_result_verified_by_casa": false,
+    "production_ddl_authorized_by_this_decision": false,
+    "certificate_issuance_authorized_by_this_decision": false,
+    "deployment_gates_waived": false
+  }
 }
