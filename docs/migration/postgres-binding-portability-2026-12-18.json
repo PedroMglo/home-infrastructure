@@ -38,8 +38,16 @@
       ],
       "removed_network_request_id": "home_telemetry_postgres_network",
       "forward_run": 50393081750,
-      "forward_result": "PENDING_READBACK",
-      "selected_for_deployment": false
+      "forward_result": "SUCCESS",
+      "selected_for_deployment": false,
+      "native_issue": 759,
+      "native_manifest_pr": 760,
+      "native_manifest_head": "d73aaebf745729ad369161df322e9b3c2cb969f5",
+      "native_deployment_check": "SUCCESS",
+      "native_platform_required": "SUCCESS",
+      "native_manifest_signature_verified": true,
+      "native_manifest_diff": "Only commit_sha of one existing DEV manifest",
+      "human_administrative_merge_performed_by_casa": false
     },
     {
       "project_id": "home-electricity",
@@ -58,8 +66,16 @@
       ],
       "removed_network_request_id": "home_electricity_postgres_network",
       "forward_run": 50393086698,
-      "forward_result": "PENDING_READBACK",
-      "selected_for_deployment": false
+      "forward_result": "SUCCESS",
+      "selected_for_deployment": false,
+      "native_issue": 763,
+      "native_manifest_pr": 766,
+      "native_manifest_head": "2a234156c2eb6bff3a635711a74a86131105a21f",
+      "native_deployment_check": "SUCCESS",
+      "native_platform_required": "SUCCESS",
+      "native_manifest_signature_verified": true,
+      "native_manifest_diff": "Only commit_sha of one existing DEV manifest",
+      "human_administrative_merge_performed_by_casa": false
     },
     {
       "project_id": "home-water",
@@ -75,8 +91,16 @@
       ],
       "removed_network_request_id": "home_water_postgres_network",
       "forward_run": 50393137984,
-      "forward_result": "PENDING_READBACK",
-      "selected_for_deployment": false
+      "forward_result": "SUCCESS",
+      "selected_for_deployment": false,
+      "native_issue": 765,
+      "native_manifest_pr": 768,
+      "native_manifest_head": "9915cb26af94d48ce793a0b731a59b69ee8efb22",
+      "native_deployment_check": "SUCCESS",
+      "native_platform_required": "SUCCESS",
+      "native_manifest_signature_verified": true,
+      "native_manifest_diff": "Only commit_sha of one existing DEV manifest",
+      "human_administrative_merge_performed_by_casa": false
     },
     {
       "project_id": "home-climate",
@@ -92,8 +116,16 @@
       ],
       "removed_network_request_id": "home_climate_postgres_network",
       "forward_run": 50393091908,
-      "forward_result": "PENDING_READBACK",
-      "selected_for_deployment": false
+      "forward_result": "SUCCESS",
+      "selected_for_deployment": false,
+      "native_issue": 764,
+      "native_manifest_pr": 767,
+      "native_manifest_head": "efc1161c38ed6385e8923640a8b82b4800971296",
+      "native_deployment_check": "SUCCESS",
+      "native_platform_required": "SUCCESS",
+      "native_manifest_signature_verified": true,
+      "native_manifest_diff": "Only commit_sha of one existing DEV manifest",
+      "human_administrative_merge_performed_by_casa": false
     },
     {
       "project_id": "home-device-health",
@@ -109,8 +141,16 @@
       ],
       "removed_network_request_id": "home_device_health_postgres_network",
       "forward_run": 50393096768,
-      "forward_result": "PENDING_READBACK",
-      "selected_for_deployment": false
+      "forward_result": "SUCCESS",
+      "selected_for_deployment": false,
+      "native_issue": 761,
+      "native_manifest_pr": 762,
+      "native_manifest_head": "33bc2dad75e40500053e69cde1599a8fb499fe77",
+      "native_deployment_check": "SUCCESS",
+      "native_platform_required": "SUCCESS",
+      "native_manifest_signature_verified": true,
+      "native_manifest_diff": "Only commit_sha of one existing DEV manifest",
+      "human_administrative_merge_performed_by_casa": false
     }
   ],
   "storage": {
@@ -124,5 +164,7 @@
     "Configuration fixtures do not prove a real authorized endpoint, TLS handshake, access grant, dataset lineage or production parity.",
     "New Connection hashes require the native administrative lifecycle; removing a request file does not itself revoke physical legacy access.",
     "The seven-DAG coverage ancestor is included in Electricity PR12; its Python v1 contract and image=null remain, with the unadmitted Docker candidate excluded."
-  ]
+  ],
+  "next_step": "Native human review of Telemetry manifest PR760; the other four remain held until rollout readback and native base revalidation.",
+  "water_pg_history": "PG operator independently confirmed all 42 request files byte-identical to selected77e, with77e ancestor; native issue commits and bodies preserved, no duplicate PG discovery."
 }

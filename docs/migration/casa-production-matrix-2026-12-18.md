@@ -11,8 +11,10 @@ runtimes, locks, dados e serviços não foram alterados.
 
 A revisão do manager em4f10b32 validou48 resoluções/overlays DEV/PRD e a rota
 com Docker/ACL simulados; não foi um teste live de TLS, ACL ou lineage. Os cinco
-forwards DEV foram submetidos uma vez, sem SHA pinned/reactivate. Os resultados
-e os novos manifestos ainda exigem readback. O operador PG confirmou que Água
+forwards DEV foram submetidos uma vez, sem SHA pinned/reactivate. Os cinco runs terminaram SUCCESS e geraram os manifestos760/762/766/767/768,
+todos com deployment/platform-required SUCCESS e assinaturas verificadas.
+Somente Telemetry760 foi encaminhado para revisão humana nesta janela; os
+restantes aguardam o respetivo readback e revalidação da base antes de integrar. O operador PG confirmou que Água
 mantém os42 pedidos e85 dependências de #117 byte-idênticos; o commit histórico
 dos issues não foi alterado nem foi repetida a descoberta PostgreSQL.
 
