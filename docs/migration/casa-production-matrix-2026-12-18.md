@@ -5,7 +5,7 @@ casos de uso, sem reativar PIF e sem deslocar o coletor E-REDES cloud.
 
 ## Situação confirmada
 
-Estado atual: Airflow-Management4b715cd, após Água #701 e Clima #700.
+Estado atual: Airflow-Managementa833748, após Disponibilidade #698 e transporte de prova #719.
 As secções cronológicas abaixo preservam os snapshots anteriores. Nenhum dos cinco tem qualificação operacional PRD confirmada. Registo
 administrativo, contratos, CI de fonte, recursos entregues e dados publicados
 são etapas diferentes. Os nomes de Connections e bases no JSON são pedidos,
@@ -329,3 +329,31 @@ local final de custódia no worker e do passo revisto, sem copiar chaves. Não h
 emissão nem materialização de requests pela Casa. O lote Core8 terminou e abriu
 a janela para revisão da origem Water; nenhum lote novo ou autoridade foi
 alterado por este consumidor.
+
+## Cinco revisões selecionadas em DEV; transporte integrado
+
+O proprietário integrou #698 às20:18:34UTC, merge560f70763c57b27f88ae0e032f1f3901c5d70b12.
+O manifesto Health agora seleciona39a79f3. Os cinco manifestos desejados DEV
+correspondem às sources atuais da matriz; isto não é qualificação operacional.
+O manager reportou DEV560f PASS/publicação concluída, Health desativado/PRE-03.
+
+O proprietário integrou também #719 às20:24:46UTC, merge
+a8337485dbdee14fe96e2c5991a0951064962b58. O transporte usa jobs protegidos do
+mesmo workflow e tentativa, subject do manifesto/SHA/imagem/lock/componentes/
+bindings e validade de15minutos. Observações privadas ficam em DEV. A integração
+é de código: falta observar rollout e uma promoção real elegível. O observador
+mapeado #718 continua separado. #717 pertence a PDKP, não ao transporte.
+
+O operador prepara volumes C/H no draft720, além de Water714; os renders offline
+avançam para identidades PostgreSQL em falta, sem criar volumes ou conceder
+acessos. PG Water116 é um draft da autoridade privada, só registo de origem,
+42pedidos/85dependências; assinatura verificada e CI ainda pendente no readback.
+Nenhuma descoberta ou provisão decorre dessa preparação.
+
+Telemetry já tem a branch privada postgresql-pki/dev com README no prefixo
+hometelemetrypki, source5fae68d e zero JSON. O discover/request_prefix nativo
+c599 foi exercitado com API em memória e árvore Git real: ignorou os pedidos
+hometelemetry fora do prefixo e encontrou zero. Não prova autenticação ou
+admissão real. Air-dev/main permanecem intactos. O operador mantém o pedido
+humano único das duas novas chaves/CSRs e a preparação do alias; não foram
+gerados materiais ou pedidos por esta publicação documental.

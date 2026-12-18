@@ -2,7 +2,7 @@
   "scope": "CASA_FIVE_CONSUMERS_PRODUCTION_READINESS",
   "observed_date": "2026-12-18",
   "manager_snapshot": "93ea14842efc1305c3865669216804ad885f2338",
-  "manager_followup": "4b715cdb12afd5103856b11d4fca44f913c01f72",
+  "manager_followup": "a8337485dbdee14fe96e2c5991a0951064962b58",
   "project_registration_proposal": {
     "issue": 512,
     "remaining_four_pr": 663,
@@ -500,8 +500,8 @@
       "database": "home_device_health",
       "source_sha": "39a79f3765ef30682eaec9e6d27bffabd0f8965d",
       "main_sha": "12374506b1377851d00a62e3145f68ad46cadeb2",
-      "dev_selected_sha": "ddc853e3d03551587c451acd6e9810b667736f57",
-      "dev_issue": 435,
+      "dev_selected_sha": "39a79f3765ef30682eaec9e6d27bffabd0f8965d",
+      "dev_issue": 696,
       "release_pr": 4,
       "release_url": "https://github.com/PedroMglo-Labs/home-device-health/pull/4",
       "pending_source_prs": [
@@ -542,7 +542,7 @@
         "project_id_runtime_image_lock_consistency": "PASS",
         "source_ci": "SUCCESS",
         "business_code_or_data_changed": false,
-        "selected_for_deployment": false,
+        "selected_for_deployment": true,
         "source_commit_signed": false,
         "source_signature_waiver": "Per-command commit.gpgsign=false authorized by consumer AGENTS; hooks retained",
         "worktree_storage": {
@@ -587,24 +587,34 @@
         "platform_required": "SUCCESS",
         "diff": "Only source commit_sha of one existing DEV manifest",
         "operational_qualification_inferred": false,
-        "selected_for_deployment": false,
-        "human_integration_pending": true,
+        "selected_for_deployment": true,
+        "human_integration_pending": false,
         "previous_review_head": "36aef375cf189781a62b7296245d9179aca44ec3",
         "current_base_short": "c568f79",
         "renewal_workflow": "50375941159",
         "renewal_proof_url": "https://github.com/PedroMglo/Airflow-Management/issues/696#issuecomment-7851691961",
-        "review_status": "HELD_WHILE_C568F79_DEV_APPLYING",
-        "renewal_owner": "Airflow-Management session; no parallel Casa dispatch"
+        "review_status": "MERGED_BY_OWNER",
+        "renewal_owner": "Airflow-Management session; no parallel Casa dispatch",
+        "state": "MERGED",
+        "merge_commit": "560f70763c57b27f88ae0e032f1f3901c5d70b12",
+        "merged_at": "2026-12-18T20:18:34Z",
+        "manager_gitops_run": "50380567407",
+        "manager_dev_receipt": "PASS_REPORTED_BY_OWNER",
+        "publication_pending": false,
+        "effective_consumer_enabled": false,
+        "consumer_pre_03": "NOT_VERIFIED"
       },
       "pg_scope_proposal": "docs/migration/derived-postgres-scope-2026-12-18.proposed.md",
-      "pg_capacity_limits": "PENDING_OPERATOR_REVIEW_NOT_INVENTED"
+      "pg_capacity_limits": "PENDING_OPERATOR_REVIEW_NOT_INVENTED",
+      "manager_selection_pr": 698
     }
   ],
   "shared_dependencies": [
     {
       "id": "postgres-ca-dev",
       "owner": "PostgreSQL Manager session",
-      "state": "INDEPENDENT_CUSTODY_CONFIRMED_CLIENT_TRUST_INSTALLED_OPERATOR_PASS_ALIAS_PROFILE_CSR_ISSUANCE_PENDING"
+      "state": "INDEPENDENT_CUSTODY_CONFIRMED_CLIENT_TRUST_INSTALLED_OPERATOR_PASS_ALIAS_PROFILE_CSR_ISSUANCE_PENDING",
+      "key_csr_generation_decision": "AWAITING_OWNER_IN_POSTGRESQL_SESSION_NO_DUPLICATE_REQUEST"
     },
     {
       "id": "home-core",
@@ -615,7 +625,14 @@
     {
       "id": "dev-prd-proof-transport",
       "owner": "Airflow-Management session",
-      "state": "PROTECTED_WORKFLOW_PROPOSAL_UNDER_PREPARATION_NOT_OPERATIONAL"
+      "state": "CROSS_HOST_IMPLEMENTATION_MERGED_NATIVE_ROLLOUT_AND_REAL_PROMOTION_NOT_VERIFIED",
+      "pull_request": 719,
+      "head": "aeacb61e936db64b73005a316a3a654e1af82c3c",
+      "merge_commit": "a8337485dbdee14fe96e2c5991a0951064962b58",
+      "merged_by": "PedroMglo",
+      "merged_at": "2026-12-18T20:24:46Z",
+      "mapped_observer_pr": 718,
+      "mapped_observer_merged": false
     },
     {
       "id": "runtime-and-profiles",
@@ -651,5 +668,34 @@
     "No duplicate PostgreSQL provisioning or concurrent authority change during the Home Core66 window.",
     "No duplicate DEV forward, runtime build or manual closing of historical native Water565 request."
   ],
-  "next_administrative_step": "Wait for c568f79 rollout/publication before human Health698 integration. Prepare native reviewed Water bindings714 and PostgreSQL scope/capacity in parallel. Electricity image0e5 audited but not admitted; source v2 stays local pending exact catalog/risk/native decisions. Telemetry CA custody/trust unblocked; operator rebases alias/profile, consumer CSR preparation awaits final worker custody plan."
+  "next_administrative_step": "Observe native rollout of a833748 after owner merges698/719. Review ready resource/origin proposals714/720/PG116 in coordinated windows with exact current checks. Await the existing PostgreSQL owner decision for two Telemetry key/CSR pairs, then materialize native PKI JSON with real hashes. Electricity0e5 not admitted; keep v2 source local. No production qualification inferred.",
+  "postgres_water_registration_proposal": {
+    "repository": "PedroMglo/postgresql-dev-authority",
+    "pull_request": 116,
+    "url": "https://github.com/PedroMglo/postgresql-dev-authority/pull/116",
+    "state": "DRAFT_NATIVE_CI_PENDING_AT_READBACK",
+    "head": "710e2b734c3b127d1a9df813a23f2d480e25aa2b",
+    "source_sha": "77e31f8e64e1876491444ad326c377f67eb63137",
+    "requests": 42,
+    "dependencies": 85,
+    "discovery_or_ddl_inferred": false
+  },
+  "dev_artifact_volume_proposals": [
+    {
+      "pull_request": 714,
+      "projects": [
+        "home-water"
+      ],
+      "state": "DRAFT_NOT_PROVISIONED"
+    },
+    {
+      "pull_request": 720,
+      "projects": [
+        "home-climate",
+        "home-device-health"
+      ],
+      "state": "DRAFT_NOT_PROVISIONED"
+    }
+  ],
+  "all_current_source_heads_selected_in_dev_manifests": true
 }

@@ -66,5 +66,34 @@
     "current_pki_profile_and_authority_confirmation": "REQUESTED_FROM_OPERATOR",
     "legacy_candidate_profile_must_not_be_treated_as_current": true,
     "key_or_csr_created_by_casa": false
+  },
+  "administrative_branch_preparation": {
+    "state": "DOCUMENTATION_ONLY_PUBLISHED_ZERO_NATIVE_JSON",
+    "branch": "postgresql-pki/dev",
+    "source_commit": "5fae68d71a6bbfa3a542574b94b8aa0a72e93a9f",
+    "parent_selected_dev_source": "07358c0e17a30083ca66a0ff36b48671d5c32306",
+    "changed_path": "requests/hometelemetrypki/README.md",
+    "source_commit_signed": false,
+    "source_signature_waiver": "Consumer AGENTS and explicit owner per-command waiver; not applicable to protected PG authority",
+    "native_prefix_test_pin": "c599b7dd8ad1ec6ed251bb72b19e484debca1fe9",
+    "native_discover_filter_result": "PASS_ZERO_JSON",
+    "validation_mode": "IN_MEMORY_API_MOCK_WITH_REAL_GIT_TREE_NOT_LIVE_ADMISSION",
+    "other_project_json_ignored": true,
+    "native_requests_materialized": false,
+    "keys_csrs_or_certificates_created": false,
+    "worktree": {
+      "path": "/home/pmglo/Projects/home-telemetry-pki-dev",
+      "tier": "T1",
+      "owner": "home-telemetry; Casa migration",
+      "retention": "Retain until source review, integration and rollback decision; no automatic deletion"
+    }
+  },
+  "current_candidate_profile_review": {
+    "authority_revision": "c2c67e4ade38b8d8d3e21a3290d985826496c633",
+    "native_pin": "c599b7dd8ad1ec6ed251bb72b19e484debca1fe9",
+    "candidate_catalog_sha256": "4778c6864e110d58acdbe33876f653327cb00e4159596e3aa36a2ffd4257c90c",
+    "client_ca_der_sha256": "7fa14728e0017ee86300f74520d4b4733fc8b4e4a9bc7ad0a667adcddf2725cf",
+    "configured_issuer_trust_not_installed": false,
+    "status": "CANDIDATE_SOURCE_REVIEW_AND_CSR_PENDING_NOT_APPROVED"
   }
 }
