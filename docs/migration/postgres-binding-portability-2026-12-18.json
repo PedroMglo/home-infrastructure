@@ -1,0 +1,128 @@
+{
+  "scope": "CASA_NATIVE_POSTGRES_BINDING_PORTABILITY",
+  "date": "2026-12-18",
+  "state": "CONSUMER_CODE_MERGED_SOURCE_CI_PASS_NOT_OPERATIONALLY_QUALIFIED",
+  "native_source_validation_pin": "03b66546ca93dbadedd95895e6d033a579a93f7f",
+  "independent_manager_review_pin": "4f10b3231ec165f496f2a5593a731e36a480a34b",
+  "changed_connection_count": 11,
+  "total_postgres_connections": 24,
+  "redundant_literal_network_requests_removed": 5,
+  "changes": "Resolve null host/port through the approved environment Connection binding and remove only duplicate literal PostgreSQL network Access declarations. Explicit database, login, TLS and independent Access requests retained.",
+  "tests": {
+    "native_schema_and_resolution": "PASS_OFFLINE_METADATA_FIXTURES",
+    "negative_binding_identity": "PASS_NO_RESOLUTION_FOR_WRONG_PROJECT_OR_CONN_ID",
+    "absent_binding": "PASS_NULL_REMAINS_UNRESOLVED_NO_LEGACY_FALLBACK",
+    "connection_coverage": "PASS_ALL_REMOVED_NETWORK_REQUIRED_BY_DAGS_COVERED",
+    "independent_overlay": "PASS_48_DEV_PRD_FIXTURE_RESOLUTIONS_DBT_VERIFY_FULL_CONFIG",
+    "independent_reconciler": "PASS_DOCKER_ACL_STUB_EXPECTED_PEERS_ONLY_TAMPERED_BINDING_REJECTED",
+    "live_tls_acl_lineage": "NOT_RUN"
+  },
+  "runtime_lock_data_secrets_changed": false,
+  "postgres_request_files_changed": false,
+  "physical_network_or_resource_revocation": false,
+  "projects": [
+    {
+      "project_id": "home-telemetry",
+      "pull_request": 9,
+      "url": "https://github.com/PedroMglo-Labs/home-telemetry/pull/9",
+      "reviewed_head": "4436e9c2f9abb5734c102daed924795891527792",
+      "merge_sha": "b0119d1090eb482d0df3fdb34d553018716ee245",
+      "base_branch": "air-dev",
+      "source_ci_run": 50392737903,
+      "source_ci": "SUCCESS",
+      "changed_connections": [
+        "home_telemetry_legacy_iot_read.yml",
+        "home_telemetry_postgres_dbt.yml",
+        "home_telemetry_postgres_raw.yml",
+        "home_telemetry_recorder_read.yml"
+      ],
+      "removed_network_request_id": "home_telemetry_postgres_network",
+      "forward_run": 50393081750,
+      "forward_result": "PENDING_READBACK",
+      "selected_for_deployment": false
+    },
+    {
+      "project_id": "home-electricity",
+      "pull_request": 12,
+      "url": "https://github.com/PedroMglo-Labs/home-electricity/pull/12",
+      "reviewed_head": "d5771a3a49c05502477f6219b9885b233793f421",
+      "merge_sha": "b6de42676b5bd7d30afcd05db8ceb403b66eb3a7",
+      "base_branch": "air-dev",
+      "source_ci_run": 50392760246,
+      "source_ci": "SUCCESS",
+      "changed_connections": [
+        "home_electricity_cost_publisher.yml",
+        "home_electricity_eredes_dbt.yml",
+        "home_electricity_eredes_raw.yml",
+        "home_electricity_postgres_dbt.yml"
+      ],
+      "removed_network_request_id": "home_electricity_postgres_network",
+      "forward_run": 50393086698,
+      "forward_result": "PENDING_READBACK",
+      "selected_for_deployment": false
+    },
+    {
+      "project_id": "home-water",
+      "pull_request": 10,
+      "url": "https://github.com/PedroMglo-Labs/home-water/pull/10",
+      "reviewed_head": "922fad29c0a1f21598b1f9457e14f87d235de72b",
+      "merge_sha": "1c7613ca1345a3cf44ca6a7451a5de8f741a3dbe",
+      "base_branch": "air-dev",
+      "source_ci_run": 50392783061,
+      "source_ci": "SUCCESS",
+      "changed_connections": [
+        "home_water_postgres_dbt.yml"
+      ],
+      "removed_network_request_id": "home_water_postgres_network",
+      "forward_run": 50393137984,
+      "forward_result": "PENDING_READBACK",
+      "selected_for_deployment": false
+    },
+    {
+      "project_id": "home-climate",
+      "pull_request": 7,
+      "url": "https://github.com/PedroMglo-Labs/home-climate/pull/7",
+      "reviewed_head": "dd356f55be721508141680f2a8fbcbac974f7b5e",
+      "merge_sha": "dcf73e3f159b1543edee6b616b20bee6c7e2408d",
+      "base_branch": "air-dev",
+      "source_ci_run": 50392810130,
+      "source_ci": "SUCCESS",
+      "changed_connections": [
+        "home_climate_postgres_dbt.yml"
+      ],
+      "removed_network_request_id": "home_climate_postgres_network",
+      "forward_run": 50393091908,
+      "forward_result": "PENDING_READBACK",
+      "selected_for_deployment": false
+    },
+    {
+      "project_id": "home-device-health",
+      "pull_request": 7,
+      "url": "https://github.com/PedroMglo-Labs/home-device-health/pull/7",
+      "reviewed_head": "df8e1839da4b5c051d044c609d55519a620c847c",
+      "merge_sha": "8f5e781c443c7f7d560f6fe1057b1003520acff5",
+      "base_branch": "air-dev",
+      "source_ci_run": 50392835214,
+      "source_ci": "SUCCESS",
+      "changed_connections": [
+        "home_device_health_postgres_dbt.yml"
+      ],
+      "removed_network_request_id": "home_device_health_postgres_network",
+      "forward_run": 50393096768,
+      "forward_result": "PENDING_READBACK",
+      "selected_for_deployment": false
+    }
+  ],
+  "storage": {
+    "tier": "T1",
+    "owner": "Casa consumer source coordination",
+    "worktrees": "/home/pmglo/Projects/<project>-postgres-bindings",
+    "retention": "Retain until source integration and rollback review; no automatic deletion",
+    "private_fixture_outputs": "T2, review after 14 days; not committed"
+  },
+  "limits": [
+    "Configuration fixtures do not prove a real authorized endpoint, TLS handshake, access grant, dataset lineage or production parity.",
+    "New Connection hashes require the native administrative lifecycle; removing a request file does not itself revoke physical legacy access.",
+    "The seven-DAG coverage ancestor is included in Electricity PR12; its Python v1 contract and image=null remain, with the unadmitted Docker candidate excluded."
+  ]
+}

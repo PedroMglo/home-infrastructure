@@ -2,7 +2,7 @@
   "scope": "CASA_FIVE_CONSUMERS_PRODUCTION_READINESS",
   "observed_date": "2026-12-18",
   "manager_snapshot": "93ea14842efc1305c3865669216804ad885f2338",
-  "manager_followup": "03b66546ca93dbadedd95895e6d033a579a93f7f",
+  "manager_followup": "4f10b3231ec165f496f2a5593a731e36a480a34b",
   "project_registration_proposal": {
     "issue": 512,
     "remaining_four_pr": 663,
@@ -13,7 +13,7 @@
     {
       "project_id": "home-telemetry",
       "database": "home_telemetry",
-      "source_sha": "07358c0e17a30083ca66a0ff36b48671d5c32306",
+      "source_sha": "b0119d1090eb482d0df3fdb34d553018716ee245",
       "main_sha": "f299983f20e47a6498276ed688240825d4e2c01e",
       "dev_selected_sha": "07358c0e17a30083ca66a0ff36b48671d5c32306",
       "dev_issue": 509,
@@ -42,12 +42,33 @@
       "prd_effective_manifest_verified": false,
       "prd_execution_profile_registered": false,
       "prd_connection_bindings_verified": false,
-      "prd_data_execution_verified": false
+      "prd_data_execution_verified": false,
+      "source_sha_before_portability": "07358c0e17a30083ca66a0ff36b48671d5c32306",
+      "connection_portability": {
+        "project_id": "home-telemetry",
+        "pull_request": 9,
+        "url": "https://github.com/PedroMglo-Labs/home-telemetry/pull/9",
+        "reviewed_head": "4436e9c2f9abb5734c102daed924795891527792",
+        "merge_sha": "b0119d1090eb482d0df3fdb34d553018716ee245",
+        "base_branch": "air-dev",
+        "source_ci_run": 50392737903,
+        "source_ci": "SUCCESS",
+        "changed_connections": [
+          "home_telemetry_legacy_iot_read.yml",
+          "home_telemetry_postgres_dbt.yml",
+          "home_telemetry_postgres_raw.yml",
+          "home_telemetry_recorder_read.yml"
+        ],
+        "removed_network_request_id": "home_telemetry_postgres_network",
+        "forward_run": 50393081750,
+        "forward_result": "PENDING_READBACK",
+        "selected_for_deployment": false
+      }
     },
     {
       "project_id": "home-electricity",
       "database": "home_electricity",
-      "source_sha": "aedc4683c78aa1ef34b3fabceb7e85deafb5bb17",
+      "source_sha": "b6de42676b5bd7d30afcd05db8ceb403b66eb3a7",
       "main_sha": "6aaf054a8c2704b1674aa2e786a97997a5ee7397",
       "dev_selected_sha": "aedc4683c78aa1ef34b3fabceb7e85deafb5bb17",
       "dev_issue": 627,
@@ -144,7 +165,7 @@
         "pull_request": 11,
         "url": "https://github.com/PedroMglo-Labs/home-electricity/pull/11",
         "head": "a66a138e185492a496bcfbbec2d56a2c0c4f900b",
-        "state": "OPEN_DRAFT",
+        "state": "INCORPORATED_IN_MERGED_PORTABILITY_PR12",
         "base_source": "aedc4683c78aa1ef34b3fabceb7e85deafb5bb17",
         "source_ci": "SUCCESS",
         "native_schema_and_property_checks": "PASS",
@@ -160,7 +181,8 @@
           "owner": "home-electricity",
           "path": "/home/pmglo/Projects/home-electricity-runtime-coverage",
           "retention": "Retain until source review, integration and rollback decision; no automatic deletion"
-        }
+        },
+        "superseding_source_pr": 12
       },
       "runtime_profile_proposal": {
         "pull_request": 695,
@@ -194,12 +216,33 @@
         "source_v2_preparation": "LOCAL_UNCOMMITTED_ONLY_IN_HOME_ELECTRICITY_RUNTIME_COVERAGE",
         "native_runtime_id_proposed": "home-electricity-py312-v2",
         "live_air_dev_changed": false
+      },
+      "source_sha_before_portability": "aedc4683c78aa1ef34b3fabceb7e85deafb5bb17",
+      "connection_portability": {
+        "project_id": "home-electricity",
+        "pull_request": 12,
+        "url": "https://github.com/PedroMglo-Labs/home-electricity/pull/12",
+        "reviewed_head": "d5771a3a49c05502477f6219b9885b233793f421",
+        "merge_sha": "b6de42676b5bd7d30afcd05db8ceb403b66eb3a7",
+        "base_branch": "air-dev",
+        "source_ci_run": 50392760246,
+        "source_ci": "SUCCESS",
+        "changed_connections": [
+          "home_electricity_cost_publisher.yml",
+          "home_electricity_eredes_dbt.yml",
+          "home_electricity_eredes_raw.yml",
+          "home_electricity_postgres_dbt.yml"
+        ],
+        "removed_network_request_id": "home_electricity_postgres_network",
+        "forward_run": 50393086698,
+        "forward_result": "PENDING_READBACK",
+        "selected_for_deployment": false
       }
     },
     {
       "project_id": "home-water",
       "database": "home_water",
-      "source_sha": "77e31f8e64e1876491444ad326c377f67eb63137",
+      "source_sha": "1c7613ca1345a3cf44ca6a7451a5de8f741a3dbe",
       "main_sha": "dc4d49f5ab0d430c3eca7aee1aabccd76d79fbc1",
       "dev_selected_sha": "77e31f8e64e1876491444ad326c377f67eb63137",
       "dev_issue": 699,
@@ -389,12 +432,30 @@
         "storage_tier": "T2",
         "retention": "Review after14days; no automatic deletion",
         "artifact_path": "/home/pmglo/Projects/home-water-runtime-v2/.private/fixtures/reviewed-billing-dev-77e31f8-20261218"
+      },
+      "source_sha_before_portability": "77e31f8e64e1876491444ad326c377f67eb63137",
+      "connection_portability": {
+        "project_id": "home-water",
+        "pull_request": 10,
+        "url": "https://github.com/PedroMglo-Labs/home-water/pull/10",
+        "reviewed_head": "922fad29c0a1f21598b1f9457e14f87d235de72b",
+        "merge_sha": "1c7613ca1345a3cf44ca6a7451a5de8f741a3dbe",
+        "base_branch": "air-dev",
+        "source_ci_run": 50392783061,
+        "source_ci": "SUCCESS",
+        "changed_connections": [
+          "home_water_postgres_dbt.yml"
+        ],
+        "removed_network_request_id": "home_water_postgres_network",
+        "forward_run": 50393137984,
+        "forward_result": "PENDING_READBACK",
+        "selected_for_deployment": false
       }
     },
     {
       "project_id": "home-climate",
       "database": "home_climate",
-      "source_sha": "d8d578ac8c76c3f8090ee61852bf0647fe0b4e8e",
+      "source_sha": "dcf73e3f159b1543edee6b616b20bee6c7e2408d",
       "main_sha": "095c1ad023e0fdd2f76b46835f770d1e69ac86af",
       "dev_selected_sha": "fab50ff19d56fa298e9d54406b3010708357caee",
       "dev_issue": 697,
@@ -553,12 +614,30 @@
         "selected_for_deployment": false,
         "operational_qualification": false,
         "review_hold": "Connection endpoint portability correction under analysis; no redundant merge requested"
+      },
+      "source_sha_before_portability": "d8d578ac8c76c3f8090ee61852bf0647fe0b4e8e",
+      "connection_portability": {
+        "project_id": "home-climate",
+        "pull_request": 7,
+        "url": "https://github.com/PedroMglo-Labs/home-climate/pull/7",
+        "reviewed_head": "dd356f55be721508141680f2a8fbcbac974f7b5e",
+        "merge_sha": "dcf73e3f159b1543edee6b616b20bee6c7e2408d",
+        "base_branch": "air-dev",
+        "source_ci_run": 50392810130,
+        "source_ci": "SUCCESS",
+        "changed_connections": [
+          "home_climate_postgres_dbt.yml"
+        ],
+        "removed_network_request_id": "home_climate_postgres_network",
+        "forward_run": 50393091908,
+        "forward_result": "PENDING_READBACK",
+        "selected_for_deployment": false
       }
     },
     {
       "project_id": "home-device-health",
       "database": "home_device_health",
-      "source_sha": "8c1889bc016f7f908bd8e9698df73a5b8f0858aa",
+      "source_sha": "8f5e781c443c7f7d560f6fe1057b1003520acff5",
       "main_sha": "12374506b1377851d00a62e3145f68ad46cadeb2",
       "dev_selected_sha": "39a79f3765ef30682eaec9e6d27bffabd0f8965d",
       "dev_issue": 696,
@@ -726,6 +805,24 @@
         "selected_for_deployment": false,
         "operational_qualification": false,
         "review_hold": "Connection endpoint portability correction under analysis; no redundant merge requested"
+      },
+      "source_sha_before_portability": "8c1889bc016f7f908bd8e9698df73a5b8f0858aa",
+      "connection_portability": {
+        "project_id": "home-device-health",
+        "pull_request": 7,
+        "url": "https://github.com/PedroMglo-Labs/home-device-health/pull/7",
+        "reviewed_head": "df8e1839da4b5c051d044c609d55519a620c847c",
+        "merge_sha": "8f5e781c443c7f7d560f6fe1057b1003520acff5",
+        "base_branch": "air-dev",
+        "source_ci_run": 50392835214,
+        "source_ci": "SUCCESS",
+        "changed_connections": [
+          "home_device_health_postgres_dbt.yml"
+        ],
+        "removed_network_request_id": "home_device_health_postgres_network",
+        "forward_run": 50393096768,
+        "forward_result": "PENDING_READBACK",
+        "selected_for_deployment": false
       }
     }
   ],
@@ -752,7 +849,7 @@
       "merged_by": "PedroMglo",
       "merged_at": "2026-12-18T20:24:46Z",
       "mapped_observer_pr": 718,
-      "mapped_observer_merged": false
+      "mapped_observer_merged": true
     },
     {
       "id": "runtime-and-profiles",
@@ -835,17 +932,12 @@
     "whole_cluster_capacity_guarantee": false
   },
   "connection_endpoint_portability_review": {
-    "state": "REAL_MISMATCH_CONFIRMED_SOURCE_CORRECTION_PENDING_NATIVE_ROUTE_REVIEW",
-    "source_host_literal": "postgres",
-    "matches_mesh_dev_canonical_tls_name": false,
-    "source_port_5432_matches_internal_mesh_port": true,
-    "existing_source_nonnull_host_is_not_overridden": true,
-    "native_connection_resolution": "Only null fields use approved project_id+conn_id+secret_ref binding",
-    "proposed_source_correction": "host:null and optionally port:null; preserve explicit database/login and TLS",
-    "access_network_host_semantics": "Literal host+port; cannot be null; currently refers to legacy pg entry",
-    "pending": "Confirm existing provider route through resolved Connection and whether redundant legacy Access declaration can be retired; no new schema or alias invented",
-    "consumer_sources_changed_for_this_fix": false,
-    "actual_credentials_or_private_endpoints_published": false
+    "state": "CONSUMER_CODE_MERGED_SOURCE_CI_PASS_NOT_OPERATIONALLY_QUALIFIED",
+    "report": "postgres-binding-portability-2026-12-18.json",
+    "independent_native_route_review": "PASS_OFFLINE_FIXTURES_ONLY",
+    "consumer_sources_changed_for_this_fix": true,
+    "actual_credentials_or_private_endpoints_published": false,
+    "physical_endpoints_or_tls_verified": false
   },
   "postgres_water_discovery": {
     "parent_issue": 117,
@@ -866,11 +958,13 @@
       "project": "home-climate",
       "runtime": "home-climate-py312-v2",
       "decision_hash": "45b7a4053f626c9908ae1a5570d027de8bc2ec106546241b2ad6bbded678245f",
-      "head": "99bff797c12c8603da42d52fd276dd326664d9e1",
+      "head": "ec7dd93027a18fb09ae8495310d61fefb67edf50",
       "head_signature_verified": true,
       "authorization": "SUCCESS",
       "platform_required": "SUCCESS",
-      "owner_native_review_pending": true
+      "owner_native_review_pending": false,
+      "state": "MERGED_BY_OWNER",
+      "merge_commit": "e2336a8c45d4f2b6e98c2544d1e34eaf41b7043e"
     },
     {
       "pull_request": 727,
@@ -878,11 +972,13 @@
       "project": "home-device-health",
       "runtime": "home-device-health-py312-v2",
       "decision_hash": "1cc95e722f4eea7318d973f0ef5fc6ef0845f1d985d827a4de6ece905cb17ded",
-      "head": "bc056a1a4614b4f7bb2fef09639e0f33bf6bcb84",
+      "head": "b3f8b0b2d3c2bd90037e60c74097d7570aa17b18",
       "head_signature_verified": true,
       "authorization": "SUCCESS",
       "platform_required": "SUCCESS",
-      "owner_native_review_pending": true
+      "owner_native_review_pending": false,
+      "state": "MERGED_BY_OWNER",
+      "merge_commit": "4f10b3231ec165f496f2a5593a731e36a480a34b"
     }
   ]
 }

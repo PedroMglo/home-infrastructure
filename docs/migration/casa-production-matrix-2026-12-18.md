@@ -1,5 +1,27 @@
 # Casa — passagem dos cinco consumidores a PRD
 
+## Estado atual após correção de bindings
+
+As cinco correções PostgreSQL foram revistas independentemente e integradas em
+`air-dev`; os cinco CIs dos merges passaram. O [relatório de portabilidade](postgres-binding-portability-2026-12-18.json)
+fixa os SHAs, PRs e limites da prova. Onze Connections passam a resolver host/porta
+pelo binding autorizado; cinco declarações Access redundantes para o literal
+legado foram retiradas. Os 24 contratos mantêm bases, roles e TLS. Requests PG,
+runtimes, locks, dados e serviços não foram alterados.
+
+A revisão do manager em4f10b32 validou48 resoluções/overlays DEV/PRD e a rota
+com Docker/ACL simulados; não foi um teste live de TLS, ACL ou lineage. Os cinco
+forwards DEV foram submetidos uma vez, sem SHA pinned/reactivate. Os resultados
+e os novos manifestos ainda exigem readback. O operador PG confirmou que Água
+mantém os42 pedidos e85 dependências de #117 byte-idênticos; o commit histórico
+dos issues não foi alterado nem foi repetida a descoberta PostgreSQL.
+
+As decisões de runtime DEV #716 e #727 foram integradas pelo proprietário.
+Isso não entrega bases, certificados, schemas ou recursos PRD. Continuam **zero
+consumidores com operação PRD integral comprovada**. Os registos históricos abaixo
+são snapshots anteriores; a tabela JSON e o relatório acima identificam as
+sources correntes, ainda não selecionadas nem qualificadas por estas integrações.
+
 A prioridade é promover os cinco consumidores existentes sem desenvolver novos
 casos de uso, sem reativar PIF e sem deslocar o coletor E-REDES cloud.
 
