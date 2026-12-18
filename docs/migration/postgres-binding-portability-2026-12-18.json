@@ -39,7 +39,7 @@
       "removed_network_request_id": "home_telemetry_postgres_network",
       "forward_run": 50393081750,
       "forward_result": "SUCCESS",
-      "selected_for_deployment": false,
+      "selected_for_deployment": true,
       "native_issue": 759,
       "native_manifest_pr": 760,
       "native_manifest_head": "d73aaebf745729ad369161df322e9b3c2cb969f5",
@@ -47,7 +47,9 @@
       "native_platform_required": "SUCCESS",
       "native_manifest_signature_verified": true,
       "native_manifest_diff": "Only commit_sha of one existing DEV manifest",
-      "human_administrative_merge_performed_by_casa": false
+      "human_administrative_merge_performed_by_casa": false,
+      "native_manifest_merge": "98535e1f8da552971286e7c3993b359c6368b1ac",
+      "native_manifest_merged_by": "PedroMglo"
     },
     {
       "project_id": "home-electricity",
@@ -165,6 +167,6 @@
     "New Connection hashes require the native administrative lifecycle; removing a request file does not itself revoke physical legacy access.",
     "The seven-DAG coverage ancestor is included in Electricity PR12; its Python v1 contract and image=null remain, with the unadmitted Docker candidate excluded."
   ],
-  "next_step": "Native human review of Telemetry manifest PR760; the other four remain held until rollout readback and native base revalidation.",
+  "next_step": "Verify Telemetry985 rollout and resources; other four manifests wait for native base revalidation and human review. Connections, PKI and physical delivery remain independent.",
   "water_pg_history": "PG operator independently confirmed all 42 request files byte-identical to selected77e, with77e ancestor; native issue commits and bodies preserved, no duplicate PG discovery."
 }

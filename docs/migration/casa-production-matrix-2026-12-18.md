@@ -2,6 +2,23 @@
 
 ## Estado atual após correção de bindings
 
+O proprietário integrou Telemetry760 em98535e1, selecionando b0119d1 em DEV.
+O workflow50393998272 terminou SUCCESS; o manager confirmou recibo DEV985
+PASS/publicado, com Telemetry retido no PRE-03. A
+reprodução offline do primeiro PRE-03 identifica metadata PostgreSQL dbt ausente;
+as cinco referências DEV continuam sem registo comprovado. A seleção não entrega
+Connections, certificados ou grants. Os quatro manifestos seguintes permanecem
+retidos para integração sequencial.
+
+O proprietário instruiu priorizar entrega/verificação de recursos e autorizou
+preparar o pacote de admissão Electricity com os relatórios existentes, sem
+remediar163, conceder risco, integrar ou fazer deployment. O operador PG criou e verificou
+as duas identidades raw/dbt na custódia final. Dois pedidos PKI locais passaram
+schema/request/plan e revisão independente; aguardam alias e publicação
+coordenada, sem emissão. Emissão e fontes
+legacy/Recorder/feed mantêm gates separados. Corrigida a transcrição do SHA256
+pip-audit no JSON para o valor de64 caracteres confirmado pelo owner.
+
 As cinco correções PostgreSQL foram revistas independentemente e integradas em
 `air-dev`; os cinco CIs dos merges passaram. O [relatório de portabilidade](postgres-binding-portability-2026-12-18.json)
 fixa os SHAs, PRs e limites da prova. Onze Connections passam a resolver host/porta

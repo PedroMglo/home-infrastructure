@@ -2,7 +2,7 @@
   "scope": "CASA_FIVE_CONSUMERS_PRODUCTION_READINESS",
   "observed_date": "2026-12-18",
   "manager_snapshot": "93ea14842efc1305c3865669216804ad885f2338",
-  "manager_followup": "4f10b3231ec165f496f2a5593a731e36a480a34b",
+  "manager_followup": "98535e1f8da552971286e7c3993b359c6368b1ac",
   "project_registration_proposal": {
     "issue": 512,
     "remaining_four_pr": 663,
@@ -15,7 +15,7 @@
       "database": "home_telemetry",
       "source_sha": "b0119d1090eb482d0df3fdb34d553018716ee245",
       "main_sha": "f299983f20e47a6498276ed688240825d4e2c01e",
-      "dev_selected_sha": "07358c0e17a30083ca66a0ff36b48671d5c32306",
+      "dev_selected_sha": "b0119d1090eb482d0df3fdb34d553018716ee245",
       "dev_issue": 509,
       "release_pr": 8,
       "release_url": "https://github.com/PedroMglo-Labs/home-telemetry/pull/8",
@@ -62,7 +62,7 @@
         "removed_network_request_id": "home_telemetry_postgres_network",
         "forward_run": 50393081750,
         "forward_result": "SUCCESS",
-        "selected_for_deployment": false,
+        "selected_for_deployment": true,
         "native_issue": 759,
         "native_manifest_pr": 760,
         "native_manifest_head": "d73aaebf745729ad369161df322e9b3c2cb969f5",
@@ -71,6 +71,20 @@
         "native_manifest_signature_verified": true,
         "native_manifest_diff": "Only commit_sha of one existing DEV manifest",
         "human_administrative_merge_performed_by_casa": false
+      },
+      "manager_selection_pr": 760,
+      "portability_manifest_merge": {
+        "pr": 760,
+        "merge": "98535e1f8da552971286e7c3993b359c6368b1ac",
+        "merged_by": "PedroMglo",
+        "merged_at": "2026-12-18T21:38:43Z",
+        "dev_rollout_run": 50393998272,
+        "operational_delivery_verified": false,
+        "first_offline_pre": "DBT_POSTGRES_METADATA_NOT_PROVISIONED",
+        "registry_status": "FIVE_REFS_NOT_YET_REGISTERED",
+        "dev_workflow_result": "SUCCESS_AWAITING_RECEIPT_READBACK",
+        "dev_receipt_readback": "PASS_PUBLISHED_REPORTED_BY_MANAGER",
+        "operational_status": "PRE03_DBT_POSTGRES_METADATA_NOT_PROVISIONED"
       }
     },
     {
@@ -213,7 +227,7 @@
           "version": "v0.62.0",
           "scanner_severity": "Unknown"
         },
-        "dependency_report_sha256": "87bce0020cdbc16488a9574202e5ca86567d2e88757308053f50ed7a1b76e",
+        "dependency_report_sha256": "87bce0020cdbc16488a9574202e5ca86567d2e88757308053f50ed7a1a71b76e",
         "dependency_packages": 45,
         "dependency_findings": 4,
         "dependency_skipped": 0,
@@ -223,7 +237,9 @@
         "risk_decision_inferred": false,
         "source_v2_preparation": "LOCAL_UNCOMMITTED_ONLY_IN_HOME_ELECTRICITY_RUNTIME_COVERAGE",
         "native_runtime_id_proposed": "home-electricity-py312-v2",
-        "live_air_dev_changed": false
+        "live_air_dev_changed": false,
+        "admission_preparation_authorized_by_owner": true,
+        "admission_authorization_scope": "Prepare attestation and native DEV/PRD proposals from existing reports; no remediation163, risk decision, merge or deployment."
       },
       "source_sha_before_portability": "aedc4683c78aa1ef34b3fabceb7e85deafb5bb17",
       "connection_portability": {
@@ -870,8 +886,8 @@
     {
       "id": "postgres-ca-dev",
       "owner": "PostgreSQL Manager session",
-      "state": "INDEPENDENT_CUSTODY_CONFIRMED_CLIENT_TRUST_INSTALLED_OPERATOR_PASS_ALIAS_PROFILE_CSR_ISSUANCE_PENDING",
-      "key_csr_generation_decision": "AWAITING_OWNER_IN_POSTGRESQL_SESSION_NO_DUPLICATE_REQUEST"
+      "state": "CLIENT_TRUST_INSTALLED_TWO_KEYS_CSRS_PREPARED_TWO_LOCAL_REQUESTS_REVIEW_PASS_AUTHORITY_AND_ISSUANCE_PENDING",
+      "key_csr_generation_decision": "OWNER_DELIVERY_INSTRUCTION_RECEIVED_OPERATOR_EXECUTED_CUSTODY_VERIFICATION_PASS"
     },
     {
       "id": "home-core",
@@ -1020,5 +1036,32 @@
       "state": "MERGED_BY_OWNER",
       "merge_commit": "4f10b3231ec165f496f2a5593a731e36a480a34b"
     }
-  ]
+  ],
+  "resource_delivery_priority": {
+    "instruction": "Owner requested delivering and verifying Connections, certificates, permissions and volumes before admissions and production promotion.",
+    "postgres_operator": "Existing PostgreSQL Manager session owns two CSR identities, authority alias, bindings and grants; no duplicate provisioning.",
+    "airflow_operator": "Existing Airflow Manager session owns Connection registry, bindings and volumes.",
+    "climate_health_volumes": {
+      "pr": 720,
+      "head": "7f0e2574134133583584a46eec3dc0d1c984e2a3",
+      "signed": true,
+      "validate": "SUCCESS",
+      "platform_required": "SUCCESS",
+      "only_dev_artifact_bindings": true,
+      "human_review_pending": true,
+      "physical_delivery_verified": false
+    },
+    "water_volumes": {
+      "pr": 714,
+      "state": "READY_REVIEW_PENDING",
+      "fixture_is_synthetic": true,
+      "physical_delivery_verified": false
+    },
+    "electricity_admission_preparation": {
+      "pr": 777,
+      "state": "DRAFT",
+      "owner_authorized_preparation_only": true,
+      "risk_decision_or_deployment_inferred": false
+    }
+  }
 }

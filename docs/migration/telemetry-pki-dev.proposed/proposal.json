@@ -1,5 +1,5 @@
 {
-  "status": "DECLARATIVE_PROPOSAL_NOT_SUBMITTABLE",
+  "status": "TWO_LOCAL_NATIVE_CANDIDATES_REVIEW_PASS_AUTHORITY_AND_ISSUANCE_PENDING",
   "manager_revision": "736144278dda1c21b1cdd11db9ae88f72e5589d8",
   "project_alias": "hometelemetrypki",
   "source_repository": "PedroMglo-Labs/home-telemetry",
@@ -35,15 +35,10 @@
     }
   ],
   "owner_role_certificate_requested": false,
-  "native_requests_materialized": false,
-  "csr_generated": false,
+  "native_requests_materialized": true,
+  "csr_generated": true,
   "issuance_authorized": false,
   "submitted_or_dispatched": false,
-  "required_before_materialization": [
-    "Current authority alias/branch/project scope and approved catalog/CA fingerprint confirmed by operator after trust installation",
-    "CSR/key preparation owner and custody agreed; real CSR hash available for each LOGIN role without private key in Git",
-    "Native schema and binding validation at the approved manager pin; refresh proof at consumption without repeating provisioning"
-  ],
   "receipt_checks": {
     "canonical_envelope_hash_and_scope": "PASS",
     "signatures_verified_by_operator": true,
@@ -63,9 +58,10 @@
     "tcp_still_rejected": true,
     "issuance_authorized_by_this_update": false,
     "old_ca_ledger_reconstructed": false,
-    "current_pki_profile_and_authority_confirmation": "REQUESTED_FROM_OPERATOR",
+    "current_pki_profile_and_authority_confirmation": "PROFILE_CATALOG_CSR_CORRELATION_AND_OPERATOR_REVIEW_PASS_ALIAS_DRAFT_PENDING",
     "legacy_candidate_profile_must_not_be_treated_as_current": true,
-    "key_or_csr_created_by_casa": false
+    "key_or_csr_created_by_casa": false,
+    "key_and_csr_created_by_pg_operator": true
   },
   "administrative_branch_preparation": {
     "state": "DOCUMENTATION_ONLY_PUBLISHED_ZERO_NATIVE_JSON",
@@ -94,6 +90,33 @@
     "candidate_catalog_sha256": "4778c6864e110d58acdbe33876f653327cb00e4159596e3aa36a2ffd4257c90c",
     "client_ca_der_sha256": "7fa14728e0017ee86300f74520d4b4733fc8b4e4a9bc7ad0a667adcddf2725cf",
     "configured_issuer_trust_not_installed": false,
-    "status": "CANDIDATE_SOURCE_REVIEW_AND_CSR_PENDING_NOT_APPROVED"
+    "status": "NATIVE_REQUEST_SCHEMA_PLAN_AND_CSR_CORRELATION_PASS_OPERATOR_REVIEW_PASS_NOT_ISSUED"
+  },
+  "historical_requirements_before_materialization": [
+    "Current authority alias/branch/project scope and approved catalog/CA fingerprint confirmed by operator after trust installation",
+    "CSR/key preparation owner and custody agreed; real CSR hash available for each LOGIN role without private key in Git",
+    "Native schema and binding validation at the approved manager pin; refresh proof at consumption without repeating provisioning"
+  ],
+  "pending_before_submission": [
+    "Native authority alias/catalog review and coordinated source publication",
+    "Fresh CONNECT proof and protected PKI approval/preflight before any issuance",
+    "No key transfer; only CSR through approved issuer custody step"
+  ],
+  "local_native_candidates": {
+    "count": 2,
+    "branch": "postgresql-pki/dev",
+    "paths": [
+      "requests/hometelemetrypki/issue_home_telemetry_postgres_raw.json",
+      "requests/hometelemetrypki/issue_home_telemetry_postgres_dbt.json"
+    ],
+    "native_pin": "c599b7dd8ad1ec6ed251bb72b19e484debca1fe9",
+    "native_schema_request_plan": "PASS",
+    "csr_hash_catalog_profile_correlation": "PASS",
+    "independent_operator_review": "PASS",
+    "source_commit_or_publication": false,
+    "private_key_read_or_moved_by_casa": false,
+    "csr_material_copied_to_git_or_issuer": false,
+    "certificates_issued": false,
+    "connect_freshness_or_tcp_verified": false
   }
 }
