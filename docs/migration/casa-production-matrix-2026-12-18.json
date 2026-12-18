@@ -1032,12 +1032,12 @@
     {
       "id": "postgres-ca-dev",
       "owner": "PostgreSQL Manager session",
-      "state": "CLIENT_TRUST_INSTALLED_TWO_CSRS_DELIVERED_PROTECTED_COMMITMENTS_MERGED_ISSUANCE_AUTHORIZATION_PENDING",
+      "state": "ISSUANCE_AUTHORIZED_FRESH_PREFLIGHT_PASS_QUEUED_SHARED_ISSUER",
       "key_csr_generation_decision": "OWNER_DELIVERY_INSTRUCTION_RECEIVED_OPERATOR_EXECUTED_CUSTODY_VERIFICATION_PASS",
       "commitments_pr": 68,
       "commitments_merge": "d1df6a4e34de54de77fd4f98f0214cc5c4d4da4d",
       "native_preflight": "PASS_2_OF_2_REPORTED_BY_OPERATOR",
-      "issuance_question_owner": "Existing PostgreSQL Manager session; single pending question, do not duplicate",
+      "issuance_question_owner": "Authorization received by PostgreSQL operator; no duplicate owner question",
       "certificates_issued_or_live_connection_verified": false
     },
     {
@@ -1097,7 +1097,7 @@
     "No duplicate PostgreSQL provisioning or concurrent authority change during the Home Core66 window.",
     "No duplicate DEV forward, runtime build or manual closing of historical native Water565 request."
   ],
-  "next_administrative_step": "Manager recovers DEV natively at stable administrative revision. PG owns the single pending authorization to issue raw/dbt certificates and encrypted backup after merged68 and passing preflight. Existing source/registry/grants/admission flows continue without duplicates; release drafts are current, not production qualified.",
+  "next_administrative_step": "PG serializes the shared issuer: Knowledge then the two authorized Telemetry certificates and backup. Casa has independently verified13+12 permission proposal scope. Continue native resource preparation for five consumers while Manager recovers DEV; live Connections/mounts await stable receipt and lock release. Certificates, grants, sources and runtime admission are not yet all delivered.",
   "postgres_water_registration_proposal": {
     "repository": "PedroMglo/postgresql-dev-authority",
     "pull_request": 116,
@@ -1252,8 +1252,39 @@
       "merge": "d1df6a4e34de54de77fd4f98f0214cc5c4d4da4d",
       "native_preflight": "PASS_2_OF_2_OPERATOR_REPORTED",
       "guard_and_backup_restore_fixture": "PASS_OPERATOR_REPORTED",
-      "state": "AWAITING_SEPARATE_ISSUANCE_AUTHORIZATION_IN_PG_SESSION",
-      "issuance_or_live_tls_proof": false
+      "state": "OWNER_AUTHORIZED_ISSUANCE_AND_BACKUP_QUEUED_SHARED_ISSUER",
+      "issuance_or_live_tls_proof": false,
+      "operator_acceptance": true
+    },
+    "parallel_execution": {
+      "instruction": "Owner explicitly requested point2 resource delivery and verification in parallel with manager DEV recovery",
+      "owner_authorized_scope": "Five Casa consumers through existing contracts and native gates",
+      "postgres_operator_acceptance": "Telemetry two-certificate operational order received; fresh native preflight2/2 PASS; shared CA lane serializes Knowledge then Telemetry",
+      "telemetry_issuance_state": "AUTHORIZED_QUEUED_SHARED_ISSUER_NOT_YET_ISSUED",
+      "host_or_runtime_mutation_by_casa": false,
+      "manager_recovery_overlap": "No administrative main change, dispatch, Docker volume creation or live state installation by Casa",
+      "worker_connection_and_mount_delivery": "Await stable manager receipt and lock release; no manual empty volumes"
+    },
+    "telemetry_permissions_source_review": {
+      "source": "b0119d1090eb482d0df3fdb34d553018716ee245",
+      "new_schema_and_acl_objects": 13,
+      "explicit_raw_relation_selects": 12,
+      "raw_create_schemas": [
+        "raw",
+        "raw_staging"
+      ],
+      "dbt_create_schemas": [
+        "staging",
+        "intermediate"
+      ],
+      "matches_native_dbt_source_identifiers": true,
+      "includes_official_dlt_load_receipts": true,
+      "pipeline_state_select": false,
+      "global_create_memberships_or_default_privileges": false,
+      "repeat_existing_base_or_connect": false,
+      "result": "PASS_OFFLINE_PROPOSALS_ONLY",
+      "live_permissions_delivered": false,
+      "publication_schemas_energy_feed_and_legacy_sources_included": false
     }
   },
   "bounded_connection_scenarios": {

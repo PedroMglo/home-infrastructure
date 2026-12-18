@@ -98,9 +98,9 @@
     "Native schema and binding validation at the approved manager pin; refresh proof at consumption without repeating provisioning"
   ],
   "pending_before_submission": [
-    "Historical preparation requirements are recorded above; source817 and protected commitments68 are now integrated.",
-    "Current gate: exact authorization for real issuance and encrypted backup, owned by PostgreSQL session.",
-    "After authorized issuance, deliver leaves and verify registry, server identity, least privilege and actual runtime connectivity through native flows; no key transfer."
+    "Source817 and protected commitments68 are integrated; exact issuance order accepted by PostgreSQL operator with fresh preflight2/2 PASS.",
+    "Current gate: shared issuer lane; Knowledge is running first, then Telemetry two requests and verified encrypted backup.",
+    "After authorized issuance, deliver leaves and verify registry, server identity, least privilege and actual runtime connectivity through native flows; no key transfer or HBA/Connection/PRD authorization inferred."
   ],
   "local_native_candidates": {
     "count": 2,
@@ -172,8 +172,11 @@
     "native_readonly_preflight": "PASS_2_OF_2_OPERATOR_REPORTED",
     "executor_guard_noexec_replay_and_credentials_separation": "PASS_ISOLATED_OPERATOR_REPORTED",
     "encrypted_backup_restore": "PASS_SYNTHETIC_ISOLATED_NOT_REAL_CERTIFICATE_BACKUP",
-    "issuance_state": "PENDING_SINGLE_OWNER_QUESTION_IN_POSTGRES_SESSION",
+    "issuance_state": "OWNER_OPERATIONAL_ORDER_RECEIVED_BY_OPERATOR_QUEUED_SHARED_ISSUER",
     "certificates_issued": false,
-    "live_hba_route_or_connection_verified": false
+    "live_hba_route_or_connection_verified": false,
+    "fresh_native_readonly_preflight": "PASS_2_OF_2_REPORTED_BY_OPERATOR_AFTER_POINT2_ORDER",
+    "issuance_authorization": "Owner explicitly instructed resource delivery in parallel with manager recovery; scope limited to two reviewed Telemetry requests and backup",
+    "operator_execution_order": "Knowledge12 then Telemetry2, same CA/native serial lane, separate receipts and backup"
   }
 }
