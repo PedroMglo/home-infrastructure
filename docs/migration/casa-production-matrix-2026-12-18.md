@@ -138,3 +138,37 @@ lançou dispatch duplicado, não fez merge ou executou DAGs.
 resultados/recibos da primeira integração e revalidar a proposta na nova base
 antes do segundo merge. O manager foi notificado e acompanha o rollout e os
 bloqueios de perfis/metadados/runtimes dos consumidores.
+
+## Três runtimes dbt v2 preparados e validados
+
+A imagem oficial existente b5b70669... já contém Airflow/dbt/adapter e pode ser
+reutilizada sem build triplo. O manager validou em smoke isolado os locks e
+preparou o vínculo do lock vazio dos três consumidores no PR #686, em draft.
+A Casa confirmou o hash1a1096b2 dos locks, que permanecem inalterados.
+
+| Consumidor | PR de source, base air-dev | HEAD | CI fonte |
+|---|---|---|---|
+| Água | [#9](https://github.com/PedroMglo-Labs/home-water/pull/9) | 6d02cc64af52fced94ed3b81e9c01639c97837ac | SUCCESS |
+| Clima | [#5](https://github.com/PedroMglo-Labs/home-climate/pull/5) | be7cd26700d29e87ff45cb3b7658ff4f3175324d | SUCCESS |
+| Disponibilidade | [#5](https://github.com/PedroMglo-Labs/home-device-health/pull/5) | 00113b85d800715df04ccbff747c401e5b320406 | SUCCESS |
+
+Cada alteração atualiza project.yml, renomeia o contrato para o ID
+*-py312-v2/type docker e documenta a dependência686. Não altera DAGs, SQL,
+fontes, dados, credenciais, dependências ou schedules. A Casa validou os três
+contratos com o RuntimeSchema oficial5e, project/runtime IDs, um único contrato
+selecionável, digest imutável e hash do lock; os três CIs de fonte passaram.
+Não foram repetidos testes de dados ou builds de imagem para esta mudança de
+contrato. A validação local e CI não comprovam entrega ou PRE/POST operacional.
+
+Todos ficam em rascunho até revisão do vínculo central686 e coordenação da
+seleção da candidata final. Source air-dev/main não mudou. Os commits usam a
+dispensa de assinatura por comando autorizada em AGENTS; não são apresentados
+como assinados. Worktrees internos T1, owner de cada projeto, retidos para
+revisão/integração/rollback, sem eliminar worktrees anteriores.
+
+A main administrativa avançou para a128f5 (Home Core DEV #668); Água #565 deve
+esperar o recibo terminal e a revisão do estado. Foi proposta ao manager uma
+sequência que evite selecionar8c/Python e pedir logo outra seleção para v2,
+sem fechar pedidos históricos ou ignorar uma dependência de descoberta PG.
+Eletricidade continua num trilho de runtime próprio: não tem lock coincidente
+com a imagem dbt e não foi alterada por estas três propostas.

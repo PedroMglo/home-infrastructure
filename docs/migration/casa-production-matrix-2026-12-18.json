@@ -214,6 +214,32 @@
         "diff": "Only commit_sha of the existing DEV manifest",
         "human_review_requested": true,
         "merged_by_casa": false
+      },
+      "runtime_v2_candidate": {
+        "pull_request": 9,
+        "url": "https://github.com/PedroMglo-Labs/home-water/pull/9",
+        "state": "OPEN_DRAFT",
+        "head": "6d02cc64af52fced94ed3b81e9c01639c97837ac",
+        "base_source": "8c3f2092de086618b212e8871d02dae6c77a7191",
+        "runtime_id": "home-water-py312-v2",
+        "runtime_type": "docker",
+        "image": "sha256:b5b70669f8b0249b99c2d43232ae16ffa2f258fb4235956918230f116b4810e4",
+        "lock_sha256": "1a1096b241d0a566718ce217a2ff3ec714b3615cd785315411f590934e101f0f",
+        "lock_changed": false,
+        "manager_binding_pr": 686,
+        "native_runtime_schema_validation": "PASS",
+        "project_id_runtime_image_lock_consistency": "PASS",
+        "source_ci": "SUCCESS",
+        "business_code_or_data_changed": false,
+        "selected_for_deployment": false,
+        "source_commit_signed": false,
+        "source_signature_waiver": "Per-command commit.gpgsign=false authorized by consumer AGENTS; hooks retained",
+        "worktree_storage": {
+          "tier": "T1",
+          "owner": "home-water",
+          "path": "/home/pmglo/Projects/home-water-runtime-v2",
+          "retention": "Retain until source review, integration and rollback decision; no automatic deletion"
+        }
       }
     },
     {
@@ -246,7 +272,33 @@
       "prd_effective_manifest_verified": false,
       "prd_execution_profile_registered": false,
       "prd_connection_bindings_verified": false,
-      "prd_data_execution_verified": false
+      "prd_data_execution_verified": false,
+      "runtime_v2_candidate": {
+        "pull_request": 5,
+        "url": "https://github.com/PedroMglo-Labs/home-climate/pull/5",
+        "state": "OPEN_DRAFT",
+        "head": "be7cd26700d29e87ff45cb3b7658ff4f3175324d",
+        "base_source": "aa0926c4c834d08b5a4e48cffe2bef0f94e27eb2",
+        "runtime_id": "home-climate-py312-v2",
+        "runtime_type": "docker",
+        "image": "sha256:b5b70669f8b0249b99c2d43232ae16ffa2f258fb4235956918230f116b4810e4",
+        "lock_sha256": "1a1096b241d0a566718ce217a2ff3ec714b3615cd785315411f590934e101f0f",
+        "lock_changed": false,
+        "manager_binding_pr": 686,
+        "native_runtime_schema_validation": "PASS",
+        "project_id_runtime_image_lock_consistency": "PASS",
+        "source_ci": "SUCCESS",
+        "business_code_or_data_changed": false,
+        "selected_for_deployment": false,
+        "source_commit_signed": false,
+        "source_signature_waiver": "Per-command commit.gpgsign=false authorized by consumer AGENTS; hooks retained",
+        "worktree_storage": {
+          "tier": "T1",
+          "owner": "home-climate",
+          "path": "/home/pmglo/Projects/home-climate-runtime-v2",
+          "retention": "Retain until source review, integration and rollback decision; no automatic deletion"
+        }
+      }
     },
     {
       "project_id": "home-device-health",
@@ -278,7 +330,33 @@
       "prd_effective_manifest_verified": false,
       "prd_execution_profile_registered": false,
       "prd_connection_bindings_verified": false,
-      "prd_data_execution_verified": false
+      "prd_data_execution_verified": false,
+      "runtime_v2_candidate": {
+        "pull_request": 5,
+        "url": "https://github.com/PedroMglo-Labs/home-device-health/pull/5",
+        "state": "OPEN_DRAFT",
+        "head": "00113b85d800715df04ccbff747c401e5b320406",
+        "base_source": "ddc853e3d03551587c451acd6e9810b667736f57",
+        "runtime_id": "home-device-health-py312-v2",
+        "runtime_type": "docker",
+        "image": "sha256:b5b70669f8b0249b99c2d43232ae16ffa2f258fb4235956918230f116b4810e4",
+        "lock_sha256": "1a1096b241d0a566718ce217a2ff3ec714b3615cd785315411f590934e101f0f",
+        "lock_changed": false,
+        "manager_binding_pr": 686,
+        "native_runtime_schema_validation": "PASS",
+        "project_id_runtime_image_lock_consistency": "PASS",
+        "source_ci": "SUCCESS",
+        "business_code_or_data_changed": false,
+        "selected_for_deployment": false,
+        "source_commit_signed": false,
+        "source_signature_waiver": "Per-command commit.gpgsign=false authorized by consumer AGENTS; hooks retained",
+        "worktree_storage": {
+          "tier": "T1",
+          "owner": "home-device-health",
+          "path": "/home/pmglo/Projects/home-device-health-runtime-v2",
+          "retention": "Retain until source review, integration and rollback decision; no automatic deletion"
+        }
+      }
     }
   ],
   "shared_dependencies": [
@@ -308,12 +386,13 @@
     "Four consumer release refs and draft PRs created at exact existing commits; no new source commit or changes to main/air-dev",
     "Telemetry runtime qualification request attached to existing issue512",
     "Native desired DEV selections, candidate matrices, project registry and production profile/credential absence checked",
-    "After DEV PASS/publication complete and window checks, one native forward per Electricity/Water reused existing issues/PRs and renewed candidate proofs on e7d625f; no merge or task activation"
+    "After DEV PASS/publication complete and window checks, one native forward per Electricity/Water reused existing issues/PRs and renewed candidate proofs on e7d625f; no merge or task activation",
+    "Prepared and published three immutable official dbt Docker v2 consumer contracts with unchanged locks; native schema/ID/hash checks PASS and source CI SUCCESS, all draft pending manager686 review"
   ],
   "actions_not_taken": [
     "No production manifest selection, code merge, task activation, data modification, credential issuance or legacy retirement",
     "No duplicate PG provisioning",
     "No forward while GitOps mutation/publication was pending; no repeat dispatch after the two successful validations"
   ],
-  "next_administrative_step": "Wait for native main CI and rollout receipts after628; revalidate Water565 against the resulting snapshot before human integration. No duplicate dispatch."
+  "next_administrative_step": "Wait for a128f5 rollout/readback before Water565. Coordinate686 and runtime v2 source reviews to avoid selecting a Python candidate that immediately needs another source promotion. No duplicate forward."
 }
