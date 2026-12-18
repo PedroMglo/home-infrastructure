@@ -2,7 +2,7 @@
   "scope": "CASA_FIVE_CONSUMERS_PRODUCTION_READINESS",
   "observed_date": "2026-12-18",
   "manager_snapshot": "93ea14842efc1305c3865669216804ad885f2338",
-  "manager_followup": "98535e1f8da552971286e7c3993b359c6368b1ac",
+  "manager_followup": "47c025e664eb5c345f1f76cfe5f0ce3978f179e2",
   "project_registration_proposal": {
     "issue": 512,
     "remaining_four_pr": 663,
@@ -754,7 +754,7 @@
       "database": "home_device_health",
       "source_sha": "8f5e781c443c7f7d560f6fe1057b1003520acff5",
       "main_sha": "12374506b1377851d00a62e3145f68ad46cadeb2",
-      "dev_selected_sha": "39a79f3765ef30682eaec9e6d27bffabd0f8965d",
+      "dev_selected_sha": "8f5e781c443c7f7d560f6fe1057b1003520acff5",
       "dev_issue": 696,
       "release_pr": 4,
       "release_url": "https://github.com/PedroMglo-Labs/home-device-health/pull/4",
@@ -861,7 +861,7 @@
       },
       "pg_scope_proposal": "docs/migration/derived-postgres-scope-2026-12-18.proposed.md",
       "pg_capacity_limits": "CANDIDATE2_FIXTURE_PASS_OPERATOR_BUDGET_AND_MARGIN_REVIEW_PENDING",
-      "manager_selection_pr": 698,
+      "manager_selection_pr": 762,
       "native_pg_foundation_proposal": {
         "pull_request": 6,
         "url": "https://github.com/PedroMglo-Labs/home-device-health/pull/6",
@@ -959,6 +959,17 @@
         "platform_required": "SUCCESS",
         "human_review_requested": false,
         "operational_delivery_inferred": false
+      },
+      "portability_manifest_merge": {
+        "pr": 762,
+        "head": "551203fc501c5e4d51537bbc9c025e385398cce7",
+        "merge": "47c025e664eb5c345f1f76cfe5f0ce3978f179e2",
+        "merged_at": "2026-12-18T23:13:18Z",
+        "merged_by": "PedroMglo",
+        "source_contains_four_pg_requests": true,
+        "native_grouped_proof_run": 50407584768,
+        "additional_forward_after_grouped_success": false,
+        "operational_delivery_or_production_inferred": false
       }
     }
   ],
@@ -1026,7 +1037,7 @@
     "No duplicate PostgreSQL provisioning or concurrent authority change during the Home Core66 window.",
     "No duplicate DEV forward, runtime build or manual closing of historical native Water565 request."
   ],
-  "next_administrative_step": "Readback Climate767/a076, then renew/select Health762 to expose PG requests. PG owns two PKI requests and permissions; Electricity runtime14 remains draft for native resource/admission flow.",
+  "next_administrative_step": "PG registers/discovers four foundation requests per Climate and Health from the now-selected revisions; own approvals and capacity review remain. PKI draft68 is signed; protected review and issuance gates remain. Read back manager47 before further Engineering.",
   "postgres_water_registration_proposal": {
     "repository": "PedroMglo/postgresql-dev-authority",
     "pull_request": 116,
