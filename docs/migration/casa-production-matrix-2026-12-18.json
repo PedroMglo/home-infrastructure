@@ -2,7 +2,7 @@
   "scope": "CASA_FIVE_CONSUMERS_PRODUCTION_READINESS",
   "observed_date": "2026-12-18",
   "manager_snapshot": "93ea14842efc1305c3865669216804ad885f2338",
-  "manager_followup": "47c025e664eb5c345f1f76cfe5f0ce3978f179e2",
+  "manager_followup": "44a3bcf355397739bab62d665ccd6e292b5983d6",
   "project_registration_proposal": {
     "issue": 512,
     "remaining_four_pr": 663,
@@ -85,6 +85,18 @@
         "dev_workflow_result": "SUCCESS_AWAITING_RECEIPT_READBACK",
         "dev_receipt_readback": "PASS_PUBLISHED_REPORTED_BY_MANAGER",
         "operational_status": "PRE03_DBT_POSTGRES_METADATA_NOT_PROVISIONED"
+      },
+      "production_release_candidate_is_current": true,
+      "release_sha": "b0119d1090eb482d0df3fdb34d553018716ee245",
+      "release_refresh": {
+        "previous_sha": "07358c0e17a30083ca66a0ff36b48671d5c32306",
+        "method": "FAST_FORWARD_WITH_EXPECTED_HEAD_NO_FORCE",
+        "head_equals_air_dev": true,
+        "draft_verified": true,
+        "main_changed": false,
+        "air_dev_changed": false,
+        "new_commit_created": false,
+        "operational_qualification_inferred": false
       }
     },
     {
@@ -300,7 +312,19 @@
         "manager_technical_review": "PASS",
         "selected_for_deployment": false
       },
-      "source_sha_before_runtime_v2": "3d6fd711745ca01a51dadf26400c638e97594c5a"
+      "source_sha_before_runtime_v2": "3d6fd711745ca01a51dadf26400c638e97594c5a",
+      "production_release_candidate_is_current": true,
+      "release_sha": "26f00368ccfbd0ae29be87984de4fa2a9b24875e",
+      "release_refresh": {
+        "previous_sha": "aedc4683c78aa1ef34b3fabceb7e85deafb5bb17",
+        "method": "FAST_FORWARD_WITH_EXPECTED_HEAD_NO_FORCE",
+        "head_equals_air_dev": true,
+        "draft_verified": true,
+        "main_changed": false,
+        "air_dev_changed": false,
+        "new_commit_created": false,
+        "operational_qualification_inferred": false
+      }
     },
     {
       "project_id": "home-water",
@@ -408,7 +432,7 @@
       },
       "source_sha_at_initial_snapshot": "8c3f2092de086618b212e8871d02dae6c77a7191",
       "runtime_at_initial_snapshot": "home-water-py312-v1",
-      "production_release_candidate_is_current": false,
+      "production_release_candidate_is_current": true,
       "current_runtime_central_dependencies": {
         "686": {
           "merged": true,
@@ -531,6 +555,17 @@
         "source_pr_ci": "SUCCESS",
         "native_fixture": "PASS",
         "deployment_requested_by_this_fix": false
+      },
+      "release_sha": "ec8fef22f8cf433fa324695ebad13ae291076a30",
+      "release_refresh": {
+        "previous_sha": "8c3f2092de086618b212e8871d02dae6c77a7191",
+        "method": "FAST_FORWARD_WITH_EXPECTED_HEAD_NO_FORCE",
+        "head_equals_air_dev": true,
+        "draft_verified": true,
+        "main_changed": false,
+        "air_dev_changed": false,
+        "new_commit_created": false,
+        "operational_qualification_inferred": false
       }
     },
     {
@@ -543,8 +578,7 @@
       "release_pr": 4,
       "release_url": "https://github.com/PedroMglo-Labs/home-climate/pull/4",
       "pending_source_prs": [
-        3,
-        6
+        3
       ],
       "requested_connections": [
         "home_climate_postgres_dbt"
@@ -597,7 +631,7 @@
       },
       "source_sha_at_initial_snapshot": "aa0926c4c834d08b5a4e48cffe2bef0f94e27eb2",
       "runtime_at_initial_snapshot": "home-climate-py312-v1",
-      "production_release_candidate_is_current": false,
+      "production_release_candidate_is_current": true,
       "current_runtime_central_dependencies": {
         "686": {
           "merged": true,
@@ -747,6 +781,17 @@
         "fresh_candidate_forward": 50404777140,
         "integration": "Authorized GitHub connection after genuine owner native approval; no admin bypass",
         "physical_resource_delivery_or_production": false
+      },
+      "release_sha": "dcf73e3f159b1543edee6b616b20bee6c7e2408d",
+      "release_refresh": {
+        "previous_sha": "aa0926c4c834d08b5a4e48cffe2bef0f94e27eb2",
+        "method": "FAST_FORWARD_WITH_EXPECTED_HEAD_NO_FORCE",
+        "head_equals_air_dev": true,
+        "draft_verified": true,
+        "main_changed": false,
+        "air_dev_changed": false,
+        "new_commit_created": false,
+        "operational_qualification_inferred": false
       }
     },
     {
@@ -759,8 +804,7 @@
       "release_pr": 4,
       "release_url": "https://github.com/PedroMglo-Labs/home-device-health/pull/4",
       "pending_source_prs": [
-        3,
-        6
+        3
       ],
       "requested_connections": [
         "home_device_health_postgres_dbt"
@@ -813,7 +857,7 @@
       },
       "source_sha_at_initial_snapshot": "ddc853e3d03551587c451acd6e9810b667736f57",
       "runtime_at_initial_snapshot": "home-device-health-py312-v1",
-      "production_release_candidate_is_current": false,
+      "production_release_candidate_is_current": true,
       "current_runtime_central_dependencies": {
         "686": {
           "merged": true,
@@ -970,6 +1014,17 @@
         "native_grouped_proof_run": 50407584768,
         "additional_forward_after_grouped_success": false,
         "operational_delivery_or_production_inferred": false
+      },
+      "release_sha": "8f5e781c443c7f7d560f6fe1057b1003520acff5",
+      "release_refresh": {
+        "previous_sha": "ddc853e3d03551587c451acd6e9810b667736f57",
+        "method": "FAST_FORWARD_WITH_EXPECTED_HEAD_NO_FORCE",
+        "head_equals_air_dev": true,
+        "draft_verified": true,
+        "main_changed": false,
+        "air_dev_changed": false,
+        "new_commit_created": false,
+        "operational_qualification_inferred": false
       }
     }
   ],
@@ -977,8 +1032,13 @@
     {
       "id": "postgres-ca-dev",
       "owner": "PostgreSQL Manager session",
-      "state": "CLIENT_TRUST_INSTALLED_TWO_KEYS_CSRS_PREPARED_TWO_LOCAL_REQUESTS_REVIEW_PASS_AUTHORITY_AND_ISSUANCE_PENDING",
-      "key_csr_generation_decision": "OWNER_DELIVERY_INSTRUCTION_RECEIVED_OPERATOR_EXECUTED_CUSTODY_VERIFICATION_PASS"
+      "state": "CLIENT_TRUST_INSTALLED_TWO_CSRS_DELIVERED_PROTECTED_COMMITMENTS_MERGED_ISSUANCE_AUTHORIZATION_PENDING",
+      "key_csr_generation_decision": "OWNER_DELIVERY_INSTRUCTION_RECEIVED_OPERATOR_EXECUTED_CUSTODY_VERIFICATION_PASS",
+      "commitments_pr": 68,
+      "commitments_merge": "d1df6a4e34de54de77fd4f98f0214cc5c4d4da4d",
+      "native_preflight": "PASS_2_OF_2_REPORTED_BY_OPERATOR",
+      "issuance_question_owner": "Existing PostgreSQL Manager session; single pending question, do not duplicate",
+      "certificates_issued_or_live_connection_verified": false
     },
     {
       "id": "home-core",
@@ -1024,7 +1084,7 @@
     }
   ],
   "actions_completed_by_casa": [
-    "Prepared five frozen production release drafts; no main promotion. Three dbt release drafts predate the final runtime source and remain outdated.",
+    "Updated all five existing draft production release branches to current air-dev by verified fast-forward, with expected old heads, no new commits, main or air-dev changes.",
     "Attached Telemetry production runtime qualification request to the existing authorized manager issue512.",
     "Reviewed source contracts and submitted one native DEV forward per final Docker v2 source; native proposals699/697/696 and manifests701/700/698 generated.",
     "Integrated three authorized consumer Docker v2 source PRs into air-dev after central catalog/profile review; unchanged locks and native schema checks PASS, source CI SUCCESS.",
@@ -1037,7 +1097,7 @@
     "No duplicate PostgreSQL provisioning or concurrent authority change during the Home Core66 window.",
     "No duplicate DEV forward, runtime build or manual closing of historical native Water565 request."
   ],
-  "next_administrative_step": "PG registers/discovers four foundation requests per Climate and Health from the now-selected revisions; own approvals and capacity review remain. PKI draft68 is signed; protected review and issuance gates remain. Read back manager47 before further Engineering.",
+  "next_administrative_step": "Manager recovers DEV natively at stable administrative revision. PG owns the single pending authorization to issue raw/dbt certificates and encrypted backup after merged68 and passing preflight. Existing source/registry/grants/admission flows continue without duplicates; release drafts are current, not production qualified.",
   "postgres_water_registration_proposal": {
     "repository": "PedroMglo/postgresql-dev-authority",
     "pull_request": 116,
@@ -1055,7 +1115,7 @@
       "projects": [
         "home-water"
       ],
-      "state": "DRAFT_NOT_PROVISIONED"
+      "state": "BINDINGS_MERGED_PHYSICAL_DELIVERY_NOT_VERIFIED"
     },
     {
       "pull_request": 720,
@@ -1063,7 +1123,7 @@
         "home-climate",
         "home-device-health"
       ],
-      "state": "DRAFT_NOT_PROVISIONED"
+      "state": "BINDINGS_MERGED_PHYSICAL_DELIVERY_NOT_VERIFIED"
     }
   ],
   "all_current_source_heads_selected_in_dev_manifests": false,
@@ -1186,6 +1246,14 @@
       "state": "MERGED_BY_OWNER",
       "physical_delivery_verified": false,
       "merge": "b231e6e5f415f9129c0c7521c9da5a8a912ec81c"
+    },
+    "telemetry_pki_commitments": {
+      "pr": 68,
+      "merge": "d1df6a4e34de54de77fd4f98f0214cc5c4d4da4d",
+      "native_preflight": "PASS_2_OF_2_OPERATOR_REPORTED",
+      "guard_and_backup_restore_fixture": "PASS_OPERATOR_REPORTED",
+      "state": "AWAITING_SEPARATE_ISSUANCE_AUTHORIZATION_IN_PG_SESSION",
+      "issuance_or_live_tls_proof": false
     }
   },
   "bounded_connection_scenarios": {
@@ -1194,5 +1262,12 @@
     "electricity_water_dbt_observed_simultaneous_peak": 2,
     "electricity_dlt_climate_health_dbt_observed_simultaneous_peak": 2,
     "ordinary_cluster_or_production_capacity_qualified": false
+  },
+  "manager_operational_readback": {
+    "state": "ROLLED_BACK_PAUSED_RECOVERY_OWNED_BY_MANAGER",
+    "failed_run": 50408576329,
+    "cause": "StaleAdministrativeSnapshot after concurrent administrative main changes",
+    "next_action": "Owner performs native DEV recovery under lock; freeze administrative merges/dispatches until receipt readback",
+    "production_operation_inferred": false
   }
 }

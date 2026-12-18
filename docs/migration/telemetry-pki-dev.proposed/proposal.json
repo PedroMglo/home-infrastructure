@@ -98,9 +98,9 @@
     "Native schema and binding validation at the approved manager pin; refresh proof at consumption without repeating provisioning"
   ],
   "pending_before_submission": [
-    "Native authority alias/catalog review and coordinated source publication",
-    "Fresh CONNECT proof and protected PKI approval/preflight before any issuance",
-    "No key transfer; only CSR through approved issuer custody step"
+    "Historical preparation requirements are recorded above; source817 and protected commitments68 are now integrated.",
+    "Current gate: exact authorization for real issuance and encrypted backup, owned by PostgreSQL session.",
+    "After authorized issuance, deliver leaves and verify registry, server identity, least privilege and actual runtime connectivity through native flows; no key transfer."
   ],
   "local_native_candidates": {
     "count": 2,
@@ -158,5 +158,22 @@
     "dbt_explicit_source_and_dlt_loads_select": "PASS",
     "dbt_pipeline_state_read_and_raw_write": "REJECTED",
     "live_target_test_or_grants": "NOT_RUN"
+  },
+  "protected_issuance_commitments": {
+    "manager_pr": 68,
+    "head": "a189663b00f984be0d999847d6d675026619bba4",
+    "merge": "d1df6a4e34de54de77fd4f98f0214cc5c4d4da4d",
+    "native_owner_review": "APPROVED_EXACT_HEAD",
+    "private_batch": 162,
+    "requests": {
+      "dbt": 163,
+      "raw": 164
+    },
+    "native_readonly_preflight": "PASS_2_OF_2_OPERATOR_REPORTED",
+    "executor_guard_noexec_replay_and_credentials_separation": "PASS_ISOLATED_OPERATOR_REPORTED",
+    "encrypted_backup_restore": "PASS_SYNTHETIC_ISOLATED_NOT_REAL_CERTIFICATE_BACKUP",
+    "issuance_state": "PENDING_SINGLE_OWNER_QUESTION_IN_POSTGRES_SESSION",
+    "certificates_issued": false,
+    "live_hba_route_or_connection_verified": false
   }
 }
