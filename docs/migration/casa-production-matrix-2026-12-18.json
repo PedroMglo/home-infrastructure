@@ -90,7 +90,7 @@
     {
       "project_id": "home-electricity",
       "database": "home_electricity",
-      "source_sha": "3d6fd711745ca01a51dadf26400c638e97594c5a",
+      "source_sha": "26f00368ccfbd0ae29be87984de4fa2a9b24875e",
       "main_sha": "6aaf054a8c2704b1674aa2e786a97997a5ee7397",
       "dev_selected_sha": "aedc4683c78aa1ef34b3fabceb7e85deafb5bb17",
       "dev_issue": 627,
@@ -123,8 +123,8 @@
         "Telemetry energy publications for mesh consumption",
         "Qualified grid import, tariffs/invoices and cost scopes"
       ],
-      "runtime": "home-electricity-py312-v1",
-      "runtime_status": "PYTHON_CONTRACT_REQUIRES_IMMUTABLE_CENTRAL_BINDING",
+      "runtime": "home-electricity-py312-v2",
+      "runtime_status": "DOCKER_V2_SOURCE_MERGED_RUNTIME_ADMISSION_AND_DEPLOYMENT_PENDING",
       "registration_prd": false,
       "source_owner": "PedroMglo-Labs; Casa consumer coordination",
       "release_state": "OPEN_DRAFT",
@@ -235,7 +235,7 @@
         "attested_for_admission": false,
         "selected_for_deployment": false,
         "risk_decision_inferred": false,
-        "source_v2_preparation": "PRIVATE_CONSUMER_DRAFT_PR14",
+        "source_v2_preparation": "CONSUMER_PR14_MERGED_TO_AIR_DEV_NOT_SELECTED",
         "native_runtime_id_proposed": "home-electricity-py312-v2",
         "live_air_dev_changed": false,
         "admission_preparation_authorized_by_owner": true,
@@ -283,7 +283,7 @@
       "runtime_v2_candidate": {
         "pr": 14,
         "url": "https://github.com/PedroMglo-Labs/home-electricity/pull/14",
-        "state": "DRAFT_NOT_SELECTED",
+        "state": "MERGED_TO_AIR_DEV_CODE_ONLY",
         "head": "ba203bbff5c257fa6921387afb11698a30b6284b",
         "runtime_id": "home-electricity-py312-v2",
         "type": "docker",
@@ -294,8 +294,13 @@
         "required_by_count": 7,
         "schema_validation": "PASS",
         "secret_scan": "PASS",
-        "admission_or_deployment": false
-      }
+        "admission_or_deployment": false,
+        "merge_commit": "26f00368ccfbd0ae29be87984de4fa2a9b24875e",
+        "source_ci": "SUCCESS",
+        "manager_technical_review": "PASS",
+        "selected_for_deployment": false
+      },
+      "source_sha_before_runtime_v2": "3d6fd711745ca01a51dadf26400c638e97594c5a"
     },
     {
       "project_id": "home-water",
@@ -1130,15 +1135,17 @@
     },
     "water_volumes": {
       "pr": 714,
-      "state": "READY_REVIEW_PENDING",
+      "state": "BINDINGS_PR_MERGED_DELIVERY_SEPARATE",
       "fixture_is_synthetic": true,
-      "physical_delivery_verified": false
+      "physical_delivery_verified": false,
+      "merge": "2b29899b9613a188551512de52e83a8a465fbcf5"
     },
     "electricity_admission_preparation": {
       "pr": 777,
-      "state": "DRAFT",
+      "state": "ATTESTATION_AND_PROPOSALS_MERGED_NATIVE_DECISIONS_PENDING",
       "owner_authorized_preparation_only": true,
-      "risk_decision_or_deployment_inferred": false
+      "risk_decision_or_deployment_inferred": false,
+      "merge": "61a3ece94ede53057be6469ea53e4f2d40b496dc"
     },
     "climate_volume_authorization": {
       "request": 778,
@@ -1165,8 +1172,9 @@
       "request": 780,
       "pr": 781,
       "head": "fbc2da940901827426b256c43d1d3dfab3def716",
-      "state": "NATIVE_REVIEW_READY_HELD_FOR_SEQUENTIAL_WINDOW",
-      "physical_delivery_verified": false
+      "state": "MERGED_BY_OWNER",
+      "physical_delivery_verified": false,
+      "merge": "b231e6e5f415f9129c0c7521c9da5a8a912ec81c"
     }
   },
   "bounded_connection_scenarios": {
