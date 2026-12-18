@@ -110,3 +110,25 @@ falhas de qualidade, lineage e rollback no SHA final antes de promover PRD.
 
 Reversão desta preparação: retirar/rever apenas a proposta documental. Não há
 roles, bases, dados, certificados ou recursos operacionais criados para desfazer.
+
+## Concorrência observada no código para a revisão de capacidade
+
+Leitura estática, sem carga real ou ensaio de replay neste trabalho:
+
+| Consumidor/fase | Limites declarados | Sessões/processos observados e limites da evidência |
+|---|---|---|
+| Telemetry | Profile dbt threads=1; workers/pools pedem1task; DAGs max_active_tasks/runs=1; dlt load.workers=1 em config.toml | Sources SQLAlchemy para legacy/Recorder/catalog sem pool_size/max_overflow explícitos, dispose em finally. Loader1 não demonstra pico total1; coordenação e origem/destino carecem de medida |
+| Electricity ingestão | Mesmos limites por DAG/pool/worker; LOAD__WORKERS=1 forçado, cwd e DLT_PROJECT_DIR em dlt/ | Um subprocess dlt por task; rclone é subprocess fonte. Contar sessões raw/coordenador e outros clientes no ensaio, sem inferir pelo número de tasks |
+| Electricity projeção Core | Duas get_conn em contexto simultâneo | Uma leitura Core e uma escrita no domínio, fechadas no fim do contexto; são bases/roles distintas |
+| Electricity publicação mesh | Destination e federation abertas em simultâneo durante callback | Callback dbt compile usa no-introspect/no-populate-cache; eventual sessão adicional do adapter não foi medida |
+| Electricity build dbt | threads=1, um subprocess build | dbt gere as próprias conexões; threads1 não certifica uma única sessão na base |
+| Water projeção Core | Duas get_conn em contexto simultâneo | Reader Core + projector Water; fecham antes da fase de aplicação da review |
+| Water faturação | Writer aberto durante callback dbt compile | Compile sem introspection/cache; não assumir sessão adicional nula ou pico1. Replay sintético existente tem admin/observer e writer separados; distinguir observação/admin do consumo do workload |
+| Water leakage, Climate, Health | dbt threads=1, um subprocess build por task, max_active_tasks/runs=1 | Nenhuma medição de pico real nesta revisão. max_active_tasks é por DAG; isolamento de worker/fila/pool depende da configuração central entregue |
+
+As configurações revistas são Telemetry073, Electricityaed (draft11 muda só
+required_by), Water77e, Climatefab e Health39a. O total das reservas PostgreSQL
+não pode ser reduzido com a regra falsa de uma task = uma ligação. O operador
+pode propor tetos menores com isolamento e ensaio de carga ou rever a capacidade
+do cluster pelo fluxo próprio. Não foram alterados limites, introduzido um
+scheduler/fila própria, executado replay ou contado tráfego de produção.

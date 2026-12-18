@@ -2,7 +2,7 @@
   "scope": "CASA_FIVE_CONSUMERS_PRODUCTION_READINESS",
   "observed_date": "2026-12-18",
   "manager_snapshot": "93ea14842efc1305c3865669216804ad885f2338",
-  "manager_followup": "d522777aac2ae29455e46bb28ee0b83aaf0c6d7c",
+  "manager_followup": "4b715cdb12afd5103856b11d4fca44f913c01f72",
   "project_registration_proposal": {
     "issue": 512,
     "remaining_four_pr": 663,
@@ -314,10 +314,11 @@
         "publication_pending": false,
         "effective_consumer_enabled": false,
         "consumer_pre_03": "NOT_VERIFIED",
-        "consumer_pre_03_detailed_reason": "NOT_YET_REPRODUCED",
+        "consumer_pre_03_detailed_reason": "Invalid or conflicting administrative volume; both artifacts and reviewed-billing access bindings absent, reproduced offline by Manager",
         "resource_reconcile_run": "50369979983",
-        "resource_reconcile_dev": "IN_PROGRESS",
-        "resource_reconcile_prd": "FAILURE"
+        "resource_reconcile_dev": "SUCCESS",
+        "resource_reconcile_prd": "FAILURE",
+        "resource_reconcile_terminal": true
       },
       "pg_scope_readback": {
         "owner": "PostgreSQL Manager session",
@@ -338,6 +339,28 @@
         "binding_proposal": "PRIVATE_OFFLINE_NOT_AUTHORIZED_OR_DISCOVERED",
         "previous_8c_pg_batch_found": false,
         "policy_window_dependency": "Home Core PostgreSQL DEV PR66"
+      },
+      "billing_dev_fixture_preparation": {
+        "state": "PREPARED_NOT_DELIVERED",
+        "source_sha": "77e31f8e64e1876491444ad326c377f67eb63137",
+        "file_set_sha256": "a128bd7f579be520696e986733a1b1def0809f8715f8e15d796ce56a48121bed",
+        "native_factory": "airflow/tests/integration/check_reviewed_water_billing.py:write_review/invoice",
+        "release_ids": [
+          "fixture-initial",
+          "fixture-revised",
+          "fixture-withdrawn"
+        ],
+        "native_filesystem_guard_and_reader": "PASS",
+        "json_fields_hash_and_sequence": "PASS",
+        "database_test": "NOT_RUN",
+        "airflow_test": "NOT_RUN",
+        "documentary_access_and_core_receipts": "NOT_PROVIDED",
+        "production_data": false,
+        "binding_mount_or_volume_created": false,
+        "owner": "home-water; Casa migration",
+        "storage_tier": "T2",
+        "retention": "Review after14days; no automatic deletion",
+        "artifact_path": "/home/pmglo/Projects/home-water-runtime-v2/.private/fixtures/reviewed-billing-dev-77e31f8-20261218"
       }
     },
     {
@@ -345,8 +368,8 @@
       "database": "home_climate",
       "source_sha": "fab50ff19d56fa298e9d54406b3010708357caee",
       "main_sha": "095c1ad023e0fdd2f76b46835f770d1e69ac86af",
-      "dev_selected_sha": "aa0926c4c834d08b5a4e48cffe2bef0f94e27eb2",
-      "dev_issue": 434,
+      "dev_selected_sha": "fab50ff19d56fa298e9d54406b3010708357caee",
+      "dev_issue": 697,
       "release_pr": 4,
       "release_url": "https://github.com/PedroMglo-Labs/home-climate/pull/4",
       "pending_source_prs": [
@@ -387,7 +410,7 @@
         "project_id_runtime_image_lock_consistency": "PASS",
         "source_ci": "SUCCESS",
         "business_code_or_data_changed": false,
-        "selected_for_deployment": false,
+        "selected_for_deployment": true,
         "source_commit_signed": false,
         "source_signature_waiver": "Per-command commit.gpgsign=false authorized by consumer AGENTS; hooks retained",
         "worktree_storage": {
@@ -425,18 +448,24 @@
         "source_sha": "fab50ff19d56fa298e9d54406b3010708357caee",
         "issue": 697,
         "pull_request": 700,
-        "head": "ea8c1b26ba842c5b4f90a191ad7b144e57f9d654",
+        "head": "a1094eae1fe37d34b7d6d871bfaeb0a83a41d069",
         "head_signature_verified": true,
         "merge_state": "CLEAN",
         "deployment_check": "SUCCESS",
         "platform_required": "SUCCESS",
         "diff": "Only source commit_sha of one existing DEV manifest",
         "operational_qualification_inferred": false,
-        "selected_for_deployment": false,
-        "human_integration_pending": true
+        "selected_for_deployment": true,
+        "human_integration_pending": false,
+        "state": "MERGED",
+        "merge_commit": "4b715cdb12afd5103856b11d4fca44f913c01f72",
+        "merged_at": "2026-12-18T19:29:34Z",
+        "manager_gitops_run": "50372077098",
+        "manager_gitops_conclusion": "QUEUED_AT_INITIAL_READBACK"
       },
       "pg_scope_proposal": "docs/migration/derived-postgres-scope-2026-12-18.proposed.md",
-      "pg_capacity_limits": "PENDING_OPERATOR_REVIEW_NOT_INVENTED"
+      "pg_capacity_limits": "PENDING_OPERATOR_REVIEW_NOT_INVENTED",
+      "manager_selection_pr": 700
     },
     {
       "project_id": "home-device-health",
@@ -588,5 +617,5 @@
     "No duplicate PostgreSQL provisioning or concurrent authority change during the Home Core66 window.",
     "No duplicate DEV forward, runtime build or manual closing of historical native Water565 request."
   ],
-  "next_administrative_step": "Wait for DEV resource reconciliation50369979983 to become terminal and confirm no mutation window; revalidate current main/head/diff/native checks of Climate700 before human review. Device Health698 follows its rollout and native base revalidation. Water565 remains in native successor lifecycle."
+  "next_administrative_step": "Wait for native Climate4b715cd rollout and resource reconciliation; after effective terminal receipts/publication and current base/head/checks, send Device Health698 for human review. No duplicate forwards. Advance PostgreSQL capacity, Water volume bindings, Electricity immutable runtime and protected cross-host proofs in parallel."
 }

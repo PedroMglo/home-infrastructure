@@ -5,7 +5,7 @@ casos de uso, sem reativar PIF e sem deslocar o coletor E-REDES cloud.
 
 ## Situação confirmada
 
-Estado atual: Airflow-Management d522777, após integração de Água #701.
+Estado atual: Airflow-Management4b715cd, após Água #701 e Clima #700.
 As secções cronológicas abaixo preservam os snapshots anteriores. Nenhum dos cinco tem qualificação operacional PRD confirmada. Registo
 administrativo, contratos, CI de fonte, recursos entregues e dados publicados
 são etapas diferentes. Os nomes de Connections e bases no JSON são pedidos,
@@ -269,3 +269,26 @@ necessidades de Clima/Disponibilidade observáveis no código, preservando a ori
 nativa airflow_deployment. Não contém pedidos descobríveis, limites inventados,
 endpoints privados ou grants concedidos. Deve ser convertida nos contratos
 oficiais apenas após alinhamento do catálogo e da capacidade com o operador.
+
+## Clima #700 integrado e bloqueio de Água reproduzido
+
+O proprietário integrou #700 às19:29:34 UTC, merge
+4b715cdb12afd5103856b11d4fca44f913c01f72. O HEAD final assinado a1094eae
+foi conferido na base d522777, CLEAN, deployment/platform-required SUCCESS,
+com diff exclusivo do SHA do manifesto DEV: aa0926c→fab50ff. A seleção de Clima
+é administrativa; nenhuma execução ou qualificação operacional é inferida.
+GitOps nativo50372077098 estava queued na primeira leitura. Disponibilidade
+#698 aguarda os recibos e a atualização nativa da base antes da revisão humana.
+
+A reconciliação anterior50369979983 terminou DEV SUCCESS / PRD FAILURE.
+O manager reproduziu o PRE-03 de Água77e no renderer nativo: faltam os bindings
+administrativos de home_water_artifacts (RW, ambos os DAGs) e
+home_water_billing_reviews (RO, só faturação). O gate do runtime b5 passou nessa
+análise offline. A origem física DEV das reviews não está comprovada no inventário
+Casa; os testes existentes só geram reviews sintéticos. Preparar o storage ou uma
+fixture isolada não será descrito como fonte documental real ou paridade PRD.
+
+A prioridade acordada com os operadores é resolver estes bindings, a capacidade
+PG e o runtime de Eletricidade, em paralelo com o transporte protegido da prova
+DEV→PRD. Nenhuma descoberta PG, DDL, mount, emissão ou merge administrativo foi
+executado pela Casa durante a coordenação.
