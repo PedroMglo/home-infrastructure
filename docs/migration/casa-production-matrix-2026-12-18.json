@@ -13,7 +13,7 @@
     {
       "project_id": "home-telemetry",
       "database": "home_telemetry",
-      "source_sha": "b0119d1090eb482d0df3fdb34d553018716ee245",
+      "source_sha": "c722c29c1eac8c4d2183eb6023bee1acc4cec237",
       "main_sha": "f299983f20e47a6498276ed688240825d4e2c01e",
       "dev_selected_sha": "b0119d1090eb482d0df3fdb34d553018716ee245",
       "dev_issue": 509,
@@ -86,7 +86,7 @@
         "dev_receipt_readback": "PASS_PUBLISHED_REPORTED_BY_MANAGER",
         "operational_status": "PRE03_DBT_POSTGRES_METADATA_NOT_PROVISIONED"
       },
-      "production_release_candidate_is_current": true,
+      "production_release_candidate_is_current": false,
       "release_sha": "b0119d1090eb482d0df3fdb34d553018716ee245",
       "release_refresh": {
         "previous_sha": "07358c0e17a30083ca66a0ff36b48671d5c32306",
@@ -97,7 +97,9 @@
         "air_dev_changed": false,
         "new_commit_created": false,
         "operational_qualification_inferred": false
-      }
+      },
+      "source_sha_before_schema_foundation": "b0119d1090eb482d0df3fdb34d553018716ee245",
+      "release_hold": "Keep draft release at previous source until resource source and same-SHA DEV qualification stabilize; no production promotion inferred"
     },
     {
       "project_id": "home-electricity",
@@ -1097,7 +1099,7 @@
     "No duplicate PostgreSQL provisioning or concurrent authority change during the Home Core66 window.",
     "No duplicate DEV forward, runtime build or manual closing of historical native Water565 request."
   ],
-  "next_administrative_step": "PG owns shared issuer and consolidated Airflow lane after recovery44a3 PASS. Telemetry13 schema/ACL proposal is published privately in draft11 with native plan19/40 and sourceCI PASS, awaiting independent review before integration/selection. Prepare exact profile695 review and current binding/resource decisions; deliver certificates, network, grants and actual runtime resources before declaring point2 complete.",
+  "next_administrative_step": "PG serial issuer continues Knowledge then Telemetry with separate receipts and backup. Telemetry source13 schema/ACL requests owner-merged c722 with sourceCI PASS; reuse grouped native discovery50414024392 rather than duplicate forward. Electricity profile695 is READY/verified/CI PASS with human review requested once. Actual Connections/mounts/grants remain subject to delivery and live verification before point2 can close.",
   "postgres_water_registration_proposal": {
     "repository": "PedroMglo/postgresql-dev-authority",
     "pull_request": 116,
@@ -1291,7 +1293,7 @@
       "repository": "PedroMglo-Labs/home-telemetry",
       "head": "af0833f00e9579851a999cccd3faaa9a19ee477d",
       "base": "b0119d1090eb482d0df3fdb34d553018716ee245",
-      "state": "DRAFT_CLEAN_SOURCE_CI_PASS_OPERATOR_REVIEW_PENDING",
+      "state": "MERGED_BY_OWNER_SOURCE_CI_PASS_NOT_SELECTED_OR_APPLIED",
       "source_ci_run": 50413235592,
       "new_files": 13,
       "existing_base_requests_preserved": 6,
@@ -1301,7 +1303,28 @@
       "native_schema_request_plan": "PASS_OFFLINE_SCOPE_ONLY",
       "secret_scan": "PASS",
       "air_dev_manifest_or_live_sql_changed": false,
-      "later_select_phase_included": false
+      "later_select_phase_included": false,
+      "merge": "c722c29c1eac8c4d2183eb6023bee1acc4cec237",
+      "merge_source_ci_run": 50413739667,
+      "merge_source_ci": "SUCCESS",
+      "operator_independent_review": "PASS_13_BLOBS_EXACT_SIX_BASE_PRESERVED_MERGE_TREE_EXACT",
+      "native_grouped_discovery_run": 50414024392,
+      "native_grouped_discovery_status": "TELEMETRY_JOB_QUEUED_AT_READBACK_NO_DUPLICATE_FORWARD"
+    },
+    "electricity_execution_profile_review": {
+      "pr": 695,
+      "head": "3ccfe76e17a14b34ec2841b595afb0e9187eab60",
+      "tree": "62bb693e81a8eaa734785bfde43ab9d02da92ccd",
+      "base": "44a3bcf355397739bab62d665ccd6e292b5983d6",
+      "files": 2,
+      "signature_verified": true,
+      "native_ci_run": 50413554128,
+      "validate": "SUCCESS",
+      "platform_required": "SUCCESS",
+      "review_threads_unresolved": 0,
+      "state": "READY_OWNER_NATIVE_REVIEW_REQUESTED_ONCE",
+      "engineering_merge_owner": "PostgreSQL Manager session now owns consolidated Airflow lane; DEV→PRD locks required",
+      "profile_or_worker_delivered": false
     }
   },
   "bounded_connection_scenarios": {
