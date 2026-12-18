@@ -985,5 +985,21 @@
         "tcp_tls_or_airflow_admission_tested": false
       }
     }
+  },
+  "production_priority_2026_12_18": {
+    "owner_requested": "este também tem de passar para prd o quanto antes",
+    "manager_observed": "5ebcea1e6c676fa4391f80208640124303e9e776",
+    "evidence": "telemetry-production-critical-path-2026-12-18.md",
+    "consumer_release_pr": 8,
+    "consumer_release_state": "OPEN_DRAFT",
+    "dev_deployment": 509,
+    "dev_pre03": "FAIL",
+    "scaffold_production_request": 556,
+    "scaffold_is_qualified_release": false,
+    "runtime_production_allowed": false,
+    "ca_operator_confirmed": false,
+    "ca_history_information_requested_from_owner": true,
+    "source_changed": false,
+    "additional_deployment_dispatched": false
   }
 }
