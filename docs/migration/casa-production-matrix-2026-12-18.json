@@ -401,7 +401,8 @@
       "release_pr": 4,
       "release_url": "https://github.com/PedroMglo-Labs/home-climate/pull/4",
       "pending_source_prs": [
-        3
+        3,
+        6
       ],
       "requested_connections": [
         "home_climate_postgres_dbt"
@@ -492,8 +493,39 @@
         "manager_gitops_conclusion": "QUEUED_AT_INITIAL_READBACK"
       },
       "pg_scope_proposal": "docs/migration/derived-postgres-scope-2026-12-18.proposed.md",
-      "pg_capacity_limits": "PENDING_OPERATOR_REVIEW_NOT_INVENTED",
-      "manager_selection_pr": 700
+      "pg_capacity_limits": "CANDIDATE2_FIXTURE_PASS_OPERATOR_BUDGET_AND_MARGIN_REVIEW_PENDING",
+      "manager_selection_pr": 700,
+      "native_pg_foundation_proposal": {
+        "pull_request": 6,
+        "url": "https://github.com/PedroMglo-Labs/home-climate/pull/6",
+        "head": "61240bda1efe4ae9def5fe86d39c79a9f1300118",
+        "base": "fab50ff19d56fa298e9d54406b3010708357caee",
+        "state": "OPEN_DRAFT",
+        "source_ci": "SUCCESS",
+        "request_path": "requests/homeclimate/",
+        "alias": "homeclimate",
+        "contracts": 4,
+        "dependencies": 3,
+        "request_hashes": {
+          "owner_role": "679900164ba76c23713c3b1e8dae8113a0c9072fb9183b310c2abe34a7c0d52c",
+          "dbt_role": "bfe2e010a6ce707990a939eea897875ca16865df3a776eff984572f025b358f0",
+          "database": "dc15e8cc20bf6dd9c2d5efb8a128e8831dcb34d0ea5fd77bb7269c2a27fe87fa",
+          "dbt_connect": "7a2e0be83e0b46e2165e717ba4aceb7a271c768a081c44866bf1912faaaf0997"
+        },
+        "native_pin": "c599b7dd8ad1ec6ed251bb72b19e484debca1fe9",
+        "native_schema_request_plan": "PASS_OFFLINE_CANDIDATE_SCOPE",
+        "connection_limit_candidate": 2,
+        "capacity_or_catalog_authorized": false,
+        "selected_for_deployment": false,
+        "schema_grants_pki_or_real_ddl_included": false,
+        "fixture_evidence": "docs/migration/derived-dbt-connection-limit-fixture-2026-12-18.json",
+        "worktree_storage": {
+          "path": "/home/pmglo/Projects/home-climate-postgres-foundation",
+          "tier": "T1",
+          "owner": "home-climate",
+          "retention": "Retain until source review, integration and rollback decision; no automatic deletion"
+        }
+      }
     },
     {
       "project_id": "home-device-health",
@@ -505,7 +537,8 @@
       "release_pr": 4,
       "release_url": "https://github.com/PedroMglo-Labs/home-device-health/pull/4",
       "pending_source_prs": [
-        3
+        3,
+        6
       ],
       "requested_connections": [
         "home_device_health_postgres_dbt"
@@ -605,8 +638,39 @@
         "consumer_pre_03": "NOT_VERIFIED"
       },
       "pg_scope_proposal": "docs/migration/derived-postgres-scope-2026-12-18.proposed.md",
-      "pg_capacity_limits": "PENDING_OPERATOR_REVIEW_NOT_INVENTED",
-      "manager_selection_pr": 698
+      "pg_capacity_limits": "CANDIDATE2_FIXTURE_PASS_OPERATOR_BUDGET_AND_MARGIN_REVIEW_PENDING",
+      "manager_selection_pr": 698,
+      "native_pg_foundation_proposal": {
+        "pull_request": 6,
+        "url": "https://github.com/PedroMglo-Labs/home-device-health/pull/6",
+        "head": "6586a66239fdf34b62b3f72dc31c587d070b9932",
+        "base": "39a79f3765ef30682eaec9e6d27bffabd0f8965d",
+        "state": "OPEN_DRAFT",
+        "source_ci": "SUCCESS",
+        "request_path": "requests/homedevicehealth/",
+        "alias": "homedevicehealth",
+        "contracts": 4,
+        "dependencies": 3,
+        "request_hashes": {
+          "owner_role": "f576a1a5b33052c6c515bb9988c44290e0f01b9eda90bbea3e343a2349ae9878",
+          "dbt_role": "ae6692aefc706d8f998ef1e60a80ee63cd5cdfe8e4c3432d9edc56af4847657e",
+          "database": "f8302fdc20126ea8db82fc424b10b69f8ed93dc1c3e24ac97e7aa096cac48e77",
+          "dbt_connect": "2353b92846775745c68d53b7afa49e3163fb2ff163f751a508ce81b6ed09ee9a"
+        },
+        "native_pin": "c599b7dd8ad1ec6ed251bb72b19e484debca1fe9",
+        "native_schema_request_plan": "PASS_OFFLINE_CANDIDATE_SCOPE",
+        "connection_limit_candidate": 2,
+        "capacity_or_catalog_authorized": false,
+        "selected_for_deployment": false,
+        "schema_grants_pki_or_real_ddl_included": false,
+        "fixture_evidence": "docs/migration/derived-dbt-connection-limit-fixture-2026-12-18.json",
+        "worktree_storage": {
+          "path": "/home/pmglo/Projects/home-device-health-postgres-foundation",
+          "tier": "T1",
+          "owner": "home-device-health",
+          "retention": "Retain until source review, integration and rollback decision; no automatic deletion"
+        }
+      }
     }
   ],
   "shared_dependencies": [
@@ -651,7 +715,12 @@
       "electricity_contract_increment": 20,
       "projected_total_before_climate_health": 112,
       "excess_before_climate_health": 15,
-      "capacity_change_authorized_or_applied": false
+      "capacity_change_authorized_or_applied": false,
+      "climate_health_total_candidate": 4,
+      "scenario_without_electricity_remaining_margin": 1,
+      "scenario_with_electricity_total": 116,
+      "scenario_with_electricity_excess": 19,
+      "candidate_limits_accepted_for_draft_only": true
     }
   ],
   "actions_completed_by_casa": [
@@ -697,5 +766,16 @@
       "state": "DRAFT_NOT_PROVISIONED"
     }
   ],
-  "all_current_source_heads_selected_in_dev_manifests": true
+  "all_current_source_heads_selected_in_dev_manifests": true,
+  "connection_limit_fixture": {
+    "report": "docs/migration/derived-dbt-connection-limit-fixture-2026-12-18.json",
+    "state": "PASS_SYNTHETIC_ONLY",
+    "clients_concurrent": 2,
+    "native_builds": 4,
+    "client_limit_tested": 2,
+    "observed_per_client_max_in_samples": 1,
+    "observed_max_is_not_peak_guarantee": true,
+    "real_data_or_airflow_proof": false,
+    "whole_cluster_capacity_guarantee": false
+  }
 }

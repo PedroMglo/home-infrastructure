@@ -132,3 +132,42 @@ não pode ser reduzido com a regra falsa de uma task = uma ligação. O operador
 pode propor tetos menores com isolamento e ensaio de carga ou rever a capacidade
 do cluster pelo fluxo próprio. Não foram alterados limites, introduzido um
 scheduler/fila própria, executado replay ou contado tráfego de produção.
+
+## Ensaio nativo conjunto de 18/12 e propostas concretas
+
+[Relatório](derived-dbt-connection-limit-fixture-2026-12-18.json): Clima e
+Disponibilidade executados em paralelo na imagem oficial b5 e PostgreSQL18
+sintético, rede interna sem portas, dados em tmpfs e sources RO. Foram impostos
+limites2 na role LOGIN e na base de cada fixture. Os testes nativos dos projetos
+passaram: dois builds/replay por projeto,18modelos/6unit em Clima e2modelos/2unit
+em Disponibilidade,4escritas proibidas e2CONNECT cruzados negados por projeto,
+qualidade negativa rejeitada com exit dbt não zero. Outputs equivalentes por
+EXCEPT ALL: nove pares Clima e um par Disponibilidade. Nenhum dado real foi usado.
+
+47amostras em25,633s observaram no máximo uma sessão por fixture/role. A
+amostragem não demonstra pico absoluto1; o resultado útil é execução bem-sucedida
+com o teto2 imposto para estes inputs/versões. As árvores dos commits locais
+testados foram comparadas com fab/39 e são idênticas. Isso não substitui prova
+Airflow no SHA literal da promoção. Não há evidência TLS ou de capacidade global.
+
+Com a aceitação do operador para preparar apenas drafts, foram publicados:
+
+- [Clima source#6](https://github.com/PedroMglo-Labs/home-climate/pull/6),61240bda,
+  requests/homeclimate: owner_role, dbt_role, database e dbt_connect.
+- [Disponibilidade source#6](https://github.com/PedroMglo-Labs/home-device-health/pull/6),
+  6586a662, requests/homedevicehealth, mesmos quatro tipos.
+
+Ambos sourceCI SUCCESS. Schema/request/plan c599 PASS, quatro nós/três
+dependências por proposta e dependência owner em falta rejeitada. O scope usado
+na validação é candidato em memória, não autorização. Owners NOLOGIN e logins
+separados, limite2 apenas candidato; nenhum schema/ref/grant/Pki foi criado.
+Air-dev/main e os manifestos selecionados permanecem nas versões anteriores.
+
+Com Core, Água12 + estes dois domínios2+2 deixariam só uma vaga nominal DEV;
+acrescentar Eletricidade20 elevaria as reservas a116,19 acima do orçamento97.
+Portanto, os drafts mantêm-se retidos até decisão conjunta sobre capacidade,
+margem e fases. Não apresentar a fixture como aprovação para executar os cinco.
+Os containers e a rede novos deste ensaio foram removidos pelo lifecycle do
+próprio teste, com labels de ownership conferidos. Serviços existentes ficaram
+intactos. Artefactos oficiais e diagnósticos ficam privados T2 com revisão14dias,
+sem eliminação automática.

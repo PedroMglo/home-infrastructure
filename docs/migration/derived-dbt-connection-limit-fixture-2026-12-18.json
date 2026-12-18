@@ -1,0 +1,145 @@
+{
+  "scope": "TWO_NATIVE_SYNTHETIC_DBT_CLIENTS_WITH_FINITE_CONNECTION_LIMITS",
+  "fixture_only": true,
+  "production_access": false,
+  "airflow_execution": "NOT_RUN",
+  "tls_or_real_data_parity": "NOT_TESTED",
+  "runtime": "sha256:b5b70669f8b0249b99c2d43232ae16ffa2f258fb4235956918230f116b4810e4",
+  "postgres_image": "pgvector/pgvector:pg18-bookworm@sha256:38681dc6eaf55308e2a4c6de392d131652dcfac70e1263e35cd9b5ea3fe39782",
+  "run_id": "casa-dbt-probe-a784c121",
+  "role_connection_limit": 2,
+  "database_connection_limit": 2,
+  "sampling_interval_seconds": 0.4,
+  "sampling_is_not_an_absolute_peak_proof": true,
+  "does_not_certify_whole_cluster_or_real_data_capacity": true,
+  "observed_max_sessions_per_database_role": {
+    "fixture_home_climate/fixture_home_climate": 1,
+    "fixture_home_device_health/fixture_home_device_health": 1
+  },
+  "samples": 47,
+  "duration_seconds": 25.633,
+  "status": "PASS",
+  "isolation": {
+    "internal_network": true,
+    "published_ports": false,
+    "pgdata_tmpfs": true
+  },
+  "private_summary_sha256": "886e88bc4227d722a2b742abeb889907401fed3f00d74948c05eaa009409f96f",
+  "projects": {
+    "home-climate": {
+      "tested_local_commit": "be7cd26700d29e87ff45cb3b7658ff4f3175324d",
+      "release_commit": "fab50ff19d56fa298e9d54406b3010708357caee",
+      "tree_sha": "a213c07bee1fa3d93745fc7d0f01d86128abd076",
+      "release_tree_equality_confirmed_via_github": true,
+      "same_literal_sha_airflow_proof": false,
+      "native_summary": {
+        "status": "PASS",
+        "project_id": "home-climate",
+        "builds": [
+          {
+            "attempt": 1,
+            "status": "PASS",
+            "models": 18,
+            "unit_tests": 6,
+            "results": 32
+          },
+          {
+            "attempt": 2,
+            "status": "PASS",
+            "models": 18,
+            "unit_tests": 6,
+            "results": 32
+          }
+        ],
+        "negative_quality_probe": "REJECTED_WITH_NONZERO_DBT_EXIT",
+        "fixture_only": true,
+        "production_access": false,
+        "permissions": {
+          "forbidden_writes_rejected": 4,
+          "cross_database_connect_denied": 2,
+          "superuser": false,
+          "scope": "Synthetic roles only, not production permissions"
+        },
+        "replay_identical": true,
+        "synthetic_parity_pairs": 9,
+        "except_all_differences": 0,
+        "airflow_execution": "NOT_RUN",
+        "data_parity": "SYNTHETIC_ONLY"
+      },
+      "client_exit_code": 0,
+      "official_artifact_sha256": {
+        "summary.json": "aa08defc2d797ca5b0bbf81b7d05f0b1921748e18179e95f69f4150c92b17de3",
+        "build-1/manifest.json": "37d719a4c0500d5c2b898b55ee9b07467c4a4542b6e9fcb2e0621bd84d0ebe23",
+        "build-1/run_results.json": "63e6dc8cecc25a75502dd3269a55faae4f75b54b481eb2fce8ca3110aa02f8cf",
+        "build-2/manifest.json": "efe9fc2234c796d47ea60d3ea66ff6b22985388d3f272f5d07af52579efdf395",
+        "build-2/run_results.json": "3e889cef56e457e17bc31a930c9510042e41c32bc73fa7b592392fbf00d6f94a",
+        "negative-quality/manifest.json": "438638e107f5863f5eae084af8375f2de2943895581c90bb579c0f3c12e394cb",
+        "negative-quality/run_results.json": "cea42c2db195fd0a5fcbe42c3c208109705ae2c86fe004cf188424e3cdf1619b"
+      }
+    },
+    "home-device-health": {
+      "tested_local_commit": "00113b85d800715df04ccbff747c401e5b320406",
+      "release_commit": "39a79f3765ef30682eaec9e6d27bffabd0f8965d",
+      "tree_sha": "9d717d73454ac2f1f74369c10388ab8b35b32d98",
+      "release_tree_equality_confirmed_via_github": true,
+      "same_literal_sha_airflow_proof": false,
+      "native_summary": {
+        "status": "PASS",
+        "project_id": "home-device-health",
+        "builds": [
+          {
+            "attempt": 1,
+            "status": "PASS",
+            "models": 2,
+            "unit_tests": 2,
+            "results": 6
+          },
+          {
+            "attempt": 2,
+            "status": "PASS",
+            "models": 2,
+            "unit_tests": 2,
+            "results": 6
+          }
+        ],
+        "negative_quality_probe": "REJECTED_WITH_NONZERO_DBT_EXIT",
+        "fixture_only": true,
+        "production_access": false,
+        "permissions": {
+          "forbidden_writes_rejected": 4,
+          "cross_database_connect_denied": 2,
+          "superuser": false,
+          "scope": "Synthetic roles only, not production permissions"
+        },
+        "replay_identical": true,
+        "synthetic_parity_pairs": 1,
+        "except_all_differences": 0,
+        "airflow_execution": "NOT_RUN",
+        "data_parity": "SYNTHETIC_ONLY"
+      },
+      "client_exit_code": 0,
+      "official_artifact_sha256": {
+        "summary.json": "99a90d58c63b7810da45c446da2f9a87e6b2e69826c0accf012311c93e39aa64",
+        "build-1/manifest.json": "6772ba648b30b5ab0d3c45f4b555ba0c519c476ba9f9593834169d7d5761b726",
+        "build-1/run_results.json": "db8ace832fd42fed965800ff40fb984ca05062d5c97361ced9e34d596c18b707",
+        "build-2/manifest.json": "ebcc56dd67a2861383436471aa918d1ed3d23b0d55c1df80dd9ee185ccc32856",
+        "build-2/run_results.json": "3667ea34954582423207417b2014b62f09551084db79de76991074166669109d",
+        "negative-quality/manifest.json": "448ba889b13e8328ad9a5650815270421ac2b9782c69795437b96df377c35a75",
+        "negative-quality/run_results.json": "3ed852807e96401f7c89f2afd39be8cea6ae27a1d0aa4df124e401c4bfa900d3"
+      }
+    }
+  },
+  "cleanup": {
+    "new_test_clients_removed": true,
+    "new_synthetic_postgres_stopped_and_removed": true,
+    "new_empty_internal_network_removed": true,
+    "existing_services_or_data_changed": false,
+    "private_artifacts_retained": true,
+    "tier": "T2",
+    "retention": "Review after14days; no automatic deletion"
+  },
+  "pre_test_diagnostics": [
+    "Initial sandbox Docker create permission denied before resources; rerun through authorized tool scope",
+    "Initial synthetic isolation assertion read Mounts instead of HostConfig.Tmpfs; corrected; owned test resources cleaned; not a native data/model test failure"
+  ]
+}
