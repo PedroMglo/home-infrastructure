@@ -2,7 +2,7 @@
   "scope": "CASA_FIVE_CONSUMERS_PRODUCTION_READINESS",
   "observed_date": "2026-12-18",
   "manager_snapshot": "93ea14842efc1305c3865669216804ad885f2338",
-  "manager_followup": "407e3a604716ba59b9767a17529b7f0bc23c7f16",
+  "manager_followup": "95d955677ba0bcc34e8d875fb121520ecd217c8c",
   "project_registration_proposal": {
     "issue": 512,
     "remaining_four_pr": 663,
@@ -144,7 +144,7 @@
     {
       "project_id": "home-water",
       "database": "home_water",
-      "source_sha": "8c3f2092de086618b212e8871d02dae6c77a7191",
+      "source_sha": "77e31f8e64e1876491444ad326c377f67eb63137",
       "main_sha": "dc4d49f5ab0d430c3eca7aee1aabccd76d79fbc1",
       "dev_selected_sha": "774a8c9eed04f7adc890044714606ec624c63132",
       "dev_issue": 563,
@@ -169,8 +169,8 @@
         "Telemetry water coverage/leak qualification; source PR7 proposes separating this from billing",
         "Inventory source PR2 and managed FK source PR6 need review"
       ],
-      "runtime": "home-water-py312-v1",
-      "runtime_status": "PYTHON_CONTRACT_REQUIRES_IMMUTABLE_CENTRAL_BINDING",
+      "runtime": "home-water-py312-v2",
+      "runtime_status": "Docker v2 source integrated; central catalog binding available; native resource approval and delivery pending",
       "registration_prd": false,
       "source_owner": "PedroMglo-Labs; Casa consumer coordination",
       "release_state": "OPEN_DRAFT",
@@ -218,7 +218,7 @@
       "runtime_v2_candidate": {
         "pull_request": 9,
         "url": "https://github.com/PedroMglo-Labs/home-water/pull/9",
-        "state": "OPEN_DRAFT",
+        "state": "MERGED_TO_AIR_DEV",
         "head": "6d02cc64af52fced94ed3b81e9c01639c97837ac",
         "base_source": "8c3f2092de086618b212e8871d02dae6c77a7191",
         "runtime_id": "home-water-py312-v2",
@@ -239,13 +239,31 @@
           "owner": "home-water",
           "path": "/home/pmglo/Projects/home-water-runtime-v2",
           "retention": "Retain until source review, integration and rollback decision; no automatic deletion"
-        }
+        },
+        "merge_commit": "77e31f8e64e1876491444ad326c377f67eb63137",
+        "integration_actor": "Casa coding agent through authorized GitHub connection; not administrative review",
+        "push_ci": "SUCCESS",
+        "push_ci_run": "50362729436"
+      },
+      "source_sha_at_initial_snapshot": "8c3f2092de086618b212e8871d02dae6c77a7191",
+      "runtime_at_initial_snapshot": "home-water-py312-v1",
+      "production_release_candidate_is_current": false,
+      "current_runtime_central_dependencies": {
+        "686": {
+          "merged": true,
+          "merge_commit": "95d955677ba0bcc34e8d875fb121520ecd217c8c"
+        },
+        "694": {
+          "merged": true,
+          "merge_commit": "53e11457454c042cd94c2c3f3a1e8b8db29711f1"
+        },
+        "dev_profile_delivery_verified": false
       }
     },
     {
       "project_id": "home-climate",
       "database": "home_climate",
-      "source_sha": "aa0926c4c834d08b5a4e48cffe2bef0f94e27eb2",
+      "source_sha": "fab50ff19d56fa298e9d54406b3010708357caee",
       "main_sha": "095c1ad023e0fdd2f76b46835f770d1e69ac86af",
       "dev_selected_sha": "aa0926c4c834d08b5a4e48cffe2bef0f94e27eb2",
       "dev_issue": 434,
@@ -263,8 +281,8 @@
         "Authorized local projections and qualified real temperature/humidity pairs",
         "Coverage qualification proposed in source PR3"
       ],
-      "runtime": "home-climate-py312-v1",
-      "runtime_status": "PYTHON_CONTRACT_REQUIRES_IMMUTABLE_CENTRAL_BINDING",
+      "runtime": "home-climate-py312-v2",
+      "runtime_status": "Docker v2 source integrated; central catalog binding available; native resource approval and delivery pending",
       "registration_prd": false,
       "source_owner": "PedroMglo-Labs; Casa consumer coordination",
       "release_state": "OPEN_DRAFT",
@@ -276,7 +294,7 @@
       "runtime_v2_candidate": {
         "pull_request": 5,
         "url": "https://github.com/PedroMglo-Labs/home-climate/pull/5",
-        "state": "OPEN_DRAFT",
+        "state": "MERGED_TO_AIR_DEV",
         "head": "be7cd26700d29e87ff45cb3b7658ff4f3175324d",
         "base_source": "aa0926c4c834d08b5a4e48cffe2bef0f94e27eb2",
         "runtime_id": "home-climate-py312-v2",
@@ -297,13 +315,31 @@
           "owner": "home-climate",
           "path": "/home/pmglo/Projects/home-climate-runtime-v2",
           "retention": "Retain until source review, integration and rollback decision; no automatic deletion"
-        }
+        },
+        "merge_commit": "fab50ff19d56fa298e9d54406b3010708357caee",
+        "integration_actor": "Casa coding agent through authorized GitHub connection; not administrative review",
+        "push_ci": "SUCCESS",
+        "push_ci_run": "50362762389"
+      },
+      "source_sha_at_initial_snapshot": "aa0926c4c834d08b5a4e48cffe2bef0f94e27eb2",
+      "runtime_at_initial_snapshot": "home-climate-py312-v1",
+      "production_release_candidate_is_current": false,
+      "current_runtime_central_dependencies": {
+        "686": {
+          "merged": true,
+          "merge_commit": "95d955677ba0bcc34e8d875fb121520ecd217c8c"
+        },
+        "694": {
+          "merged": true,
+          "merge_commit": "53e11457454c042cd94c2c3f3a1e8b8db29711f1"
+        },
+        "dev_profile_delivery_verified": false
       }
     },
     {
       "project_id": "home-device-health",
       "database": "home_device_health",
-      "source_sha": "ddc853e3d03551587c451acd6e9810b667736f57",
+      "source_sha": "39a79f3765ef30682eaec9e6d27bffabd0f8965d",
       "main_sha": "12374506b1377851d00a62e3145f68ad46cadeb2",
       "dev_selected_sha": "ddc853e3d03551587c451acd6e9810b667736f57",
       "dev_issue": 435,
@@ -321,8 +357,8 @@
         "Authorized local projections and real device availability coverage",
         "Reliability qualification proposed in source PR3"
       ],
-      "runtime": "home-device-health-py312-v1",
-      "runtime_status": "PYTHON_CONTRACT_REQUIRES_IMMUTABLE_CENTRAL_BINDING",
+      "runtime": "home-device-health-py312-v2",
+      "runtime_status": "Docker v2 source integrated; central catalog binding available; native resource approval and delivery pending",
       "registration_prd": false,
       "source_owner": "PedroMglo-Labs; Casa consumer coordination",
       "release_state": "OPEN_DRAFT",
@@ -334,7 +370,7 @@
       "runtime_v2_candidate": {
         "pull_request": 5,
         "url": "https://github.com/PedroMglo-Labs/home-device-health/pull/5",
-        "state": "OPEN_DRAFT",
+        "state": "MERGED_TO_AIR_DEV",
         "head": "00113b85d800715df04ccbff747c401e5b320406",
         "base_source": "ddc853e3d03551587c451acd6e9810b667736f57",
         "runtime_id": "home-device-health-py312-v2",
@@ -355,7 +391,25 @@
           "owner": "home-device-health",
           "path": "/home/pmglo/Projects/home-device-health-runtime-v2",
           "retention": "Retain until source review, integration and rollback decision; no automatic deletion"
-        }
+        },
+        "merge_commit": "39a79f3765ef30682eaec9e6d27bffabd0f8965d",
+        "integration_actor": "Casa coding agent through authorized GitHub connection; not administrative review",
+        "push_ci": "SUCCESS",
+        "push_ci_run": "50362791519"
+      },
+      "source_sha_at_initial_snapshot": "ddc853e3d03551587c451acd6e9810b667736f57",
+      "runtime_at_initial_snapshot": "home-device-health-py312-v1",
+      "production_release_candidate_is_current": false,
+      "current_runtime_central_dependencies": {
+        "686": {
+          "merged": true,
+          "merge_commit": "95d955677ba0bcc34e8d875fb121520ecd217c8c"
+        },
+        "694": {
+          "merged": true,
+          "merge_commit": "53e11457454c042cd94c2c3f3a1e8b8db29711f1"
+        },
+        "dev_profile_delivery_verified": false
       }
     }
   ],
@@ -394,5 +448,5 @@
     "No duplicate PG provisioning",
     "No forward while GitOps mutation/publication was pending; no repeat dispatch after the two successful validations"
   ],
-  "next_administrative_step": "Wait for a128f5 rollout/readback before Water565. Coordinate686 and runtime v2 source reviews to avoid selecting a Python candidate that immediately needs another source promotion. No duplicate forward."
+  "next_administrative_step": "Wait for central95d955 terminal receipt and source discovery; select each new Docker merge SHA by native DEV request, no pinned SHA/reactivate or duplicate dispatch. Preserve old Water565 until native successor lifecycle."
 }

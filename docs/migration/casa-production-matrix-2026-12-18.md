@@ -172,3 +172,28 @@ sequência que evite selecionar8c/Python e pedir logo outra seleção para v2,
 sem fechar pedidos históricos ou ignorar uma dependência de descoberta PG.
 Eletricidade continua num trilho de runtime próprio: não tem lock coincidente
 com a imagem dbt e não foi alterada por estas três propostas.
+
+## Dependências centrais integradas e source v2 em air-dev
+
+O proprietário integrou #694 em53e11457 e #686 em95d95567, com checks
+obrigatórios aprovados. A Casa confirmou os três PRs de source CLEAN, heads
+esperados e source CI SUCCESS, e integrou-os em air-dev pelo GitHub nativo,
+sem alterar main, manifestos administrativos ou ambientes:
+
+| Consumidor | Merge SHA a qualificar | CI push do merge |
+|---|---|---|
+| Água #9 | 77e31f8e64e1876491444ad326c377f67eb63137 | 50362729436 SUCCESS |
+| Clima #5 | fab50ff19d56fa298e9d54406b3010708357caee | 50362762389 SUCCESS |
+| Disponibilidade #5 | 39a79f3765ef30682eaec9e6d27bffabd0f8965d | 50362791519 SUCCESS |
+
+Estas integrações são de código consumidor autorizado, não decisões humanas de
+administração da plataforma. São os merge SHAs novos que precisam de qualificação,
+não os heads anteriores6d02/be7c/0011. Os locks e pedidos PG são idênticos.
+As releases PRD congeladas anteriores estão desatualizadas em relação ao runtime;
+manter draft e preparar a revisão final após DEV, sem force-push ou provas de
+outro SHA. O manager acompanha o GitOps95d955; DEV ainda estava em curso na
+consulta inicial. Não inferir entrega dos perfis ou recursos pela integração.
+
+A Casa mantém todos os forwards/manifests/rollouts em espera até o recibo central
+terminal e a verificação de descoberta já existente. Água #565 permanece retido;
+qualquer sucessor segue o lifecycle nativo sem fecho manual prematuro.
