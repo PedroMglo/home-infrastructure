@@ -2,7 +2,7 @@
   "scope": "CASA_FIVE_CONSUMERS_PRODUCTION_READINESS",
   "observed_date": "2026-12-18",
   "manager_snapshot": "93ea14842efc1305c3865669216804ad885f2338",
-  "manager_followup": "a8337485dbdee14fe96e2c5991a0951064962b58",
+  "manager_followup": "03b66546ca93dbadedd95895e6d033a579a93f7f",
   "project_registration_proposal": {
     "issue": 512,
     "remaining_four_pr": 663,
@@ -394,7 +394,7 @@
     {
       "project_id": "home-climate",
       "database": "home_climate",
-      "source_sha": "fab50ff19d56fa298e9d54406b3010708357caee",
+      "source_sha": "d8d578ac8c76c3f8090ee61852bf0647fe0b4e8e",
       "main_sha": "095c1ad023e0fdd2f76b46835f770d1e69ac86af",
       "dev_selected_sha": "fab50ff19d56fa298e9d54406b3010708357caee",
       "dev_issue": 697,
@@ -407,7 +407,7 @@
       "requested_connections": [
         "home_climate_postgres_dbt"
       ],
-      "pg_requests": null,
+      "pg_requests": "requests/homeclimate/",
       "pg_dev_provisioning": "NOT_VERIFIED_BY_CASA",
       "blocked_sources": [
         "Authorized local projections and qualified real temperature/humidity pairs",
@@ -500,7 +500,7 @@
         "url": "https://github.com/PedroMglo-Labs/home-climate/pull/6",
         "head": "61240bda1efe4ae9def5fe86d39c79a9f1300118",
         "base": "fab50ff19d56fa298e9d54406b3010708357caee",
-        "state": "OPEN_DRAFT",
+        "state": "MERGED_TO_AIR_DEV",
         "source_ci": "SUCCESS",
         "request_path": "requests/homeclimate/",
         "alias": "homeclimate",
@@ -524,13 +524,41 @@
           "tier": "T1",
           "owner": "home-climate",
           "retention": "Retain until source review, integration and rollback decision; no automatic deletion"
-        }
+        },
+        "merge_commit": "d8d578ac8c76c3f8090ee61852bf0647fe0b4e8e",
+        "source_push_ci": "SUCCESS",
+        "source_push_ci_run": "50384552761",
+        "integration_actor": "Casa coding agent through authorized GitHub connection; not resource approval",
+        "operator_independent_review": "PASS_NATIVE_C599_SCOPE_GRAPH_ONLY",
+        "source_selection_pending": true
+      },
+      "source_sha_before_foundation": "fab50ff19d56fa298e9d54406b3010708357caee",
+      "foundation_deployment_proposal": {
+        "issue": 742,
+        "pull_request": 743,
+        "source_sha": "d8d578ac8c76c3f8090ee61852bf0647fe0b4e8e",
+        "first_forward_run": "50384930801",
+        "first_result": "SUCCESS_NATIVE_PROPOSAL_CREATED",
+        "renewal_forward_run": "50386443087",
+        "renewal_result": "SUCCESS_CANDIDATE_MARKER_ONLY",
+        "manager_proof": "03b66546ca93dbadedd95895e6d033a579a93f7f",
+        "proof_comment": "7853116711",
+        "base_change_reason": "resource-authority.json changed and invalidated candidate_key",
+        "ci_only_run": "50386990689",
+        "ci_only_result": "SUCCESS",
+        "head": "61c728ae782c3d9c1fbfe50d6d2faf0fddd1f209",
+        "deployment_check": "SUCCESS",
+        "platform_required": "SUCCESS",
+        "merge_state": "CLEAN_AT_READBACK",
+        "selected_for_deployment": false,
+        "operational_qualification": false,
+        "review_hold": "Connection endpoint portability correction under analysis; no redundant merge requested"
       }
     },
     {
       "project_id": "home-device-health",
       "database": "home_device_health",
-      "source_sha": "39a79f3765ef30682eaec9e6d27bffabd0f8965d",
+      "source_sha": "8c1889bc016f7f908bd8e9698df73a5b8f0858aa",
       "main_sha": "12374506b1377851d00a62e3145f68ad46cadeb2",
       "dev_selected_sha": "39a79f3765ef30682eaec9e6d27bffabd0f8965d",
       "dev_issue": 696,
@@ -543,7 +571,7 @@
       "requested_connections": [
         "home_device_health_postgres_dbt"
       ],
-      "pg_requests": null,
+      "pg_requests": "requests/homedevicehealth/",
       "pg_dev_provisioning": "NOT_VERIFIED_BY_CASA",
       "blocked_sources": [
         "Authorized local projections and real device availability coverage",
@@ -645,7 +673,7 @@
         "url": "https://github.com/PedroMglo-Labs/home-device-health/pull/6",
         "head": "6586a66239fdf34b62b3f72dc31c587d070b9932",
         "base": "39a79f3765ef30682eaec9e6d27bffabd0f8965d",
-        "state": "OPEN_DRAFT",
+        "state": "MERGED_TO_AIR_DEV",
         "source_ci": "SUCCESS",
         "request_path": "requests/homedevicehealth/",
         "alias": "homedevicehealth",
@@ -669,7 +697,35 @@
           "tier": "T1",
           "owner": "home-device-health",
           "retention": "Retain until source review, integration and rollback decision; no automatic deletion"
-        }
+        },
+        "merge_commit": "8c1889bc016f7f908bd8e9698df73a5b8f0858aa",
+        "source_push_ci": "SUCCESS",
+        "source_push_ci_run": "50384572784",
+        "integration_actor": "Casa coding agent through authorized GitHub connection; not resource approval",
+        "operator_independent_review": "PASS_NATIVE_C599_SCOPE_GRAPH_ONLY",
+        "source_selection_pending": true
+      },
+      "source_sha_before_foundation": "39a79f3765ef30682eaec9e6d27bffabd0f8965d",
+      "foundation_deployment_proposal": {
+        "issue": 744,
+        "pull_request": 745,
+        "source_sha": "8c1889bc016f7f908bd8e9698df73a5b8f0858aa",
+        "first_forward_run": "50384935837",
+        "first_result": "SUCCESS_NATIVE_PROPOSAL_CREATED",
+        "renewal_forward_run": "50386447767",
+        "renewal_result": "SUCCESS_CANDIDATE_MARKER_ONLY",
+        "manager_proof": "03b66546ca93dbadedd95895e6d033a579a93f7f",
+        "proof_comment": "7853117959",
+        "base_change_reason": "resource-authority.json changed and invalidated candidate_key",
+        "ci_only_run": "50386990689",
+        "ci_only_result": "SUCCESS",
+        "head": "c5be59abef159997576ecf4bde2baef26b4d5e52",
+        "deployment_check": "SUCCESS",
+        "platform_required": "SUCCESS",
+        "merge_state": "CLEAN_AT_READBACK",
+        "selected_for_deployment": false,
+        "operational_qualification": false,
+        "review_hold": "Connection endpoint portability correction under analysis; no redundant merge requested"
       }
     }
   ],
@@ -737,12 +793,12 @@
     "No duplicate PostgreSQL provisioning or concurrent authority change during the Home Core66 window.",
     "No duplicate DEV forward, runtime build or manual closing of historical native Water565 request."
   ],
-  "next_administrative_step": "Observe native rollout of a833748 after owner merges698/719. Review ready resource/origin proposals714/720/PG116 in coordinated windows with exact current checks. Await the existing PostgreSQL owner decision for two Telemetry key/CSR pairs, then materialize native PKI JSON with real hashes. Electricity0e5 not admitted; keep v2 source local. No production qualification inferred.",
+  "next_administrative_step": "Owner reviews native runtime decisions716/727; platform coordinates integration and volume proposals714/720. Preserve Water77e and PG authority during resource decisions. Before actual execution, correct fixed PostgreSQL host using the existing approved binding mechanism after native Connection/egress path review. Updated manifest proposals743/745 have current green checks; do not request redundant selection before this source correction is finalized. Telemetry two key/CSR decision stays in PG owner session. No production parity claimed.",
   "postgres_water_registration_proposal": {
     "repository": "PedroMglo/postgresql-dev-authority",
     "pull_request": 116,
     "url": "https://github.com/PedroMglo/postgresql-dev-authority/pull/116",
-    "state": "DRAFT_NATIVE_CI_PENDING_AT_READBACK",
+    "state": "MERGED_BY_OWNER",
     "head": "710e2b734c3b127d1a9df813a23f2d480e25aa2b",
     "source_sha": "77e31f8e64e1876491444ad326c377f67eb63137",
     "requests": 42,
@@ -766,7 +822,7 @@
       "state": "DRAFT_NOT_PROVISIONED"
     }
   ],
-  "all_current_source_heads_selected_in_dev_manifests": true,
+  "all_current_source_heads_selected_in_dev_manifests": false,
   "connection_limit_fixture": {
     "report": "docs/migration/derived-dbt-connection-limit-fixture-2026-12-18.json",
     "state": "PASS_SYNTHETIC_ONLY",
@@ -777,5 +833,56 @@
     "observed_max_is_not_peak_guarantee": true,
     "real_data_or_airflow_proof": false,
     "whole_cluster_capacity_guarantee": false
-  }
+  },
+  "connection_endpoint_portability_review": {
+    "state": "REAL_MISMATCH_CONFIRMED_SOURCE_CORRECTION_PENDING_NATIVE_ROUTE_REVIEW",
+    "source_host_literal": "postgres",
+    "matches_mesh_dev_canonical_tls_name": false,
+    "source_port_5432_matches_internal_mesh_port": true,
+    "existing_source_nonnull_host_is_not_overridden": true,
+    "native_connection_resolution": "Only null fields use approved project_id+conn_id+secret_ref binding",
+    "proposed_source_correction": "host:null and optionally port:null; preserve explicit database/login and TLS",
+    "access_network_host_semantics": "Literal host+port; cannot be null; currently refers to legacy pg entry",
+    "pending": "Confirm existing provider route through resolved Connection and whether redundant legacy Access declaration can be retired; no new schema or alias invented",
+    "consumer_sources_changed_for_this_fix": false,
+    "actual_credentials_or_private_endpoints_published": false
+  },
+  "postgres_water_discovery": {
+    "parent_issue": 117,
+    "run": "50381848473",
+    "attempt": 2,
+    "result": "SUCCESS_REPORTED_BY_OPERATOR",
+    "canonical_requests": 42,
+    "canonical_dependencies": 85,
+    "differences": 0,
+    "resource_status": "AWAITING_APPROVAL",
+    "opt_ins": false,
+    "sql_or_pki_executed": false
+  },
+  "runtime_review_requested": [
+    {
+      "pull_request": 716,
+      "request_issue": 715,
+      "project": "home-climate",
+      "runtime": "home-climate-py312-v2",
+      "decision_hash": "45b7a4053f626c9908ae1a5570d027de8bc2ec106546241b2ad6bbded678245f",
+      "head": "99bff797c12c8603da42d52fd276dd326664d9e1",
+      "head_signature_verified": true,
+      "authorization": "SUCCESS",
+      "platform_required": "SUCCESS",
+      "owner_native_review_pending": true
+    },
+    {
+      "pull_request": 727,
+      "request_issue": 721,
+      "project": "home-device-health",
+      "runtime": "home-device-health-py312-v2",
+      "decision_hash": "1cc95e722f4eea7318d973f0ef5fc6ef0845f1d985d827a4de6ece905cb17ded",
+      "head": "bc056a1a4614b4f7bb2fef09639e0f33bf6bcb84",
+      "head_signature_verified": true,
+      "authorization": "SUCCESS",
+      "platform_required": "SUCCESS",
+      "owner_native_review_pending": true
+    }
+  ]
 }

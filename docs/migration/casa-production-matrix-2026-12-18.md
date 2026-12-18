@@ -357,3 +357,44 @@ hometelemetry fora do prefixo e encontrou zero. Não prova autenticação ou
 admissão real. Air-dev/main permanecem intactos. O operador mantém o pedido
 humano único das duas novas chaves/CSRs e a preparação do alias; não foram
 gerados materiais ou pedidos por esta publicação documental.
+
+## Pedidos de fundação publicados sem aprovar recursos
+
+Após revisão PG independente e CI, a Casa integrou apenas código de pedidos
+C/H#6 em air-dev: Climated8d578a (pushCI50384552761 PASS) e Health8c1889b
+(50384572784 PASS). A integração não aprova tetos/catálogo/provisão; os aliases
+não estavam registados na autoridade. Sem alterar Water77e ou main PG.
+
+Uma descoberta nativa por source criou742/743 e744/745. A alteração concorrente
+da política para03b665 invalidou a candidate_key; a Casa diagnosticou a falha
+`Deployment PR must incorporate current protected main`, renovou uma única prova
+por projeto e executou uma única manutenção ci_only50386990689. Os mesmos PRs
+ficaram CLEAN e com deployment/platform-required SUCCESS nos heads61c728ae e
+c5be59ab. A matriz operacional continua BLOCKED. Não houve novos pedidos manuais,
+provisão ou reexecução de dados. A revisão não será pedida de novo enquanto
+falta finalizar a correção de endpoint abaixo.
+
+O owner recebeu para revisão nativa as decisões de runtime DEV716/727, uma
+por consumidor b5v2, hashes exatos conferidos e sem mudança de decisão após
+atualização da base. São independentes de orçamento/PG/PRD. Volumes714/720 são
+propostas separadas sob coordenação do manager.
+
+## Endpoint PostgreSQL: bloqueio real confirmado
+
+O operador confirmou em leitura: o literalpostgres dos contratos não coincide
+com o nome canónico/TLS do Mesh DEV; a porta interna5432 coincide. O provider
+preenche apenas campos null a partir de uma credencial central aprovada com
+project_id/conn_id/secret_ref corretos. Um host explícito não é substituído.
+O AccessContract networkhostpostgres é literal e aponta à entrada legada; não
+é um remapeamento automático para o Mesh.
+
+Antes de executar, usar o mecanismo nativo de binding por ambiente para campos
+variáveis de Connection, preservando a base/role explícitas e verify-full.
+A semântica de egress deve ser confirmada pelo owner antes de retirar/substituir
+uma declaração de rede redundante. Não inventar hosts, aliases ou formatos,
+publicar endpoints privados, usar metadata/legacy como destino ou criar um novo
+resolver. Nenhuma Connection/egress foi alterada por esta análise. A prova de
+lineage continua ligada à identidade física DEV/PRD aprovada no #27.
+
+Water discovery117 terminou42/42pedidos e85/85dependências sem divergência:
+AWAITING_APPROVAL, opt-ins false, sem SQL ou PKI. Esta descoberta não é prontidão.
