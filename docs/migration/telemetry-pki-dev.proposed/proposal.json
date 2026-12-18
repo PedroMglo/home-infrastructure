@@ -40,10 +40,9 @@
   "issuance_authorized": false,
   "submitted_or_dispatched": false,
   "required_before_materialization": [
-    "CA custody and complete issuance/revocation history confirmed",
-    "Private authority alias, branch, project scope and catalog reviewed",
-    "Real approved catalog_sha256, ca_sha256 and csr_sha256 available for each request",
-    "Native schema and binding validation at the approved manager pin"
+    "Current authority alias/branch/project scope and approved catalog/CA fingerprint confirmed by operator after trust installation",
+    "CSR/key preparation owner and custody agreed; real CSR hash available for each LOGIN role without private key in Git",
+    "Native schema and binding validation at the approved manager pin; refresh proof at consumption without repeating provisioning"
   ],
   "receipt_checks": {
     "canonical_envelope_hash_and_scope": "PASS",
@@ -53,5 +52,19 @@
     "native_verifier_pin": "16438ea52b9347f92d8aa7899430ee9e663ccd59",
     "expected_receipt_manager_revision": "736144278dda1c21b1cdd11db9ae88f72e5589d8",
     "verified_at": "2026-12-17T11:13:09+00:00"
+  },
+  "native_schema_review_pin": "c599b7dd8ad1ec6ed251bb72b19e484debca1fe9",
+  "ca_dev_coordination_update": {
+    "observed_date": "2026-12-18",
+    "source": "PostgreSQL Manager operator coordination; not an independent Casa TLS test",
+    "independent_recovery_custody_confirmed": true,
+    "dedicated_client_ca_trust_installed_reload_readback": "PASS_REPORTED_BY_OPERATOR",
+    "server_certificate_hba_sockets_and_networks_preserved": true,
+    "tcp_still_rejected": true,
+    "issuance_authorized_by_this_update": false,
+    "old_ca_ledger_reconstructed": false,
+    "current_pki_profile_and_authority_confirmation": "REQUESTED_FROM_OPERATOR",
+    "legacy_candidate_profile_must_not_be_treated_as_current": true,
+    "key_or_csr_created_by_casa": false
   }
 }

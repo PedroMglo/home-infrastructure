@@ -292,3 +292,40 @@ A prioridade acordada com os operadores é resolver estes bindings, a capacidade
 PG e o runtime de Eletricidade, em paralelo com o transporte protegido da prova
 DEV→PRD. Nenhuma descoberta PG, DDL, mount, emissão ou merge administrativo foi
 executado pela Casa durante a coordenação.
+
+## Novas entregas e limites de admissão
+
+O manager preparou Water #714 (draft/CI verde) com os dois bindings e a fixture
+DEV proposta. A validação offline do renderer reconheceu os mounts RW/RO e
+avançou até `Unregistered certificate identity` nas quatro Connections Water.
+Nenhum volume ou certificado foi entregue por esta proposta.
+
+Electricity tem build local de imagem0e5c, lock19ff preservado,45 wheels
+verificadas e rclone1.76.1 upstream assinado. O owner reportou smoke offline
+SDK/Postgres/dbt/dlt/OpenLineage/rclone PASS. A auditoria exacta registou um match
+Grype e quatro findings Python (45pacotes, zero ignorados). Digests completos dos
+relatórios e metadados mínimos estão no JSON; relatórios brutos permanecem
+privados. A imagem não está admitida ou selecionada. IMAGE-SECURITY e
+DEPS-SECURITY mantêm decisões distintas e exatas; a revisão de perfil695,
+catálogo/atestado e proposta pode partilhar janela, sem herança de DEV/Casa.
+Não investigar/remediar o âmbito adiado #163/orjson nesta migração.
+
+A alteração Electricityv2 está preparada apenas localmente no worktree do
+consumer draft11: troca ID/tipo/imagem, preserva lock e sete required_by.
+Ainda não foi commitada/publicada; air-dev aed e o PR remoto mantêm a candidata
+anterior. Não confundir esta preparação com source CI ou contrato admitido.
+
+Após mainc568f79 (#713), o CI Health698 rejeitou a prova antiga. A Casa reteve o
+pedido humano; o manager renovou uma única prova forward50375941159 e repetiu
+só os checks falhados50374927046 attempt2. HEAD430de871 ficou CLEAN e verde.
+A integração permanece retida enquanto o rollout c568 DEV aplicar/publicar.
+Nenhum refresh ou merge paralelo pela Casa.
+
+O operador PG confirmou custódia independente da recuperação e confiança da
+nova CA cliente Mesh DEV instalada com reload/readback PASS; TCP continua reject.
+Alias/perfil PKI Telemetry estão a ser rebased pelo operador; o perfil privado
+antigo69a não é autoridade efetiva. Preparação das duas chaves/CSRs depende do
+local final de custódia no worker e do passo revisto, sem copiar chaves. Não houve
+emissão nem materialização de requests pela Casa. O lote Core8 terminou e abriu
+a janela para revisão da origem Water; nenhum lote novo ou autoridade foi
+alterado por este consumidor.

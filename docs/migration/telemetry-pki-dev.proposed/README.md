@@ -36,7 +36,7 @@ ca_sha256 e csr_sha256 reais. Não preencher hashes fictícios, nem copiar a
 fingerprint física ou o binding de outro ambiente. A política central confirma
 a instância DEV, o repo, os CONNECT geridos e o CN correspondente à role.
 
-## Gates ainda pendentes
+## Estado inicial preservado (antes do desbloqueio de 18/12)
 
 A sessão do manager confirmou que a custódia e o histórico completo de
 revogações/seriais da CA ainda não estão comprovados. A política do alias PKI
@@ -57,3 +57,26 @@ ou material DEV em PRD.
 - PG #58: https://github.com/PedroMglo/PostgresSQL-Manager/pull/58
 - Contrato imutável: https://github.com/PedroMglo/PostgresSQL-Manager/blob/736144278dda1c21b1cdd11db9ae88f72e5589d8/contracts/v1/security-operation.schema.json
 - Binding nativo: https://github.com/PedroMglo/PostgresSQL-Manager/blob/736144278dda1c21b1cdd11db9ae88f72e5589d8/src/postgres_manager/security/requests.py
+
+## Desbloqueio confirmado pelo operador em 18/12
+
+O operador PostgreSQL confirmou a custódia independente da recuperação e a
+instalação da confiança da CA cliente dedicada Mesh DEV, com reload/readback
+PASS. Certificado servidor, HBA, sockets e redes foram preservados; TCP ainda
+rejeita clientes. Não foi reconstruído um ledger da CA histórica. Este registo
+é coordenação do operador, não um teste TLS independente da Casa.
+
+A Casa reviu o schema security-operation e security_binding no pin c599b7d:
+issue exige csr_sha256 real; binding_kind connect exige CONNECT gerido,
+role LOGIN, ambiente/instância e repo corretos. O fingerprint CA é o certificado
+DER revisto pelo adapter, e o CSR é vinculado pelo hash do ficheiro. O tuple
+privado continua repo home-telemetry, branch postgresql-pki/dev, alias
+hometelemetrypki e prefixo requests/hometelemetrypki/, sem airflow_deployment.
+
+O perfil privado antigo ainda se declara candidato sem confiança instalada;
+não será usado como perfil efetivo por inferência. Aguardamos confirmação do
+perfil/catálogo/autoridade atuais e do owner do passo CSR/key. Não criar hashes
+fictícios ou publicar a proposta antes de ter os valores reais. A emissão,
+distribuição, HBA/rota e provas negativas/positivas mantêm as decisões próprias.
+Não há autorização de emissão ou entrega por esta atualização. Source073,
+CONNECT provisionados e chaves existentes foram preservados.

@@ -166,6 +166,34 @@
         "pull_request": 695,
         "state": "DRAFT_CI_PASS_NOT_MERGED",
         "immutable_runtime_pending": true
+      },
+      "immutable_image_preparation": {
+        "digest": "sha256:0e5cd6f4d84d3bb8679c6ce9e18fc8ef1f6789067a30e1d029b34ce3d581a69c",
+        "state": "LOCAL_BUILD_AUDITED_NOT_ADMITTED",
+        "source_sha": "aedc4683c78aa1ef34b3fabceb7e85deafb5bb17",
+        "lock_sha256": "19ff80497c43746dd1398e0cc483ebe9808edafe59c931a758848be1ec0ebcd0",
+        "smoke_reported_by_platform_owner": "SDK_POSTGRES_DBT_DLT_OPENLINEAGE_RCLONE_PASS_OFFLINE",
+        "rclone_version": "1.76.1",
+        "rclone_sha256": "61cf690cecc327eb3d9cfa0fcb2555f1a068c580ab59ae2bbd87f15ddd9c2192",
+        "image_report_sha256": "281b0cc911adfc3dc1330835a5b69898a449e844f1d2fe85674877557baf84ef",
+        "grype_matches": 1,
+        "grype_metadata": {
+          "id": "GO-2026-7051",
+          "package": "golang.org/x/net",
+          "version": "v0.62.0",
+          "scanner_severity": "Unknown"
+        },
+        "dependency_report_sha256": "87bce0020cdbc16488a9574202e5ca86567d2e88757308053f50ed7a1b76e",
+        "dependency_packages": 45,
+        "dependency_findings": 4,
+        "dependency_skipped": 0,
+        "raw_reports_published": false,
+        "attested_for_admission": false,
+        "selected_for_deployment": false,
+        "risk_decision_inferred": false,
+        "source_v2_preparation": "LOCAL_UNCOMMITTED_ONLY_IN_HOME_ELECTRICITY_RUNTIME_COVERAGE",
+        "native_runtime_id_proposed": "home-electricity-py312-v2",
+        "live_air_dev_changed": false
       }
     },
     {
@@ -552,7 +580,7 @@
         "source_sha": "39a79f3765ef30682eaec9e6d27bffabd0f8965d",
         "issue": 696,
         "pull_request": 698,
-        "head": "9077596e39516f68cbf7f879ab57dc994d5ceee0",
+        "head": "430de8713b5dcfca3b2ea3946a7131585e335320",
         "head_signature_verified": true,
         "merge_state": "CLEAN",
         "deployment_check": "SUCCESS",
@@ -560,7 +588,13 @@
         "diff": "Only source commit_sha of one existing DEV manifest",
         "operational_qualification_inferred": false,
         "selected_for_deployment": false,
-        "human_integration_pending": true
+        "human_integration_pending": true,
+        "previous_review_head": "36aef375cf189781a62b7296245d9179aca44ec3",
+        "current_base_short": "c568f79",
+        "renewal_workflow": "50375941159",
+        "renewal_proof_url": "https://github.com/PedroMglo/Airflow-Management/issues/696#issuecomment-7851691961",
+        "review_status": "HELD_WHILE_C568F79_DEV_APPLYING",
+        "renewal_owner": "Airflow-Management session; no parallel Casa dispatch"
       },
       "pg_scope_proposal": "docs/migration/derived-postgres-scope-2026-12-18.proposed.md",
       "pg_capacity_limits": "PENDING_OPERATOR_REVIEW_NOT_INVENTED"
@@ -570,7 +604,7 @@
     {
       "id": "postgres-ca-dev",
       "owner": "PostgreSQL Manager session",
-      "state": "CA_AND_BACKUP_PREPARED_RECOVERY_CUSTODY_POLICY_TRUST_CSR_PENDING"
+      "state": "INDEPENDENT_CUSTODY_CONFIRMED_CLIENT_TRUST_INSTALLED_OPERATOR_PASS_ALIAS_PROFILE_CSR_ISSUANCE_PENDING"
     },
     {
       "id": "home-core",
@@ -617,5 +651,5 @@
     "No duplicate PostgreSQL provisioning or concurrent authority change during the Home Core66 window.",
     "No duplicate DEV forward, runtime build or manual closing of historical native Water565 request."
   ],
-  "next_administrative_step": "Wait for native Climate4b715cd rollout and resource reconciliation; after effective terminal receipts/publication and current base/head/checks, send Device Health698 for human review. No duplicate forwards. Advance PostgreSQL capacity, Water volume bindings, Electricity immutable runtime and protected cross-host proofs in parallel."
+  "next_administrative_step": "Wait for c568f79 rollout/publication before human Health698 integration. Prepare native reviewed Water bindings714 and PostgreSQL scope/capacity in parallel. Electricity image0e5 audited but not admitted; source v2 stays local pending exact catalog/risk/native decisions. Telemetry CA custody/trust unblocked; operator rebases alias/profile, consumer CSR preparation awaits final worker custody plan."
 }
