@@ -99,3 +99,24 @@ Os PRs #628/#565 continuam OPEN/BEHIND, heads785c311/c74836b, com checks antigos
 verdes. Foi solicitada ao manager a sincronização administrativa pelos mecanismos
 App/assinatura nativos e CI do novo HEAD antes da revisão humana. A Casa não
 alterou manualmente essas branches, não integrou PRs ou executou DAGs.
+
+## Revisão administrativa pronta na base 407e3a
+
+A integração de Home Core alterou a política e tornou as provas e7d anteriores
+inadequadas para a nova revisão. O manager assumiu duas novas retomas normais,
+sem concorrência da Casa: Electricity50353250245 e Water50353257808, ambas
+SUCCESS, com marcadores de candidata aceite e matrizes operacionais ainda
+BLOCKED. O único ci_only50353618317 sincronizou os PRs pelo mecanismo nativo.
+
+A Casa conferiu os resultados finais:
+
+| PR | HEAD verificado | Diff | Estado/checks |
+|---|---|---|---|
+| #628 Electricity DEV | 49c4f49a385165d4f5ad3500789edf584638683d | Só06ed→aedc468 em projects/dev/home-electricity.json | Assinatura verificada, CLEAN, deployment e platform-required SUCCESS |
+| #565 Water DEV | 214ac5b381d780f95c6414a71f7090949b3f179e | Só774→8c3f209 em projects/dev/home-water.json | Assinatura verificada, CLEAN, deployment e platform-required SUCCESS |
+
+Main407e3a foi novamente confirmada no pedido de revisão. O proprietário recebeu
+os dois links para rever/integrar no GitHub, conforme AGENTS.md. Nenhum merge foi
+executado pela Casa. A decisão seleciona apenas as versões DEV; não concede
+recursos nem qualificação operacional/produção. Não repetir refresh enquanto
+aguardamos esta decisão; revalidar o estado se houver nova alteração da base.

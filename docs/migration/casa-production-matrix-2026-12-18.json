@@ -2,7 +2,7 @@
   "scope": "CASA_FIVE_CONSUMERS_PRODUCTION_READINESS",
   "observed_date": "2026-12-18",
   "manager_snapshot": "93ea14842efc1305c3865669216804ad885f2338",
-  "manager_followup": "e7d625f2a8b94e66b8b94be3f2986b333efee2d8",
+  "manager_followup": "407e3a604716ba59b9767a17529b7f0bc23c7f16",
   "project_registration_proposal": {
     "issue": 512,
     "remaining_four_pr": 663,
@@ -105,6 +105,26 @@
         "new_dispatches": 1,
         "pinned_sha_or_reactivate_used": false,
         "merge_performed": false
+      },
+      "current_native_candidate": {
+        "manager": "407e3a604716ba59b9767a17529b7f0bc23c7f16",
+        "run": "50353250245",
+        "workflow_conclusion": "SUCCESS",
+        "candidate_pass_marker": true,
+        "operational_pre_ready": false,
+        "operational_status": "BLOCKED",
+        "proof_url": "https://github.com/PedroMglo/Airflow-Management/issues/627#issuecomment-7848700654"
+      },
+      "manifest_review_ready": {
+        "pull_request": 628,
+        "head": "49c4f49a385165d4f5ad3500789edf584638683d",
+        "signature_verified": true,
+        "merge_state": "CLEAN",
+        "deployment_check": "SUCCESS",
+        "platform_required": "SUCCESS",
+        "diff": "Only commit_sha of the existing DEV manifest",
+        "human_review_requested": true,
+        "merged_by_casa": false
       }
     },
     {
@@ -160,6 +180,26 @@
         "new_dispatches": 1,
         "pinned_sha_or_reactivate_used": false,
         "merge_performed": false
+      },
+      "current_native_candidate": {
+        "manager": "407e3a604716ba59b9767a17529b7f0bc23c7f16",
+        "run": "50353257808",
+        "workflow_conclusion": "SUCCESS",
+        "candidate_pass_marker": true,
+        "operational_pre_ready": false,
+        "operational_status": "BLOCKED",
+        "proof_url": "https://github.com/PedroMglo/Airflow-Management/issues/563#issuecomment-7848706549"
+      },
+      "manifest_review_ready": {
+        "pull_request": 565,
+        "head": "214ac5b381d780f95c6414a71f7090949b3f179e",
+        "signature_verified": true,
+        "merge_state": "CLEAN",
+        "deployment_check": "SUCCESS",
+        "platform_required": "SUCCESS",
+        "diff": "Only commit_sha of the existing DEV manifest",
+        "human_review_requested": true,
+        "merged_by_casa": false
       }
     },
     {
