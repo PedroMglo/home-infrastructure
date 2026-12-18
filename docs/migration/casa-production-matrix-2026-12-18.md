@@ -77,3 +77,25 @@ conforme AGENTS.md do manager.
 Relatórios DEV consultados: #509, #627, #563, #434 e #435. Somente Telemetry
 está registado para PRD no snapshot; #556/#560 referem o scaffold f299 e não uma
 release funcional. Nenhum merge, task ou mutação de dados foi executado pela Casa.
+
+## Retomas nativas concluídas após a janela DEV
+
+DEV e7d625f terminou PASS, sem publicação pendente; o manager confirmou o lock
+DEV livre e o job PRD terminal. A Casa confirmou os jobs de descoberta próprios
+Electricity/Water concluídos, ausência de Request Deployment concorrente, main
+estável e pontas air-dev correspondentes antes de atuar.
+
+Uma única retoma forward normal por consumidor, sem commit_sha ou reactivate:
+
+- Electricity run [50351850186](https://github.com/PedroMglo/Airflow-Management/actions/runs/50351850186) SUCCESS; reutilizou #627/#628 e renovou a prova candidata no comentário [7848496814](https://github.com/PedroMglo/Airflow-Management/issues/627#issuecomment-7848496814).
+- Water run [50351888113](https://github.com/PedroMglo/Airflow-Management/actions/runs/50351888113) SUCCESS; reutilizou #563/#565 e renovou a prova candidata no comentário [7848506563](https://github.com/PedroMglo/Airflow-Management/issues/563#issuecomment-7848506563).
+
+Ambas as provas estão ligadas ao manager e7d625f e às sources congeladas. O
+marcador de candidata aceite está presente; as matrizes operacionais continuam
+BLOCKED/pre_ready=false. Parsing, runtimes, recursos efetivos e POST ainda não
+estão comprovados. Não declarar DEV operacional a partir do sucesso do workflow.
+
+Os PRs #628/#565 continuam OPEN/BEHIND, heads785c311/c74836b, com checks antigos
+verdes. Foi solicitada ao manager a sincronização administrativa pelos mecanismos
+App/assinatura nativos e CI do novo HEAD antes da revisão humana. A Casa não
+alterou manualmente essas branches, não integrou PRs ou executou DAGs.

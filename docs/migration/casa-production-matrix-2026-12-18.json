@@ -89,7 +89,23 @@
       "prd_effective_manifest_verified": false,
       "prd_execution_profile_registered": false,
       "prd_connection_bindings_verified": false,
-      "prd_data_execution_verified": false
+      "prd_data_execution_verified": false,
+      "native_forward_revalidation": {
+        "run": "50351850186",
+        "conclusion": "SUCCESS",
+        "manager": "e7d625f2a8b94e66b8b94be3f2986b333efee2d8",
+        "issue": 627,
+        "proof_url": "https://github.com/PedroMglo/Airflow-Management/issues/627#issuecomment-7848496814",
+        "initial_candidate_pass_marker": true,
+        "operational_pre_ready": false,
+        "operational_matrix_status": "BLOCKED",
+        "manifest_pr": 628,
+        "manifest_pr_head": "785c3115d242c59df469351046a5d3e835fa8d7b",
+        "manifest_pr_state": "OPEN_BEHIND",
+        "new_dispatches": 1,
+        "pinned_sha_or_reactivate_used": false,
+        "merge_performed": false
+      }
     },
     {
       "project_id": "home-water",
@@ -128,7 +144,23 @@
       "prd_effective_manifest_verified": false,
       "prd_execution_profile_registered": false,
       "prd_connection_bindings_verified": false,
-      "prd_data_execution_verified": false
+      "prd_data_execution_verified": false,
+      "native_forward_revalidation": {
+        "run": "50351888113",
+        "conclusion": "SUCCESS",
+        "manager": "e7d625f2a8b94e66b8b94be3f2986b333efee2d8",
+        "issue": 563,
+        "proof_url": "https://github.com/PedroMglo/Airflow-Management/issues/563#issuecomment-7848506563",
+        "initial_candidate_pass_marker": true,
+        "operational_pre_ready": false,
+        "operational_matrix_status": "BLOCKED",
+        "manifest_pr": 565,
+        "manifest_pr_head": "c74836ba1d2af5efc36e96e252ad5f6153b25d6f",
+        "manifest_pr_state": "OPEN_BEHIND",
+        "new_dispatches": 1,
+        "pinned_sha_or_reactivate_used": false,
+        "merge_performed": false
+      }
     },
     {
       "project_id": "home-climate",
@@ -221,11 +253,12 @@
   "actions_completed_by_casa": [
     "Four consumer release refs and draft PRs created at exact existing commits; no new source commit or changes to main/air-dev",
     "Telemetry runtime qualification request attached to existing issue512",
-    "Native desired DEV selections, candidate matrices, project registry and production profile/credential absence checked"
+    "Native desired DEV selections, candidate matrices, project registry and production profile/credential absence checked",
+    "After DEV PASS/publication complete and window checks, one native forward per Electricity/Water reused existing issues/PRs and renewed candidate proofs on e7d625f; no merge or task activation"
   ],
   "actions_not_taken": [
     "No production manifest selection, code merge, task activation, data modification, credential issuance or legacy retirement",
     "No duplicate PG provisioning",
-    "No forward dispatch while GitOps/child request discovery window remains active"
+    "No forward while GitOps mutation/publication was pending; no repeat dispatch after the two successful validations"
   ]
 }
