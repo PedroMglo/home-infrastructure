@@ -1,0 +1,79 @@
+# Casa — passagem dos cinco consumidores a PRD
+
+A prioridade é promover os cinco consumidores existentes sem desenvolver novos
+casos de uso, sem reativar PIF e sem deslocar o coletor E-REDES cloud.
+
+## Situação confirmada
+
+Snapshot administrativo: Airflow-Management 93ea148; seguimento pós-cert-only
+e7d625f. Nenhum dos cinco tem qualificação operacional PRD confirmada. Registo
+administrativo, contratos, CI de fonte, recursos entregues e dados publicados
+são etapas diferentes. Os nomes de Connections e bases no JSON são pedidos,
+não bindings físicos verificados de produção.
+
+| Consumidor | Release do código preparada | Falta específica |
+|---|---|---|
+| Telemetry | [#8](https://github.com/PedroMglo-Labs/home-telemetry/pull/8), 07358c0 | CA DEV: custódia da recuperação, policy/alias, trust/HBA, CSR e emissão; origens legacy/Recorder e energy_feed autorizados; runtime 079 qualificado para PRD |
+| Eletricidade | [#10](https://github.com/PedroMglo-Labs/home-electricity/pull/10), aedc468 | Selecionar/qualificar a revisão DEV nova (#628); OneDrive/rclone e recursos; Core/inventário/faturação e Telemetry para os fluxos correspondentes; qualificação de custos #9 |
+| Água | [#8](https://github.com/PedroMglo-Labs/home-water/pull/8), 8c3f209 | Selecionar/qualificar a revisão DEV nova (#565); recursos PostgreSQL e Core/faturação; avaliar drafts #2/#6/#7 e cobertura/isolamento de leakage |
+| Clima | [#4](https://github.com/PedroMglo-Labs/home-climate/pull/4), aa0926c | Perfis, runtime, base/grants/refs; pares ambientais e cobertura reais, qualificação #3 |
+| Disponibilidade | [#4](https://github.com/PedroMglo-Labs/home-device-health/pull/4), ddc853e | Perfis, runtime, base/grants/refs; cobertura e interpretação de disponibilidade, qualificação #3 |
+
+Todos os PRs de release estão em rascunho. Os quatro criados nesta fase congelam
+commits já existentes: não modificam air-dev/main, não integram os drafts de
+qualificação excluídos e não ativam DAGs. A candidata pode ter de mudar após
+essas revisões; nesse caso, qualificar a revisão final em DEV. Não integrar
+código incompleto apenas para alterar o nome da branch.
+
+Telemetry tem seis recursos PostgreSQL DEV provisionados (run 50038207759).
+Os recibos CONNECT foram conferidos na hora própria e exigem nova verificação
+de validade no consumo. Não comprovam TLS pelo worker nem grants de schema.
+Os outros quatro ainda não têm provisão PG verificada pela Casa.
+
+## Frentes que avançam em paralelo
+
+1. **Airflow-Management:** registo PRD dos quatro restantes no [#663](https://github.com/PedroMglo/Airflow-Management/pull/663), ligado ao #512 já autorizado; preparar perfis, metadados, runtimes e bindings pelos contratos de cada consumidor. O #663 está draft/CI PASS, não autoriza recursos nem seleciona releases. Os quatro contratos python sem imagem precisam de binding imutável; não substituir isso por instalação em parsing/tasks. Para Telemetry, revisar a elegibilidade da imagem exata e a proposta de exceção PRD já entregue, sem herdar DEV/Casa.
+2. **PostgreSQL Manager:** fechar a custódia e revisão CA/policy/trust DEV; reconciliar bases, roles, schemas, SQL releases e grants propostos dos cinco para PRD. Inventário JSON enviado para reconciliar com #27/#31 antes de criar PRs. A autoridade PRD observada em d9272604 ainda não tem registos específicos destes consumidores. Não repetir o lote Telemetry DEV.
+3. **Casa:** revisão do código e das qualificações pendentes, referências/coverage dos produtos, source generation/freeze e contratos por ambiente. Revalidar os pedidos nativos #628/#565 depois da janela corrente; não substituir PRs ou disparar em duplicado. O #630 Home Core tem owner PG e é reservado à sua sessão.
+4. **Plataforma e Casa:** tornar verificável a prova DEV do mesmo SHA no host PRD pelo mecanismo protegido que o manager prepara. A implementação atual ainda depende de Docker/API/recibo locais no host DEV. Não copiar credenciais nem fabricar recibos para ultrapassar o gate.
+
+A preparação administrativa e as revisões de todos os consumidores não têm de
+esperar que Telemetry finalize. A ativação segue as dependências reais de cada
+fluxo: ingestão dos originais OneDrive pode ser qualificada separadamente das
+publicações dependentes de Core/Telemetry. A faturação Água e a análise de
+leakage só podem ser consideradas independentes depois da avaliação do draft
+que propõe essa separação e dos testes correspondentes.
+
+Home Core é um pré-requisito partilhado já em revisão no manager (#630), não
+um sexto repo criado por esta tarefa nem uma autorização de acesso. Não usar
+schemas ou foreign tables transversais como substituto de publicações/refs
+autorizadas. DEV e PRD mantêm instâncias e bindings próprios, com nomes de bases
+canónicos; não copiar certificados ou grants entre ambientes.
+
+## Sequência para declarar produção completa
+
+- Preparar e rever registos, perfis, runtimes e escopos PG em paralelo.
+- Concluir contratos/recursos e qualificação DEV efetiva na revisão final de cada
+  consumidor; reconciliar os dados e os produtos condicionados.
+- Publicar main preservando a identidade exigida pelo fluxo. Se um merge gerar
+  outro SHA, qualificar esse SHA em DEV antes da promoção PRD.
+- Selecionar a release e entregar recursos PRD pelos pedidos nativos, depois
+  provar PRE/POST, runtime/código efetivos e disponibilidade no worker.
+- Executar ativação faseada com reconciliação, incremental/reexecução, qualidade,
+  permissões negativas, Assets após commit, lineage real, alertas, recuperação,
+  desempenho e rollback. Fechar por evidência, não por containers ou CI ativos.
+- Retirar o consumidor Casa antigo e as dependências PIF no Git/local apenas
+  após paridade, recuperação e cutover autorizado. Preservar dados, histórico,
+  HA/Recorder/VM e coletor E-REDES cloud; não ampliar a recolha E-REDES.
+
+## Evidências e owners
+
+O JSON adjacente fixa SHAs, Connections declaradas, PRs e lacunas de binding.
+Owner do código: PedroMglo-Labs, coordenação Casa. Plataforma/deployments:
+sessão Airflow-Management. PostgreSQL/PKI/catálogo: sessão PostgreSQL Manager.
+Decisões administrativas protegidas: identidade humana e revisão nativas,
+conforme AGENTS.md do manager.
+
+Relatórios DEV consultados: #509, #627, #563, #434 e #435. Somente Telemetry
+está registado para PRD no snapshot; #556/#560 referem o scaffold f299 e não uma
+release funcional. Nenhum merge, task ou mutação de dados foi executado pela Casa.

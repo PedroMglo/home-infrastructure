@@ -1,0 +1,231 @@
+{
+  "scope": "CASA_FIVE_CONSUMERS_PRODUCTION_READINESS",
+  "observed_date": "2026-12-18",
+  "manager_snapshot": "93ea14842efc1305c3865669216804ad885f2338",
+  "manager_followup": "e7d625f2a8b94e66b8b94be3f2986b333efee2d8",
+  "project_registration_proposal": {
+    "issue": 512,
+    "remaining_four_pr": 663,
+    "state": "DRAFT_CI_PASS_NOT_MERGED"
+  },
+  "binding_evidence_rule": "Connections and canonical databases listed are requests or proposed targets, not verified production bindings. No host/IP/private physical fingerprint or credential material included.",
+  "projects": [
+    {
+      "project_id": "home-telemetry",
+      "database": "home_telemetry",
+      "source_sha": "07358c0e17a30083ca66a0ff36b48671d5c32306",
+      "main_sha": "f299983f20e47a6498276ed688240825d4e2c01e",
+      "dev_selected_sha": "07358c0e17a30083ca66a0ff36b48671d5c32306",
+      "dev_issue": 509,
+      "release_pr": 8,
+      "release_url": "https://github.com/PedroMglo-Labs/home-telemetry/pull/8",
+      "pending_source_prs": [],
+      "requested_connections": [
+        "home_telemetry_postgres_raw",
+        "home_telemetry_postgres_dbt",
+        "home_telemetry_legacy_iot_read",
+        "home_telemetry_recorder_read",
+        "home_telemetry_energy_feed"
+      ],
+      "pg_requests": "requests/hometelemetry/",
+      "pg_dev_provisioning": "SIX_VERIFIED_RUN_50038207759",
+      "blocked_sources": [
+        "Authorized legacy/Recorder snapshot or binding",
+        "Reviewed energy feed schema, publisher and grants"
+      ],
+      "runtime": "home-telemetry-py312-v2",
+      "runtime_status": "IMAGE_079_NOT_PRODUCTION_ALLOWED",
+      "registration_prd": true,
+      "source_owner": "PedroMglo-Labs; Casa consumer coordination",
+      "release_state": "OPEN_DRAFT",
+      "dev_operational_qualification": false,
+      "prd_effective_manifest_verified": false,
+      "prd_execution_profile_registered": false,
+      "prd_connection_bindings_verified": false,
+      "prd_data_execution_verified": false
+    },
+    {
+      "project_id": "home-electricity",
+      "database": "home_electricity",
+      "source_sha": "aedc4683c78aa1ef34b3fabceb7e85deafb5bb17",
+      "main_sha": "6aaf054a8c2704b1674aa2e786a97997a5ee7397",
+      "dev_selected_sha": "06edee47a4714cecac3700ab3505e844ac5b6302",
+      "dev_issue": 627,
+      "manager_selection_pr": 628,
+      "release_pr": 10,
+      "release_url": "https://github.com/PedroMglo-Labs/home-electricity/pull/10",
+      "pending_source_prs": [
+        9
+      ],
+      "requested_connections": [
+        "home_electricity_inventory_core_reader",
+        "home_electricity_inventory_core_projector",
+        "home_electricity_inventory_postgres",
+        "home_electricity_eredes_raw",
+        "home_electricity_mesh_federation",
+        "home_electricity_mesh_consumption",
+        "home_electricity_eredes_dbt",
+        "home_electricity_grid_publication",
+        "home_electricity_postgres_dbt",
+        "home_electricity_billing_writer",
+        "home_electricity_core_reference_reader",
+        "home_electricity_core_reference_writer",
+        "home_electricity_cost_publisher"
+      ],
+      "pg_requests": "requests/homeelectricity/",
+      "pg_dev_provisioning": "NOT_VERIFIED_BY_CASA",
+      "blocked_sources": [
+        "Dedicated OneDrive OAuth delivery and rclone binding",
+        "Home Core identities/references for inventory and billing",
+        "Telemetry energy publications for mesh consumption",
+        "Qualified grid import, tariffs/invoices and cost scopes"
+      ],
+      "runtime": "home-electricity-py312-v1",
+      "runtime_status": "PYTHON_CONTRACT_REQUIRES_IMMUTABLE_CENTRAL_BINDING",
+      "registration_prd": false,
+      "source_owner": "PedroMglo-Labs; Casa consumer coordination",
+      "release_state": "OPEN_DRAFT",
+      "dev_operational_qualification": false,
+      "prd_effective_manifest_verified": false,
+      "prd_execution_profile_registered": false,
+      "prd_connection_bindings_verified": false,
+      "prd_data_execution_verified": false
+    },
+    {
+      "project_id": "home-water",
+      "database": "home_water",
+      "source_sha": "8c3f2092de086618b212e8871d02dae6c77a7191",
+      "main_sha": "dc4d49f5ab0d430c3eca7aee1aabccd76d79fbc1",
+      "dev_selected_sha": "774a8c9eed04f7adc890044714606ec624c63132",
+      "dev_issue": 563,
+      "manager_selection_pr": 565,
+      "release_pr": 8,
+      "release_url": "https://github.com/PedroMglo-Labs/home-water/pull/8",
+      "pending_source_prs": [
+        2,
+        6,
+        7
+      ],
+      "requested_connections": [
+        "home_water_postgres_dbt",
+        "home_water_billing_writer",
+        "home_water_core_reference_reader",
+        "home_water_core_reference_writer"
+      ],
+      "pg_requests": "requests/homewater/",
+      "pg_dev_provisioning": "NOT_VERIFIED_BY_CASA",
+      "blocked_sources": [
+        "Home Core identities/references and reviewed billing inputs",
+        "Telemetry water coverage/leak qualification; source PR7 proposes separating this from billing",
+        "Inventory source PR2 and managed FK source PR6 need review"
+      ],
+      "runtime": "home-water-py312-v1",
+      "runtime_status": "PYTHON_CONTRACT_REQUIRES_IMMUTABLE_CENTRAL_BINDING",
+      "registration_prd": false,
+      "source_owner": "PedroMglo-Labs; Casa consumer coordination",
+      "release_state": "OPEN_DRAFT",
+      "dev_operational_qualification": false,
+      "prd_effective_manifest_verified": false,
+      "prd_execution_profile_registered": false,
+      "prd_connection_bindings_verified": false,
+      "prd_data_execution_verified": false
+    },
+    {
+      "project_id": "home-climate",
+      "database": "home_climate",
+      "source_sha": "aa0926c4c834d08b5a4e48cffe2bef0f94e27eb2",
+      "main_sha": "095c1ad023e0fdd2f76b46835f770d1e69ac86af",
+      "dev_selected_sha": "aa0926c4c834d08b5a4e48cffe2bef0f94e27eb2",
+      "dev_issue": 434,
+      "release_pr": 4,
+      "release_url": "https://github.com/PedroMglo-Labs/home-climate/pull/4",
+      "pending_source_prs": [
+        3
+      ],
+      "requested_connections": [
+        "home_climate_postgres_dbt"
+      ],
+      "pg_requests": null,
+      "pg_dev_provisioning": "NOT_VERIFIED_BY_CASA",
+      "blocked_sources": [
+        "Authorized local projections and qualified real temperature/humidity pairs",
+        "Coverage qualification proposed in source PR3"
+      ],
+      "runtime": "home-climate-py312-v1",
+      "runtime_status": "PYTHON_CONTRACT_REQUIRES_IMMUTABLE_CENTRAL_BINDING",
+      "registration_prd": false,
+      "source_owner": "PedroMglo-Labs; Casa consumer coordination",
+      "release_state": "OPEN_DRAFT",
+      "dev_operational_qualification": false,
+      "prd_effective_manifest_verified": false,
+      "prd_execution_profile_registered": false,
+      "prd_connection_bindings_verified": false,
+      "prd_data_execution_verified": false
+    },
+    {
+      "project_id": "home-device-health",
+      "database": "home_device_health",
+      "source_sha": "ddc853e3d03551587c451acd6e9810b667736f57",
+      "main_sha": "12374506b1377851d00a62e3145f68ad46cadeb2",
+      "dev_selected_sha": "ddc853e3d03551587c451acd6e9810b667736f57",
+      "dev_issue": 435,
+      "release_pr": 4,
+      "release_url": "https://github.com/PedroMglo-Labs/home-device-health/pull/4",
+      "pending_source_prs": [
+        3
+      ],
+      "requested_connections": [
+        "home_device_health_postgres_dbt"
+      ],
+      "pg_requests": null,
+      "pg_dev_provisioning": "NOT_VERIFIED_BY_CASA",
+      "blocked_sources": [
+        "Authorized local projections and real device availability coverage",
+        "Reliability qualification proposed in source PR3"
+      ],
+      "runtime": "home-device-health-py312-v1",
+      "runtime_status": "PYTHON_CONTRACT_REQUIRES_IMMUTABLE_CENTRAL_BINDING",
+      "registration_prd": false,
+      "source_owner": "PedroMglo-Labs; Casa consumer coordination",
+      "release_state": "OPEN_DRAFT",
+      "dev_operational_qualification": false,
+      "prd_effective_manifest_verified": false,
+      "prd_execution_profile_registered": false,
+      "prd_connection_bindings_verified": false,
+      "prd_data_execution_verified": false
+    }
+  ],
+  "shared_dependencies": [
+    {
+      "id": "postgres-ca-dev",
+      "owner": "PostgreSQL Manager session",
+      "state": "CA_AND_BACKUP_PREPARED_RECOVERY_CUSTODY_POLICY_TRUST_CSR_PENDING"
+    },
+    {
+      "id": "home-core",
+      "owner": "PostgreSQL Manager session",
+      "manager_registration_pr": 630,
+      "state": "SHARED_DEPENDENCY_REGISTRATION_REVIEW_PENDING_NO_BINDING_INFERRED"
+    },
+    {
+      "id": "dev-prd-proof-transport",
+      "owner": "Airflow-Management session",
+      "state": "PROTECTED_WORKFLOW_PROPOSAL_UNDER_PREPARATION_NOT_OPERATIONAL"
+    },
+    {
+      "id": "runtime-and-profiles",
+      "owner": "Airflow-Management via native requests and human administrative review",
+      "state": "ALL_FIVE_PRODUCTION_QUALIFICATION_PENDING"
+    }
+  ],
+  "actions_completed_by_casa": [
+    "Four consumer release refs and draft PRs created at exact existing commits; no new source commit or changes to main/air-dev",
+    "Telemetry runtime qualification request attached to existing issue512",
+    "Native desired DEV selections, candidate matrices, project registry and production profile/credential absence checked"
+  ],
+  "actions_not_taken": [
+    "No production manifest selection, code merge, task activation, data modification, credential issuance or legacy retirement",
+    "No duplicate PG provisioning",
+    "No forward dispatch while GitOps/child request discovery window remains active"
+  ]
+}
