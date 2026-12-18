@@ -125,6 +125,20 @@
         "diff": "Only commit_sha of the existing DEV manifest",
         "human_review_requested": true,
         "merged_by_casa": false
+      },
+      "manifest_merge_readback": {
+        "pull_request": 628,
+        "state": "MERGED",
+        "merged_at": "2026-12-18T18:02:54Z",
+        "merge_commit": "5e8746c4c797dd78ff4c8600bef7e0dd850cf89d",
+        "final_head": "e2d12101df38621eebbaeb8f3e2da53f544d7f2c",
+        "deployment_check": "SUCCESS",
+        "platform_required": "SUCCESS",
+        "final_diff_reviewed": "Only commit_sha from06edee47 to aedc4683 in DEV manifest",
+        "selected_source_sha": "aedc4683c78aa1ef34b3fabceb7e85deafb5bb17",
+        "rollout_result": "PENDING_NATIVE_WORKFLOWS",
+        "resources_or_runtime_delivery_inferred": false,
+        "production_activation_inferred": false
       }
     },
     {
@@ -300,5 +314,6 @@
     "No production manifest selection, code merge, task activation, data modification, credential issuance or legacy retirement",
     "No duplicate PG provisioning",
     "No forward while GitOps mutation/publication was pending; no repeat dispatch after the two successful validations"
-  ]
+  ],
+  "next_administrative_step": "Wait for native main CI and rollout receipts after628; revalidate Water565 against the resulting snapshot before human integration. No duplicate dispatch."
 }

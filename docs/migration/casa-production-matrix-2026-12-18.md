@@ -120,3 +120,21 @@ os dois links para rever/integrar no GitHub, conforme AGENTS.md. Nenhum merge fo
 executado pela Casa. A decisão seleciona apenas as versões DEV; não concede
 recursos nem qualificação operacional/produção. Não repetir refresh enquanto
 aguardamos esta decisão; revalidar o estado se houver nova alteração da base.
+
+## Eletricidade DEV integrada pelo proprietário
+
+O proprietário confirmou merge; a API verificou #628 MERGED às18:02:54 UTC,
+merge5e8746c4c797dd78ff4c8600bef7e0dd850cf89d. O HEAD final foi e2d12101,
+após nova sincronização nativa anterior à integração, com deployment e
+platform-required SUCCESS. A revisão do diff final e do manifesto integrado
+confirmou apenas06ed→aedc468, com os oito campos e source air-dev preservados.
+
+O manifesto desejado DEV de Eletricidade seleciona agora a versão atual.
+Isso não comprova recursos, runtime, rollout ou dados operacionais. Os workflows
+nativos da revisão nova estavam em fila no primeiro readback. A Casa não
+lançou dispatch duplicado, não fez merge ou executou DAGs.
+
+Água #565 permaneceu OPEN e não foi integrado por esta decisão. Aguardar os
+resultados/recibos da primeira integração e revalidar a proposta na nova base
+antes do segundo merge. O manager foi notificado e acompanha o rollout e os
+bloqueios de perfis/metadados/runtimes dos consumidores.
