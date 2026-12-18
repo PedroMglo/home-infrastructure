@@ -1097,7 +1097,7 @@
     "No duplicate PostgreSQL provisioning or concurrent authority change during the Home Core66 window.",
     "No duplicate DEV forward, runtime build or manual closing of historical native Water565 request."
   ],
-  "next_administrative_step": "PG serializes the shared issuer: Knowledge then the two authorized Telemetry certificates and backup. Casa has independently verified13+12 permission proposal scope. Continue native resource preparation for five consumers while Manager recovers DEV; live Connections/mounts await stable receipt and lock release. Certificates, grants, sources and runtime admission are not yet all delivered.",
+  "next_administrative_step": "PG owns shared issuer and consolidated Airflow lane after recovery44a3 PASS. Telemetry13 schema/ACL proposal is published privately in draft11 with native plan19/40 and sourceCI PASS, awaiting independent review before integration/selection. Prepare exact profile695 review and current binding/resource decisions; deliver certificates, network, grants and actual runtime resources before declaring point2 complete.",
   "postgres_water_registration_proposal": {
     "repository": "PedroMglo/postgresql-dev-authority",
     "pull_request": 116,
@@ -1285,6 +1285,23 @@
       "result": "PASS_OFFLINE_PROPOSALS_ONLY",
       "live_permissions_delivered": false,
       "publication_schemas_energy_feed_and_legacy_sources_included": false
+    },
+    "telemetry_schema_foundation_source": {
+      "pr": 11,
+      "repository": "PedroMglo-Labs/home-telemetry",
+      "head": "af0833f00e9579851a999cccd3faaa9a19ee477d",
+      "base": "b0119d1090eb482d0df3fdb34d553018716ee245",
+      "state": "DRAFT_CLEAN_SOURCE_CI_PASS_OPERATOR_REVIEW_PENDING",
+      "source_ci_run": 50413235592,
+      "new_files": 13,
+      "existing_base_requests_preserved": 6,
+      "native_plan_nodes": 19,
+      "native_plan_dependencies": 40,
+      "native_pin": "c599b7dd8ad1ec6ed251bb72b19e484debca1fe9",
+      "native_schema_request_plan": "PASS_OFFLINE_SCOPE_ONLY",
+      "secret_scan": "PASS",
+      "air_dev_manifest_or_live_sql_changed": false,
+      "later_select_phase_included": false
     }
   },
   "bounded_connection_scenarios": {
@@ -1295,10 +1312,11 @@
     "ordinary_cluster_or_production_capacity_qualified": false
   },
   "manager_operational_readback": {
-    "state": "ROLLED_BACK_PAUSED_RECOVERY_OWNED_BY_MANAGER",
-    "failed_run": 50408576329,
-    "cause": "StaleAdministrativeSnapshot after concurrent administrative main changes",
-    "next_action": "Owner performs native DEV recovery under lock; freeze administrative merges/dispatches until receipt readback",
-    "production_operation_inferred": false
+    "state": "RECOVERED_PASS_PUBLICATION_COMPLETE_REPORTED_BY_OWNER",
+    "effective_revision": "44a3bcf355397739bab62d665ccd6e292b5983d6",
+    "active_dag_runs": 0,
+    "observed_dags": 2,
+    "observed_dags_are_paused_synthetic_only": true,
+    "consumer_delivery_inferred": false
   }
 }
