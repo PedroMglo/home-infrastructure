@@ -2,7 +2,7 @@
   "scope": "CASA_FIVE_CONSUMERS_PRODUCTION_READINESS",
   "observed_date": "2026-12-18",
   "manager_snapshot": "93ea14842efc1305c3865669216804ad885f2338",
-  "manager_followup": "95d955677ba0bcc34e8d875fb121520ecd217c8c",
+  "manager_followup": "d522777aac2ae29455e46bb28ee0b83aaf0c6d7c",
   "project_registration_proposal": {
     "issue": 512,
     "remaining_four_pr": 663,
@@ -49,7 +49,7 @@
       "database": "home_electricity",
       "source_sha": "aedc4683c78aa1ef34b3fabceb7e85deafb5bb17",
       "main_sha": "6aaf054a8c2704b1674aa2e786a97997a5ee7397",
-      "dev_selected_sha": "06edee47a4714cecac3700ab3505e844ac5b6302",
+      "dev_selected_sha": "aedc4683c78aa1ef34b3fabceb7e85deafb5bb17",
       "dev_issue": 627,
       "manager_selection_pr": 628,
       "release_pr": 10,
@@ -136,7 +136,7 @@
         "platform_required": "SUCCESS",
         "final_diff_reviewed": "Only commit_sha from06edee47 to aedc4683 in DEV manifest",
         "selected_source_sha": "aedc4683c78aa1ef34b3fabceb7e85deafb5bb17",
-        "rollout_result": "PENDING_NATIVE_WORKFLOWS",
+        "rollout_result": "DEV_MANAGER_PASS_SOURCE_RETAINED_EXECUTION_PROFILE_NOT_PROVISIONED_AT_5E8746",
         "resources_or_runtime_delivery_inferred": false,
         "production_activation_inferred": false
       },
@@ -161,6 +161,11 @@
           "path": "/home/pmglo/Projects/home-electricity-runtime-coverage",
           "retention": "Retain until source review, integration and rollback decision; no automatic deletion"
         }
+      },
+      "runtime_profile_proposal": {
+        "pull_request": 695,
+        "state": "DRAFT_CI_PASS_NOT_MERGED",
+        "immutable_runtime_pending": true
       }
     },
     {
@@ -168,9 +173,9 @@
       "database": "home_water",
       "source_sha": "77e31f8e64e1876491444ad326c377f67eb63137",
       "main_sha": "dc4d49f5ab0d430c3eca7aee1aabccd76d79fbc1",
-      "dev_selected_sha": "774a8c9eed04f7adc890044714606ec624c63132",
-      "dev_issue": 563,
-      "manager_selection_pr": 565,
+      "dev_selected_sha": "77e31f8e64e1876491444ad326c377f67eb63137",
+      "dev_issue": 699,
+      "manager_selection_pr": 701,
       "release_pr": 8,
       "release_url": "https://github.com/PedroMglo-Labs/home-water/pull/8",
       "pending_source_prs": [
@@ -253,7 +258,7 @@
         "project_id_runtime_image_lock_consistency": "PASS",
         "source_ci": "SUCCESS",
         "business_code_or_data_changed": false,
-        "selected_for_deployment": false,
+        "selected_for_deployment": true,
         "source_commit_signed": false,
         "source_signature_waiver": "Per-command commit.gpgsign=false authorized by consumer AGENTS; hooks retained",
         "worktree_storage": {
@@ -298,8 +303,41 @@
         "platform_required": "SUCCESS",
         "diff": "Only source commit_sha of one existing DEV manifest",
         "operational_qualification_inferred": false,
-        "selected_for_deployment": false,
-        "human_integration_pending": true
+        "selected_for_deployment": true,
+        "human_integration_pending": false,
+        "state": "MERGED",
+        "merge_commit": "d522777aac2ae29455e46bb28ee0b83aaf0c6d7c",
+        "merged_at": "2026-12-18T19:17:51Z",
+        "manager_gitops_run": "50369979991",
+        "manager_gitops_conclusion": "SUCCESS",
+        "manager_dev_receipt": "PASS",
+        "publication_pending": false,
+        "effective_consumer_enabled": false,
+        "consumer_pre_03": "NOT_VERIFIED",
+        "consumer_pre_03_detailed_reason": "NOT_YET_REPRODUCED",
+        "resource_reconcile_run": "50369979983",
+        "resource_reconcile_dev": "IN_PROGRESS",
+        "resource_reconcile_prd": "FAILURE"
+      },
+      "pg_scope_readback": {
+        "owner": "PostgreSQL Manager session",
+        "scope": "OFFLINE_ONLY",
+        "source": "77e31f8e64e1876491444ad326c377f67eb63137",
+        "requests_unchanged_from": "8c3f2092de086618b212e8871d02dae6c77a7191",
+        "requests": 42,
+        "dependencies": 85,
+        "types": {
+          "database": 1,
+          "roles": 7,
+          "schemas": 8,
+          "extensions": 1,
+          "access": 24,
+          "foreign_keys": 1
+        },
+        "native_compiler_pin": "c599b7dd8ad1ec6ed251bb72b19e484debca1fe9",
+        "binding_proposal": "PRIVATE_OFFLINE_NOT_AUTHORIZED_OR_DISCOVERED",
+        "previous_8c_pg_batch_found": false,
+        "policy_window_dependency": "Home Core PostgreSQL DEV PR66"
       }
     },
     {
@@ -396,7 +434,9 @@
         "operational_qualification_inferred": false,
         "selected_for_deployment": false,
         "human_integration_pending": true
-      }
+      },
+      "pg_scope_proposal": "docs/migration/derived-postgres-scope-2026-12-18.proposed.md",
+      "pg_capacity_limits": "PENDING_OPERATOR_REVIEW_NOT_INVENTED"
     },
     {
       "project_id": "home-device-health",
@@ -492,7 +532,9 @@
         "operational_qualification_inferred": false,
         "selected_for_deployment": false,
         "human_integration_pending": true
-      }
+      },
+      "pg_scope_proposal": "docs/migration/derived-postgres-scope-2026-12-18.proposed.md",
+      "pg_capacity_limits": "PENDING_OPERATOR_REVIEW_NOT_INVENTED"
     }
   ],
   "shared_dependencies": [
@@ -516,19 +558,35 @@
       "id": "runtime-and-profiles",
       "owner": "Airflow-Management via native requests and human administrative review",
       "state": "ALL_FIVE_PRODUCTION_QUALIFICATION_PENDING"
+    },
+    {
+      "id": "postgres-dev-connection-capacity",
+      "owner": "PostgreSQL Manager operator; Casa scope review",
+      "state": "CONTRACT_MAXIMA_REVIEW_REQUIRED_NOT_MEASURED_CONCURRENCY",
+      "readback_reference": "https://github.com/PedroMglo/PostgresSQL-Manager/issues/27#issuecomment-7848411880",
+      "regular_connection_budget": 97,
+      "existing_assigned": 68,
+      "home_core_increment": 12,
+      "water_contract_increment": 12,
+      "electricity_contract_increment": 20,
+      "projected_total_before_climate_health": 112,
+      "excess_before_climate_health": 15,
+      "capacity_change_authorized_or_applied": false
     }
   ],
   "actions_completed_by_casa": [
-    "Four consumer release refs and draft PRs created at exact existing commits; no new source commit or changes to main/air-dev",
-    "Telemetry runtime qualification request attached to existing issue512",
-    "Native desired DEV selections, candidate matrices, project registry and production profile/credential absence checked",
-    "After DEV PASS/publication complete and window checks, one native forward per Electricity/Water reused existing issues/PRs and renewed candidate proofs on e7d625f; no merge or task activation",
-    "Prepared and published three immutable official dbt Docker v2 consumer contracts with unchanged locks; native schema/ID/hash checks PASS and source CI SUCCESS, all draft pending manager686 review"
+    "Prepared five frozen production release drafts; no main promotion. Three dbt release drafts predate the final runtime source and remain outdated.",
+    "Attached Telemetry production runtime qualification request to the existing authorized manager issue512.",
+    "Reviewed source contracts and submitted one native DEV forward per final Docker v2 source; native proposals699/697/696 and manifests701/700/698 generated.",
+    "Integrated three authorized consumer Docker v2 source PRs into air-dev after central catalog/profile review; unchanged locks and native schema checks PASS, source CI SUCCESS.",
+    "Verified owner merges of administrative manifests628 and701; no manager administrative merge by Casa.",
+    "Prepared Electricity draft11 to correct seven-DAG required_by coverage; no selection pending immutable image.",
+    "Prepared scope-only PostgreSQL review for Climate/Health without live requests, authority changes, limits, secrets or DDL."
   ],
   "actions_not_taken": [
-    "No production manifest selection, code merge, task activation, data modification, credential issuance or legacy retirement",
-    "No duplicate PG provisioning",
-    "No forward while GitOps mutation/publication was pending; no repeat dispatch after the two successful validations"
+    "No production manifest selection by Casa, main promotion, task activation, data modification, credential issuance or legacy retirement.",
+    "No duplicate PostgreSQL provisioning or concurrent authority change during the Home Core66 window.",
+    "No duplicate DEV forward, runtime build or manual closing of historical native Water565 request."
   ],
-  "next_administrative_step": "Review Water701 first, then readback and native CI/base revalidation before Climate700 and Health698; coordinate window with Manager, no Engineering merges or duplicate forwards. Old Water565 remains in native successor lifecycle."
+  "next_administrative_step": "Wait for DEV resource reconciliation50369979983 to become terminal and confirm no mutation window; revalidate current main/head/diff/native checks of Climate700 before human review. Device Health698 follows its rollout and native base revalidation. Water565 remains in native successor lifecycle."
 }

@@ -5,8 +5,8 @@ casos de uso, sem reativar PIF e sem deslocar o coletor E-REDES cloud.
 
 ## Situação confirmada
 
-Snapshot administrativo: Airflow-Management 93ea148; seguimento pós-cert-only
-e7d625f. Nenhum dos cinco tem qualificação operacional PRD confirmada. Registo
+Estado atual: Airflow-Management d522777, após integração de Água #701.
+As secções cronológicas abaixo preservam os snapshots anteriores. Nenhum dos cinco tem qualificação operacional PRD confirmada. Registo
 administrativo, contratos, CI de fonte, recursos entregues e dados publicados
 são etapas diferentes. Os nomes de Connections e bases no JSON são pedidos,
 não bindings físicos verificados de produção.
@@ -14,10 +14,10 @@ não bindings físicos verificados de produção.
 | Consumidor | Release do código preparada | Falta específica |
 |---|---|---|
 | Telemetry | [#8](https://github.com/PedroMglo-Labs/home-telemetry/pull/8), 07358c0 | CA DEV: custódia da recuperação, policy/alias, trust/HBA, CSR e emissão; origens legacy/Recorder e energy_feed autorizados; runtime 079 qualificado para PRD |
-| Eletricidade | [#10](https://github.com/PedroMglo-Labs/home-electricity/pull/10), aedc468 | Selecionar/qualificar a revisão DEV nova (#628); OneDrive/rclone e recursos; Core/inventário/faturação e Telemetry para os fluxos correspondentes; qualificação de custos #9 |
-| Água | [#8](https://github.com/PedroMglo-Labs/home-water/pull/8), 8c3f209 | Selecionar/qualificar a revisão DEV nova (#565); recursos PostgreSQL e Core/faturação; avaliar drafts #2/#6/#7 e cobertura/isolamento de leakage |
-| Clima | [#4](https://github.com/PedroMglo-Labs/home-climate/pull/4), aa0926c | Perfis, runtime, base/grants/refs; pares ambientais e cobertura reais, qualificação #3 |
-| Disponibilidade | [#4](https://github.com/PedroMglo-Labs/home-device-health/pull/4), ddc853e | Perfis, runtime, base/grants/refs; cobertura e interpretação de disponibilidade, qualificação #3 |
+| Eletricidade | [#10](https://github.com/PedroMglo-Labs/home-electricity/pull/10), aedc468 | Revisão aedc468 selecionada (#628), ainda sem execução; runtime imutável19ff e perfil #695 draft; OneDrive/rclone e recursos; Core/inventário/faturação e Telemetry para os fluxos correspondentes; qualificação de custos #9 |
+| Água | [#8](https://github.com/PedroMglo-Labs/home-water/pull/8), 8c3f209 | Revisão77e31f8 selecionada (#701), retida PRE-03; qualificação DEV e recursos PostgreSQL/Core/faturação; avaliar drafts #2/#6/#7 e cobertura/isolamento de leakage |
+| Clima | [#4](https://github.com/PedroMglo-Labs/home-climate/pull/4), aa0926c | Perfil e catálogo DEV integrados; selecionar Docker v2 (#700), base/grants/refs; pares ambientais e cobertura reais, qualificação #3 |
+| Disponibilidade | [#4](https://github.com/PedroMglo-Labs/home-device-health/pull/4), ddc853e | Perfil e catálogo DEV integrados; selecionar Docker v2 (#698), base/grants/refs; cobertura e interpretação de disponibilidade, qualificação #3 |
 
 Todos os PRs de release estão em rascunho. Os quatro criados nesta fase congelam
 commits já existentes: não modificam air-dev/main, não integram os drafts de
@@ -32,7 +32,7 @@ Os outros quatro ainda não têm provisão PG verificada pela Casa.
 
 ## Frentes que avançam em paralelo
 
-1. **Airflow-Management:** registo PRD dos quatro restantes no [#663](https://github.com/PedroMglo/Airflow-Management/pull/663), ligado ao #512 já autorizado; preparar perfis, metadados, runtimes e bindings pelos contratos de cada consumidor. O #663 está draft/CI PASS, não autoriza recursos nem seleciona releases. Os quatro contratos python sem imagem precisam de binding imutável; não substituir isso por instalação em parsing/tasks. Para Telemetry, revisar a elegibilidade da imagem exata e a proposta de exceção PRD já entregue, sem herdar DEV/Casa.
+1. **Airflow-Management:** registo PRD dos quatro restantes no [#663](https://github.com/PedroMglo/Airflow-Management/pull/663), ligado ao #512 já autorizado; preparar perfis, metadados, runtimes e bindings pelos contratos de cada consumidor. O #663 está draft/CI PASS, não autoriza recursos nem seleciona releases. Os três consumidores dbt já têm contratos Docker v2 e catálogo central; Eletricidade ainda precisa de runtime imutável; não substituir isso por instalação em parsing/tasks. Para Telemetry, revisar a elegibilidade da imagem exata e a proposta de exceção PRD já entregue, sem herdar DEV/Casa.
 2. **PostgreSQL Manager:** fechar a custódia e revisão CA/policy/trust DEV; reconciliar bases, roles, schemas, SQL releases e grants propostos dos cinco para PRD. Inventário JSON enviado para reconciliar com #27/#31 antes de criar PRs. A autoridade PRD observada em d9272604 ainda não tem registos específicos destes consumidores. Não repetir o lote Telemetry DEV.
 3. **Casa:** revisão do código e das qualificações pendentes, referências/coverage dos produtos, source generation/freeze e contratos por ambiente. Revalidar os pedidos nativos #628/#565 depois da janela corrente; não substituir PRs ou disparar em duplicado. O #630 Home Core tem owner PG e é reservado à sua sessão.
 4. **Plataforma e Casa:** tornar verificável a prova DEV do mesmo SHA no host PRD pelo mecanismo protegido que o manager prepara. A implementação atual ainda depende de Docker/API/recibo locais no host DEV. Não copiar credenciais nem fabricar recibos para ultrapassar o gate.
@@ -228,3 +228,44 @@ todas as restantes propriedades PASS. Nenhum host, role, capacidade, lock,
 SQL ou coletor cloud mudou. Novos hashes pedem novas decisões; o runtime Python
 sem imagem continua inelegível até a futura candidata imutável. Não selecionar
 este draft isoladamente nem alterar perfis para fingir aprovação dos novos DAGs.
+
+## Água #701 integrada e próxima revisão
+
+O proprietário integrou [#701](https://github.com/PedroMglo/Airflow-Management/pull/701)
+às19:17:51 UTC, merge d522777aac2ae29455e46bb28ee0b83aaf0c6d7c.
+A Casa confirmou o manifesto de oito campos: branch air-dev, source
+77e31f8e64e1876491444ad326c377f67eb63137, ambiente development e enabled=true
+como intenção administrativa. O HEAD ef623f0 tem os checks obrigatórios verdes.
+
+O GitOps nativo50369979991 terminou SUCCESS. O manager confirmou recibo DEV
+d522777 PASS, sem publicação pendente. O consumidor Água efetivo continua
+**enabled=false / PRE-03 NOT_VERIFIED**; a causa detalhada ainda não foi
+reproduzida. O sucesso do manager não prova entrega, execução ou paridade de Água.
+A reconciliação de recursos50369979983 ainda tem DEV em curso e PRD FAILURE.
+Não há novo dispatch ou merge da Casa durante essa janela.
+
+Clima #700 foi atualizado pela automação; a revisão humana só será encaminhada
+após a reconciliação DEV terminal e confirmação do HEAD/base/diff/checks atuais.
+Disponibilidade #698 vem depois do respetivo readback. Água #565 permanece no
+lifecycle nativo do sucessor; não será integrado ou fechado manualmente.
+
+O operador PG verificou offline os42 pedidos e85 dependências de Água77e,
+byte-idênticos a8c: uma base, sete roles, oito schemas, uma extensão,24 access
+e uma FK. Não encontrou lote antigo de8c ancorado. O binding candidato é privado
+e offline; revisão/CI da autoridade aguardam o lote Home Core #66, antes de
+qualquer descoberta. Isto não é aprovação nem provisão PostgreSQL.
+
+## Capacidade e escopos PostgreSQL dos derivados
+
+O [readback PG #27](https://github.com/PedroMglo/PostgresSQL-Manager/issues/27#issuecomment-7848411880)
+indica orçamento DEV de97 ligações regulares,68 atribuídas e incremento12 de
+Core. Os máximos pedidos de Água12 e Eletricidade20 levariam o total a112,
+**15 acima do orçamento antes de Clima/Disponibilidade**. São reservas contratuais,
+não concorrência medida. O operador revê o orçamento e os limites; não foram
+alargados max_connections, permissões ou capacidades pelo consumidor.
+
+A [proposta de escopo](derived-postgres-scope-2026-12-18.proposed.md) fixa as
+necessidades de Clima/Disponibilidade observáveis no código, preservando a origem
+nativa airflow_deployment. Não contém pedidos descobríveis, limites inventados,
+endpoints privados ou grants concedidos. Deve ser convertida nos contratos
+oficiais apenas após alinhamento do catálogo e da capacidade com o operador.
