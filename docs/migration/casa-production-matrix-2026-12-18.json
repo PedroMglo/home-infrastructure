@@ -235,7 +235,7 @@
         "attested_for_admission": false,
         "selected_for_deployment": false,
         "risk_decision_inferred": false,
-        "source_v2_preparation": "LOCAL_UNCOMMITTED_ONLY_IN_HOME_ELECTRICITY_RUNTIME_COVERAGE",
+        "source_v2_preparation": "PRIVATE_CONSUMER_DRAFT_PR14",
         "native_runtime_id_proposed": "home-electricity-py312-v2",
         "live_air_dev_changed": false,
         "admission_preparation_authorized_by_owner": true,
@@ -279,6 +279,22 @@
         "source_pr_ci": "SUCCESS",
         "native_fixture": "PASS",
         "deployment_requested_by_this_fix": false
+      },
+      "runtime_v2_candidate": {
+        "pr": 14,
+        "url": "https://github.com/PedroMglo-Labs/home-electricity/pull/14",
+        "state": "DRAFT_NOT_SELECTED",
+        "head": "ba203bbff5c257fa6921387afb11698a30b6284b",
+        "runtime_id": "home-electricity-py312-v2",
+        "type": "docker",
+        "manager_attestation_pr": 777,
+        "manager_attestation_revision": "61a3ece94ede53057be6469ea53e4f2d40b496dc",
+        "image": "sha256:0e5cd6f4d84d3bb8679c6ce9e18fc8ef1f6789067a30e1d029b34ce3d581a69c",
+        "lock_sha256": "19ff80497c43746dd1398e0cc483ebe9808edafe59c931a758848be1ec0ebcd0",
+        "required_by_count": 7,
+        "schema_validation": "PASS",
+        "secret_scan": "PASS",
+        "admission_or_deployment": false
       }
     },
     {
@@ -517,7 +533,7 @@
       "database": "home_climate",
       "source_sha": "dcf73e3f159b1543edee6b616b20bee6c7e2408d",
       "main_sha": "095c1ad023e0fdd2f76b46835f770d1e69ac86af",
-      "dev_selected_sha": "fab50ff19d56fa298e9d54406b3010708357caee",
+      "dev_selected_sha": "dcf73e3f159b1543edee6b616b20bee6c7e2408d",
       "dev_issue": 697,
       "release_pr": 4,
       "release_url": "https://github.com/PedroMglo-Labs/home-climate/pull/4",
@@ -615,7 +631,7 @@
       },
       "pg_scope_proposal": "docs/migration/derived-postgres-scope-2026-12-18.proposed.md",
       "pg_capacity_limits": "CANDIDATE2_FIXTURE_PASS_OPERATOR_BUDGET_AND_MARGIN_REVIEW_PENDING",
-      "manager_selection_pr": 700,
+      "manager_selection_pr": 767,
       "native_pg_foundation_proposal": {
         "pull_request": 6,
         "url": "https://github.com/PedroMglo-Labs/home-climate/pull/6",
@@ -713,6 +729,19 @@
         "platform_required": "SUCCESS",
         "human_review_requested": true,
         "operational_delivery_inferred": false
+      },
+      "portability_manifest_merge": {
+        "pr": 767,
+        "merge": "a076385f4e16e9dd139d3f2f230430bb2040341a",
+        "reviewed_head": "89500eabbd648ba56a66e1b1bb1832a941dcb6a2",
+        "native_owner_review": "APPROVED_ON_EXACT_HEAD",
+        "ci_run": 50401389609,
+        "ci_attempt": 2,
+        "deployment": "SUCCESS",
+        "platform_required": "SUCCESS",
+        "fresh_candidate_forward": 50404777140,
+        "integration": "Authorized GitHub connection after genuine owner native approval; no admin bypass",
+        "physical_resource_delivery_or_production": false
       }
     },
     {
@@ -992,7 +1021,7 @@
     "No duplicate PostgreSQL provisioning or concurrent authority change during the Home Core66 window.",
     "No duplicate DEV forward, runtime build or manual closing of historical native Water565 request."
   ],
-  "next_administrative_step": "Review Climate767 final source to unlock discovery of four native PG requests; retain Health762 until next rollout readback. PKI10 merged; operator owns discovery only, issuance separate.",
+  "next_administrative_step": "Readback Climate767/a076, then renew/select Health762 to expose PG requests. PG owns two PKI requests and permissions; Electricity runtime14 remains draft for native resource/admission flow.",
   "postgres_water_registration_proposal": {
     "repository": "PedroMglo/postgresql-dev-authority",
     "pull_request": 116,
