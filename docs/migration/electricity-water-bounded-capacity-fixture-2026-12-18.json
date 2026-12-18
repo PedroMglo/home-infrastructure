@@ -1,0 +1,268 @@
+{
+  "scope": "CASA_BOUNDED_SYNTHETIC_CONNECTION_SCENARIOS",
+  "date": "2026-12-18",
+  "status": "PASS",
+  "run_id": "casa-capacity-d01f9045",
+  "source": {
+    "home-electricity": {
+      "head": "c5c7a383164135924330611684a759238669a6e4",
+      "tree": "2f1c495dfe9c8fe1061f011d69208965b7fa39be"
+    },
+    "home-water": {
+      "head": "e3f9bd8294b711485ef16d354f3395c2fbc95ce6",
+      "tree": "1cfd50e4d66c618a306f6927727bed03fa2a2683"
+    },
+    "home-climate": {
+      "head": "dd356f55be721508141680f2a8fbcbac974f7b5e",
+      "tree": "4620aaf50b8ce7cf64e458560112150eac09021c"
+    },
+    "home-device-health": {
+      "head": "df8e1839da4b5c051d044c609d55519a620c847c",
+      "tree": "1265755bed1efbea3648f7da1ddd0cd7b1401ae3"
+    }
+  },
+  "postgres_image": "pgvector/pgvector:pg18-bookworm@sha256:38681dc6eaf55308e2a4c6de392d131652dcfac70e1263e35cd9b5ea3fe39782",
+  "electricity_image": "sha256:0e5cd6f4d84d3bb8679c6ce9e18fc8ef1f6789067a30e1d029b34ce3d581a69c",
+  "dbt_image": "sha256:b5b70669f8b0249b99c2d43232ae16ffa2f258fb4235956918230f116b4810e4",
+  "runtime_admission_or_risk_decision": false,
+  "fixture_roles_and_databases_only": true,
+  "finite_limits": {
+    "dbt_each_role_and_database": 2,
+    "dlt_role": 4,
+    "dlt_fixture_database": 8
+  },
+  "measurement": {
+    "interval_sleep_seconds": 0.3,
+    "actual_interval_includes_probe_overhead": true,
+    "samples": 160,
+    "observed_total_is_sum_in_the_same_sample": true,
+    "not_absolute_peak_or_operational_capacity_proof": true
+  },
+  "phases": [
+    {
+      "name": "dbt_electricity_water",
+      "samples": 106,
+      "duration_seconds": 47.429,
+      "status": "PASS",
+      "observed_max_sessions": {
+        "fixture_home_water/fixture_home_water": 1,
+        "fixture_home_electricity/fixture_home_electricity": 1
+      },
+      "observed_max_simultaneous_sessions": 2,
+      "clients": [
+        {
+          "project": "home-electricity",
+          "mode": "dbt",
+          "exit_code": 0,
+          "builds": [
+            {
+              "attempt": 1,
+              "status": "PASS",
+              "models": 15,
+              "disabled_manifest_entries_not_covered": 27,
+              "unit_tests": 8,
+              "results": 51
+            },
+            {
+              "attempt": 2,
+              "status": "PASS",
+              "models": 15,
+              "disabled_manifest_entries_not_covered": 27,
+              "unit_tests": 8,
+              "results": 51
+            }
+          ],
+          "replay_identical": true,
+          "synthetic_parity_pairs": 5,
+          "except_all_differences": 0,
+          "negative_quality_probe": "REJECTED_WITH_NONZERO_DBT_EXIT",
+          "permissions": {
+            "forbidden_writes_rejected": 4,
+            "cross_database_connect_denied": "NOT_TESTED_SINGLE_DATABASE",
+            "superuser": false,
+            "scope": "Synthetic roles only, not production permissions"
+          },
+          "negative_data_quality_probe": "REJECTED_WITH_NONZERO_DBT_EXIT"
+        },
+        {
+          "project": "home-water",
+          "mode": "dbt",
+          "exit_code": 0,
+          "builds": [
+            {
+              "attempt": 1,
+              "status": "PASS",
+              "models": 2,
+              "disabled_manifest_entries_not_covered": 11,
+              "unit_tests": 2,
+              "results": 8
+            },
+            {
+              "attempt": 2,
+              "status": "PASS",
+              "models": 2,
+              "disabled_manifest_entries_not_covered": 11,
+              "unit_tests": 2,
+              "results": 8
+            }
+          ],
+          "replay_identical": true,
+          "synthetic_parity_pairs": 1,
+          "except_all_differences": 0,
+          "negative_quality_probe": "REJECTED_WITH_NONZERO_DBT_EXIT",
+          "permissions": {
+            "forbidden_writes_rejected": 4,
+            "cross_database_connect_denied": 2,
+            "superuser": false,
+            "scope": "Synthetic roles only, not production permissions"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dlt_electricity_with_climate_health",
+      "samples": 54,
+      "duration_seconds": 23.779,
+      "status": "PASS",
+      "observed_max_sessions": {
+        "fixture_electricity_load/fixture_electricity_raw": 2,
+        "fixture_home_climate/fixture_home_climate": 1,
+        "fixture_home_device_health/fixture_home_device_health": 1
+      },
+      "observed_max_simultaneous_sessions": 2,
+      "clients": [
+        {
+          "project": "home-electricity",
+          "mode": "checkpoint",
+          "exit_code": 0
+        },
+        {
+          "project": "home-climate",
+          "mode": "dbt",
+          "exit_code": 0,
+          "builds": [
+            {
+              "attempt": 1,
+              "status": "PASS",
+              "models": 18,
+              "unit_tests": 6,
+              "results": 32
+            },
+            {
+              "attempt": 2,
+              "status": "PASS",
+              "models": 18,
+              "unit_tests": 6,
+              "results": 32
+            }
+          ],
+          "replay_identical": true,
+          "synthetic_parity_pairs": 9,
+          "except_all_differences": 0,
+          "negative_quality_probe": "REJECTED_WITH_NONZERO_DBT_EXIT",
+          "permissions": {
+            "forbidden_writes_rejected": 4,
+            "cross_database_connect_denied": 2,
+            "superuser": false,
+            "scope": "Synthetic roles only, not production permissions"
+          }
+        },
+        {
+          "project": "home-device-health",
+          "mode": "dbt",
+          "exit_code": 0,
+          "builds": [
+            {
+              "attempt": 1,
+              "status": "PASS",
+              "models": 2,
+              "unit_tests": 2,
+              "results": 6
+            },
+            {
+              "attempt": 2,
+              "status": "PASS",
+              "models": 2,
+              "unit_tests": 2,
+              "results": 6
+            }
+          ],
+          "replay_identical": true,
+          "synthetic_parity_pairs": 1,
+          "except_all_differences": 0,
+          "negative_quality_probe": "REJECTED_WITH_NONZERO_DBT_EXIT",
+          "permissions": {
+            "forbidden_writes_rejected": 4,
+            "cross_database_connect_denied": 2,
+            "superuser": false,
+            "scope": "Synthetic roles only, not production permissions"
+          }
+        }
+      ]
+    }
+  ],
+  "checkpoint_assertions": [
+    "PASS EREDES-04 empty table repaired after committed load without download or new load",
+    "PASS EREDES-01 initial capture, replay and checkpoint recovery from PostgreSQL",
+    "PASS EREDES-02 late correction loads once and preserves the earlier capture",
+    "PASS EREDES-03 a failed load preserves the destination checkpoint for a clean worker retry"
+  ],
+  "isolation": {
+    "internal_network": true,
+    "published_ports": false,
+    "postgres_data": "tmpfs",
+    "source_mounts": "read-only",
+    "clients": "UID1000; no capabilities; no-new-privileges; no Docker socket",
+    "pg_limit": "1CPU/768MiB",
+    "each_client_limit": "1CPU/1GiB",
+    "tls_real_data_airflow_or_production": "NOT_TESTED"
+  },
+  "diagnostics_preserved": [
+    {
+      "attempt": 1,
+      "result": "INCOMPLETE",
+      "causes": [
+        "Harness used dlt cwd for dbt-only Water",
+        "Electricity helper incorrectly counted inactive optional SQL files"
+      ]
+    },
+    {
+      "attempt": 2,
+      "result": "INCOMPLETE",
+      "cause": "Water helper had the same inactive-model counting assertion; Electricity full replay passed"
+    },
+    {
+      "attempt": 3,
+      "result": "PASS",
+      "limit": "Marginal session maxima only; retained before adding simultaneous sample trace and original Docker ID checks"
+    }
+  ],
+  "cleanup": {
+    "new_test_resources_only": true,
+    "clients": "Docker native --rm",
+    "postgres_and_network": "Original creation ID plus labels and empty-network ownership checked",
+    "all_owned_test_resources_removed": true
+  },
+  "storage": {
+    "owner": "Casa consumer source coordination",
+    "tier": "T2",
+    "retention": "Review after14days; no automatic deletion",
+    "raw_artifacts": "Private outside Git"
+  },
+  "native_test_fix_prs": {
+    "home-electricity": 13,
+    "home-water": 11
+  },
+  "limitations": [
+    "Synthetic data and narrowly selected existing workflows; not the seven-DAG production workload.",
+    "Electricity has27 disabled manifest entries and Water11; those optional configurations are outside this fixture coverage.",
+    "Core transfer, reviewed billing, cost publication, real OneDrive/Telemetry inputs and scaled real workloads require separate qualification.",
+    "Connection ceilings are enforced only on disposable fixture roles/databases, not applied as new project contracts.",
+    "No automatic change of PostgreSQL max_connections, current reservations, roles, grants, code deployment or admission."
+  ],
+  "retained_harness_hashes": {
+    "run.py": "55452a1f4e7d6d1acb573d669babf6a3011c7ccde2ac1664274ab7e25362a17e",
+    "client.py": "50bf03e42fb2ba08bf970eb82f4701a00d7218cee1301e5551a96a2439a1afb4"
+  },
+  "private_summary_sha256": "974ff00e28ef95ce86434a5950cf55f3ebfa285685440f69e3a1cb16eb7cccaf"
+}

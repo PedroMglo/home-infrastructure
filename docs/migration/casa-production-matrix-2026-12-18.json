@@ -90,7 +90,7 @@
     {
       "project_id": "home-electricity",
       "database": "home_electricity",
-      "source_sha": "b6de42676b5bd7d30afcd05db8ceb403b66eb3a7",
+      "source_sha": "3d6fd711745ca01a51dadf26400c638e97594c5a",
       "main_sha": "6aaf054a8c2704b1674aa2e786a97997a5ee7397",
       "dev_selected_sha": "aedc4683c78aa1ef34b3fabceb7e85deafb5bb17",
       "dev_issue": 627,
@@ -269,12 +269,22 @@
         "native_manifest_signature_verified": true,
         "native_manifest_diff": "Only commit_sha of one existing DEV manifest",
         "human_administrative_merge_performed_by_casa": false
+      },
+      "source_sha_before_fixture_fix": "b6de42676b5bd7d30afcd05db8ceb403b66eb3a7",
+      "native_domain_fixture_fix": {
+        "pr": 13,
+        "state": "MERGED_TO_AIR_DEV",
+        "only_test_helper_changed": true,
+        "sql_runtime_contract_lock_changed": false,
+        "source_pr_ci": "SUCCESS",
+        "native_fixture": "PASS",
+        "deployment_requested_by_this_fix": false
       }
     },
     {
       "project_id": "home-water",
       "database": "home_water",
-      "source_sha": "1c7613ca1345a3cf44ca6a7451a5de8f741a3dbe",
+      "source_sha": "ec8fef22f8cf433fa324695ebad13ae291076a30",
       "main_sha": "dc4d49f5ab0d430c3eca7aee1aabccd76d79fbc1",
       "dev_selected_sha": "77e31f8e64e1876491444ad326c377f67eb63137",
       "dev_issue": 699,
@@ -490,6 +500,16 @@
         "native_manifest_signature_verified": true,
         "native_manifest_diff": "Only commit_sha of one existing DEV manifest",
         "human_administrative_merge_performed_by_casa": false
+      },
+      "source_sha_before_fixture_fix": "1c7613ca1345a3cf44ca6a7451a5de8f741a3dbe",
+      "native_domain_fixture_fix": {
+        "pr": 11,
+        "state": "MERGED_TO_AIR_DEV",
+        "only_test_helper_changed": true,
+        "sql_runtime_contract_lock_changed": false,
+        "source_pr_ci": "SUCCESS",
+        "native_fixture": "PASS",
+        "deployment_requested_by_this_fix": false
       }
     },
     {
@@ -1119,5 +1139,12 @@
       "state": "NATIVE_REVIEW_READY_HELD_FOR_SEQUENTIAL_WINDOW",
       "physical_delivery_verified": false
     }
+  },
+  "bounded_connection_scenarios": {
+    "report": "electricity-water-bounded-capacity-fixture-2026-12-18.json",
+    "status": "PASS_SYNTHETIC_LIMITED_SCENARIOS",
+    "electricity_water_dbt_observed_simultaneous_peak": 2,
+    "electricity_dlt_climate_health_dbt_observed_simultaneous_peak": 2,
+    "ordinary_cluster_or_production_capacity_qualified": false
   }
 }
