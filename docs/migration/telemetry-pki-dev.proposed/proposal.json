@@ -1,5 +1,5 @@
 {
-  "status": "TWO_LOCAL_NATIVE_CANDIDATES_REVIEW_PASS_AUTHORITY_AND_ISSUANCE_PENDING",
+  "status": "TWO_NATIVE_REQUESTS_PRIVATE_DRAFT_PR_NOT_ON_TRACKED_ORIGIN",
   "manager_revision": "736144278dda1c21b1cdd11db9ae88f72e5589d8",
   "project_alias": "hometelemetrypki",
   "source_repository": "PedroMglo-Labs/home-telemetry",
@@ -113,10 +113,33 @@
     "native_schema_request_plan": "PASS",
     "csr_hash_catalog_profile_correlation": "PASS",
     "independent_operator_review": "PASS",
-    "source_commit_or_publication": false,
+    "source_commit_or_publication": true,
     "private_key_read_or_moved_by_casa": false,
     "csr_material_copied_to_git_or_issuer": false,
     "certificates_issued": false,
     "connect_freshness_or_tcp_verified": false
+  },
+  "private_draft_publication": {
+    "pull_request": 10,
+    "repository": "PedroMglo-Labs/home-telemetry",
+    "url": "https://github.com/PedroMglo-Labs/home-telemetry/pull/10",
+    "state": "DRAFT",
+    "head": "8355ba34bee92322694e41e650b6550d72cd88fb",
+    "head_branch": "proposal/dev-telemetry-client-certificates",
+    "base_branch": "postgresql-pki/dev",
+    "files": 2,
+    "readme_in_diff": false,
+    "tracked_origin_sha_unchanged": "5fae68d71a6bbfa3a542574b94b8aa0a72e93a9f",
+    "secret_scan": "PASS",
+    "native_validation": "PASS",
+    "automatic_consumer_ci": "NOT_TRIGGERED_BASE_BRANCH_NOT_IN_EXISTING_WORKFLOW_FILTER",
+    "owner_authorized_draft_only": true,
+    "merge_discovery_issuance": false
+  },
+  "authority_alias_merge": {
+    "pr": 160,
+    "commit": "dd78111ba27abd5fdc657ad39299edef82492a16",
+    "state": "MERGED_BY_OWNER",
+    "resource_or_issuance_approval_inferred": false
   }
 }

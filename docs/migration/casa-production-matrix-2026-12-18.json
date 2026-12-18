@@ -1048,8 +1048,10 @@
       "validate": "SUCCESS",
       "platform_required": "SUCCESS",
       "only_dev_artifact_bindings": true,
-      "human_review_pending": true,
-      "physical_delivery_verified": false
+      "human_review_pending": false,
+      "physical_delivery_verified": false,
+      "state": "BINDINGS_PR_MERGED_NATIVE_RESOURCE_APPROVAL_AND_DELIVERY_SEPARATE",
+      "merge": "650945c5cfde1403f3c09b7af8c162f9b9d4fc2c"
     },
     "water_volumes": {
       "pr": 714,
@@ -1062,6 +1064,23 @@
       "state": "DRAFT",
       "owner_authorized_preparation_only": true,
       "risk_decision_or_deployment_inferred": false
+    },
+    "climate_volume_authorization": {
+      "request": 778,
+      "pr": 779,
+      "merge": "1de090475022e45fb2835928a4f33247b7e97ab0",
+      "state": "MERGED_BY_OWNER",
+      "physical_delivery_verified": false
+    },
+    "telemetry_pki_draft": {
+      "pr": 10,
+      "head": "8355ba34bee92322694e41e650b6550d72cd88fb",
+      "files": 2,
+      "tracked_origin_unchanged": true,
+      "automatic_ci": "NOT_TRIGGERED_BRANCH_FILTER",
+      "native_and_secret_checks": "PASS",
+      "authority_alias_merged": true,
+      "issued_or_delivered": false
     }
   }
 }
