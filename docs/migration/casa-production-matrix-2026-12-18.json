@@ -139,6 +139,28 @@
         "rollout_result": "PENDING_NATIVE_WORKFLOWS",
         "resources_or_runtime_delivery_inferred": false,
         "production_activation_inferred": false
+      },
+      "resource_coverage_candidate": {
+        "pull_request": 11,
+        "url": "https://github.com/PedroMglo-Labs/home-electricity/pull/11",
+        "head": "a66a138e185492a496bcfbbec2d56a2c0c4f900b",
+        "state": "OPEN_DRAFT",
+        "base_source": "aedc4683c78aa1ef34b3fabceb7e85deafb5bb17",
+        "source_ci": "SUCCESS",
+        "native_schema_and_property_checks": "PASS",
+        "dags_discovered_by_ast": 7,
+        "runtime_worker_artifacts_network_required_by": 7,
+        "dlt_state_required_by": 1,
+        "remaining_runtime_type": "python",
+        "immutable_image_still_required": true,
+        "resources_or_data_changed": false,
+        "selected_for_deployment": false,
+        "worktree_storage": {
+          "tier": "T1",
+          "owner": "home-electricity",
+          "path": "/home/pmglo/Projects/home-electricity-runtime-coverage",
+          "retention": "Retain until source review, integration and rollback decision; no automatic deletion"
+        }
       }
     },
     {
@@ -258,6 +280,26 @@
           "merge_commit": "53e11457454c042cd94c2c3f3a1e8b8db29711f1"
         },
         "dev_profile_delivery_verified": false
+      },
+      "native_v2_deployment_proposal": {
+        "workflow_run": "50364717491",
+        "workflow_conclusion": "SUCCESS",
+        "request_result": "OPENED_PR",
+        "new_dispatches_by_casa": 1,
+        "pinned_sha_or_reactivate_used": false,
+        "manager": "95d955677ba0bcc34e8d875fb121520ecd217c8c",
+        "source_sha": "77e31f8e64e1876491444ad326c377f67eb63137",
+        "issue": 699,
+        "pull_request": 701,
+        "head": "ef623f0b6fa0186d0479b7650fc7cddb998df6d8",
+        "head_signature_verified": true,
+        "merge_state": "CLEAN",
+        "deployment_check": "SUCCESS",
+        "platform_required": "SUCCESS",
+        "diff": "Only source commit_sha of one existing DEV manifest",
+        "operational_qualification_inferred": false,
+        "selected_for_deployment": false,
+        "human_integration_pending": true
       }
     },
     {
@@ -334,6 +376,26 @@
           "merge_commit": "53e11457454c042cd94c2c3f3a1e8b8db29711f1"
         },
         "dev_profile_delivery_verified": false
+      },
+      "native_v2_deployment_proposal": {
+        "workflow_run": "50364722459",
+        "workflow_conclusion": "SUCCESS",
+        "request_result": "OPENED_PR",
+        "new_dispatches_by_casa": 1,
+        "pinned_sha_or_reactivate_used": false,
+        "manager": "95d955677ba0bcc34e8d875fb121520ecd217c8c",
+        "source_sha": "fab50ff19d56fa298e9d54406b3010708357caee",
+        "issue": 697,
+        "pull_request": 700,
+        "head": "ea8c1b26ba842c5b4f90a191ad7b144e57f9d654",
+        "head_signature_verified": true,
+        "merge_state": "CLEAN",
+        "deployment_check": "SUCCESS",
+        "platform_required": "SUCCESS",
+        "diff": "Only source commit_sha of one existing DEV manifest",
+        "operational_qualification_inferred": false,
+        "selected_for_deployment": false,
+        "human_integration_pending": true
       }
     },
     {
@@ -410,6 +472,26 @@
           "merge_commit": "53e11457454c042cd94c2c3f3a1e8b8db29711f1"
         },
         "dev_profile_delivery_verified": false
+      },
+      "native_v2_deployment_proposal": {
+        "workflow_run": "50364727293",
+        "workflow_conclusion": "SUCCESS",
+        "request_result": "OPENED_PR",
+        "new_dispatches_by_casa": 1,
+        "pinned_sha_or_reactivate_used": false,
+        "manager": "95d955677ba0bcc34e8d875fb121520ecd217c8c",
+        "source_sha": "39a79f3765ef30682eaec9e6d27bffabd0f8965d",
+        "issue": 696,
+        "pull_request": 698,
+        "head": "9077596e39516f68cbf7f879ab57dc994d5ceee0",
+        "head_signature_verified": true,
+        "merge_state": "CLEAN",
+        "deployment_check": "SUCCESS",
+        "platform_required": "SUCCESS",
+        "diff": "Only source commit_sha of one existing DEV manifest",
+        "operational_qualification_inferred": false,
+        "selected_for_deployment": false,
+        "human_integration_pending": true
       }
     }
   ],
@@ -448,5 +530,5 @@
     "No duplicate PG provisioning",
     "No forward while GitOps mutation/publication was pending; no repeat dispatch after the two successful validations"
   ],
-  "next_administrative_step": "Wait for central95d955 terminal receipt and source discovery; select each new Docker merge SHA by native DEV request, no pinned SHA/reactivate or duplicate dispatch. Preserve old Water565 until native successor lifecycle."
+  "next_administrative_step": "Review Water701 first, then readback and native CI/base revalidation before Climate700 and Health698; coordinate window with Manager, no Engineering merges or duplicate forwards. Old Water565 remains in native successor lifecycle."
 }

@@ -197,3 +197,34 @@ consulta inicial. Não inferir entrega dos perfis ou recursos pela integração.
 A Casa mantém todos os forwards/manifests/rollouts em espera até o recibo central
 terminal e a verificação de descoberta já existente. Água #565 permanece retido;
 qualquer sucessor segue o lifecycle nativo sem fecho manual prematuro.
+
+## Novos pedidos DEV e correção do escopo de Eletricidade
+
+Após o readback DEV95d955 PASS, publicação concluída e verificações de agenda,
+main e heads, a Casa submeteu uma única descoberta forward por novo SHA. Não
+havia proposta/run concorrente; nenhum commit_sha/reactivate foi passado.
+
+| Consumidor | Run SUCCESS | Issue | PR/HEAD assinado, CLEAN e checks verdes |
+|---|---|---|---|
+| Água77e31f8 | 50364717491 | #699 | [#701](https://github.com/PedroMglo/Airflow-Management/pull/701), ef623f0b6fa0186d0479b7650fc7cddb998df6d8 |
+| Climafab50ff | 50364722459 | #697 | [#700](https://github.com/PedroMglo/Airflow-Management/pull/700), ea8c1b26ba842c5b4f90a191ad7b144e57f9d654 |
+| Health39a79f3 | 50364727293 | #696 | [#698](https://github.com/PedroMglo/Airflow-Management/pull/698), 9077596e39516f68cbf7f879ab57dc994d5ceee0 |
+
+A indexação de pesquisa atrasou: os logs nativos confirmaram OPENED_PR e os IDs;
+a Casa não repetiu os workflows por ausência em search. Diffs finais revistos:
+um manifesto DEV de oito campos por PR, apenas source commit_sha alterado.
+Assinaturas verificadas pela API, deployment e platform-required SUCCESS.
+Revisão humana necessária; integração prevista um de cada vez com readback e
+janela coordenada. Isso não concede recursos ou qualificação operacional/PRD.
+
+Eletricidade recebeu um draft de correção de contratos:
+[consumer #11](https://github.com/PedroMglo-Labs/home-electricity/pull/11),
+a66a138e185492a496bcfbbec2d56a2c0c4f900b, source CI SUCCESS. A análise AST
+identificou sete DAGs; runtime/worker/artefactos/rede Postgres declaravam4/6/4/3.
+Passam a pedir os sete IDs existentes. Dlt state fica apenas na ingestão, único
+DAG que usa state_dir. Pool dlt e egress Microsoft permanecem específicos da
+ingestão. Apenas cinco listas required_by mudaram; schemas95 e comparação de
+todas as restantes propriedades PASS. Nenhum host, role, capacidade, lock,
+SQL ou coletor cloud mudou. Novos hashes pedem novas decisões; o runtime Python
+sem imagem continua inelegível até a futura candidata imutável. Não selecionar
+este draft isoladamente nem alterar perfis para fingir aprovação dos novos DAGs.
