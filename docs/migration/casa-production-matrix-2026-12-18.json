@@ -1348,6 +1348,36 @@
       "hba_connection_or_runtime_installed": false,
       "issuer_backup_restore": "PASS_REPORTED_BY_OPERATOR_MATCHING_REVIEWED_ARCHIVE_DIGEST",
       "material_and_detailed_delivery_receipt": "Private project custody only; no certificate, serial, physical endpoint, private key or envelope in Git"
+    },
+    "telemetry_relation_select_source_proposal": {
+      "repository": "PedroMglo-Labs/home-telemetry",
+      "pr": 12,
+      "state": "DRAFT_ONLY_RETAINED_FOR_PIN_AND_MATERIALIZATION_GATES",
+      "head": "84562a6a6cbc3192e80ff9358cea630f55c31cdf",
+      "base": "c722c29c1eac8c4d2183eb6023bee1acc4cec237",
+      "new_json_requests": 12,
+      "previous_json_requests_preserved": 19,
+      "compiled_from_manager": "c38e0206e02801475300d842289e559ffa7fb3d3",
+      "authority_pin_at_review": "c599b7dd8ad1ec6ed251bb72b19e484debca1fe9",
+      "native_schema_request_plan": "PASS_NEW_MANAGER_ONLY_NOT_CURRENT_AUTHORITY_ADMISSION",
+      "native_plan_nodes": 31,
+      "native_plan_dependencies": 76,
+      "native_dbt_sources_exactly_covered": 12,
+      "includes_official_dlt_loads": true,
+      "includes_dlt_pipeline_state": false,
+      "grant_scope": "Only explicit SELECT on twelve named raw tables for dbt role",
+      "current_authority_negative_check": "EXPECTED_REJECTION_OF_DLT_LOADS_RETAINED",
+      "prerequisites": [
+        "authority_pin_review",
+        "materialize_and_verify_relations",
+        "native_scope_decision"
+      ],
+      "source_ci": "SUCCESS",
+      "source_ci_run": 50420279415,
+      "secret_scan": "PASS",
+      "air_dev_selector_authority_or_live_sql_changed": false,
+      "source_commit_signed": false,
+      "signature_waiver": "Consumer per-command migration waiver only; protected authority requirements remain"
     }
   },
   "bounded_connection_scenarios": {
