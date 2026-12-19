@@ -13,7 +13,7 @@
     {
       "project_id": "home-telemetry",
       "database": "home_telemetry",
-      "source_sha": "c722c29c1eac8c4d2183eb6023bee1acc4cec237",
+      "source_sha": "a98927b8b4eba22fc525c653c62d098f3511a522",
       "main_sha": "f299983f20e47a6498276ed688240825d4e2c01e",
       "dev_selected_sha": "b0119d1090eb482d0df3fdb34d553018716ee245",
       "dev_issue": 509,
@@ -99,7 +99,8 @@
         "operational_qualification_inferred": false
       },
       "source_sha_before_schema_foundation": "b0119d1090eb482d0df3fdb34d553018716ee245",
-      "release_hold": "Keep draft release at previous source until resource source and same-SHA DEV qualification stabilize; no production promotion inferred"
+      "release_hold": "Keep draft release at previous source until resource source and same-SHA DEV qualification stabilize; no production promotion inferred",
+      "source_sha_before_relation_selects": "c722c29c1eac8c4d2183eb6023bee1acc4cec237"
     },
     {
       "project_id": "home-electricity",
@@ -1352,7 +1353,7 @@
     "telemetry_relation_select_source_proposal": {
       "repository": "PedroMglo-Labs/home-telemetry",
       "pr": 12,
-      "state": "DRAFT_ONLY_RETAINED_FOR_PIN_AND_MATERIALIZATION_GATES",
+      "state": "OWNER_MERGED_SOURCE_OPERATIONAL_PIN_AND_MATERIALIZATION_GATES_REMAIN",
       "head": "84562a6a6cbc3192e80ff9358cea630f55c31cdf",
       "base": "c722c29c1eac8c4d2183eb6023bee1acc4cec237",
       "new_json_requests": 12,
@@ -1375,9 +1376,14 @@
       "source_ci": "SUCCESS",
       "source_ci_run": 50420279415,
       "secret_scan": "PASS",
-      "air_dev_selector_authority_or_live_sql_changed": false,
       "source_commit_signed": false,
-      "signature_waiver": "Consumer per-command migration waiver only; protected authority requirements remain"
+      "signature_waiver": "Consumer per-command migration waiver only; protected authority requirements remain",
+      "merge": "a98927b8b4eba22fc525c653c62d098f3511a522",
+      "merged_by": "PedroMglo",
+      "merged_at": "2026-12-19T00:49:25Z",
+      "source_integration_does_not_qualify_authority_or_grants": true,
+      "air_dev_changed_by_owner": true,
+      "selector_authority_or_live_sql_changed_by_casa": false
     }
   },
   "bounded_connection_scenarios": {

@@ -43,6 +43,10 @@ Em 19/12/2026, o proprietário confirmou «eu aprovo sempre» no âmbito da
 entrega dos recursos e conclusão desta migração. Prosseguir com a preparação,
 submissão, entrega e verificação dos lotes necessários já definidos pelos
 contratos, sem pedir uma nova confirmação em chat por cada draft ou lote.
+Esta autorização inclui integrar autonomamente PRs desta migração quando os
+checks e as revisões exigidas estiverem válidos, não faltar um ato obrigatório
+do proprietário e a janela de integração estiver coordenada. Não pedir nova
+autorização em chat depois de uma revisão nativa válida.
 A revisão humana ou ação nativa que o GitHub efetivamente exigir continua a
 ser feita pelo proprietário: comunicar apenas o link e a ação necessária,
 sem simular essa identidade nem repetir o pedido de autorização em chat.
