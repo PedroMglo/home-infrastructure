@@ -98,9 +98,9 @@
     "Native schema and binding validation at the approved manager pin; refresh proof at consumption without repeating provisioning"
   ],
   "pending_before_submission": [
-    "Source817 and protected commitments68 are integrated; exact issuance order accepted by PostgreSQL operator with fresh preflight2/2 PASS.",
-    "Current gate: shared issuer lane; Knowledge is running first, then Telemetry two requests and verified encrypted backup.",
-    "After authorized issuance, deliver leaves and verify registry, server identity, least privilege and actual runtime connectivity through native flows; no key transfer or HBA/Connection/PRD authorization inferred."
+    "Issuance and delivery to isolated custody have completed with two independently verified public leaves and two native signed receipts.",
+    "Remaining operational gate: controlled certificate installation, current CONNECT/binding proof, network/HBA/Connection verification and worker mounts by the responsible operator.",
+    "The other three Telemetry references, schema/ACL deployment and downstream data-source/publication requirements retain separate gates; no production guarantee inferred."
   ],
   "local_native_candidates": {
     "count": 2,
@@ -172,11 +172,30 @@
     "native_readonly_preflight": "PASS_2_OF_2_OPERATOR_REPORTED",
     "executor_guard_noexec_replay_and_credentials_separation": "PASS_ISOLATED_OPERATOR_REPORTED",
     "encrypted_backup_restore": "PASS_SYNTHETIC_ISOLATED_NOT_REAL_CERTIFICATE_BACKUP",
-    "issuance_state": "OWNER_OPERATIONAL_ORDER_RECEIVED_BY_OPERATOR_QUEUED_SHARED_ISSUER",
-    "certificates_issued": false,
+    "issuance_state": "ISSUED_BACKUP_VERIFIED_AND_STAGED_CONSUMER_DELIVERY_VERIFIED",
+    "certificates_issued": true,
     "live_hba_route_or_connection_verified": false,
     "fresh_native_readonly_preflight": "PASS_2_OF_2_REPORTED_BY_OPERATOR_AFTER_POINT2_ORDER",
     "issuance_authorization": "Owner explicitly instructed resource delivery in parallel with manager recovery; scope limited to two reviewed Telemetry requests and backup",
     "operator_execution_order": "Knowledge12 then Telemetry2, same CA/native serial lane, separate receipts and backup"
+  },
+  "consumer_delivery_verification": {
+    "observed_at": "2026-12-19T00:28:22.065077+00:00",
+    "state": "TWO_LEAVES_CLIENT_CHAIN_AND_SIGNED_RECEIPTS_VERIFIED_IN_ISOLATED_CUSTODY",
+    "client_certificates": 2,
+    "client_ca_chain_files": 1,
+    "native_signed_receipts_verified": 2,
+    "native_code_pin": "c599b7dd8ad1ec6ed251bb72b19e484debca1fe9",
+    "receipt_manager_revision": "88abca48dd5a010aa37bd124a16fbcd21da69f2c",
+    "native_signature_schema_scope_freshness_and_canonical_app_publication": "PASS_2_OF_2",
+    "leaf_chain_cn_eku_validity_and_csr_key_spki": "PASS_2_OF_2",
+    "key_material_copied_or_transferred": false,
+    "public_certificate_files_copied": 3,
+    "private_key_processed_locally_only_for_public_spki_verification": true,
+    "server_trust_ca_file_changed": false,
+    "active_worker_mounts_changed": false,
+    "hba_connection_or_runtime_installed": false,
+    "issuer_backup_restore": "PASS_REPORTED_BY_OPERATOR_MATCHING_REVIEWED_ARCHIVE_DIGEST",
+    "material_and_detailed_delivery_receipt": "Private project custody only; no certificate, serial, physical endpoint, private key or envelope in Git"
   }
 }

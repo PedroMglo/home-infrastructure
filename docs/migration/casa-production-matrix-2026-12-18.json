@@ -1034,13 +1034,14 @@
     {
       "id": "postgres-ca-dev",
       "owner": "PostgreSQL Manager session",
-      "state": "ISSUANCE_AUTHORIZED_FRESH_PREFLIGHT_PASS_QUEUED_SHARED_ISSUER",
+      "state": "TWO_CERTIFICATES_ISSUED_BACKUP_RESTORED_STAGED_DELIVERY_AND_NATIVE_RECEIPTS_VERIFIED",
       "key_csr_generation_decision": "OWNER_DELIVERY_INSTRUCTION_RECEIVED_OPERATOR_EXECUTED_CUSTODY_VERIFICATION_PASS",
       "commitments_pr": 68,
       "commitments_merge": "d1df6a4e34de54de77fd4f98f0214cc5c4d4da4d",
       "native_preflight": "PASS_2_OF_2_REPORTED_BY_OPERATOR",
-      "issuance_question_owner": "Authorization received by PostgreSQL operator; no duplicate owner question",
-      "certificates_issued_or_live_connection_verified": false
+      "issuance_question_owner": "Authorized issuance and staged delivery completed; operator owns installation and native network/connection gates",
+      "certificates_issued": true,
+      "live_connections_verified": false
     },
     {
       "id": "home-core",
@@ -1099,7 +1100,7 @@
     "No duplicate PostgreSQL provisioning or concurrent authority change during the Home Core66 window.",
     "No duplicate DEV forward, runtime build or manual closing of historical native Water565 request."
   ],
-  "next_administrative_step": "PG serial issuer continues Knowledge then Telemetry with separate receipts and backup. Telemetry source13 schema/ACL requests owner-merged c722 with sourceCI PASS; reuse grouped native discovery50414024392 rather than duplicate forward. Electricity profile695 is READY/verified/CI PASS with human review requested once. Actual Connections/mounts/grants remain subject to delivery and live verification before point2 can close.",
+  "next_administrative_step": "PG/operator installs the verified public certificate material through the controlled runtime flow, refreshes CONNECT proof by native readback and supplies approved bindings/route/HBA; no manual worker changes by Casa. Continue native schema/ACL13 discovery/approval and later12SELECT only after materialization, Water phases and Climate/Health foundation, without treating staged PKI as live Connection or production proof.",
   "postgres_water_registration_proposal": {
     "repository": "PedroMglo/postgresql-dev-authority",
     "pull_request": 116,
@@ -1254,15 +1255,15 @@
       "merge": "d1df6a4e34de54de77fd4f98f0214cc5c4d4da4d",
       "native_preflight": "PASS_2_OF_2_OPERATOR_REPORTED",
       "guard_and_backup_restore_fixture": "PASS_OPERATOR_REPORTED",
-      "state": "OWNER_AUTHORIZED_ISSUANCE_AND_BACKUP_QUEUED_SHARED_ISSUER",
-      "issuance_or_live_tls_proof": false,
+      "state": "ISSUED_BACKUP_VERIFIED_AND_DELIVERED_TO_ISOLATED_CUSTODY",
+      "issuance_or_live_tls_proof": "ISSUANCE_AND_STAGED_CLIENT_CHAIN_VERIFIED_NO_LIVE_CONNECTION_PROOF",
       "operator_acceptance": true
     },
     "parallel_execution": {
       "instruction": "Owner explicitly requested point2 resource delivery and verification in parallel with manager DEV recovery",
       "owner_authorized_scope": "Five Casa consumers through existing contracts and native gates",
       "postgres_operator_acceptance": "Telemetry two-certificate operational order received; fresh native preflight2/2 PASS; shared CA lane serializes Knowledge then Telemetry",
-      "telemetry_issuance_state": "AUTHORIZED_QUEUED_SHARED_ISSUER_NOT_YET_ISSUED",
+      "telemetry_issuance_state": "ISSUED_AND_STAGING_DELIVERY_VERIFIED",
       "host_or_runtime_mutation_by_casa": false,
       "manager_recovery_overlap": "No administrative main change, dispatch, Docker volume creation or live state installation by Casa",
       "worker_connection_and_mount_delivery": "Await stable manager receipt and lock release; no manual empty volumes"
@@ -1293,7 +1294,7 @@
       "repository": "PedroMglo-Labs/home-telemetry",
       "head": "af0833f00e9579851a999cccd3faaa9a19ee477d",
       "base": "b0119d1090eb482d0df3fdb34d553018716ee245",
-      "state": "MERGED_BY_OWNER_SOURCE_CI_PASS_NOT_SELECTED_OR_APPLIED",
+      "state": "OWNER_MERGED_SOURCE_AND_NATIVE_DEV_SELECTOR_DISCOVERY_COORDINATED_BY_PG",
       "source_ci_run": 50413235592,
       "new_files": 13,
       "existing_base_requests_preserved": 6,
@@ -1309,22 +1310,44 @@
       "merge_source_ci": "SUCCESS",
       "operator_independent_review": "PASS_13_BLOBS_EXACT_SIX_BASE_PRESERVED_MERGE_TREE_EXACT",
       "native_grouped_discovery_run": 50414024392,
-      "native_grouped_discovery_status": "TELEMETRY_JOB_QUEUED_AT_READBACK_NO_DUPLICATE_FORWARD"
+      "native_grouped_discovery_status": "TELEMETRY_JOB_SUCCESS_NATIVE_PROPOSAL799_OWNER_MERGED_NO_DUPLICATE_FORWARD",
+      "native_manifest_pr": 799,
+      "native_manifest_merge": "9a603e7e06870e40a17b11ec8a80bffa299f50f3"
     },
     "electricity_execution_profile_review": {
       "pr": 695,
-      "head": "3ccfe76e17a14b34ec2841b595afb0e9187eab60",
+      "head": "1cb07eed2375a3be255477eefbb2970483a6d4c9",
       "tree": "62bb693e81a8eaa734785bfde43ab9d02da92ccd",
       "base": "44a3bcf355397739bab62d665ccd6e292b5983d6",
       "files": 2,
       "signature_verified": true,
-      "native_ci_run": 50413554128,
+      "native_ci_run": 50414847355,
       "validate": "SUCCESS",
       "platform_required": "SUCCESS",
       "review_threads_unresolved": 0,
-      "state": "READY_OWNER_NATIVE_REVIEW_REQUESTED_ONCE",
+      "state": "MERGED_BY_OWNER_RECONCILIATION_AND_RESOURCES_SEPARATE",
       "engineering_merge_owner": "PostgreSQL Manager session now owns consolidated Airflow lane; DEV→PRD locks required",
-      "profile_or_worker_delivered": false
+      "profile_or_worker_delivered": false,
+      "merge": "21b854b4981d34914f96d16882cd10db1443dc8e"
+    },
+    "telemetry_certificate_delivery": {
+      "observed_at": "2026-12-19T00:28:22.065077+00:00",
+      "state": "TWO_LEAVES_CLIENT_CHAIN_AND_SIGNED_RECEIPTS_VERIFIED_IN_ISOLATED_CUSTODY",
+      "client_certificates": 2,
+      "client_ca_chain_files": 1,
+      "native_signed_receipts_verified": 2,
+      "native_code_pin": "c599b7dd8ad1ec6ed251bb72b19e484debca1fe9",
+      "receipt_manager_revision": "88abca48dd5a010aa37bd124a16fbcd21da69f2c",
+      "native_signature_schema_scope_freshness_and_canonical_app_publication": "PASS_2_OF_2",
+      "leaf_chain_cn_eku_validity_and_csr_key_spki": "PASS_2_OF_2",
+      "key_material_copied_or_transferred": false,
+      "public_certificate_files_copied": 3,
+      "private_key_processed_locally_only_for_public_spki_verification": true,
+      "server_trust_ca_file_changed": false,
+      "active_worker_mounts_changed": false,
+      "hba_connection_or_runtime_installed": false,
+      "issuer_backup_restore": "PASS_REPORTED_BY_OPERATOR_MATCHING_REVIEWED_ARCHIVE_DIGEST",
+      "material_and_detailed_delivery_receipt": "Private project custody only; no certificate, serial, physical endpoint, private key or envelope in Git"
     }
   },
   "bounded_connection_scenarios": {
