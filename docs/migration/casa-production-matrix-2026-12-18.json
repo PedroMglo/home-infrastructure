@@ -15,7 +15,7 @@
       "database": "home_telemetry",
       "source_sha": "d51651f22483624f2ddc6fbf0b788b2d5a615208",
       "main_sha": "f299983f20e47a6498276ed688240825d4e2c01e",
-      "dev_selected_sha": "c722c29c1eac8c4d2183eb6023bee1acc4cec237",
+      "dev_selected_sha": "d51651f22483624f2ddc6fbf0b788b2d5a615208",
       "dev_issue": 509,
       "release_pr": 8,
       "release_url": "https://github.com/PedroMglo-Labs/home-telemetry/pull/8",
@@ -72,7 +72,7 @@
         "native_manifest_diff": "Only commit_sha of one existing DEV manifest",
         "human_administrative_merge_performed_by_casa": false
       },
-      "manager_selection_pr": 799,
+      "manager_selection_pr": 819,
       "portability_manifest_merge": {
         "pr": 760,
         "merge": "98535e1f8da552971286e7c3993b359c6368b1ac",
@@ -148,7 +148,26 @@
           "deployment_check": "SUCCESS",
           "platform_required": "SUCCESS",
           "manifest_diff": "Only commit_sha of projects/dev/home-telemetry.json",
-          "integration_hold": "Await consolidated manager window and compatible PostgreSQL pin; no desired-selector change"
+          "integration_hold": "Owner integrated; await native CI/rollout; no additional central merges during coordinated recovery",
+          "manifest_state": "MERGED_BY_OWNER",
+          "merge_sha": "2f8147f9242209253c3ee9a12711c533369188f7",
+          "merged_at": "2026-12-19T01:38:27Z",
+          "merged_by": "PedroMglo",
+          "merge_ci_run": 50426537513,
+          "merge_ci_state": "IN_PROGRESS_CHECKOUT",
+          "effective_resources_or_execution_verified": false
+        },
+        "registry_readback": {
+          "revision": "2f8147f9242209253c3ee9a12711c533369188f7",
+          "profile": "dev-home-telemetry",
+          "connection_refs_registered": {
+            "home_telemetry_postgres_raw": false,
+            "home_telemetry_postgres_dbt": false,
+            "home_telemetry_legacy_iot_read": false,
+            "home_telemetry_recorder_read": false,
+            "home_telemetry_energy_feed": false
+          },
+          "scope": "metadata only; no secrets or live state mutated"
         }
       },
       "source_sha_before_cert_only_fix": "a98927b8b4eba22fc525c653c62d098f3511a522"

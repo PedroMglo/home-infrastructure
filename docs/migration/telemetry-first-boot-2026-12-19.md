@@ -75,3 +75,18 @@ A integração permanece coordenada pelo operador. A candidata inclui os 12
 SELECT já integrados pelo proprietário; o pin PostgreSQL deve suportar
 `_dlt_loads`, e a materialização e os grants continuam gates separados. O pedido
 não entrega recursos nem altera o selector antes do ato administrativo nativo.
+
+## Merge do manifesto e bloqueio de entrega
+
+O proprietário integrou #819 em `2f8147f9242209253c3ee9a12711c533369188f7`
+a 19/12/2026, 01:38:27 UTC. O manifesto desejado aponta agora para d51651f.
+O CI de push 50426537513 estava em checkout na observação; não se declarou
+rollout, recuperação ou execução concluída.
+
+A política desta revisão tem o perfil `dev-home-telemetry`, mas não regista
+nenhuma das cinco referências de Connections de Telemetry. É uma leitura de
+metadados, sem ler credenciais. A entrega dos dois certificados em staging não
+resolve o registo/instalação, e as outras três referências requerem origens e
+escopos próprios. O operador consolidado confirmou ownership da recuperação
+única Knowledge DEV; a sessão Casa mantém apenas leitura nesta janela e pediu
+prioridade à entrega operacional de Telemetry em seguida.
