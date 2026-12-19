@@ -1,14 +1,18 @@
 # Telemetry — prova de primeiro arranque
 
 Foi publicado o [PR privado #13](https://github.com/PedroMglo-Labs/home-telemetry/pull/13),
-em draft, revisão `3c90bd37a667f61a5c8ae6162b30c241cec80792`. Corrige a
+revisão `3c90bd37a667f61a5c8ae6162b30c241cec80792`. O proprietário integrou-o
+em `d51651f22483624f2ddc6fbf0b788b2d5a615208`; o CI de fonte passou e os sete
+blobs correspondem à revisão testada. Corrige a
 representação da password ausente nos três loaders dlt usados pelos DAGs e
 inclui o runbook dlt → materialização → 12 SELECT → dbt/replay.
 
 A base da prova é `c722c29c1eac8c4d2183eb6023bee1acc4cec237`, selecionada
 pelo manifesto DEV #799 integrado pelo proprietário. O código de SELECT
 adicional já integrado em `air-dev` não autoriza materialização ou grants.
-O fix continua num PR separado; não se alteraram a origem selecionada, a
+O fix está integrado apenas no código de `air-dev`; a origem desejada do manager
+continua em c722c29 até nova decisão nativa. Os 31 pedidos PostgreSQL, lock,
+contratos e projeto mantiveram-se byte-idênticos no merge. Não se alteraram a
 autoridade PostgreSQL ou serviços vivos.
 
 ## Resultados observados
@@ -28,6 +32,8 @@ O PostgreSQL Manager pediu o menor caso de TEMP para revisão offline. O pedido
 nativo candidato `dbt_temporary`, apenas para `home_telemetry_postgres_dbt` na
 base `home_telemetry`, passou no plano de 20 nós (19 anteriores intactos).
 Digest: `d6c6672df19b8317ad66111b8ed535d29defc838cd19f1c37d73974caa8d2984`.
+O mesmo pedido e plano passaram tanto no código c38e0206 como no pin atual
+c599b7dd; este privilégio já é suportado pelo contrato nativo.
 
 Numa segunda fixture, esse único grant permitiu o primeiro arranque e replay
 nativos do modelo sintético. Duas sessões dbt simultâneas mantiveram tabelas
@@ -54,3 +60,18 @@ instalação/verificação dos certificados e mounts, origens autorizadas,
 materialização das 12 relações, SELECT individuais, build/replay completo e
 lineage. Só depois seguem a admissão e promoção do mesmo SHA para PRD.
 Nenhum destes resultados equivale a consumidor em produção.
+
+## Pedido DEV da revisão integrada
+
+A única descoberta forward normal `50425716736` terminou SUCCESS na revisão
+manager `6dd918a119637df11efc5234a0f3dfbc23062fde`, sem SHA de rollback ou
+reativação. O bot abriu o issue #818 e o
+[manifesto DEV #819](https://github.com/PedroMglo/Airflow-Management/pull/819).
+HEAD `dd5c9a9d0644ddda5861d95da3c9f940a3cc9480`, assinatura verificada e
+checks deployment/platform-required SUCCESS. Só muda commit_sha de c722c29
+para d51651f em `projects/dev/home-telemetry.json`.
+
+A integração permanece coordenada pelo operador. A candidata inclui os 12
+SELECT já integrados pelo proprietário; o pin PostgreSQL deve suportar
+`_dlt_loads`, e a materialização e os grants continuam gates separados. O pedido
+não entrega recursos nem altera o selector antes do ato administrativo nativo.

@@ -13,15 +13,13 @@
     {
       "project_id": "home-telemetry",
       "database": "home_telemetry",
-      "source_sha": "a98927b8b4eba22fc525c653c62d098f3511a522",
+      "source_sha": "d51651f22483624f2ddc6fbf0b788b2d5a615208",
       "main_sha": "f299983f20e47a6498276ed688240825d4e2c01e",
       "dev_selected_sha": "c722c29c1eac8c4d2183eb6023bee1acc4cec237",
       "dev_issue": 509,
       "release_pr": 8,
       "release_url": "https://github.com/PedroMglo-Labs/home-telemetry/pull/8",
-      "pending_source_prs": [
-        13
-      ],
+      "pending_source_prs": [],
       "requested_connections": [
         "home_telemetry_postgres_raw",
         "home_telemetry_postgres_dbt",
@@ -118,7 +116,7 @@
         "code_pr": 13,
         "url": "https://github.com/PedroMglo-Labs/home-telemetry/pull/13",
         "head": "3c90bd37a667f61a5c8ae6162b30c241cec80792",
-        "state": "DRAFT_CODE_FIX_WITH_PARTIAL_NATIVE_PROOF",
+        "state": "CODE_FIX_MERGED_BY_OWNER_SOURCE_CI_PASS_NOT_DEV_QUALIFIED",
         "unit_tests": 41,
         "lint": "PASS",
         "compile": "PASS",
@@ -129,8 +127,31 @@
         "second_blocker": "native dbt incremental replay lacks TEMPORARY on home_telemetry",
         "new_privileges_granted_live": false,
         "full_native_first_boot_pass": false,
-        "current_source_or_selector_changed_by_fix": false
-      }
+        "current_source_or_selector_changed_by_fix": false,
+        "merge_sha": "d51651f22483624f2ddc6fbf0b788b2d5a615208",
+        "merged_by": "PedroMglo",
+        "merged_at": "2026-12-19T01:28:57Z",
+        "merge_source_ci": "SUCCESS",
+        "reviewed_blobs_identical": true,
+        "native_pg_requests_unchanged": 31,
+        "normal_forward": {
+          "run": 50425716736,
+          "manager_revision": "6dd918a119637df11efc5234a0f3dfbc23062fde",
+          "state": "SUCCESS",
+          "pinned_sha_or_reactivate_used": false,
+          "duplicate_dispatches": false,
+          "selector_merge_or_live_changes": false,
+          "issue": 818,
+          "manifest_pr": 819,
+          "manifest_head": "dd5c9a9d0644ddda5861d95da3c9f940a3cc9480",
+          "manifest_signed": true,
+          "deployment_check": "SUCCESS",
+          "platform_required": "SUCCESS",
+          "manifest_diff": "Only commit_sha of projects/dev/home-telemetry.json",
+          "integration_hold": "Await consolidated manager window and compatible PostgreSQL pin; no desired-selector change"
+        }
+      },
+      "source_sha_before_cert_only_fix": "a98927b8b4eba22fc525c653c62d098f3511a522"
     },
     {
       "project_id": "home-electricity",
