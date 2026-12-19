@@ -39,6 +39,16 @@ externo, build volumoso ou eliminação de recursos existentes foi autorizado.
 
 ## Pedidos ao Airflow-Management
 
+Em 19/12/2026, o proprietário confirmou «eu aprovo sempre» no âmbito da
+entrega dos recursos e conclusão desta migração. Prosseguir com a preparação,
+submissão, entrega e verificação dos lotes necessários já definidos pelos
+contratos, sem pedir uma nova confirmação em chat por cada draft ou lote.
+A revisão humana ou ação nativa que o GitHub efetivamente exigir continua a
+ser feita pelo proprietário: comunicar apenas o link e a ação necessária,
+sem simular essa identidade nem repetir o pedido de autorização em chat.
+Manter o âmbito dos contratos e os gates de execução; a retirada de dados,
+revogação de acessos e cutover seguem o inventário e as decisões já definidos.
+
 Por instrução expressa do proprietário, dependências da plataforma usam os
 contratos obrigatórios já definidos no manager e o respetivo fluxo nativo.
 Não criar issues genéricos/manualizar pedidos de recursos nem contornar gates.
