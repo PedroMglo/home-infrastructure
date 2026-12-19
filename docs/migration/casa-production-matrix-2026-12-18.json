@@ -15,11 +15,13 @@
       "database": "home_telemetry",
       "source_sha": "a98927b8b4eba22fc525c653c62d098f3511a522",
       "main_sha": "f299983f20e47a6498276ed688240825d4e2c01e",
-      "dev_selected_sha": "b0119d1090eb482d0df3fdb34d553018716ee245",
+      "dev_selected_sha": "c722c29c1eac8c4d2183eb6023bee1acc4cec237",
       "dev_issue": 509,
       "release_pr": 8,
       "release_url": "https://github.com/PedroMglo-Labs/home-telemetry/pull/8",
-      "pending_source_prs": [],
+      "pending_source_prs": [
+        13
+      ],
       "requested_connections": [
         "home_telemetry_postgres_raw",
         "home_telemetry_postgres_dbt",
@@ -72,7 +74,7 @@
         "native_manifest_diff": "Only commit_sha of one existing DEV manifest",
         "human_administrative_merge_performed_by_casa": false
       },
-      "manager_selection_pr": 760,
+      "manager_selection_pr": 799,
       "portability_manifest_merge": {
         "pr": 760,
         "merge": "98535e1f8da552971286e7c3993b359c6368b1ac",
@@ -100,7 +102,35 @@
       },
       "source_sha_before_schema_foundation": "b0119d1090eb482d0df3fdb34d553018716ee245",
       "release_hold": "Keep draft release at previous source until resource source and same-SHA DEV qualification stabilize; no production promotion inferred",
-      "source_sha_before_relation_selects": "c722c29c1eac8c4d2183eb6023bee1acc4cec237"
+      "source_sha_before_relation_selects": "c722c29c1eac8c4d2183eb6023bee1acc4cec237",
+      "schema_foundation_selection": {
+        "pr": 799,
+        "merge": "9a603e7e06870e40a17b11ec8a80bffa299f50f3",
+        "selected_sha": "c722c29c1eac8c4d2183eb6023bee1acc4cec237",
+        "merged_by": "PedroMglo",
+        "physical_permissions_delivered": false,
+        "public_pg_approval_pr": 71,
+        "pg_approval_state": "MERGED_REPORTED_BY_CONTROLLER_NOT_EXECUTION"
+      },
+      "first_boot_qualification": {
+        "date": "2026-12-19",
+        "source_basis": "c722c29c1eac8c4d2183eb6023bee1acc4cec237",
+        "code_pr": 13,
+        "url": "https://github.com/PedroMglo-Labs/home-telemetry/pull/13",
+        "head": "3c90bd37a667f61a5c8ae6162b30c241cec80792",
+        "state": "DRAFT_CODE_FIX_WITH_PARTIAL_NATIVE_PROOF",
+        "unit_tests": 41,
+        "lint": "PASS",
+        "compile": "PASS",
+        "gitleaks": "PASS",
+        "scope": "synthetic TLS/database; actual dlt catalog source plus single-model native dbt adapter probe, not full consumer DAG or graph",
+        "original_failure": "dlt requires non-null password; current cert-only configuration passes None",
+        "candidate": "empty literal only for complete verify-full client-certificate configuration; native catalog load 15 censuses PASS",
+        "second_blocker": "native dbt incremental replay lacks TEMPORARY on home_telemetry",
+        "new_privileges_granted_live": false,
+        "full_native_first_boot_pass": false,
+        "current_source_or_selector_changed_by_fix": false
+      }
     },
     {
       "project_id": "home-electricity",
